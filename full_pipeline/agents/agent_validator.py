@@ -249,7 +249,17 @@ def run(key_name: str,
             "format_valid": True,
         }
 
-    # ── Step 2: LLM validation (value null, bad format, or low confidence) ────
+    # ── Step 2: LLM validation (bad format or low confidence, but NOT null) ────
+    # Skip LLM when value is null — the LLM cannot find a value that isn't there,
+    # and calling it 20× in parallel for null values burns rate-limit budget.
+    if value is None or str(value).strip() in ("", "null", "None", "N/A"):
+        return {
+            "value":        None,
+            "score":        0.0,
+            "reason":       "Value not found in document text.",
+            "format_valid": False,
+        }
+
     rule          = FORMAT_RULES.get(expected_format, FORMAT_RULES["text"])
     format_issue  = check.get("issue", "")
 

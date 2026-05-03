@@ -35,8 +35,8 @@ export async function uploadDocument(formData) {
  * Trigger the full OCR + multi-agent pipeline.
  * @param {string} docId
  */
-export async function analyzeDocument(docId) {
-  const { data } = await api.post(`/documents/${docId}/analyze`)
+export async function analyzeDocument(docId, notifyEmail = false) {
+  const { data } = await api.post(`/documents/${docId}/analyze`, { notify_email: notifyEmail })
   return data
 }
 
@@ -106,6 +106,37 @@ export async function exportResults(docId, format = 'json') {
 // ── Delete ────────────────────────────────────────────────────────────────────
 export async function deleteDocument(docId) {
   const { data } = await api.delete(`/documents/${docId}`)
+  return data
+}
+
+// ── Terms & Rules ─────────────────────────────────────────────────────────────
+/**
+ * Extract all terms and rules from a completed document.
+ * @param {string} docId
+ * @param {boolean} refresh  force re-extraction even if cached
+ */
+export async function getTermsRules(docId, refresh = false) {
+  const { data } = await api.get(`/documents/${docId}/terms-rules`, { params: { refresh } })
+  return data
+}
+
+// ── Templates (role-aware) ────────────────────────────────────────────────────
+/**
+ * Get document subtypes allowed for the current user's role.
+ * @returns {{ role: string, subtypes: [{ subtype, display_name }] }}
+ */
+export async function getTemplates() {
+  const { data } = await api.get('/templates')
+  return data
+}
+
+/**
+ * Get the full field list for a given document subtype.
+ * @param {string} subtype  e.g. "loan", "isda"
+ * @returns {{ subtype: string, fields: [{ keyName, keyNameDescription, expectedFormat }] }}
+ */
+export async function getTemplateFields(subtype) {
+  const { data } = await api.get(`/templates/${subtype}/fields`)
   return data
 }
 

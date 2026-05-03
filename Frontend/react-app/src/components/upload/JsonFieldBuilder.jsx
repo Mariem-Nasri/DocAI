@@ -52,15 +52,15 @@ export default function JsonFieldBuilder({ fields, onChange }) {
     <div>
       {/* Header */}
       <div className="d-flex align-items-center justify-content-between mb-3">
-        <span className="text-muted small">{fields.length} champ(s)</span>
+        <span className="text-muted small">{fields.length} field(s)</span>
         <div className="d-flex gap-2">
           {fields.length > 0 && (
             <button className="btn btn-sm btn-outline-secondary" onClick={downloadJson}>
-              <i className="ti ti-download me-1" /> Exporter JSON
+              <i className="ti ti-download me-1" /> Export JSON
             </button>
           )}
           <button className="btn btn-sm btn-primary" onClick={addField}>
-            <i className="ti ti-plus me-1" /> Ajouter un champ
+            <i className="ti ti-plus me-1" /> Add field
           </button>
         </div>
       </div>
@@ -69,9 +69,9 @@ export default function JsonFieldBuilder({ fields, onChange }) {
       {fields.length > 0 && (
         <div className="row g-2 mb-1 px-1" style={{ fontSize: 11, fontWeight: 600, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
           <div className="col-1" />
-          <div className="col-4">Nom du champ *</div>
-          <div className="col-4">Description (optionnel)</div>
-          <div className="col-2">Page (optionnel)</div>
+          <div className="col-4">Field name *</div>
+          <div className="col-4">Description (optional)</div>
+          <div className="col-2">Page (optional)</div>
           <div className="col-1" />
         </div>
       )}
@@ -133,10 +133,10 @@ export default function JsonFieldBuilder({ fields, onChange }) {
       {fields.length === 0 && (
         <div className="empty-state py-5">
           <i className="ti ti-list-details" />
-          <h5>Aucun champ défini</h5>
-          <p>Cliquez sur "Ajouter un champ" pour commencer</p>
+          <h5>No fields defined</h5>
+          <p>Click "Add field" to get started</p>
           <button className="btn btn-primary btn-sm" onClick={addField}>
-            <i className="ti ti-plus me-1" /> Ajouter un champ
+            <i className="ti ti-plus me-1" /> Add field
           </button>
         </div>
       )}

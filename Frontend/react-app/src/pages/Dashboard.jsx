@@ -103,7 +103,7 @@ export default function Dashboard() {
 
   if (loading) return <DashboardSkeleton />
 
-  const typeLabels  = stats?.by_type ? Object.keys(stats.by_type)   : ['Accord de Prêt', 'Rapport', 'Contrat', 'Autre']
+  const typeLabels  = stats?.by_type ? Object.keys(stats.by_type)   : ['Loan Agreement', 'Report', 'Contract', 'Other']
   const typeSeries  = stats?.by_type ? Object.values(stats.by_type) : [12, 6, 4, 2]
 
   return (
@@ -222,8 +222,8 @@ export default function Dashboard() {
               {docs.length === 0 && (
                 <div className="empty-state">
                   <i className="ti ti-inbox" />
-                  <h5>Aucun document</h5>
-                  <p>Uploadez votre premier document pour commencer</p>
+                  <h5>No documents</h5>
+                  <p>Upload your first document to get started</p>
                 </div>
               )}
             </div>
@@ -269,7 +269,7 @@ export default function Dashboard() {
                         borderRadius: 6, fontSize: 13, fontWeight: 500,
                         color: 'var(--text-secondary)',
                       }}>
-                        {doc.document_type || 'Non défini'}
+                        {doc.document_type || 'Undefined'}
                       </span>
                     </td>
                     <td style={{ color: 'var(--text-secondary)', fontSize: 14.5 }}>
@@ -297,7 +297,7 @@ export default function Dashboard() {
                 {docs.length === 0 && (
                   <tr>
                     <td colSpan={7} className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
-                      Aucun document traité pour l'instant
+                      No documents processed yet
                     </td>
                   </tr>
                 )}
@@ -340,16 +340,16 @@ const MOCK_STATS = {
   avg_processing_time: 42,
   processing_count:    3,
   by_type: {
-    'Accord de Prêt': 13,
-    'Rapport Financier': 7,
-    'Contrat': 3,
-    'Autre': 1,
+    'Loan Agreement': 13,
+    'Financial Report': 7,
+    'Contract': 3,
+    'Other': 1,
   },
 }
 
 const MOCK_DOCS = [
-  { id: '00024', name: 'Test2.pdf',         document_type: 'Accord de Prêt',    status: 'completed',  avg_confidence: 0.91, created_at: new Date() },
-  { id: '00023', name: 'Report_2024.pdf',   document_type: 'Rapport Financier', status: 'processing', avg_confidence: null, created_at: new Date() },
-  { id: '00022', name: 'Contract_A.pdf',    document_type: 'Contrat',           status: 'error',      avg_confidence: null, created_at: new Date() },
-  { id: '00021', name: 'Loan_IQ_9240.pdf',  document_type: 'Accord de Prêt',    status: 'completed',  avg_confidence: 0.74, created_at: new Date() },
+  { id: '00024', name: 'Test2.pdf',         document_type: 'Loan Agreement',   status: 'completed',  avg_confidence: 0.91, created_at: new Date() },
+  { id: '00023', name: 'Report_2024.pdf',   document_type: 'Financial Report', status: 'processing', avg_confidence: null, created_at: new Date() },
+  { id: '00022', name: 'Contract_A.pdf',    document_type: 'Contract',         status: 'error',      avg_confidence: null, created_at: new Date() },
+  { id: '00021', name: 'Loan_IQ_9240.pdf',  document_type: 'Loan Agreement',   status: 'completed',  avg_confidence: 0.74, created_at: new Date() },
 ]

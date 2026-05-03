@@ -17,20 +17,20 @@ import { useTranslation }                   from '../hooks/useTranslation'
 
 // ── Status filter options ─────────────────────────────────────────────────────
 const STATUS_OPTIONS = [
-  { value: '',           label: 'Tous les statuts' },
-  { value: 'completed',  label: 'Terminé' },
-  { value: 'processing', label: 'En cours' },
-  { value: 'error',      label: 'Erreur' },
-  { value: 'pending',    label: 'En attente' },
+  { value: '',           label: 'All statuses' },
+  { value: 'completed',  label: 'Completed' },
+  { value: 'processing', label: 'Processing' },
+  { value: 'error',      label: 'Error' },
+  { value: 'pending',    label: 'Pending' },
 ]
 
 // ── Mock data (dev fallback) ──────────────────────────────────────────────────
 const MOCK_DOCS = [
-  { id: '00024', name: 'Test2.pdf',           document_type: 'Accord de Prêt',    status: 'completed',  avg_confidence: 0.91, created_at: new Date() },
-  { id: '00023', name: 'Report_2024.pdf',     document_type: 'Rapport Financier', status: 'processing', avg_confidence: null, created_at: new Date() },
-  { id: '00022', name: 'Contract_Alpha.pdf',  document_type: 'Contrat',           status: 'error',      avg_confidence: null, created_at: new Date() },
-  { id: '00021', name: 'Loan_IQ_9240.pdf',    document_type: 'Accord de Prêt',    status: 'completed',  avg_confidence: 0.74, created_at: new Date() },
-  { id: '00020', name: 'Annual_Report.pdf',   document_type: 'Rapport Financier', status: 'completed',  avg_confidence: 0.88, created_at: new Date() },
+  { id: '00024', name: 'Test2.pdf',           document_type: 'Loan Agreement',   status: 'completed',  avg_confidence: 0.91, created_at: new Date() },
+  { id: '00023', name: 'Report_2024.pdf',     document_type: 'Financial Report', status: 'processing', avg_confidence: null, created_at: new Date() },
+  { id: '00022', name: 'Contract_Alpha.pdf',  document_type: 'Contract',         status: 'error',      avg_confidence: null, created_at: new Date() },
+  { id: '00021', name: 'Loan_IQ_9240.pdf',    document_type: 'Loan Agreement',   status: 'completed',  avg_confidence: 0.74, created_at: new Date() },
+  { id: '00020', name: 'Annual_Report.pdf',   document_type: 'Financial Report', status: 'completed',  avg_confidence: 0.88, created_at: new Date() },
 ]
 
 export default function Documents() {
@@ -77,14 +77,14 @@ export default function Documents() {
 
   // ── Delete ────────────────────────────────────────────────────────────────
   async function handleDelete(doc) {
-    if (!window.confirm(`Supprimer "${doc.name}" ?`)) return
+    if (!window.confirm(`Delete "${doc.name}"?`)) return
     setDeleting(doc.id)
     try {
       await deleteDocument(doc.id)
       setAllDocs(prev => prev.filter(d => d.id !== doc.id))
-      toast.success('Document supprimé')
+      toast.success('Document deleted')
     } catch {
-      toast.error('Erreur lors de la suppression')
+      toast.error('Failed to delete document')
     } finally {
       setDeleting(null)
     }
@@ -94,10 +94,10 @@ export default function Documents() {
   async function handleReanalyze(docId) {
     try {
       await reanalyzeDocument(docId)
-      toast.success('Extraction relancée')
+      toast.success('Extraction restarted')
       load()
     } catch {
-      toast.error('Impossible de relancer')
+      toast.error('Could not restart extraction')
     }
   }
 
@@ -105,10 +105,10 @@ export default function Documents() {
     <div>
       <PageHeader
         title="Documents"
-        subtitle={`${filtered.length} document(s) trouvé(s)`}
+        subtitle={`${filtered.length} document(s) found`}
         action={
           <Link to="/upload" className="btn btn-primary">
-            <i className="ti ti-plus me-1" /> Nouveau
+            <i className="ti ti-plus me-1" /> New
           </Link>
         }
       />
@@ -124,7 +124,7 @@ export default function Documents() {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="Rechercher par nom ou ID..."
+                  placeholder="Search by name or ID..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                 />
@@ -152,7 +152,7 @@ export default function Documents() {
                   className="btn btn-outline-secondary btn-sm"
                   onClick={() => { setSearch(''); setStatusFilter('') }}
                 >
-                  <i className="ti ti-x me-1" /> Réinitialiser
+                  <i className="ti ti-x me-1" /> Reset
                 </button>
               )}
             </div>
@@ -166,13 +166,13 @@ export default function Documents() {
           {loading ? (
             <div className="text-center py-5">
               <div className="spinner-border text-primary" role="status" />
-              <div className="mt-2 text-muted small">Chargement...</div>
+              <div className="mt-2 text-muted small">Loading...</div>
             </div>
           ) : filtered.length === 0 ? (
             <div className="empty-state">
               <i className="ti ti-file-off" />
-              <h5>Aucun document trouvé</h5>
-              <p>Essayez d'autres critères de recherche ou uploadez un nouveau document</p>
+              <h5>No documents found</h5>
+              <p>Try different search criteria or upload a new document</p>
               <Link to="/upload" className="btn btn-primary btn-sm">
                 <i className="ti ti-plus me-1" /> Upload document
               </Link>
@@ -183,11 +183,11 @@ export default function Documents() {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>Nom du document</th>
+                    <th>Document Name</th>
                     <th>Type</th>
-                    <th>Date d'upload</th>
-                    <th>Statut</th>
-                    <th>Confiance moy.</th>
+                    <th>Upload Date</th>
+                    <th>Status</th>
+                    <th>Avg Confidence</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -244,7 +244,7 @@ export default function Documents() {
                             <Link
                               to={`/documents/${doc.id}/results`}
                               className="btn btn-sm btn-outline-primary"
-                              title="Voir les résultats"
+                              title="View results"
                             >
                               <i className="ti ti-eye" />
                             </Link>
@@ -254,7 +254,7 @@ export default function Documents() {
                           {(doc.status === 'error' || doc.status === 'pending') && (
                             <button
                               className="btn btn-sm btn-outline-warning"
-                              title="Relancer l'extraction"
+                              title="Restart extraction"
                               onClick={() => handleReanalyze(doc.id)}
                             >
                               <i className="ti ti-refresh" />
@@ -264,7 +264,7 @@ export default function Documents() {
                           {/* Delete */}
                           <button
                             className="btn btn-sm btn-outline-danger"
-                            title="Supprimer"
+                            title="Delete"
                             onClick={() => handleDelete(doc)}
                             disabled={deleting === doc.id}
                           >

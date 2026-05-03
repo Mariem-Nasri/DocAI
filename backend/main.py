@@ -31,6 +31,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from database          import init_db
 from routers           import auth as auth_router
 from routers           import documents as docs_router
+from routers           import admin as admin_router
+from routers           import notifications as notif_router
 
 # ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(
@@ -60,12 +62,15 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup():
     init_db()
-    # No prewarm needed — LLM-only pipeline, no sentence-transformers
+    import database as _db
+    _db.reset_stale_documents()
 
 
 # ── Routers ───────────────────────────────────────────────────────────────────
-app.include_router(auth_router.router, prefix="/api/auth",  tags=["auth"])
-app.include_router(docs_router.router, prefix="/api",       tags=["documents"])
+app.include_router(auth_router.router,  prefix="/api/auth",  tags=["auth"])
+app.include_router(docs_router.router,  prefix="/api",       tags=["documents"])
+app.include_router(admin_router.router, prefix="/api/admin",         tags=["admin"])
+app.include_router(notif_router.router, prefix="/api/notifications",  tags=["notifications"])
 
 
 # ── Health check ──────────────────────────────────────────────────────────────

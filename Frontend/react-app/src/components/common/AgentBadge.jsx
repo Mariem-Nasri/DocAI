@@ -83,7 +83,7 @@ export default function AgentBadge({ agent, usedLlm = false, size = 'md' }) {
       {/* LLM fallback indicator */}
       {usedLlm && (
         <span
-          title="LLM fallback utilisé"
+          title="LLM fallback used"
           style={{
             background: cfg.color,
             color: '#fff',

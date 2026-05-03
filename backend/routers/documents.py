@@ -51,10 +51,13 @@ def _require_auth(token: str = Depends(oauth2_scheme)) -> dict:
     return get_current_user(token)
 
 
-def _doc_or_404(doc_id: str) -> dict:
+def _doc_or_404(doc_id: str, user: dict | None = None) -> dict:
     doc = db.get_document(doc_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Document introuvable")
+    if user and user.get("role") != "admin":
+        if doc.get("user_email", "") and doc["user_email"] != user.get("email", ""):
+            raise HTTPException(status_code=404, detail="Document introuvable")
     return doc
 
 
@@ -72,6 +75,32 @@ async def list_templates(_user: dict = Depends(_require_auth)):
             for s in subtypes
         ],
     }
+
+
+# ── Template fields (for UI suggestions) ─────────────────────────────────────
+
+@router.get("/templates/{subtype}/fields")
+async def get_template_fields(subtype: str, _user: dict = Depends(_require_auth)):
+    """Return the full key list for a given subtype (for the field picker UI)."""
+    role = _user.get("role", "banking")
+    try:
+        template = load_template(role, subtype)
+    except (ValueError, FileNotFoundError):
+        # admin or mismatch — try all roles
+        from template_registry import ROLE_TEMPLATES
+        template = None
+        for role_entries in ROLE_TEMPLATES.values():
+            entry = next((e for e in role_entries if e["subtype"] == subtype), None)
+            if entry:
+                from template_registry import TEMPLATES_DIR
+                import json as _json
+                path = TEMPLATES_DIR / entry["template_file"]
+                if path.exists():
+                    template = _json.loads(path.read_text(encoding="utf-8"))
+                    break
+        if not template:
+            raise HTTPException(status_code=404, detail=f"No template for subtype '{subtype}'")
+    return {"subtype": subtype, "fields": template["keys"]}
 
 
 # ── Upload (new: doc_subtype + extra_keys, no JSON file needed) ───────────────
@@ -112,6 +141,9 @@ async def upload_document(
 
     backend      = cfg.get("backend", "groq")
     groq_api_key = cfg.get("groq_api_key", "") or GROQ_API_KEY
+    ocr_quality  = cfg.get("ocr_quality", "high")
+    if ocr_quality not in ("high", "fast"):
+        ocr_quality = "high"
 
     # ── Parse extra keys ──────────────────────────────────────────────────────
     try:
@@ -162,6 +194,8 @@ async def upload_document(
         "groq_api_key":  groq_api_key,
         "doc_subtype":   doc_subtype,
         "user_role":     role,
+        "user_email":    _user.get("email", ""),
+        "ocr_quality":   ocr_quality,
     })
 
     return {
@@ -176,13 +210,17 @@ async def upload_document(
 
 # ── Analyze / Re-analyze ──────────────────────────────────────────────────────
 
+class AnalyzeRequest(BaseModel):
+    notify_email: bool = False
+
+
 @router.post("/documents/{doc_id}/analyze")
-async def analyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
-    doc = _doc_or_404(doc_id)
+async def analyze_document(doc_id: str, body: AnalyzeRequest = AnalyzeRequest(), _user: dict = Depends(_require_auth)):
+    doc = _doc_or_404(doc_id, _user)
     if doc["status"] == "processing":
         raise HTTPException(status_code=409, detail="Pipeline déjà en cours")
 
-    db.update_document(doc_id, {"status": "processing", "pipeline_step": "queued", "progress": 0})
+    db.update_document(doc_id, {"status": "processing", "pipeline_step": "queued", "progress": 0, "notify_email": body.notify_email})
     pipeline_runner.launch(
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
@@ -191,13 +229,14 @@ async def analyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
+        ocr_quality  = doc.get("ocr_quality", "high"),
     )
     return {"status": "processing"}
 
 
 @router.post("/documents/{doc_id}/reanalyze")
 async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
-    doc = _doc_or_404(doc_id)
+    doc = _doc_or_404(doc_id, _user)
     db.update_document(doc_id, {
         "status": "processing", "pipeline_step": "queued",
         "progress": 0, "error_msg": None,
@@ -210,6 +249,7 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
+        ocr_quality  = doc.get("ocr_quality", "high"),
     )
     return {"status": "processing"}
 
@@ -223,7 +263,13 @@ async def list_documents(
     limit:  int = 100,
     _user: dict = Depends(_require_auth),
 ):
-    docs = db.list_documents(search=search, status_filter=filter, limit=limit)
+    docs = db.list_documents(
+        search=search,
+        status_filter=filter,
+        limit=limit,
+        user_email=_user.get("email", ""),
+        is_admin=_user.get("role") == "admin",
+    )
     return {"documents": docs}
 
 
@@ -231,7 +277,7 @@ async def list_documents(
 
 @router.get("/documents/{doc_id}")
 async def get_document(doc_id: str, _user: dict = Depends(_require_auth)):
-    return _doc_or_404(doc_id)
+    return _doc_or_404(doc_id, _user)
 
 
 # ── Status ────────────────────────────────────────────────────────────────────
@@ -252,7 +298,7 @@ STEP_LABELS = {
 
 @router.get("/documents/{doc_id}/status")
 async def get_document_status(doc_id: str, _user: dict = Depends(_require_auth)):
-    doc  = _doc_or_404(doc_id)
+    doc  = _doc_or_404(doc_id, _user)
     step = doc.get("pipeline_step", "")
     return {
         "status":         doc["status"],
@@ -269,7 +315,7 @@ async def get_document_status(doc_id: str, _user: dict = Depends(_require_auth))
 
 @router.get("/documents/{doc_id}/results")
 async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)):
-    doc = _doc_or_404(doc_id)
+    doc = _doc_or_404(doc_id, _user)
     if doc["status"] != "completed":
         return {
             "id":             doc_id,
@@ -320,7 +366,7 @@ async def export_results(
     doc_id: str, format: str = "json",
     _user: dict = Depends(_require_auth),
 ):
-    doc = _doc_or_404(doc_id)
+    doc = _doc_or_404(doc_id, _user)
     if doc["status"] != "completed":
         raise HTTPException(status_code=425, detail="Résultats non disponibles")
 
@@ -360,7 +406,7 @@ async def export_results(
 
 @router.delete("/documents/{doc_id}")
 async def delete_document(doc_id: str, _user: dict = Depends(_require_auth)):
-    doc = _doc_or_404(doc_id)
+    doc = _doc_or_404(doc_id, _user)
     doc_dir = UPLOAD_DIR / doc_id
     if doc_dir.exists():
         import shutil
@@ -369,8 +415,96 @@ async def delete_document(doc_id: str, _user: dict = Depends(_require_auth)):
     return {"deleted": True, "id": doc_id}
 
 
+# ── Terms & Rules (full-document extraction) ──────────────────────────────────
+
+@router.get("/documents/{doc_id}/terms-rules")
+async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depends(_require_auth)):
+    """
+    Extract ALL terms and rules from a completed document.
+    Results are cached in terms_rules.json next to results.json.
+    Pass ?refresh=true to force re-extraction.
+    """
+    import threading
+    doc = _doc_or_404(doc_id, _user)
+    if doc["status"] != "completed":
+        raise HTTPException(status_code=425, detail="Document not yet processed")
+
+    cache_path = Path(doc["keys_path"]).parent / "terms_rules.json"
+    if cache_path.exists() and not refresh:
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+
+    ocr_path = doc.get("ocr_path")
+    if not ocr_path or not Path(ocr_path).exists():
+        raise HTTPException(status_code=404, detail="OCR text not found for this document")
+
+    ocr_text = Path(ocr_path).read_text(encoding="utf-8")
+    backend  = doc.get("backend", "groq")
+
+    # Import pipeline modules
+    import sys
+    PROJ_ROOT    = Path(__file__).parent.parent.parent
+    PIPELINE_ROOT = PROJ_ROOT / "full_pipeline"
+    for p in [str(PROJ_ROOT), str(PIPELINE_ROOT)]:
+        if p not in sys.path:
+            sys.path.insert(0, p)
+
+    from core.llm_client import build_agent_clients
+    import agents.agent_extract_all_terms as terms_agent
+    import agents.agent_extract_all_rules as rules_agent
+
+    clients = build_agent_clients(backend=backend)
+
+    # Run both agents in parallel
+    terms_result, rules_result = [], []
+    errors = []
+
+    def _run_terms():
+        nonlocal terms_result
+        try:
+            terms_result = terms_agent.run(ocr_text, clients["all_terms"])
+        except Exception as e:
+            errors.append(f"Terms agent: {e}")
+
+    def _run_rules():
+        nonlocal rules_result
+        try:
+            rules_result = rules_agent.run(ocr_text, clients["all_rules"])
+        except Exception as e:
+            errors.append(f"Rules agent: {e}")
+
+    # Write a "processing" marker so the frontend knows extraction is running
+    processing_path = cache_path.with_suffix(".processing")
+    processing_path.touch()
+
+    def _run_and_cache():
+        t1 = threading.Thread(target=_run_terms)
+        t2 = threading.Thread(target=_run_rules)
+        t1.start(); t2.start()
+        t1.join();  t2.join()
+
+        result = {
+            "doc_id":       doc_id,
+            "name":         doc.get("name"),
+            "terms":        terms_result,
+            "rules":        rules_result,
+            "errors":       errors,
+            "total_terms":  len(terms_result),
+            "total_rules":  len(rules_result),
+            "status":       "completed",
+        }
+        cache_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+        if processing_path.exists():
+            processing_path.unlink()
+
+    threading.Thread(target=_run_and_cache, daemon=True).start()
+    return {"status": "processing", "doc_id": doc_id, "terms": [], "rules": [], "total_terms": 0, "total_rules": 0}
+
+
 # ── Stats ─────────────────────────────────────────────────────────────────────
 
 @router.get("/stats")
 async def get_stats(_user: dict = Depends(_require_auth)):
-    return db.get_stats()
+    return db.get_stats(
+        user_email=_user.get("email", ""),
+        is_admin=_user.get("role") == "admin",
+    )

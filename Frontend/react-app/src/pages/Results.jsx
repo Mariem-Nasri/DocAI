@@ -30,13 +30,13 @@ const PIPELINE_STEPS = [
   { key: 'agent1',    label: 'Router',     icon: 'ti-route' },
   { key: 'agent2',    label: 'Table',      icon: 'ti-table' },
   { key: 'agent3',    label: 'Validator',  icon: 'ti-shield-check' },
-  { key: 'agent4',    label: 'Définitions',icon: 'ti-book' },
-  { key: 'completed', label: 'Terminé',    icon: 'ti-check' },
+  { key: 'agent4',    label: 'Definitions', icon: 'ti-book' },
+  { key: 'completed', label: 'Completed',  icon: 'ti-check' },
 ]
 
 // ── Mock data ─────────────────────────────────────────────────────────────────
 const MOCK = {
-  id: '00024', name: 'Test2.pdf', document_type: 'Accord de Prêt',
+  id: '00024', name: 'Test2.pdf', document_type: 'Loan Agreement',
   status: 'completed', created_at: new Date(), avg_confidence: 0.88,
   pipeline_step: 'completed',
   ocr_text: `LOAN AGREEMENT
@@ -78,7 +78,7 @@ Section 2.03. Interest rate: 6-month SOFR + fixed spread of 0.70%.`,
 
 // ── Filter options ────────────────────────────────────────────────────────────
 const AGENT_FILTERS  = [
-  { value: '',                 label: 'Tous les agents' },
+  { value: '',                 label: 'All agents' },
   { value: 'agent1_router',    label: 'Router' },
   { value: 'agent2_table',     label: 'Table' },
   { value: 'agent3_validator', label: 'Validator' },
@@ -86,20 +86,20 @@ const AGENT_FILTERS  = [
 ]
 
 const CONFIDENCE_FILTERS = [
-  { value: '',       label: 'Toutes confiances' },
-  { value: 'high',   label: '≥ 80% (haute)' },
-  { value: 'medium', label: '50–79% (moyenne)' },
-  { value: 'low',    label: '< 50% (faible)' },
+  { value: '',       label: 'All confidence levels' },
+  { value: 'high',   label: '≥ 80% (high)' },
+  { value: 'medium', label: '50–79% (medium)' },
+  { value: 'low',    label: '< 50% (low)' },
 ]
 
 const FORMAT_FILTERS = [
-  { value: '',           label: 'Tous formats' },
-  { value: 'text',       label: 'Texte' },
+  { value: '',           label: 'All formats' },
+  { value: 'text',       label: 'Text' },
   { value: 'date',       label: 'Date' },
-  { value: 'currency',   label: 'Montant' },
-  { value: 'percentage', label: 'Pourcentage' },
+  { value: 'currency',   label: 'Currency' },
+  { value: 'percentage', label: 'Percentage' },
   { value: 'ratio',      label: 'Ratio' },
-  { value: 'number',     label: 'Nombre' },
+  { value: 'number',     label: 'Number' },
 ]
 
 // ── Main page ─────────────────────────────────────────────────────────────────
@@ -108,7 +108,7 @@ export default function Results() {
 
   const [data,       setData]       = useState(null)
   const [loading,    setLoading]    = useState(true)
-  const [activeTab,  setActiveTab]  = useState('results')   // 'results' | 'stats' | 'ocr'
+  const [activeTab,  setActiveTab]  = useState('results')   // 'results' | 'rules' | 'stats' | 'ocr' | 'json'
   const [search,     setSearch]     = useState('')
   const [agentFilter,      setAgentFilter]      = useState('')
   const [confidenceFilter, setConfidenceFilter] = useState('')
@@ -136,7 +136,7 @@ export default function Results() {
   usePolling(async () => {
     if (data?.status === 'completed' || data?.status === 'error') return
     const fresh = await fetchData()
-    if (fresh?.status === 'completed') toast.success('Extraction terminée !')
+    if (fresh?.status === 'completed') toast.success('Extraction complete!')
   }, data?.status !== 'completed' && data?.status !== 'error' ? 3000 : null)
 
   // ── Export ────────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ export default function Results() {
   if (loading) return (
     <div className="text-center py-5">
       <div className="spinner-border text-primary" />
-      <p className="mt-2 text-muted small">Chargement des résultats...</p>
+      <p className="mt-2 text-muted small">Loading results...</p>
     </div>
   )
 
@@ -207,7 +207,7 @@ export default function Results() {
             <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{formatDate(data?.created_at)}</span>
             {data?.avg_confidence != null && (
               <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                Score moyen&nbsp;
+                Avg score&nbsp;
                 <strong style={{ color: data.avg_confidence >= 0.8 ? 'var(--success)' : 'var(--warning)' }}>
                   {Math.round(data.avg_confidence * 100)}%
                 </strong>
@@ -256,7 +256,7 @@ export default function Results() {
         <div className="alert alert-danger d-flex gap-2 mb-4">
           <i className="ti ti-alert-circle mt-1" />
           <div>
-            <strong>Erreur lors du traitement</strong>
+            <strong>Processing error</strong>
             <div style={{ fontSize: 13 }}>{data?.error_message || 'Veuillez relancer l\'extraction.'}</div>
           </div>
         </div>
@@ -265,10 +265,11 @@ export default function Results() {
       {/* ── Tabs ── */}
       <ul className="nav nav-tabs mb-4" style={{ borderBottom: '2px solid var(--border-color)' }}>
         {[
-          { key: 'results', label: 'Résultats d\'extraction', icon: 'ti-table-export' },
-          { key: 'json',    label: 'JSON brut',               icon: 'ti-braces' },
-          { key: 'stats',   label: 'Statistiques pipeline',   icon: 'ti-chart-bar' },
-          { key: 'ocr',     label: 'Texte OCR brut',          icon: 'ti-scan' },
+          { key: 'results', label: 'Extraction Results', icon: 'ti-table-export' },
+          { key: 'rules',   label: 'Rules & Terms',         icon: 'ti-book-2' },
+          { key: 'json',    label: 'Raw JSON',               icon: 'ti-braces' },
+          { key: 'stats',   label: 'Pipeline Statistics',   icon: 'ti-chart-bar' },
+          { key: 'ocr',     label: 'Raw OCR Text',          icon: 'ti-scan' },
         ].map(tab => (
           <li key={tab.key} className="nav-item">
             <button
@@ -306,7 +307,7 @@ export default function Results() {
                 <div className="col-md-4">
                   <div className="search-bar-wrap">
                     <i className="ti ti-search" />
-                    <input type="text" className="form-control" placeholder="Rechercher un champ..." value={search} onChange={e => setSearch(e.target.value)} />
+                    <input type="text" className="form-control" placeholder="Search a field..." value={search} onChange={e => setSearch(e.target.value)} />
                   </div>
                 </div>
                 <div className="col-md-2">
@@ -327,7 +328,7 @@ export default function Results() {
                 <div className="col-md-2">
                   {(search || agentFilter || confidenceFilter || formatFilter) && (
                     <button className="btn btn-outline-secondary btn-sm w-100" onClick={() => { setSearch(''); setAgentFilter(''); setConfidenceFilter(''); setFormatFilter('') }}>
-                      <i className="ti ti-x me-1" />Réinitialiser
+                      <i className="ti ti-x me-1" />Reset
                     </button>
                   )}
                 </div>
@@ -341,7 +342,7 @@ export default function Results() {
               {data?.status !== 'completed' && data?.status !== 'error' ? (
                 <div className="text-center py-5">
                   <div className="spinner-border text-primary" />
-                  <p className="mt-2 text-muted small">Pipeline en cours...</p>
+                  <p className="mt-2 text-muted small">Pipeline running...</p>
                 </div>
               ) : (
                 <div className="table-responsive">
@@ -349,11 +350,11 @@ export default function Results() {
                     <thead>
                       <tr>
                         <th style={{ width: 28 }} />
-                        <th>Champ</th>
-                        <th>Valeur extraite</th>
+                        <th>Field</th>
+                        <th>Extracted Value</th>
                         <th>Format</th>
                         <th>Page</th>
-                        <th style={{ minWidth: 140 }}>Confiance</th>
+                        <th style={{ minWidth: 140 }}>Confidence</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -373,7 +374,7 @@ export default function Results() {
                             <td>
                               <span className="fw-600" style={{ fontSize: 13 }}>{field.keyName}</span>
                               {field._debug?.router_used_llm && (
-                                <span title="LLM fallback utilisé par Agent 1" style={{ marginLeft: 6, fontSize: 10, background: 'rgba(124,58,237,0.1)', color: '#7c3aed', borderRadius: 4, padding: '1px 5px', fontWeight: 600 }}>
+                                <span title="LLM fallback used by Agent 1" style={{ marginLeft: 6, fontSize: 10, background: 'rgba(124,58,237,0.1)', color: '#7c3aed', borderRadius: 4, padding: '1px 5px', fontWeight: 600 }}>
                                   LLM
                                 </span>
                               )}
@@ -381,7 +382,7 @@ export default function Results() {
 
                             {/* Value */}
                             <td className="result-value-cell">
-                              {field.value ?? <span style={{ color: '#adb5bd', fontStyle: 'italic' }}>Non trouvé</span>}
+                              {field.value ?? <span style={{ color: '#adb5bd', fontStyle: 'italic' }}>Not found</span>}
                             </td>
 
                             {/* Format */}
@@ -402,10 +403,10 @@ export default function Results() {
                               <td colSpan={6} style={{ padding: '12px 20px 16px 48px' }}>
                                 <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', fontSize: 12.5 }}>
                                   <DebugItem label="Embedding confidence" value={(field.embedding_confidence ?? field._debug?.embedding_confidence) != null ? `${((field.embedding_confidence ?? field._debug?.embedding_confidence) * 100).toFixed(1)}%` : '—'} icon="ti-cpu" />
-                                  <DebugItem label="Appels LLM" value={field.llm_calls ?? field._debug?.llm_calls ?? 0} icon="ti-brain" />
+                                  <DebugItem label="LLM Calls" value={field.llm_calls ?? field._debug?.llm_calls ?? 0} icon="ti-brain" />
                                   <DebugItem label="Row label" value={field.row_label || field._debug?.row_label || '—'} icon="ti-row-insert-bottom" />
                                   <DebugItem label="Col label" value={field.col_label || field._debug?.col_label || '—'} icon="ti-column-insert-right" />
-                                  <DebugItem label="Format valide" value={field.format_valid ? 'Oui ✓' : 'Non ✗'} icon="ti-check" color={field.format_valid ? '#16a34a' : '#dc2626'} />
+                                  <DebugItem label="Format valid" value={field.format_valid ? 'Oui ✓' : 'Non ✗'} icon="ti-check" color={field.format_valid ? '#16a34a' : '#dc2626'} />
                                   {field._debug?.reason && (
                                     <div style={{ flex: '1 1 100%', color: 'var(--text-secondary)', fontStyle: 'italic' }}>
                                       <i className="ti ti-info-circle me-1" />
@@ -421,7 +422,7 @@ export default function Results() {
                       {filtered.length === 0 && (
                         <tr>
                           <td colSpan={6} className="text-center py-4" style={{ color: 'var(--text-secondary)' }}>
-                            Aucun champ ne correspond aux filtres
+                            No fields match the filters
                           </td>
                         </tr>
                       )}
@@ -434,12 +435,17 @@ export default function Results() {
         </div>
       )}
 
+      {/* ══ TAB: Rules & Terms ══ */}
+      {activeTab === 'rules' && (
+        <RulesTermsTab fields={data?.fields || []} />
+      )}
+
       {/* ══ TAB: JSON ══ */}
       {activeTab === 'json' && (
         <div className="card">
           <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
             <i className="ti ti-braces text-primary-app" />
-            Résultats JSON bruts
+            Raw JSON Results
             <button
               className="btn btn-outline-secondary btn-sm ms-auto"
               style={{ fontSize: 12 }}
@@ -456,7 +462,7 @@ export default function Results() {
                 URL.revokeObjectURL(url)
               }}
             >
-              <i className="ti ti-download me-1" />Télécharger
+              <i className="ti ti-download me-1" />Download
             </button>
           </div>
           <div className="card-body p-0">
@@ -487,17 +493,184 @@ export default function Results() {
         <div className="card">
           <div className="card-header d-flex align-items-center gap-2">
             <i className="ti ti-scan text-primary-app" />
-            Texte OCR extrait (DeepDoctection + DocTr)
-            <span style={{ display:'inline-block', padding:'3px 10px', background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:6, fontSize:11, color:'var(--text-secondary)', marginLeft:'auto' }}>Lecture seule</span>
+            Extracted OCR Text
+            <span style={{ display:'inline-block', padding:'3px 10px', background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:6, fontSize:11, color:'var(--text-secondary)', marginLeft:'auto' }}>Read only</span>
           </div>
           <div className="card-body">
             {data?.ocr_text
               ? <div className="ocr-viewer">{data.ocr_text}</div>
-              : <div className="empty-state py-4"><i className="ti ti-scan" style={{ fontSize: 40 }} /><p>Texte OCR non disponible</p></div>
+              : <div className="empty-state py-4"><i className="ti ti-scan" style={{ fontSize: 40 }} /><p>OCR text not available</p></div>
             }
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+// ── Rules & Terms Tab ─────────────────────────────────────────────────────────
+function RulesTermsTab({ fields }) {
+  const rules = fields.filter(f => f.rule_context && f.rule_context.trim())
+  const terms = fields.filter(f => f.keyNameDescription && f.keyNameDescription.trim())
+
+  const FOUND_IN_COLOR = {
+    table:      { bg: 'rgba(37,99,235,0.12)',  color: '#3b82f6', label: 'Table' },
+    clause:     { bg: 'rgba(124,58,237,0.12)', color: '#a78bfa', label: 'Clause' },
+    definition: { bg: 'rgba(0,167,111,0.12)',  color: '#00a76f', label: 'Definition' },
+    paragraph:  { bg: 'rgba(234,179,8,0.12)',  color: '#ca8a04', label: 'Paragraph' },
+  }
+
+  function FoundInPill({ foundIn }) {
+    const cfg = FOUND_IN_COLOR[foundIn] || { bg: 'rgba(255,255,255,0.06)', color: 'var(--text-secondary)', label: foundIn }
+    return (
+      <span style={{ fontSize: 11, fontWeight: 600, padding: '2px 8px', borderRadius: 5, background: cfg.bg, color: cfg.color }}>
+        {cfg.label}
+      </span>
+    )
+  }
+
+  return (
+    <div className="row g-4">
+
+      {/* ── Extracted Rules ── */}
+      <div className="col-12">
+        <div className="card">
+          <div className="card-header d-flex align-items-center gap-2">
+            <i className="ti ti-gavel text-primary-app" />
+            <span style={{ fontWeight: 600 }}>Extracted Rules</span>
+            <span className="badge bg-primary ms-1" style={{ fontSize: 11 }}>{rules.length}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-secondary)' }}>
+              Conditions, covenants and thresholds from tables
+            </span>
+          </div>
+          <div className="card-body p-0">
+            {rules.length === 0 ? (
+              <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
+                <i className="ti ti-gavel" style={{ fontSize: 36, opacity: 0.3, display: 'block', marginBottom: 10 }} />
+                <p style={{ fontSize: 13 }}>No rules extracted — table fields with rule context will appear here.</p>
+              </div>
+            ) : (
+              <div style={{ padding: '4px 0' }}>
+                {rules.map((f, i) => (
+                  <div key={i} style={{
+                    padding: '14px 20px',
+                    borderBottom: i < rules.length - 1 ? '1px solid var(--border-color)' : 'none',
+                    display: 'flex', gap: 16, alignItems: 'flex-start',
+                  }}>
+                    {/* Score bar */}
+                    <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, minWidth: 48 }}>
+                      <div style={{
+                        width: 40, height: 40, borderRadius: '50%',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        background: f.score >= 0.8 ? 'rgba(0,167,111,0.15)' : f.score >= 0.5 ? 'rgba(234,179,8,0.15)' : 'rgba(239,68,68,0.15)',
+                        color: f.score >= 0.8 ? '#00a76f' : f.score >= 0.5 ? '#ca8a04' : '#ef4444',
+                        fontWeight: 700, fontSize: 12,
+                      }}>
+                        {Math.round((f.score ?? 0) * 100)}%
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div style={{ flex: 1 }}>
+                      <div className="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                        <span style={{ fontWeight: 700, fontSize: 13.5 }}>{f.keyName}</span>
+                        <FoundInPill foundIn={f.found_in} />
+                        {f.page && (
+                          <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                            <i className="ti ti-file-text me-1" />p.{f.page}
+                          </span>
+                        )}
+                      </div>
+
+                      {/* Extracted value */}
+                      {f.value && (
+                        <div style={{
+                          display: 'inline-block', marginBottom: 8,
+                          padding: '3px 10px', borderRadius: 6,
+                          background: 'rgba(0,167,111,0.1)', color: '#00a76f',
+                          fontWeight: 700, fontSize: 13, fontFamily: 'Courier New, monospace',
+                        }}>
+                          {f.value}
+                        </div>
+                      )}
+
+                      {/* Rule context */}
+                      <div style={{
+                        fontSize: 12.5, color: 'var(--text-secondary)',
+                        background: 'rgba(255,255,255,0.03)',
+                        border: '1px solid var(--border-color)',
+                        borderLeft: '3px solid var(--primary)',
+                        borderRadius: '0 6px 6px 0',
+                        padding: '8px 12px',
+                        lineHeight: 1.6,
+                      }}>
+                        {f.rule_context}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* ── Definitions & Terms ── */}
+      <div className="col-12">
+        <div className="card">
+          <div className="card-header d-flex align-items-center gap-2">
+            <i className="ti ti-book text-primary-app" />
+            <span style={{ fontWeight: 600 }}>Definitions & Terms</span>
+            <span className="badge bg-primary ms-1" style={{ fontSize: 11 }}>{terms.length}</span>
+            <span style={{ marginLeft: 'auto', fontSize: 12, color: 'var(--text-secondary)' }}>
+              Formal definitions extracted from the document
+            </span>
+          </div>
+          <div className="card-body p-0">
+            {terms.length === 0 ? (
+              <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
+                <i className="ti ti-book" style={{ fontSize: 36, opacity: 0.3, display: 'block', marginBottom: 10 }} />
+                <p style={{ fontSize: 13 }}>No definitions extracted — terms defined in the document will appear here.</p>
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))', gap: 1, padding: 1 }}>
+                {terms.map((f, i) => (
+                  <div key={i} style={{
+                    padding: '14px 18px',
+                    background: 'rgba(255,255,255,0.01)',
+                    border: '1px solid var(--border-color)',
+                    borderRadius: 8, margin: 6,
+                  }}>
+                    <div className="d-flex align-items-center gap-2 mb-2 flex-wrap">
+                      <span style={{ fontWeight: 700, fontSize: 13 }}>{f.keyName}</span>
+                      <FoundInPill foundIn={f.found_in} />
+                      {f.page && (
+                        <span style={{ fontSize: 11, color: 'var(--text-secondary)', marginLeft: 'auto' }}>
+                          <i className="ti ti-file-text me-1" />p.{f.page}
+                        </span>
+                      )}
+                    </div>
+                    <p style={{
+                      fontSize: 12.5, color: 'var(--text-secondary)',
+                      margin: 0, lineHeight: 1.65,
+                      fontStyle: 'italic',
+                    }}>
+                      "{f.keyNameDescription}"
+                    </p>
+                    {f.value && (
+                      <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Valeur :</span>
+                        <span style={{ fontWeight: 700, fontSize: 12.5, fontFamily: 'Courier New, monospace', color: 'var(--primary)' }}>{f.value}</span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
     </div>
   )
 }

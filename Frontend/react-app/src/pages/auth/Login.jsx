@@ -7,20 +7,15 @@
  */
 
 import { useState, useEffect } from 'react'
-import { useNavigate }         from 'react-router-dom'
+import { useNavigate, Link }   from 'react-router-dom'
 import toast                   from 'react-hot-toast'
-import { login }               from '../../services/auth'
+import { login }                              from '../../services/auth'
+import { loginWithPassword } from '../../services/keycloak'
 import useAuthStore            from '../../store/useAuthStore'
 import { useTranslation }      from '../../hooks/useTranslation'
 import useLanguageStore        from '../../store/useLanguageStore'
 import PDFExtractVisual        from '../../components/visuals/PDFExtractVisual'
 
-
-const FEATURES = [
-  { icon: 'ti-robot',        label: 'Extraction automatique',  desc: 'Pipeline 4 agents IA sans intervention manuelle' },
-  { icon: 'ti-shield-check', label: 'Validation intelligente', desc: 'Contrôle qualité et correction à chaque étape' },
-  { icon: 'ti-chart-bar',    label: 'Résultats structurés',    desc: 'Export JSON précis prêt à l\'intégration' },
-]
 
 // ── Animated counter hook ─────────────────────────────────────────────────────
 function useCounter(target, duration = 1200) {
@@ -94,13 +89,22 @@ export default function Login() {
     }
     setLoading(true)
     try {
-      const data = await login(form.email, form.password)
+      // Try Keycloak ROPC first (same UI, no redirect)
+      const data = await loginWithPassword(form.email, form.password)
       setAuth(data.access_token, data.user)
       toast.success(t('loginSuccess'))
       navigate('/dashboard')
-    } catch (err) {
-      const msg = err?.response?.data?.detail || t('invalidCredentials')
-      toast.error(msg)
+    } catch {
+      // Keycloak failed — fall back to FastAPI local accounts
+      try {
+        const data = await login(form.email, form.password)
+        setAuth(data.access_token, data.user)
+        toast.success(t('loginSuccess'))
+        navigate('/dashboard')
+      } catch (err) {
+        const msg = err?.response?.data?.detail || t('invalidCredentials')
+        toast.error(msg)
+      }
     } finally {
       setLoading(false)
     }
@@ -320,6 +324,14 @@ export default function Login() {
             </button>
           </form>
 
+          {/* Sign up link */}
+          <div style={{ marginTop: 16, textAlign: 'center', fontSize: 13, color: 'rgba(148,163,184,0.6)' }}>
+            Don't have an account?{' '}
+            <Link to="/signup" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>
+              Create one
+            </Link>
+          </div>
+
           {/* Divider */}
           <div style={{
             display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0',
@@ -355,7 +367,7 @@ export default function Login() {
             }}
           >
             <i className="ti ti-player-play" style={{ fontSize: 16 }} />
-            Démo rapide — sans backend
+            Quick demo — no backend
           </button>
 
           {/* Footer */}
@@ -371,9 +383,9 @@ export default function Login() {
                 boxShadow: '0 0 8px rgba(0,196,159,0.8)',
                 animation: 'pulse-ring 2s infinite',
               }} />
-              Système opérationnel
+              System operational
             </div>
-            VERMEG — Projet de Fin d'Études 2025–2026
+            VERMEG — Final Year Project 2025–2026
           </div>
         </div>
       </div>

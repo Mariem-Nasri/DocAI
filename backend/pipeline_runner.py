@@ -26,7 +26,9 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-from database import update_document
+import uuid
+from database import update_document, get_document, create_notification
+from email_service import notify_user_doc_complete, notify_user_doc_error
 
 # ── Project paths ─────────────────────────────────────────────────────────────
 PROJ_ROOT      = Path(__file__).parent.parent
@@ -40,8 +42,8 @@ for p in [str(PROJ_ROOT), str(PIPELINE_ROOT)]:
         sys.path.insert(0, p)
 
 # ── Tuning ────────────────────────────────────────────────────────────────────
-MAX_PARALLEL_KEYS  = 6     # parallel LLM calls
-WORKER_START_DELAY = 0.3   # seconds between worker launches (rate-limit protection)
+MAX_PARALLEL_KEYS  = 3     # parallel LLM calls — keep below Groq free-tier TPM ceiling
+WORKER_START_DELAY = 1.0   # stagger launches to spread token consumption over time
 
 _pipeline_fns = None
 
@@ -50,18 +52,22 @@ _pipeline_fns = None
 
 def _run_glmocr(pdf_path: str, out_path: Path) -> str:
     """Run GLM-OCR (Ollama VLM) on pdf_path, write result to out_path, return text."""
-    _ocrs_dir = str(PROJ_ROOT / "OCR_platform" / "ocrs")
-    if _ocrs_dir not in sys.path:
-        sys.path.insert(0, _ocrs_dir)
+    _backend_dir  = str(Path(__file__).parent)
+    _project_dir  = "/project"                        # Docker mount of project root
+    _ocrs_dir     = str(PROJ_ROOT / "OCR_platform" / "ocrs")
+    _ocrs_dir2    = "/OCR_platform/ocrs"              # explicit Docker path
+    for _p in [_backend_dir, _project_dir, _ocrs_dir, _ocrs_dir2]:
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
 
     from glmocr_runner import process_pdf, ollama_running, model_available
 
     if not ollama_running():
         raise RuntimeError(
             "Ollama is not running. Start it with: ollama serve\n"
-            "Then pull the model: ollama pull glm-ocr"
+            "Then pull the model: ollama pull glm-ocr:q8_0"
         )
-    if not model_available("glm-ocr"):
+    if not model_available("glm-ocr:q8_0"):
         raise RuntimeError(
             "Model 'glm-ocr' not found. Pull it with: ollama pull glm-ocr"
         )
@@ -70,11 +76,11 @@ def _run_glmocr(pdf_path: str, out_path: Path) -> str:
         pdf_path     = str(pdf_path),
         out_path     = out_path,
         engine       = "glm",
-        dpi          = 120,
-        workers      = 2,
+        dpi          = 60,           # 60 DPI → ~510×660px, ~40% fewer tokens than 80 DPI
+        workers      = 1,
         use_cache    = True,
-        batch_size   = 4,
-        jpeg_quality = 85,
+        batch_size   = 1,
+        jpeg_quality = 70,
     )
 
 
@@ -91,10 +97,39 @@ def _pdf_hash(pdf_path: str) -> str:
 _PIPELINE_VERSION = "v4-glm"   # bump to invalidate cache when switching OCR engine
 
 
-def _ocr_cached_path(pdf_path: str) -> Path:
-    stem = Path(pdf_path).stem
-    hsh  = _pdf_hash(pdf_path)
-    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION}_full_report.txt"
+def _ocr_cached_path(pdf_path: str, ocr_quality: str = "high") -> Path:
+    stem    = Path(pdf_path).stem
+    hsh     = _pdf_hash(pdf_path)
+    quality = "fast" if ocr_quality == "fast" else "high"
+    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION}_{quality}_full_report.txt"
+
+
+def _run_tesseract(pdf_path: str, out_path: Path) -> None:
+    from pdf2image import convert_from_path
+    import pytesseract
+
+    print("[tesseract] Rendering PDF…")
+    images = convert_from_path(pdf_path, dpi=150, thread_count=4)
+    n = len(images)
+    print(f"[tesseract] {n} pages — running in parallel (4 workers)…")
+
+    results: dict[int, str] = {}
+
+    def _tess(idx: int) -> tuple[int, str]:
+        return idx, pytesseract.image_to_string(
+            images[idx], config="--psm 6 --oem 1", lang="eng"
+        ).strip()
+
+    _PAGE_SEP = "=" * 30
+    with ThreadPoolExecutor(max_workers=min(4, n)) as pool:
+        for idx, text in pool.map(_tess, range(n)):
+            results[idx] = text
+
+    parts = [
+        f"{_PAGE_SEP}\nPAGE {i + 1}\n{_PAGE_SEP}\n{results.get(i, '')}"
+        for i in range(n)
+    ]
+    out_path.write_text("\n\n".join(parts), encoding="utf-8")
 
 
 # ── Pipeline helpers ──────────────────────────────────────────────────────────
@@ -119,6 +154,7 @@ def run_full_pipeline(
     groq_api_key: str  = "",
     doc_type:     str  = "loan",
     role:         str  = "banking",
+    ocr_quality:  str  = "high",
 ):
     try:
         if groq_api_key:
@@ -131,16 +167,35 @@ def run_full_pipeline(
             "status": "processing", "pipeline_step": "ocr_processing", "progress": 5,
         })
 
-        ocr_out = _ocr_cached_path(pdf_path)
+        ocr_out = _ocr_cached_path(pdf_path, ocr_quality)
 
         if not ocr_out.exists():
-            _run_glmocr(pdf_path, ocr_out)
+            if ocr_quality == "fast":
+                _run_tesseract(pdf_path, ocr_out)
+            else:
+                _run_glmocr(pdf_path, ocr_out)
 
         if not ocr_out.exists():
             raise RuntimeError(f"OCR output not found: {ocr_out}")
 
         ocr_text    = ocr_out.read_text(encoding="utf-8")
         total_pages = ocr_text.count("\nPAGE ") + (1 if ocr_text.startswith("PAGE ") else 0)
+
+        # Detect failed OCR: if most content is error strings, delete cache and abort
+        ocr_lines       = [l for l in ocr_text.splitlines() if l.strip()]
+        error_lines     = [l for l in ocr_lines if "[OCR ERROR" in l]
+        error_ratio     = len(error_lines) / max(len(ocr_lines), 1)
+        if error_ratio > 0.4:
+            ocr_out.unlink(missing_ok=True)
+            # also wipe per-page cache so next attempt re-runs OCR from scratch
+            page_cache = ocr_out.parent / ".glm_cache" / Path(pdf_path).stem
+            if page_cache.exists():
+                import shutil; shutil.rmtree(page_cache, ignore_errors=True)
+            raise RuntimeError(
+                f"OCR failed: {len(error_lines)}/{len(ocr_lines)} pages returned errors. "
+                f"The document may be a scanned image — try Fast OCR (Tesseract) instead, "
+                f"or ensure the Ollama glm-ocr model is running correctly."
+            )
 
         update_document(doc_id, {
             "ocr_path": str(ocr_out), "total_pages": total_pages,
@@ -251,6 +306,25 @@ def run_full_pipeline(
             "avg_confidence": avg_conf,
         })
 
+        # Notify user
+        try:
+            doc = get_document(doc_id)
+            if doc and doc.get("user_email"):
+                user_email = doc["user_email"]
+                doc_name   = doc.get("name", doc_id)
+                if doc.get("notify_email"):
+                    notify_user_doc_complete(user_email, user_email.split("@")[0], doc_name, doc_id)
+                create_notification({
+                    "id":         str(uuid.uuid4()),
+                    "user_email": user_email,
+                    "title":      "Document processing complete",
+                    "message":    f'"{doc_name}" has been successfully processed. View your results now.',
+                    "type":       "success",
+                    "created_at": datetime.utcnow().isoformat(),
+                })
+        except Exception:
+            pass
+
     except Exception as exc:
         update_document(doc_id, {
             "status":        "error",
@@ -258,13 +332,33 @@ def run_full_pipeline(
             "error_msg":     f"{exc}\n\n{traceback.format_exc()}",
         })
 
+        # Notify user of failure
+        try:
+            doc = get_document(doc_id)
+            if doc and doc.get("user_email"):
+                user_email = doc["user_email"]
+                doc_name   = doc.get("name", doc_id)
+                if doc.get("notify_email"):
+                    notify_user_doc_error(user_email, user_email.split("@")[0], doc_name)
+                create_notification({
+                    "id":         str(uuid.uuid4()),
+                    "user_email": user_email,
+                    "title":      "Document processing failed",
+                    "message":    f'"{doc_name}" could not be processed. You can retry from your Documents page.',
+                    "type":       "error",
+                    "created_at": datetime.utcnow().isoformat(),
+                })
+        except Exception:
+            pass
+
 
 def launch(doc_id: str, pdf_path: str, keys_path: str,
            backend: str = "groq", groq_api_key: str = "",
-           doc_type: str = "loan", role: str = "banking"):
+           doc_type: str = "loan", role: str = "banking",
+           ocr_quality: str = "high"):
     t = threading.Thread(
         target=run_full_pipeline,
-        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role),
+        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role, ocr_quality),
         daemon=True,
     )
     t.start()

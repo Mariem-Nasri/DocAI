@@ -94,19 +94,19 @@ export default function PipelineStats({ stats }) {
     { key: 'agent1',    label: 'Agent 1 — Router',      icon: 'ti-route',       color: '#1d6fa0' },
     { key: 'agent2',    label: 'Agent 2 — Table',        icon: 'ti-table',      color: '#7c3aed' },
     { key: 'agent3',    label: 'Agent 3 — Validator',    icon: 'ti-shield-check',color: '#b45309' },
-    { key: 'agent4',    label: 'Agent 4 — Définitions',  icon: 'ti-book',       color: '#007a52' },
+    { key: 'agent4',    label: 'Agent 4 — Definitions',  icon: 'ti-book',       color: '#007a52' },
   ]
 
   return (
     <div>
       {/* ── Top KPIs ── */}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
-        <StatMini label="Total champs"       value={total_keys}       color="var(--primary)"   icon="ti-list" />
-        <StatMini label="Haute confiance"    value={`${high_confidence} (${highPct}%)`}   color="var(--success)"  icon="ti-circle-check" />
-        <StatMini label="Confiance moyenne"  value={`${medium_confidence} (${medPct}%)`}  color="var(--warning)"  icon="ti-alert-circle" />
-        <StatMini label="Faible confiance"   value={`${low_confidence} (${lowPct}%)`}     color="var(--danger)"   icon="ti-circle-x" />
-        <StatMini label="Appels LLM"         value={total_llm_calls}  color="#7c3aed"          icon="ti-brain" />
-        <StatMini label="Sans LLM (rapide)"  value={keys_no_llm}      color="#059669"           icon="ti-bolt" />
+        <StatMini label="Total fields"         value={total_keys}       color="var(--primary)"   icon="ti-list" />
+        <StatMini label="High confidence"    value={`${high_confidence} (${highPct}%)`}   color="var(--success)"  icon="ti-circle-check" />
+        <StatMini label="Medium confidence"  value={`${medium_confidence} (${medPct}%)`}  color="var(--warning)"  icon="ti-alert-circle" />
+        <StatMini label="Low confidence"     value={`${low_confidence} (${lowPct}%)`}     color="var(--danger)"   icon="ti-circle-x" />
+        <StatMini label="LLM calls"          value={total_llm_calls}  color="#7c3aed"          icon="ti-brain" />
+        <StatMini label="No LLM (fast)"      value={keys_no_llm}      color="#059669"           icon="ti-bolt" />
       </div>
 
       <div className="row g-4">
@@ -115,19 +115,19 @@ export default function PipelineStats({ stats }) {
           <div className="card h-100">
             <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
               <i className="ti ti-chart-bar text-primary-app" />
-              Distribution des scores de confiance
+              Confidence score distribution
             </div>
             <div className="card-body">
               {/* Stacked bar */}
               <div style={{ display: 'flex', height: 28, borderRadius: 8, overflow: 'hidden', marginBottom: 14 }}>
                 {highPct > 0 && (
-                  <div title={`Haute confiance : ${high_confidence} champs`} style={{ flex: highPct, background: 'var(--success)', transition: 'flex 0.5s' }} />
+                  <div title={`High confidence: ${high_confidence} fields`} style={{ flex: highPct, background: 'var(--success)', transition: 'flex 0.5s' }} />
                 )}
                 {medPct > 0 && (
-                  <div title={`Confiance moyenne : ${medium_confidence} champs`} style={{ flex: medPct, background: 'var(--warning)', transition: 'flex 0.5s' }} />
+                  <div title={`Medium confidence: ${medium_confidence} fields`} style={{ flex: medPct, background: 'var(--warning)', transition: 'flex 0.5s' }} />
                 )}
                 {lowPct > 0 && (
-                  <div title={`Faible confiance : ${low_confidence} champs`} style={{ flex: lowPct, background: 'var(--danger)', transition: 'flex 0.5s' }} />
+                  <div title={`Low confidence: ${low_confidence} fields`} style={{ flex: lowPct, background: 'var(--danger)', transition: 'flex 0.5s' }} />
                 )}
                 {total_keys === 0 && (
                   <div style={{ flex: 1, background: 'rgba(255,255,255,0.08)' }} />
@@ -136,9 +136,9 @@ export default function PipelineStats({ stats }) {
 
               {/* Legend */}
               {[
-                { label: 'Haute (≥ 80%)',    count: high_confidence,   pct: highPct,  color: 'var(--success)' },
-                { label: 'Moyenne (50–79%)', count: medium_confidence, pct: medPct,   color: 'var(--warning)' },
-                { label: 'Faible (< 50%)',   count: low_confidence,    pct: lowPct,   color: 'var(--danger)'  },
+                { label: 'High (≥ 80%)',    count: high_confidence,   pct: highPct,  color: 'var(--success)' },
+                { label: 'Medium (50–79%)', count: medium_confidence, pct: medPct,   color: 'var(--warning)' },
+                { label: 'Low (< 50%)',     count: low_confidence,    pct: lowPct,   color: 'var(--danger)'  },
               ].map(row => (
                 <div key={row.label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -152,11 +152,11 @@ export default function PipelineStats({ stats }) {
               {/* LLM usage */}
               <hr style={{ borderColor: 'var(--border-color)', margin: '14px 0' }} />
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Appels LLM total</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Total LLM calls</span>
                 <span style={{ fontWeight: 600, color: '#7c3aed' }}>{total_llm_calls}</span>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Extraction sans LLM (embedding seul)</span>
+                <span style={{ color: 'var(--text-secondary)' }}>Extraction without LLM (embedding only)</span>
                 <span style={{ fontWeight: 600, color: 'var(--success)' }}>{keys_no_llm}</span>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function PipelineStats({ stats }) {
           <div className="card h-100">
             <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
               <i className="ti ti-clock text-primary-app" />
-              Temps d'exécution par étape
+              Execution time per step
             </div>
             <div className="card-body">
               {TIMING_STEPS.map(step => (
@@ -183,7 +183,7 @@ export default function PipelineStats({ stats }) {
               ))}
               {timingValues.length === 0 && (
                 <p style={{ color: 'var(--text-secondary)', fontSize: 13, textAlign: 'center', margin: 0 }}>
-                  Données de timing non disponibles
+                  Timing data not available
                 </p>
               )}
             </div>

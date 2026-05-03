@@ -8,14 +8,16 @@ For financial data security → use backend="ollama" with qwen2.5:7b
 
 Agent model assignments:
 ────────────────────────────────────────────────────────────────────────────
-Agent              Groq model                         Ollama model
-─────────────────  ─────────────────────────────────  ──────────────────────
-doc_map            llama-3.3-70b-versatile            qwen2.5:7b (loaded)
-tables             llama-3.3-70b-versatile            qwen2.5:7b
-rules              llama-3.3-70b-versatile            qwen2.5:7b
-terms              llama-3.3-70b-versatile            qwen2.5:7b
-description        meta-llama/llama-4-scout           qwen2.5:7b
-validator          llama-3.1-8b-instant               qwen2.5:7b
+Agent              Groq model                         TPM budget   Ollama model
+─────────────────  ─────────────────────────────────  ──────────   ──────────────────────
+doc_map            llama-3.3-70b-versatile            ~6k          qwen2.5:7b (loaded)
+tables             llama-3.3-70b-versatile            ~6k          qwen2.5:7b
+rules              llama-3.3-70b-versatile            ~6k          qwen2.5:7b
+terms              meta-llama/llama-4-scout           ~30k         qwen2.5:7b
+description        meta-llama/llama-4-scout           ~30k         qwen2.5:7b
+all_terms          meta-llama/llama-4-scout           ~30k         qwen2.5:7b
+all_rules          meta-llama/llama-4-scout           ~30k         qwen2.5:7b
+validator          llama-3.1-8b-instant               ~20k         qwen2.5:7b
 ────────────────────────────────────────────────────────────────────────────
 
 Speed reference (Groq):
@@ -41,26 +43,65 @@ import re
 import json
 import time
 
+# ── Per-agent token budgets ───────────────────────────────────────────────────
+# Sized to the actual output each agent produces — not a global ceiling.
+# llama-3.3-70b-versatile  : max output 32768
+# llama-3.1-8b-instant     : max output 8192
+# llama-4-scout            : max output 16384
+
+AGENT_MAX_TOKENS = {
+    "doc_map":     4096,   # structured JSON index of the full document
+    "tables":      1024,   # single table cell + metadata
+    "rules":       2048,   # rule + condition + consequence (one field)
+    "terms":       1024,   # single field value extraction
+    "description": 512,    # one definition sentence
+    "validator":   512,    # score + reason (short)
+    "all_terms":   4096,   # up to ~40 terms × ~80 tokens each per 4-page chunk
+    "all_rules":   4096,   # up to ~40 rules × ~80 tokens each per 4-page chunk
+    "fallback":    2048,
+}
+
+# ── Per-agent Ollama context window (num_ctx) ─────────────────────────────────
+# Groq models all have 128K context natively — no config needed there.
+# Ollama defaults to 2048 if not set. These are the input context sizes:
+#   doc_map / all_terms / all_rules receive the FULL document text → need 32K
+#   terms / rules / tables receive one section at a time → 16K is enough
+#   description / validator receive short snippets → 8K is fine
+AGENT_OLLAMA_CTX = {
+    "doc_map":     32768,
+    "all_terms":   32768,
+    "all_rules":   32768,
+    "tables":      16384,
+    "rules":       16384,
+    "terms":       16384,
+    "description": 8192,
+    "validator":   8192,
+    "fallback":    16384,
+}
+
 # ── Model assignments ─────────────────────────────────────────────────────────
 
 GROQ_AGENT_MODELS = {
     # Phase 1 — Document Map: best reasoning for document structure
+    # llama-3.3-70b: 128K ctx, ~6k TPM — used alone here to avoid rate collisions
     "doc_map":     "llama-3.3-70b-versatile",
 
-    # Tables Agent: best at reading structured table data
+    # Tables + Rules: need structured reasoning — share 70b but called sequentially
     "tables":      "llama-3.3-70b-versatile",
-
-    # Rules Sub-Agent: needs to combine table + paragraph logic
     "rules":       "llama-3.3-70b-versatile",
 
-    # Terms Agent (Doc-Type Sub-Agent): clause extraction
-    "terms":       "llama-3.3-70b-versatile",
+    # Terms: parallel across 6 workers → moved to llama-4-scout (30k TPM, fastest)
+    "terms":       "meta-llama/llama-4-scout-17b-16e-instruct",
 
-    # Description Agent: simple definition lookup — use fast model
+    # Description: simple lookup — llama-4-scout is fast and has headroom
     "description": "meta-llama/llama-4-scout-17b-16e-instruct",
 
-    # Validator: fast rules-first, LLM rarely called
+    # Validator: short output, rarely called — 8b has 20k TPM, enough headroom
     "validator":   "llama-3.1-8b-instant",
+
+    # Bulk scan agents: moved to llama-4-scout so they don't compete with validator
+    "all_terms":   "meta-llama/llama-4-scout-17b-16e-instruct",
+    "all_rules":   "meta-llama/llama-4-scout-17b-16e-instruct",
 
     # Fallback for any missing agent key
     "fallback":    "llama-3.1-8b-instant",
@@ -75,6 +116,8 @@ OLLAMA_AGENT_MODELS = {
     "terms":       "qwen2.5:7b-instruct-q4_K_M",
     "description": "qwen2.5:7b-instruct-q4_K_M",
     "validator":   "qwen2.5:7b-instruct-q4_K_M",
+    "all_terms":   "qwen2.5:7b-instruct-q4_K_M",
+    "all_rules":   "qwen2.5:7b-instruct-q4_K_M",
     "fallback":    "qwen2.5:7b-instruct-q4_K_M",
 }
 
@@ -125,6 +168,7 @@ class LLMClient:
         self.agent       = agent
         self.timeout     = timeout
         self.max_retries = max_retries
+        self.default_max_tokens = AGENT_MAX_TOKENS.get(agent, 2048)
 
         _base_url = base_url or OLLAMA_BASE_URL
 
@@ -151,15 +195,16 @@ class LLMClient:
 
     # ── Chat (plain text response) ─────────────────────────────────────────────
 
-    def chat(self, prompt: str, max_tokens: int = 2048,
+    def chat(self, prompt: str, max_tokens: int = None,
              temperature: float = 0.0) -> str:
+        tokens = max_tokens if max_tokens is not None else self.default_max_tokens
         if self.backend == "groq":
-            return self._groq_chat(prompt, max_tokens, temperature)
-        return self._ollama_chat(prompt, max_tokens, temperature)
+            return self._groq_chat(prompt, tokens, temperature)
+        return self._ollama_chat(prompt, tokens, temperature)
 
     # ── Chat JSON (expects JSON response) ─────────────────────────────────────
 
-    def chat_json(self, prompt: str, max_tokens: int = 2048) -> dict | list:
+    def chat_json(self, prompt: str, max_tokens: int = None) -> dict | list:
         raw = self.chat(prompt, max_tokens)
         raw = re.sub(r"^```[a-z]*\n?", "", raw, flags=re.IGNORECASE)
         raw = re.sub(r"\n?```$", "", raw).strip()
@@ -218,9 +263,6 @@ class LLMClient:
                     wait = 30 * (attempt + 1)
                     print(f"  [llm:{self.agent}] {YELLOW}Rate limit — waiting {wait}s{RESET}")
                     time.sleep(wait)
-                    fallback = GROQ_AGENT_MODELS["fallback"]
-                    if self.model != fallback:
-                        self.model = fallback
                 elif "model" in msg and ("not found" in msg or "unavailable" in msg):
                     self.model = GROQ_AGENT_MODELS["fallback"]
                 elif attempt == self.max_retries - 1:
@@ -233,6 +275,7 @@ class LLMClient:
     # ── Ollama backend ────────────────────────────────────────────────────────
 
     def _ollama_chat(self, prompt: str, max_tokens: int, temperature: float) -> str:
+        num_ctx = AGENT_OLLAMA_CTX.get(self.agent, 16384)
         payload = {
             "model":   self.model,
             "messages": [{"role": "user", "content": prompt}],
@@ -240,7 +283,7 @@ class LLMClient:
             "options": {
                 "num_predict": max_tokens,
                 "temperature": temperature,
-                "num_ctx":     8192,
+                "num_ctx":     num_ctx,
             },
         }
         try:
@@ -284,6 +327,8 @@ def build_agent_clients(backend: str = "groq",
             "terms"      : Terms Agent (Doc-Type Sub-Agent)
             "description": Description Agent
             "validator"  : Validator
+            "all_terms"  : Full-document term extraction agent
+            "all_rules"  : Full-document rules/covenants extraction agent
             "keyword"    : None (keyword search needs no LLM)
         }
     """
@@ -294,7 +339,7 @@ def build_agent_clients(backend: str = "groq",
         timeout = 600 if backend == "ollama" else 120
     print(f"\n  Initialising LLM clients (backend={backend}, timeout={timeout}s):")
 
-    agents_to_build = ["doc_map", "tables", "rules", "terms", "description", "validator"]
+    agents_to_build = ["doc_map", "tables", "rules", "terms", "description", "validator", "all_terms", "all_rules"]
     clients = {}
     for agent_name in agents_to_build:
         clients[agent_name] = LLMClient(

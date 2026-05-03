@@ -8,6 +8,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import useAuthStore from '../../store/useAuthStore'
 import { useTranslation } from '../../hooks/useTranslation'
+import { logoutKeycloak } from '../../services/keycloak'
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export default function Sidebar({ isOpen, onClose }) {
@@ -20,16 +21,28 @@ export default function Sidebar({ isOpen, onClose }) {
     {
       label: 'MAIN',
       items: [
-        { to: '/dashboard', icon: 'ti-layout-dashboard', text: t('dashboard') },
-        { to: '/upload',    icon: 'ti-cloud-upload',     text: t('uploadDocument') },
-        { to: '/documents', icon: 'ti-files',            text: t('documents') },
+        { to: '/dashboard',   icon: 'ti-layout-dashboard', text: t('dashboard') },
+        { to: '/upload',      icon: 'ti-cloud-upload',     text: t('uploadDocument') },
+        { to: '/documents',   icon: 'ti-files',            text: t('documents') },
+        { to: '/rules-terms', icon: 'ti-book-2',           text: 'Rules & Terms' },
       ],
     },
+    ...(user?.role === 'admin' ? [{
+      label: 'ADMIN',
+      items: [
+        { to: '/admin', icon: 'ti-shield-check', text: 'Admin Panel' },
+      ],
+    }] : []),
   ]
 
   function handleLogout() {
     logout()
-    navigate('/login')
+    const hadKeycloakSession = !!localStorage.getItem('docai_kc_id_token')
+    if (hadKeycloakSession) {
+      logoutKeycloak()  // redirects browser to Keycloak logout, then back to /login
+    } else {
+      navigate('/login')
+    }
   }
 
   return (

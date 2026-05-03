@@ -83,8 +83,8 @@ from ocr_benchmark import (
 # OLLAMA HELPERS
 # ─────────────────────────────────────────────────────────────────────────────
 
-OLLAMA_BASE   = "http://localhost:11434"
-MODEL         = "glm-ocr"          # overridden by --model flag
+OLLAMA_BASE   = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+MODEL         = "glm-ocr:q8_0"     # q8_0 is ~1.6GB vs 2.2GB F16 → fits all layers on GPU
 
 # Single-page prompt
 PROMPT_SINGLE = (
@@ -138,8 +138,12 @@ def list_vision_models() -> list[str]:
         return []
 
 
-def pil_to_jpeg_b64(img: Image.Image, quality: int = 85) -> str:
-    """Encode a PIL image as JPEG base64 (5-10x smaller than PNG)."""
+def pil_to_jpeg_b64(img: Image.Image, quality: int = 85, max_dim: int = 768) -> str:
+    """Encode a PIL image as JPEG base64, capping longest side to max_dim."""
+    w, h = img.size
+    if max(w, h) > max_dim:
+        scale = max_dim / max(w, h)
+        img = img.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
     buf = io.BytesIO()
     img.convert("RGB").save(buf, format="JPEG", quality=quality)
     return base64.b64encode(buf.getvalue()).decode()
@@ -157,7 +161,7 @@ def ocr_page_tesseract(img: Image.Image, lang: str = "eng") -> str:
 
 
 def ocr_page(img: Image.Image, model: str = MODEL,
-             jpeg_quality: int = 85, timeout: int = 180) -> str:
+             jpeg_quality: int = 85, timeout: int = 600) -> str:
     """Send one page to Ollama and return the OCR text."""
     payload = {
         "model":   model,
@@ -175,7 +179,7 @@ def ocr_page(img: Image.Image, model: str = MODEL,
 
 
 def ocr_batch(imgs: list[Image.Image], model: str = MODEL,
-              jpeg_quality: int = 85, timeout: int = 360) -> list[str]:
+              jpeg_quality: int = 85, timeout: int = 600) -> list[str]:
     """
     Send multiple pages in ONE Ollama request.
     Returns a list of per-page text strings (same length as imgs).

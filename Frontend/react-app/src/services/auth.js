@@ -24,6 +24,15 @@ export async function login(email, password) {
 }
 
 /**
+ * Register — POST /auth/register
+ * Returns { access_token, token_type, user }
+ */
+export async function register(name, email, password, role) {
+  const { data } = await api.post('/auth/register', { name, email, password, role })
+  return data
+}
+
+/**
  * Get current user — GET /auth/me
  */
 export async function getMe() {

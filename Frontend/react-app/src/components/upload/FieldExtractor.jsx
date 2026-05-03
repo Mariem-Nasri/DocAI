@@ -57,17 +57,13 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
     return fields.length > 0 && fields.every(f => f.keyName?.trim())
   }
 
-  const handleSubmit = () => {
-    onSubmit()
-  }
-
   return (
     <div className="field-extractor">
       {/* Header */}
       <div className="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
         <div>
-          <h5 className="mb-1">Champs à extraire</h5>
-          <p className="text-muted small mb-0">{fields.length} champ(s) défini(s)</p>
+          <h5 className="mb-1">Fields to extract</h5>
+          <p className="text-muted small mb-0">{fields.length} field(s) defined</p>
         </div>
         <div className="d-flex gap-2">
           {fields.length > 0 && (
@@ -75,18 +71,18 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
               className="btn btn-sm btn-outline-secondary"
               onClick={downloadJson}
               disabled={isLoading}
-              title="Télécharger en JSON"
+              title="Download as JSON"
             >
-              <i className="ti ti-download me-1" /> Exporter JSON
+              <i className="ti ti-download me-1" /> Export JSON
             </button>
           )}
           <button
             className="btn btn-sm btn-primary"
             onClick={addField}
             disabled={isLoading}
-            title="Ajouter un nouveau champ"
+            title="Add a new field"
           >
-            <i className="ti ti-plus me-1" /> Ajouter un champ
+            <i className="ti ti-plus me-1" /> Add field
           </button>
         </div>
       </div>
@@ -98,10 +94,10 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
             <div style={{ fontSize: 48, color: 'var(--text-secondary)', marginBottom: 16 }}>
               <i className="ti ti-list-details" />
             </div>
-            <h5 className="text-secondary">Aucun champ défini</h5>
-            <p className="text-muted mb-4">Commencez par ajouter un premier champ d'extraction</p>
+            <h5 className="text-secondary">No fields defined</h5>
+            <p className="text-muted mb-4">Start by adding your first extraction field</p>
             <button className="btn btn-primary btn-sm" onClick={addField} disabled={isLoading}>
-              <i className="ti ti-plus me-1" /> Ajouter un champ
+              <i className="ti ti-plus me-1" /> Add field
             </button>
           </div>
         ) : (
@@ -115,7 +111,7 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
                 transition: 'all 0.2s',
               }}
             >
-              {/* Card header with index & actions */}
+              {/* Card header */}
               <div className="d-flex align-items-center justify-content-between mb-3">
                 <div className="d-flex align-items-center gap-2">
                   <span
@@ -125,7 +121,7 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
                     {idx + 1}
                   </span>
                   <span className="fw-600" style={{ flex: 1 }}>
-                    {field.keyName || 'Nouveau champ'}
+                    {field.keyName || 'New field'}
                   </span>
                 </div>
                 <div className="d-flex gap-2 align-items-center">
@@ -143,7 +139,7 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
                   <button
                     className="btn btn-sm btn-ghost text-danger"
                     onClick={() => removeField(field.id)}
-                    title="Supprimer ce champ"
+                    title="Delete this field"
                     disabled={isLoading}
                   >
                     <i className="ti ti-trash" style={{ fontSize: 16 }} />
@@ -154,81 +150,71 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
               {/* Expanded content */}
               {expandedId === field.id && (
                 <div className="field-details">
-                  {/* Row 1: keyName (required) */}
                   <div className="mb-3">
                     <label className="form-label small fw-600">
-                      Nom du champ <span className="text-danger">*</span>
+                      Field name <span className="text-danger">*</span>
                     </label>
                     <input
                       type="text"
                       className="form-control form-control-sm"
-                      placeholder="ex: Loan Number, Agreement Date, ..."
+                      placeholder="e.g. Loan Number, Agreement Date, ..."
                       value={field.keyName}
                       onChange={e => updateField(field.id, 'keyName', e.target.value)}
                       disabled={isLoading}
                     />
-                    <div className="form-text">Identifiant unique du champ (obligatoire)</div>
+                    <div className="form-text">Unique field identifier (required)</div>
                   </div>
 
-                  {/* Row 2: keyNameDescription */}
                   <div className="mb-3">
                     <label className="form-label small fw-600">
-                      Description / Contexte
+                      Description / Context
                     </label>
                     <textarea
                       className="form-control form-control-sm"
-                      placeholder="Décrivez le contexte ou donnez des indices pour localiser ce champ..."
+                      placeholder="Describe the context or give hints to locate this field..."
                       value={field.keyNameDescription}
                       onChange={e => updateField(field.id, 'keyNameDescription', e.target.value)}
                       rows="2"
                       disabled={isLoading}
                       style={{ resize: 'vertical' }}
                     />
-                    <div className="form-text">Aide le modèle à mieux identifier le champ</div>
+                    <div className="form-text">Helps the model better identify the field</div>
                   </div>
 
-                  {/* Row 3: page & value */}
                   <div className="row g-2 mb-3">
                     <div className="col-6">
-                      <label className="form-label small fw-600">
-                        Page
-                      </label>
+                      <label className="form-label small fw-600">Page</label>
                       <input
                         type="text"
                         className="form-control form-control-sm"
-                        placeholder="ex: 1, page 1, première page..."
+                        placeholder="e.g. 1, page 2..."
                         value={field.page}
                         onChange={e => updateField(field.id, 'page', e.target.value)}
                         disabled={isLoading}
                       />
-                      <div className="form-text">Page où se trouve le champ (optionnel)</div>
+                      <div className="form-text">Page where the field is located (optional)</div>
                     </div>
                     <div className="col-6">
-                      <label className="form-label small fw-600">
-                        Valeur
-                      </label>
+                      <label className="form-label small fw-600">Value</label>
                       <input
                         type="text"
                         className="form-control form-control-sm"
-                        placeholder="Valeur extraite (si connue)"
+                        placeholder="Extracted value (if known)"
                         value={field.value}
                         onChange={e => updateField(field.id, 'value', e.target.value)}
                         disabled={isLoading}
                       />
-                      <div className="form-text">Valeur actuelle (optionnel)</div>
+                      <div className="form-text">Current value (optional)</div>
                     </div>
                   </div>
 
-                  {/* Row 4: score */}
                   <div className="mb-3">
-                    <label className="form-label small fw-600">
-                      Score de confiance
-                    </label>
+                    <label className="form-label small fw-600">Confidence score</label>
                     <div className="input-group input-group-sm">
                       <input
                         type="number"
                         className="form-control"
-                        placeholder="0 - 1 ou 0 - 100"
+                        placeholder="0 - 1 or 0 - 100"
                         value={field.score}
                         onChange={e => updateField(field.id, 'score', e.target.value)}
                         min="0"
@@ -238,7 +224,7 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
                       />
                       <span className="input-group-text">%</span>
                     </div>
-                    <div className="form-text">Confiance dans l'extraction (0.0 - 1.0 ou 0 - 100)</div>
+                    <div className="form-text">Confidence in the extraction (0.0 – 1.0 or 0 – 100)</div>
                   </div>
                 </div>
               )}
@@ -252,24 +238,24 @@ export default function FieldExtractor({ fields = [], onChange, onSubmit, isLoad
         <div className="mt-4 pt-3 border-top">
           <button
             className="btn btn-primary w-100"
-            onClick={handleSubmit}
+            onClick={onSubmit}
             disabled={!canSubmit() || isLoading}
             style={{ padding: '10px 20px', fontSize: 15, fontWeight: 600 }}
           >
             {isLoading ? (
               <>
                 <span className="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true" />
-                Envoi en cours...
+                Sending...
               </>
             ) : (
               <>
                 <i className="ti ti-send me-2" />
-                Envoyer les champs ({fields.length})
+                Send fields ({fields.length})
               </>
             )}
           </button>
           <p className="text-muted text-center small mt-2 mb-0">
-            {!canSubmit() ? '⚠️ Complétez au moins le nom des champs' : 'Les données seront envoyées au serveur'}
+            {!canSubmit() ? '⚠️ Complete at least the field names' : 'Data will be sent to the server'}
           </p>
         </div>
       )}

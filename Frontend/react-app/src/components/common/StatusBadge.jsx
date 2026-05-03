@@ -8,10 +8,10 @@
  */
 
 const STATUS_CONFIG = {
-  completed:  { label: 'Terminé',    variant: 'success',   icon: 'ti-check' },
-  processing: { label: 'En cours',   variant: 'warning',   icon: 'ti-loader-2', spin: true },
-  error:      { label: 'Erreur',     variant: 'danger',    icon: 'ti-alert-circle' },
-  pending:    { label: 'En attente', variant: 'secondary', icon: 'ti-clock' },
+  completed:  { label: 'Completed',  variant: 'success',   icon: 'ti-check' },
+  processing: { label: 'Processing', variant: 'warning',   icon: 'ti-loader-2', spin: true },
+  error:      { label: 'Error',      variant: 'danger',    icon: 'ti-alert-circle' },
+  pending:    { label: 'Pending',    variant: 'secondary', icon: 'ti-clock' },
 }
 
 export default function StatusBadge({ status }) {
