@@ -50,7 +50,7 @@ _pipeline_fns = None
 
 # ── GLM-OCR ───────────────────────────────────────────────────────────────────
 
-def _run_glmocr(pdf_path: str, out_path: Path) -> str:
+def _run_glmocr(pdf_path: str, out_path: Path, table_format: str = "ascii") -> str:
     """Run GLM-OCR (Ollama VLM) on pdf_path, write result to out_path, return text."""
     _backend_dir  = str(Path(__file__).parent)
     _project_dir  = "/project"                        # Docker mount of project root
@@ -60,7 +60,10 @@ def _run_glmocr(pdf_path: str, out_path: Path) -> str:
         if _p not in sys.path:
             sys.path.insert(0, _p)
 
-    from glmocr_runner import process_pdf, ollama_running, model_available
+    from glmocr_runner import (
+        process_pdf, ocr_page, ollama_running, model_available, MODEL,
+        clean_glmocr_output, DynamicTableCorrector, markdown_tables_to_ascii,
+    )
 
     if not ollama_running():
         raise RuntimeError(
@@ -69,18 +72,37 @@ def _run_glmocr(pdf_path: str, out_path: Path) -> str:
         )
     if not model_available("glm-ocr:q8_0"):
         raise RuntimeError(
-            "Model 'glm-ocr' not found. Pull it with: ollama pull glm-ocr"
+            "Model 'glm-ocr:q8_0' not found. Pull it with: ollama pull glm-ocr:q8_0"
         )
+
+    # Image files — single-pass OCR
+    if Path(pdf_path).suffix.lower() in {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".tif", ".webp"}:
+        from PIL import Image
+        img      = Image.open(pdf_path).convert("RGB")
+        raw_text = ocr_page(img, model=MODEL, jpeg_quality=85)
+        # DEBUG: save raw model output before any post-processing
+        raw_debug_path = out_path.with_suffix(".raw.txt")
+        raw_debug_path.write_text(raw_text, encoding="utf-8")
+        cleaned = clean_glmocr_output(raw_text)
+        if table_format == "raw":
+            processed = cleaned
+        else:
+            corrected = DynamicTableCorrector().correct_ocr_output(cleaned)
+            processed = markdown_tables_to_ascii(corrected)
+        final = f"{'='*30}\nPAGE 1\n{'='*30}\n{processed}"
+        out_path.write_text(final, encoding="utf-8")
+        return final
 
     return process_pdf(
         pdf_path     = str(pdf_path),
         out_path     = out_path,
         engine       = "glm",
-        dpi          = 60,           # 60 DPI → ~510×660px, ~40% fewer tokens than 80 DPI
+        dpi          = 150,
         workers      = 1,
         use_cache    = True,
         batch_size   = 1,
-        jpeg_quality = 70,
+        jpeg_quality = 85,
+        table_format = table_format,
     )
 
 
@@ -94,14 +116,18 @@ def _pdf_hash(pdf_path: str) -> str:
     return h.hexdigest()[:10]
 
 
-_PIPELINE_VERSION = "v4-glm"   # bump to invalidate cache when switching OCR engine
+_PIPELINE_VERSION        = "v4-glm"    # GLM-OCR cache version
+_PIPELINE_VERSION_LIGHTON = "v1-lighton"  # LightOnOCR cache version
 
 
 def _ocr_cached_path(pdf_path: str, ocr_quality: str = "high") -> Path:
-    stem    = Path(pdf_path).stem
-    hsh     = _pdf_hash(pdf_path)
-    quality = "fast" if ocr_quality == "fast" else "high"
-    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION}_{quality}_full_report.txt"
+    stem = Path(pdf_path).stem
+    hsh  = _pdf_hash(pdf_path)
+    if ocr_quality == "fast":
+        return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION}_fast_full_report.txt"
+    if ocr_quality == "lighton":
+        return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION_LIGHTON}_lighton_full_report.txt"
+    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION}_high_full_report.txt"
 
 
 def _run_tesseract(pdf_path: str, out_path: Path) -> None:
@@ -132,6 +158,44 @@ def _run_tesseract(pdf_path: str, out_path: Path) -> None:
     out_path.write_text("\n\n".join(parts), encoding="utf-8")
 
 
+def _run_lighton(pdf_path: str, out_path: Path) -> str:
+    """Run LightOnOCR-2-1B via Ollama on pdf_path, write result to out_path."""
+    import requests as _req
+
+    _backend_dir = str(Path(__file__).parent)
+    _project_dir = "/project"
+    for _p in [_backend_dir, _project_dir]:
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
+
+    from lighton_runner import process_pdf, LIGHTON_MODEL
+
+    # Check Ollama directly using the env var (avoids module-level cache issue)
+    _ollama_url = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+    try:
+        resp = _req.get(f"{_ollama_url}/api/tags", timeout=5)
+        if resp.status_code != 200:
+            raise RuntimeError("Ollama is not responding correctly.")
+        _models = [m.get("name", "") for m in resp.json().get("models", [])]
+        if not any(LIGHTON_MODEL in m for m in _models):
+            raise RuntimeError(
+                f"Model '{LIGHTON_MODEL}' not found. Pull it with: "
+                f"ollama pull Maternion/LightOnOCR-2"
+            )
+    except _req.exceptions.ConnectionError:
+        raise RuntimeError(f"Ollama is not reachable at {_ollama_url}.")
+
+    return process_pdf(
+        pdf_path=str(pdf_path),
+        out_path=out_path,
+        dpi=80,
+        workers=2,
+        use_cache=True,
+        jpeg_quality=85,
+        max_pages=None,
+    )
+
+
 # ── Pipeline helpers ──────────────────────────────────────────────────────────
 
 def _get_pipeline():
@@ -155,6 +219,7 @@ def run_full_pipeline(
     doc_type:     str  = "loan",
     role:         str  = "banking",
     ocr_quality:  str  = "high",
+    table_format: str  = "ascii",
 ):
     try:
         if groq_api_key:
@@ -172,8 +237,10 @@ def run_full_pipeline(
         if not ocr_out.exists():
             if ocr_quality == "fast":
                 _run_tesseract(pdf_path, ocr_out)
+            elif ocr_quality == "lighton":
+                _run_lighton(pdf_path, ocr_out)
             else:
-                _run_glmocr(pdf_path, ocr_out)
+                _run_glmocr(pdf_path, ocr_out, table_format=table_format)
 
         if not ocr_out.exists():
             raise RuntimeError(f"OCR output not found: {ocr_out}")
@@ -355,10 +422,10 @@ def run_full_pipeline(
 def launch(doc_id: str, pdf_path: str, keys_path: str,
            backend: str = "groq", groq_api_key: str = "",
            doc_type: str = "loan", role: str = "banking",
-           ocr_quality: str = "high"):
+           ocr_quality: str = "high", table_format: str = "ascii"):
     t = threading.Thread(
         target=run_full_pipeline,
-        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role, ocr_quality),
+        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role, ocr_quality, table_format),
         daemon=True,
     )
     t.start()

@@ -90,18 +90,18 @@ GROQ_AGENT_MODELS = {
     "tables":      "llama-3.3-70b-versatile",
     "rules":       "llama-3.3-70b-versatile",
 
-    # Terms: parallel across 6 workers → moved to llama-4-scout (30k TPM, fastest)
+    # Terms: parallel workers — scout has 30k TPM, small prompt (5k chars)
     "terms":       "meta-llama/llama-4-scout-17b-16e-instruct",
 
-    # Description: simple lookup — llama-4-scout is fast and has headroom
+    # Description: simple snippet lookup — small calls, scout has headroom alongside terms
     "description": "meta-llama/llama-4-scout-17b-16e-instruct",
 
-    # Validator: short output, rarely called — 8b has 20k TPM, enough headroom
+    # Validator: short output, rarely called
     "validator":   "llama-3.1-8b-instant",
 
-    # Bulk scan agents: moved to llama-4-scout so they don't compete with validator
-    "all_terms":   "meta-llama/llama-4-scout-17b-16e-instruct",
-    "all_rules":   "meta-llama/llama-4-scout-17b-16e-instruct",
+    # Bulk scan agents: use 8b — large context calls would blow scout's 30k TPM
+    "all_terms":   "llama-3.1-8b-instant",
+    "all_rules":   "llama-3.1-8b-instant",
 
     # Fallback for any missing agent key
     "fallback":    "llama-3.1-8b-instant",

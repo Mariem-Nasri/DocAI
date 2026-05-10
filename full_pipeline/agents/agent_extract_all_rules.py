@@ -21,15 +21,15 @@ from .page_splitter import split_pages, chunk_pages
 
 
 RULES_PROMPT = """You are a financial document analyst specializing in loan agreements and financial contracts.
-Extract ONLY financial rules, covenants, and conditions from the text below.
+Extract ALL financial rules, covenants, pricing grids, and conditions from the text below.
 
-INCLUDE only rules that involve numbers, percentages, amounts, dates, or financial obligations:
+INCLUDE:
   - Financial covenants with thresholds (leverage ratio ≤ 4.5x, debt-to-GDP < 70%)
+  - Pricing grids and rate tables (every row is a separate rule — see format below)
   - Fee structures (commitment fee, front-end fee, margin, spread, interest rate)
   - Payment schedules and amounts (repayment dates, instalment amounts, disbursement conditions)
   - Interest rate rules (fixed/variable rate conditions, reference rate formulas, caps/floors)
   - Default triggers with financial thresholds (missed payment > X days, ratio breach)
-  - Conditions precedent that are financial or legal in nature
   - Restrictions on financial actions (cannot incur debt exceeding X, no dividends if ratio > Y)
   - DLR indicators and disbursement-linked conditions from tables
 
@@ -39,14 +39,28 @@ DO NOT include:
   - Administrative procedures without measurable financial content
   - General program objectives or policy commitments without thresholds
 
+PRICING GRID TABLES — CRITICAL INSTRUCTION:
+When you see a table like a Leverage Ratio Grid or Pricing Grid, extract EACH ROW as a separate rule.
+Format the condition as: "When [metric] [operator] [value]: [col1] = [val1], [col2] = [val2], ..."
+
+Example — for a Leverage Ratio Grid:
+  Row "≥ 3.00x | LIBOR = 2.25% | ABR = 1.25% | Fee = 0.50%" becomes:
+  {{
+    "rule_name": "Leverage Ratio Pricing — ≥ 3.00x",
+    "condition": "When Leverage Ratio ≥ 3.00x: LIBOR Loans = 2.25%, ABR Loans = 1.25%, Commitment Fee Rate = 0.50%",
+    "threshold": "≥ 3.00x",
+    "category": "pricing_grid",
+    "page": <number>
+  }}
+
 DOCUMENT PAGES {page_range}:
 {text}
 
-For each financial rule found, extract:
-- "rule_name": concise name (e.g. "Commitment Charge", "Debt Service Coverage Ratio", "DLR 1 Prior Actions")
-- "condition": the exact rule text from the document, verbatim
-- "threshold": the specific numeric value or limit (e.g. "0.25%", "4.50 to 1.00", "90 days") — null if none
-- "category": one of "covenant", "threshold", "payment", "condition_precedent", "restriction", "fee", "other"
+For each rule found, extract:
+- "rule_name": concise name (e.g. "Leverage Ratio Pricing — ≥ 3.00x", "Commitment Charge", "DLR 1 Prior Actions")
+- "condition": full IF/THEN statement — "When [condition]: [metric1] = [val1], [metric2] = [val2]" for grids; verbatim text for covenants
+- "threshold": the trigger value or range (e.g. "≥ 3.00x", "< 2.00x and ≥ 1.00x", "0.25%", "90 days") — null if none
+- "category": one of "covenant", "pricing_grid", "threshold", "payment", "condition_precedent", "restriction", "fee", "other"
 - "page": the page number where it appears
 
 Return ONLY a JSON array. If no financial rules are found in this section, return [].
@@ -58,7 +72,7 @@ Return ONLY a JSON array. If no financial rules are found in this section, retur
 
 
 _CATEGORY_RANK = {
-    "covenant": 6, "threshold": 5, "fee": 4, "payment": 3,
+    "covenant": 6, "pricing_grid": 6, "threshold": 5, "fee": 4, "payment": 3,
     "condition_precedent": 3, "restriction": 2, "other": 1,
 }
 

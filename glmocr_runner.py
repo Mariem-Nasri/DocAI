@@ -84,18 +84,12 @@ from ocr_benchmark import (
 # ─────────────────────────────────────────────────────────────────────────────
 
 OLLAMA_BASE   = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-MODEL         = "glm-ocr:q8_0"     # q8_0 is ~1.6GB vs 2.2GB F16 → fits all layers on GPU
+MODEL         = "glm-ocr:q8_0"        # q8_0 ~1.6GB, 16/17 layers on GPU
 
-# Single-page prompt
 PROMPT_SINGLE = (
-    "You are an OCR engine. Extract ALL text from this document page exactly as it appears. "
-    "Rules:\n"
-    "- Output tables strictly as markdown pipe tables: | col1 | col2 | col3 |\n"
-    "- Do NOT use HTML tags (<table>, <tr>, <td>, etc.)\n"
-    "- Do NOT skip any text, numbers, or symbols\n"
-    "- Do NOT add explanations, comments, or summaries\n"
-    "- Preserve headings, paragraphs, bullet points, and numbering\n"
-    "Output only the extracted text."
+    "Text Recognition: Extract all text from this document page.\n"
+    "For tables, use markdown pipe table format with | separators and a header separator row.\n"
+    "For regular text, output plain text. Do not skip any content."
 )
 
 # Multi-page batch prompt (N filled in at call time)
@@ -138,7 +132,7 @@ def list_vision_models() -> list[str]:
         return []
 
 
-def pil_to_jpeg_b64(img: Image.Image, quality: int = 85, max_dim: int = 768) -> str:
+def pil_to_jpeg_b64(img: Image.Image, quality: int = 85, max_dim: int = 1280) -> str:
     """Encode a PIL image as JPEG base64, capping longest side to max_dim."""
     w, h = img.size
     if max(w, h) > max_dim:
@@ -162,7 +156,7 @@ def ocr_page_tesseract(img: Image.Image, lang: str = "eng") -> str:
 
 def ocr_page(img: Image.Image, model: str = MODEL,
              jpeg_quality: int = 85, timeout: int = 600) -> str:
-    """Send one page to Ollama and return the OCR text."""
+    """Send one page to Ollama (tables only) and return the OCR text."""
     payload = {
         "model":   model,
         "prompt":  PROMPT_SINGLE,
@@ -290,6 +284,7 @@ def process_pdf(
     use_cache: bool = True,
     cache_dir: Path | None = None,
     page_range: tuple[int, int] | None = None,
+    table_format: str = "ascii",
 ) -> str:
     """
     Run OCR on *pdf_path*, write result to *out_path*.
@@ -385,7 +380,7 @@ def process_pdf(
         ]
 
         def _run_batch(idx_list: list[int]) -> list[tuple[int, str]]:
-            imgs  = [all_pages[i] for i in idx_list]
+            imgs = [all_pages[i] for i in idx_list]
             texts = ocr_batch(imgs, model=model, jpeg_quality=jpeg_quality)
             pairs = list(zip(idx_list, texts))
             if use_cache:
@@ -416,10 +411,12 @@ def process_pdf(
     ordered  = [f"── Page {idx+1} ──\n{results[idx]}" for idx in page_indices]
     raw_text = "\n\n".join(ordered)
 
-    cleaned   = clean_glmocr_output(raw_text)
-    corrector = DynamicTableCorrector()
-    corrected = corrector.correct_ocr_output(cleaned)
-    final     = markdown_tables_to_ascii(corrected)
+    cleaned = clean_glmocr_output(raw_text)
+    if table_format == "raw":
+        final = cleaned
+    else:
+        corrected = DynamicTableCorrector().correct_ocr_output(cleaned)
+        final     = markdown_tables_to_ascii(corrected)
 
     out_path.write_text(final, encoding="utf-8")
 

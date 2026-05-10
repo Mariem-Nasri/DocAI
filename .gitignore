@@ -57,3 +57,7 @@ Frontend/react-app/.next/
 images/
 *.png
 *.txt
+
+# Data folder (PDFs, inputs, outputs — too large for git)
+data/
+*.pdf

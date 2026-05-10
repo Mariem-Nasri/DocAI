@@ -54,7 +54,8 @@ export default function Upload() {
   const [jsonFile,   setJsonFile]   = useState(null)
   const [parsedKeys, setParsedKeys] = useState([])
 
-  const [ocrQuality, setOcrQuality] = useState('high')  // 'high' | 'fast'
+  const [ocrQuality,   setOcrQuality]   = useState('high')   // 'high' | 'fast' | 'lighton'
+  const [tableFormat,  setTableFormat]  = useState('ascii')  // 'ascii' | 'raw'
   const [submitting, setSubmitting] = useState(false)
 
   // ── Load role-aware subtypes on mount ─────────────────────────────────────
@@ -191,7 +192,7 @@ export default function Upload() {
       form.append('pdf_file',        pdfFile)
       form.append('doc_subtype',     docSubtype)
       form.append('extra_keys',      JSON.stringify(resolveKeys()))
-      form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality }))
+      form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat }))
 
       const { id } = await uploadDocument(form)
       toast.success('Document uploaded!')
@@ -671,6 +672,14 @@ export default function Upload() {
                     time: '~18 s/page',
                   },
                   {
+                    value: 'lighton',
+                    label: 'LightOnOCR',
+                    sub: 'LightOnOCR-2-1B — 1B model, state-of-the-art on benchmarks, worth testing',
+                    icon: 'ti-sparkles',
+                    color: '#f59e0b',
+                    time: '~? s/page',
+                  },
+                  {
                     value: 'fast',
                     label: 'Fast',
                     sub: 'Tesseract — good for clean scans, results in seconds',
@@ -701,6 +710,57 @@ export default function Upload() {
                       }}>
                         {opt.time}
                       </span>
+                    </div>
+                    <div style={{ fontSize: 11.5, color: 'rgba(148,163,184,0.6)', lineHeight: 1.4 }}>{opt.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Table Output Format toggle */}
+            <div className="mb-4">
+              <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
+                <i className="ti ti-table me-1 text-primary-app" />Table Output Format
+              </div>
+              <div style={{ display: 'flex', gap: 10 }}>
+                {[
+                  {
+                    value: 'ascii',
+                    label: 'ASCII Tables',
+                    sub: 'Renders tables as ASCII box art — good for reading, but may misalign columns with complex headers',
+                    icon: 'ti-layout-grid',
+                    color: '#2e86ab',
+                  },
+                  {
+                    value: 'raw',
+                    label: 'Raw Markdown',
+                    sub: 'Keeps tables as pipe-table markdown — exact column structure, recommended for better AI extraction accuracy',
+                    icon: 'ti-file-code',
+                    color: '#7c3aed',
+                  },
+                ].map(opt => (
+                  <div
+                    key={opt.value}
+                    onClick={() => setTableFormat(opt.value)}
+                    style={{
+                      flex: 1, padding: '12px 14px', borderRadius: 10, cursor: 'pointer',
+                      border: `2px solid ${tableFormat === opt.value ? opt.color : 'rgba(255,255,255,0.08)'}`,
+                      background: tableFormat === opt.value ? `${opt.color}12` : 'rgba(255,255,255,0.02)',
+                      transition: 'all 0.15s',
+                    }}
+                  >
+                    <div className="d-flex align-items-center gap-2 mb-1">
+                      <i className={`ti ${opt.icon}`} style={{ color: opt.color, fontSize: 16 }} />
+                      <span style={{ fontWeight: 700, fontSize: 13, color: tableFormat === opt.value ? opt.color : 'var(--text-primary)' }}>
+                        {opt.label}
+                      </span>
+                      {opt.value === 'raw' && (
+                        <span style={{
+                          marginLeft: 'auto', fontSize: 11, fontWeight: 600,
+                          background: '#7c3aed18', color: '#7c3aed',
+                          padding: '1px 7px', borderRadius: 10,
+                        }}>Recommended</span>
+                      )}
                     </div>
                     <div style={{ fontSize: 11.5, color: 'rgba(148,163,184,0.6)', lineHeight: 1.4 }}>{opt.sub}</div>
                   </div>

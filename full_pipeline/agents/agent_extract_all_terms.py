@@ -19,9 +19,9 @@ import time
 from .page_splitter import split_pages, chunk_pages
 
 
-TERMS_PROMPT = """You are a legal contract analyst. Extract ALL contractual conditions from the text below.
+TERMS_PROMPT = """You are a legal contract analyst. Extract ALL contractual terms and conditions from the TEXT ONLY (ignore numeric pricing tables — those are handled separately).
 
-A "condition" is any clause that:
+A "term" is any clause extracted from prose text that:
   - Imposes an OBLIGATION ("shall", "must", "agrees to", "undertakes to")
   - Imposes a PROHIBITION ("shall not", "must not", "may not", "is prohibited from")
   - States a REPRESENTATION or WARRANTY ("represents that", "warrants that", "certifies that")
@@ -31,6 +31,7 @@ A "condition" is any clause that:
   - States a conditional clause ("provided that", "subject to", "unless", "except where")
 
 DO NOT include:
+  - Rows from pricing grids or rate tables (Leverage Ratio Grid, Pricing Grid, etc.)
   - Pure definitions ("X means Y") with no conditional or obligatory content
   - Names, addresses, or contact details
   - Table of contents entries or section headings without content
@@ -38,13 +39,13 @@ DO NOT include:
 DOCUMENT PAGES {page_range}:
 {text}
 
-For each condition found, extract:
+For each term found, extract:
 - "condition_name": a concise label (e.g. "Maintenance of Legal Existence", "No Additional Debt", "Event of Default — Cross Default")
-- "text": the full verbatim text of the condition from the document
+- "text": the full verbatim text of the term from the document
 - "type": one of "obligation", "prohibition", "representation", "condition_precedent", "event_of_default", "covenant", "other"
 - "page": the page number where it appears
 
-Return ONLY a JSON array. If no conditions are found in this section, return [].
+Return ONLY a JSON array. If no terms are found in this section, return [].
 
 [
   {{"condition_name": "...", "text": "...", "type": "...", "page": <number>}},
