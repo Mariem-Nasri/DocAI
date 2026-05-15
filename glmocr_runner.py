@@ -1,42 +1,11 @@
 #!/usr/bin/env python3
 """
-OCR Standalone Runner
-══════════════════════════════════════════════════════════════
-Runs OCR on a PDF and writes clean, ASCII-table text.
+OCR Runner — PP-DocLayoutV3 layout detection + GLM-OCR per-crop via vLLM
 
-Engines
-───────
-  --engine glm        GLM-OCR via Ollama (VLM, high quality, slow ~18s/page)
-  --engine tesseract  Tesseract 4 (CPU, fast ~0.5-2s/page, truly parallel)
-
-Speed optimisations:
-  1. JPEG encoding  — 5-10x smaller images than PNG → faster Ollama upload
-  2. Page cache     — completed pages saved to disk; re-runs skip them
-  3. Resume support — crashes / Ctrl+C lose nothing; just re-run
-  4. Parallel mode  — send N pages concurrently
-  5. Lower DPI      — 120 DPI default (vs 150) still accurate for GLM-OCR
-
-USAGE
-──────
-  python glmocr_runner.py document.pdf --engine tesseract --workers 4
-  python glmocr_runner.py document.pdf --engine glm --workers 2 --dpi 100
-  python glmocr_runner.py document.pdf --out result.txt --no-cache
-  python glmocr_runner.py document.pdf --pages 1-10      # subset of pages
-
-SPEED TIPS (GLM engine)
-──────────
-  --workers 1   Safe default (sequential). Always works.
-  --workers 2   ~1.5-2x faster if GPU has ≥ 12 GB VRAM free.
-  --dpi 100     Noticeably faster; slight quality drop on small fonts.
-  --dpi 120     Good balance (default).
-  --jpeg 75     Smaller images, faster; fine for most documents.
-
-SPEED TIPS (Tesseract engine)
-──────────────────────────────
-  --workers 4   Use all CPU cores — Tesseract is truly parallel.
-  --dpi 150     Higher DPI improves Tesseract accuracy (default for tesseract).
-  --lang eng    Language code (default: eng). Use 'eng+fra' for multilingual.
-══════════════════════════════════════════════════════════════
+  python glmocr_runner.py document.pdf
+  python glmocr_runner.py document.pdf --pages 1-5
+  python glmocr_runner.py document.pdf --save-vis
+  python glmocr_runner.py document.pdf --max-model-len 6000
 """
 
 from __future__ import annotations
@@ -46,180 +15,276 @@ import base64
 import io
 import json
 import os
-import re
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
+from urllib.parse import urlparse
 
-# ── dependency bootstrap ─────────────────────────────────────────────────────
-def _ensure(packages: list[str]) -> None:
-    import importlib.util, subprocess
-    missing = [p for p in packages if not importlib.util.find_spec(p.split("[")[0].replace("-", "_"))]
-    if missing:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet"] + missing)
-
-_ensure(["requests", "pdf2image", "Pillow", "tqdm", "pdfplumber", "pytesseract"])
-
-import pdfplumber
 import requests
 from pdf2image import convert_from_path
 from PIL import Image
-from tqdm import tqdm
 
-# ── import post-processing from ocrs/ocr_benchmark.py ───────────────────────
 _PROJECT = Path(__file__).parent
-_OCRS_DIR = _PROJECT / "ocrs"
-if str(_OCRS_DIR) not in sys.path:
-    sys.path.insert(0, str(_OCRS_DIR))
+for _d in (_PROJECT / "ocrs", _PROJECT / "OCR_platform" / "ocrs"):
+    if _d.exists() and str(_d) not in sys.path:
+        sys.path.insert(0, str(_d))
 
-from ocr_benchmark import (
-    clean_glmocr_output,
-    DynamicTableCorrector,
-    markdown_tables_to_ascii,
-)
+from ocr_benchmark import clean_glmocr_output, DynamicTableCorrector, markdown_tables_to_ascii
 
-# ─────────────────────────────────────────────────────────────────────────────
-# OLLAMA HELPERS
-# ─────────────────────────────────────────────────────────────────────────────
+VLLM_OCR_BASE = os.environ.get("VLLM_OCR_HOST", "http://localhost:8082")
+MODEL         = "glm-ocr"
 
-OLLAMA_BASE   = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-MODEL         = "glm-ocr:q8_0"        # q8_0 ~1.6GB, 16/17 layers on GPU
+# ViT vision encoder constants (GLM-OCR / SigLIP)
+_MAX_PIXELS = 14 * 14 * 4 * 1280   # 1,003,520
+_PATCH_SIZE = 14
 
-PROMPT_SINGLE = (
-    "Text Recognition: Extract all text from this document page.\n"
-    "For tables, use markdown pipe table format with | separators and a header separator row.\n"
-    "For regular text, output plain text. Do not skip any content."
-)
+# Layout label categories (matches SDK config)
+_ABANDON_LABELS = {
+    "header", "footer", "number", "footnote",
+    "aside_text", "reference", "footer_image", "header_image",
+}
+_SKIP_LABELS   = {"chart", "image"}
+_TABLE_LABELS  = {"table"}
+_TEXT_LABELS   = {
+    "abstract", "algorithm", "content", "doc_title", "figure_title",
+    "paragraph_title", "reference_content", "text", "vertical_text",
+    "vision_footnote", "seal", "formula_number",
+    "display_formula", "inline_formula",
+}
 
-# Multi-page batch prompt (N filled in at call time)
-PROMPT_BATCH = (
-    "You are an OCR engine processing {n} document pages shown in order as images.\n"
-    "For each page output its full text preceded by a marker line: === PAGE N === (N starts at 1).\n"
-    "Rules:\n"
-    "- Output tables strictly as markdown pipe tables: | col1 | col2 | col3 |\n"
-    "- Do NOT use HTML tags\n"
-    "- Do NOT skip any text, numbers, or symbols\n"
-    "- Do NOT add commentary or explanations\n"
-    "- Preserve headings, paragraphs, bullet points, and numbering\n"
-    "Output only the extracted text with === PAGE N === markers."
-)
+_LAYOUT_ID2LABEL = {
+    0: "abstract", 1: "algorithm", 2: "aside_text", 3: "chart",
+    4: "content", 5: "display_formula", 6: "doc_title", 7: "figure_title",
+    8: "footer", 9: "footer_image", 10: "footnote", 11: "formula_number",
+    12: "header", 13: "header_image", 14: "image", 15: "inline_formula",
+    16: "number", 17: "paragraph_title", 18: "reference",
+    19: "reference_content", 20: "seal", 21: "table", 22: "text",
+    23: "vertical_text", 24: "vision_footnote",
+}
 
-_OCR_OPTIONS = {"temperature": 0.0, "top_p": 1.0}
+_LABEL_TASK_MAPPING = {
+    "text": [
+        "abstract", "algorithm", "content", "doc_title", "figure_title",
+        "paragraph_title", "reference_content", "text", "vertical_text",
+        "vision_footnote", "seal", "formula_number",
+    ],
+    "table":   ["table"],
+    "formula": ["display_formula", "inline_formula"],
+    "skip":    ["chart", "image"],
+    "abandon": [
+        "header", "footer", "number", "footnote", "aside_text",
+        "reference", "footer_image", "header_image",
+    ],
+}
 
 
-def ollama_running() -> bool:
+def vllm_ocr_running() -> bool:
     try:
-        return requests.get(f"{OLLAMA_BASE}/api/tags", timeout=3).status_code == 200
+        return requests.get(f"{VLLM_OCR_BASE}/health", timeout=5).status_code == 200
     except Exception:
         return False
 
 
 def model_available(model: str = MODEL) -> bool:
     try:
-        tags = requests.get(f"{OLLAMA_BASE}/api/tags", timeout=3).json().get("models", [])
-        return any(model in m.get("name", "") for m in tags)
+        models = requests.get(f"{VLLM_OCR_BASE}/v1/models", timeout=5).json().get("data", [])
+        return any(model in m.get("id", "") for m in models)
     except Exception:
         return False
 
 
-def list_vision_models() -> list[str]:
-    """Return Ollama models that are likely vision-capable (have image support)."""
-    try:
-        tags = requests.get(f"{OLLAMA_BASE}/api/tags", timeout=3).json().get("models", [])
-        return [m["name"] for m in tags]
-    except Exception:
-        return []
-
-
-def pil_to_jpeg_b64(img: Image.Image, quality: int = 85, max_dim: int = 1280) -> str:
-    """Encode a PIL image as JPEG base64, capping longest side to max_dim."""
+def _estimate_img_tokens(img: Image.Image) -> int:
+    """Estimate ViT token count for a crop (used for dynamic max_tokens budget)."""
     w, h = img.size
-    if max(w, h) > max_dim:
-        scale = max_dim / max(w, h)
-        img = img.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
+    pixels = w * h
+    if pixels > _MAX_PIXELS:
+        scale = (_MAX_PIXELS / pixels) ** 0.5
+        w = int(w * scale)
+        h = int(h * scale)
+    w = max(_PATCH_SIZE, (w // _PATCH_SIZE) * _PATCH_SIZE)
+    h = max(_PATCH_SIZE, (h // _PATCH_SIZE) * _PATCH_SIZE)
+    return (w // _PATCH_SIZE) * (h // _PATCH_SIZE)
+
+
+def _crop_region(img: Image.Image, bbox_2d: list) -> Image.Image:
+    """Crop a layout region from a page image. bbox_2d is normalized 0-1000."""
+    W, H = img.size
+    x1 = max(0, int(bbox_2d[0] * W / 1000))
+    y1 = max(0, int(bbox_2d[1] * H / 1000))
+    x2 = min(W, int(bbox_2d[2] * W / 1000))
+    y2 = min(H, int(bbox_2d[3] * H / 1000))
+    if x2 <= x1 or y2 <= y1:
+        return img
+    return img.crop((x1, y1, x2, y2))
+
+
+
+_MIN_OUTPUT_TOKENS = 400   # always reserve this many tokens for text output
+_PATCH_AREA        = 14 * 14  # pixels per ViT patch
+
+
+def _call_vllm_crop(
+    session: requests.Session,
+    crop: Image.Image,
+    max_model_len: int,
+) -> str:
+    """Call GLM-OCR vLLM directly for a single cropped region.
+
+    Dynamically caps max_pixels so image tokens leave at least
+    _MIN_OUTPUT_TOKENS for the model's text output.
+    """
+    from glmocr.utils.image_utils import load_image_to_base64
+
+    img_token_budget = max_model_len - _MIN_OUTPUT_TOKENS - 20
+    # max_pixels = token_budget * patch_area (each patch = one token)
+    dynamic_max_pixels = max(112 * 112, img_token_budget * _PATCH_AREA)
+    dynamic_max_pixels = min(dynamic_max_pixels, _MAX_PIXELS)
+
+    b64 = load_image_to_base64(
+        crop,
+        t_patch_size=2,
+        max_pixels=dynamic_max_pixels,
+        image_format="JPEG",
+        patch_expand_factor=1,
+        min_pixels=112 * 112,
+    )
+    # Recompute actual token count after resize
+    img_tok    = _estimate_img_tokens(crop)  # approximate, good enough
+    max_tokens = max(_MIN_OUTPUT_TOKENS, max_model_len - img_tok - 20)
+
+    payload = {
+        "model": MODEL,
+        "messages": [{"role": "user", "content": [
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+        ]}],
+        "max_tokens":        max(64, max_tokens),
+        "temperature":       0.0,
+        "top_p":             0.00001,
+        "top_k":             1,
+        "repetition_penalty": 1.8,
+        "stop":              ["\n\n\n\n", "Third row", "Fourth row", "Second row"],
+    }
+    resp = session.post(
+        f"{VLLM_OCR_BASE}/v1/chat/completions",
+        json=payload,
+        timeout=300,
+    )
+    resp.raise_for_status()
+    raw = resp.json()["choices"][0]["message"]["content"].strip()
+    return _deloop(raw)
+
+
+def _deloop(text: str, max_repeat: int = 3) -> str:
+    """Drop trailing repeated lines — catches 'Third row.' × 100 style loops."""
+    lines = text.splitlines()
+    if len(lines) < max_repeat * 2:
+        return text
+    out: list[str] = []
+    for line in lines:
+        out.append(line)
+        tail = [l.strip() for l in out[-max_repeat * 2:] if l.strip()]
+        if len(tail) >= max_repeat * 2:
+            half = len(tail) // 2
+            if tail[:half] == tail[half:]:
+                out = out[: -max_repeat]
+                break
+    return "\n".join(out).strip()
+
+
+def _build_layout_detector(layout_device: str):
+    """Instantiate and start PPDocLayoutDetector with standard config."""
+    from glmocr.config import LayoutConfig
+    from glmocr.layout import PPDocLayoutDetector
+
+    cfg = LayoutConfig(
+        model_dir="PaddlePaddle/PP-DocLayoutV3_safetensors",
+        device=layout_device,
+        batch_size=1,
+        threshold=0.3,
+        layout_nms=True,
+        layout_unclip_ratio=[1.0, 1.0],
+        layout_merge_bboxes_mode={21: "small"},
+        label_task_mapping=_LABEL_TASK_MAPPING,
+        id2label=_LAYOUT_ID2LABEL,
+        cuda_visible_devices="0",
+    )
+    detector = PPDocLayoutDetector(cfg)
+    detector.start()
+    return detector
+
+
+def _merge_text_bboxes(regions: list, gap: int = 30, max_height: int = 150) -> list[list]:
+    """Merge adjacent text-type bboxes into groups (normalized 0-1000).
+
+    Regions within *gap* units vertically are merged. A group is capped at
+    *max_height* normalized units (~25% of page) to avoid huge slow crops.
+    """
+    if not regions:
+        return []
+    sorted_r = sorted(regions, key=lambda r: r["bbox_2d"][1])
+    groups: list[list[int]] = []
+    cur = list(sorted_r[0]["bbox_2d"])  # [x1,y1,x2,y2]
+    for r in sorted_r[1:]:
+        b = r["bbox_2d"]
+        would_be_height = max(cur[3], b[3]) - cur[1]
+        if b[1] - cur[3] <= gap and would_be_height <= max_height:
+            cur[0] = min(cur[0], b[0])
+            cur[1] = min(cur[1], b[1])
+            cur[2] = max(cur[2], b[2])
+            cur[3] = max(cur[3], b[3])
+        else:
+            groups.append(cur)
+            cur = list(b)
+    groups.append(cur)
+    return groups
+
+
+def _process_page(
+    page_img: Image.Image,
+    detector,
+    session: requests.Session,
+    max_model_len: int,
+    page_num: int,
+    save_vis_dir: Path | None = None,
+) -> tuple[str, int]:
+    """Layout detection → merged text crops + individual table crops → vLLM."""
+    regions = detector.process([page_img])[0][0]
+
+    if save_vis_dir is not None:
+        try:
+            from glmocr.utils.visualization_utils import draw_layout_boxes
+            vis = draw_layout_boxes(page_img.copy(), regions)
+            vis.save(str(save_vis_dir / f"page_{page_num:04d}.png"))
+        except Exception as e:
+            print(f"  [vis] page {page_num} failed: {e}")
+
+    regions.sort(key=lambda r: r["bbox_2d"][1])
+
+    valid = [r for r in regions if r.get("label", "") not in _ABANDON_LABELS | _SKIP_LABELS]
+    n_regions = len(valid)
+    tasks: list[tuple[list, bool]] = [
+        (r["bbox_2d"], r.get("label", "") in _TABLE_LABELS) for r in valid
+    ]
+
+    parts: list[str] = []
+    for bbox, is_table in tasks:
+        crop = _crop_region(page_img, bbox)
+        try:
+            text = _call_vllm_crop(session, crop, max_model_len)
+            if text:
+                parts.append(text)
+        except Exception as e:
+            kind = "table" if is_table else "text"
+            print(f"  [page {page_num} {kind}] ERROR: {e}")
+
+    return "\n\n".join(parts), n_regions
+
+
+def _pil_to_bytes(img: Image.Image, quality: int = 85) -> bytes:
     buf = io.BytesIO()
     img.convert("RGB").save(buf, format="JPEG", quality=quality)
-    return base64.b64encode(buf.getvalue()).decode()
+    return buf.getvalue()
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# TESSERACT ENGINE
-# ─────────────────────────────────────────────────────────────────────────────
-
-def ocr_page_tesseract(img: Image.Image, lang: str = "eng") -> str:
-    """Run Tesseract on one page image and return plain text."""
-    import pytesseract
-    text = pytesseract.image_to_string(img, config="--psm 6 --oem 1", lang=lang)
-    return text.strip()
-
-
-def ocr_page(img: Image.Image, model: str = MODEL,
-             jpeg_quality: int = 85, timeout: int = 600) -> str:
-    """Send one page to Ollama (tables only) and return the OCR text."""
-    payload = {
-        "model":   model,
-        "prompt":  PROMPT_SINGLE,
-        "images":  [pil_to_jpeg_b64(img, jpeg_quality)],
-        "stream":  False,
-        "options": _OCR_OPTIONS,
-    }
-    try:
-        r = requests.post(f"{OLLAMA_BASE}/api/generate", json=payload, timeout=timeout)
-        r.raise_for_status()
-        return r.json().get("response", "").strip()
-    except Exception as e:
-        return f"[OCR ERROR: {e}]"
-
-
-def ocr_batch(imgs: list[Image.Image], model: str = MODEL,
-              jpeg_quality: int = 85, timeout: int = 600) -> list[str]:
-    """
-    Send multiple pages in ONE Ollama request.
-    Returns a list of per-page text strings (same length as imgs).
-
-    Sending N pages together is faster than N separate calls because:
-    - Only one API round-trip
-    - Model shares KV-cache context across the batch
-    Empirically 4 pages together take ~1.5-2x single-page time (not 4x).
-    """
-    n = len(imgs)
-    if n == 1:
-        return [ocr_page(imgs[0], model=model, jpeg_quality=jpeg_quality, timeout=timeout)]
-
-    payload = {
-        "model":   model,
-        "prompt":  PROMPT_BATCH.format(n=n),
-        "images":  [pil_to_jpeg_b64(img, jpeg_quality) for img in imgs],
-        "stream":  False,
-        "options": _OCR_OPTIONS,
-    }
-    try:
-        r = requests.post(f"{OLLAMA_BASE}/api/generate", json=payload, timeout=timeout)
-        r.raise_for_status()
-        raw = r.json().get("response", "").strip()
-
-        # Parse === PAGE N === markers back into per-page texts
-        parts = re.split(r"===\s*PAGE\s*\d+\s*===", raw, flags=re.IGNORECASE)
-        texts = [p.strip() for p in parts[1:]]
-        # If model ignored the markers, treat the whole response as page 1
-        if not texts:
-            texts = [raw]
-        while len(texts) < n:
-            texts.append("")
-        return texts[:n]
-
-    except requests.HTTPError:
-        # Model doesn't support multiple images — fall back to one call per page
-        return [ocr_page(img, model=model, jpeg_quality=jpeg_quality, timeout=timeout)
-                for img in imgs]
-    except Exception as e:
-        return [f"[OCR ERROR: {e}]"] * n
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# PAGE CACHE  (saves each page result immediately → crash-safe)
-# ─────────────────────────────────────────────────────────────────────────────
 
 def _cache_file(cache_dir: Path, page_idx: int) -> Path:
     return cache_dir / f"page_{page_idx:04d}.json"
@@ -241,73 +306,25 @@ def _save_cache(cache_dir: Path, page_idx: int, text: str) -> None:
     )
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# PDF LOADING
-# ─────────────────────────────────────────────────────────────────────────────
-
-def _is_digital_pdf(pdf_path: str, sample: int = 3) -> bool:
-    """Return True if the PDF has embedded selectable text (not scanned)."""
-    try:
-        with pdfplumber.open(pdf_path) as pdf:
-            for page in pdf.pages[:min(sample, len(pdf.pages))]:
-                if len((page.extract_text() or "").strip()) > 50:
-                    return True
-    except Exception:
-        pass
-    return False
-
-
-def load_pages(pdf_path: str, dpi: int = 120) -> list[Image.Image]:
-    """
-    Load PDF pages as PIL images.
-    Digital PDFs → rendered directly (no preprocessing needed for GLM-OCR).
-    Scanned PDFs → same (GLM-OCR handles raw images better than binarized ones).
-    """
-    return convert_from_path(pdf_path, dpi=dpi)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# CORE PROCESSING
-# ─────────────────────────────────────────────────────────────────────────────
-
 def process_pdf(
     pdf_path: str,
     out_path: Path,
     *,
-    engine: str = "glm",
-    model: str = MODEL,
-    lang: str = "eng",
-    dpi: int = 120,
-    workers: int = 1,
-    batch_size: int = 1,
+    dpi: int = 150,
     jpeg_quality: int = 85,
     use_cache: bool = True,
     cache_dir: Path | None = None,
     page_range: tuple[int, int] | None = None,
     table_format: str = "ascii",
+    layout_device: str = "cpu",
+    save_visualization: bool = False,
+    max_model_len: int = 3984,
 ) -> str:
-    """
-    Run OCR on *pdf_path*, write result to *out_path*.
-
-    Parameters
-    ----------
-    engine       'glm' (Ollama VLM) or 'tesseract' (fast CPU OCR).
-    model        Ollama model name (glm engine only).
-    lang         Tesseract language code, e.g. 'eng', 'eng+fra' (tesseract only).
-    workers      Concurrent requests (1 = sequential).
-                 For tesseract, use workers=4 to saturate CPU cores.
-    batch_size   Pages per Ollama request (glm engine only).
-    jpeg_quality JPEG quality sent to Ollama (glm engine only).
-    use_cache    Save per-page results to disk (crash-safe, resumable).
-    page_range   (start, end) 1-indexed to process only a page slice.
-    """
     t_start = time.time()
 
-    # ── load pages ───────────────────────────────────────────────────────────
-    eff_dpi = dpi if engine == "glm" else max(dpi, 150)  # tesseract needs ≥150 DPI
-    print(f"[runner] Rendering PDF at {eff_dpi} DPI …")
-    all_pages = load_pages(pdf_path, dpi=eff_dpi)
-    n_total = len(all_pages)
+    print(f"[runner] Rendering PDF at {dpi} DPI …")
+    all_pages = convert_from_path(pdf_path, dpi=dpi)
+    n_total   = len(all_pages)
 
     if page_range:
         s = max(0, page_range[0] - 1)
@@ -317,24 +334,15 @@ def process_pdf(
         page_indices = list(range(n_total))
 
     n = len(page_indices)
+    print(f"[runner] {n_total} pages | processing {n} | max_model_len={max_model_len} | layout={layout_device}")
 
-    if engine == "tesseract":
-        print(f"[runner] {n_total} pages total | processing {n} | "
-              f"engine=tesseract | lang={lang} | workers={workers}")
-    else:
-        eff_batch = min(batch_size, n)
-        n_batches = (n + eff_batch - 1) // eff_batch
-        print(f"[runner] {n_total} pages total | processing {n} | "
-              f"batch={eff_batch} → {n_batches} requests | workers={workers} | model={model}")
-
-    # ── cache setup ──────────────────────────────────────────────────────────
     if cache_dir is None:
-        cache_dir = out_path.parent / f".{engine}_cache" / Path(pdf_path).stem
+        cache_dir = out_path.parent / ".glm_sdk_cache" / Path(pdf_path).stem
     if use_cache:
         cache_dir.mkdir(parents=True, exist_ok=True)
 
     results: dict[int, str] = {}
-    to_run: list[int] = []
+    to_run:  list[int]      = []
     for idx in page_indices:
         cached = _load_cache(cache_dir, idx) if use_cache else None
         if cached is not None:
@@ -345,94 +353,59 @@ def process_pdf(
     if len(to_run) < n:
         print(f"[runner] {n - len(to_run)} pages from cache — {len(to_run)} remaining")
 
-    # ── OCR ──────────────────────────────────────────────────────────────────
-    if engine == "tesseract":
-        # One task per page — truly parallel on CPU
-        def _run_page(idx: int) -> tuple[int, str]:
-            text = ocr_page_tesseract(all_pages[idx], lang=lang)
-            if use_cache:
-                _save_cache(cache_dir, idx, text)
-            return idx, text
+    if to_run:
+        vis_dir = out_path.parent / "layout_vis" if save_visualization else None
+        if vis_dir is not None:
+            vis_dir.mkdir(parents=True, exist_ok=True)
 
-        if to_run:
-            if workers == 1:
-                pbar = tqdm(total=len(to_run), desc="OCR", unit="page")
-                for idx in to_run:
-                    i, t = _run_page(idx)
-                    results[i] = t
-                    pbar.update(1)
-                pbar.close()
-            else:
-                with ThreadPoolExecutor(max_workers=workers) as pool:
-                    futures = {pool.submit(_run_page, idx): idx for idx in to_run}
-                    pbar = tqdm(total=len(to_run), desc="OCR", unit="page")
-                    for fut in as_completed(futures):
-                        i, t = fut.result()
-                        results[i] = t
-                        pbar.update(1)
-                    pbar.close()
+        print("[runner] Loading PP-DocLayoutV3 layout detector …")
+        detector = _build_layout_detector(layout_device)
+        session  = requests.Session()
+        cumulative = 0.0
 
-    else:
-        # GLM / Ollama engine — batch per request
-        eff_batch = min(batch_size, n)
-        batches: list[list[int]] = [
-            to_run[i : i + eff_batch] for i in range(0, len(to_run), eff_batch)
-        ]
+        try:
+            for idx in to_run:
+                t0     = time.time()
+                try:
+                    text, n_regions = _process_page(
+                        all_pages[idx], detector, session,
+                        max_model_len, idx + 1, vis_dir,
+                    )
+                except Exception as e:
+                    text      = f"[OCR ERROR: {e}]"
+                    n_regions = 0
+                    print(f"  [page {idx+1:>3}] ERROR: {e}")
 
-        def _run_batch(idx_list: list[int]) -> list[tuple[int, str]]:
-            imgs = [all_pages[i] for i in idx_list]
-            texts = ocr_batch(imgs, model=model, jpeg_quality=jpeg_quality)
-            pairs = list(zip(idx_list, texts))
-            if use_cache:
-                for i, t in pairs:
-                    _save_cache(cache_dir, i, t)
-            return pairs
+                elapsed     = time.time() - t0
+                cumulative += elapsed
+                results[idx] = text
+                if use_cache:
+                    _save_cache(cache_dir, idx, text)
+                print(f"  [page {idx+1:>3}]  {elapsed:5.1f}s  ({n_regions} regions)   cumulative: {cumulative:.1f}s")
+        finally:
+            try:
+                detector.stop()
+            except Exception:
+                pass
 
-        if batches:
-            if workers == 1:
-                pbar = tqdm(total=len(to_run), desc="OCR", unit="page")
-                for batch in batches:
-                    for i, t in _run_batch(batch):
-                        results[i] = t
-                    pbar.update(len(batch))
-                pbar.close()
-            else:
-                with ThreadPoolExecutor(max_workers=workers) as pool:
-                    futures = {pool.submit(_run_batch, b): b for b in batches}
-                    pbar = tqdm(total=len(to_run), desc="OCR", unit="page")
-                    for fut in as_completed(futures):
-                        for i, t in fut.result():
-                            results[i] = t
-                        pbar.update(len(futures[fut]))
-                    pbar.close()
-
-    # ── assemble & post-process ───────────────────────────────────────────────
     print("[runner] Post-processing …")
-    ordered  = [f"── Page {idx+1} ──\n{results[idx]}" for idx in page_indices]
-    raw_text = "\n\n".join(ordered)
+    raw_text = "\n\n".join(f"── Page {idx+1} ──\n{results[idx]}" for idx in page_indices)
 
     cleaned = clean_glmocr_output(raw_text)
     if table_format == "raw":
         final = cleaned
     else:
-        corrected = DynamicTableCorrector().correct_ocr_output(cleaned)
-        final     = markdown_tables_to_ascii(corrected)
+        final = markdown_tables_to_ascii(DynamicTableCorrector().correct_ocr_output(cleaned))
 
     out_path.write_text(final, encoding="utf-8")
 
     elapsed = time.time() - t_start
     mins, secs = divmod(int(elapsed), 60)
-    speed = n / elapsed * 60
-    print(f"[runner] Done in {mins}m {secs}s  ({speed:.1f} pages/min) | "
-          f"{len(final):,} chars → {out_path}")
+    print(f"[runner] Done in {mins}m {secs}s  ({n / elapsed * 60:.1f} pages/min) | {len(final):,} chars → {out_path}")
     if use_cache:
         print(f"[runner] Cache: {cache_dir}")
     return final
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# CLI
-# ─────────────────────────────────────────────────────────────────────────────
 
 def _parse_page_range(s: str) -> tuple[int, int]:
     if "-" in s:
@@ -443,34 +416,19 @@ def _parse_page_range(s: str) -> tuple[int, int]:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(
-        description="OCR runner — fast, resumable PDF OCR (Tesseract or GLM via Ollama)",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog=__doc__,
-    )
-    ap.add_argument("pdf", help="Path to the PDF file")
-    ap.add_argument("--out", default=None,
-                    help="Output .txt file (default: <pdf_stem>.<engine>.txt)")
-    ap.add_argument("--engine", default="glm", choices=["glm", "tesseract"],
-                    help="OCR engine: 'tesseract' (fast, CPU) or 'glm' (quality, GPU). Default: glm")
-    ap.add_argument("--model", default=MODEL,
-                    help=f"Ollama model — glm engine only (default: {MODEL})")
-    ap.add_argument("--lang", default="eng",
-                    help="Tesseract language code — tesseract engine only (default: eng)")
-    ap.add_argument("--dpi", type=int, default=None,
-                    help="Page render DPI (default: 120 for glm, 150 for tesseract)")
-    ap.add_argument("--workers", type=int, default=None,
-                    help="Concurrent workers (default: 2 for glm, 4 for tesseract)")
-    ap.add_argument("--batch", type=int, default=4, dest="batch_size",
-                    help="Pages per Ollama request — glm engine only (default: 4)")
-    ap.add_argument("--jpeg", type=int, default=85, dest="jpeg_quality",
-                    help="JPEG quality 1-95 — glm engine only (default: 85)")
-    ap.add_argument("--no-cache", action="store_true",
-                    help="Disable page cache, reprocess everything")
-    ap.add_argument("--cache-dir", default=None,
-                    help="Custom cache directory")
-    ap.add_argument("--pages", default=None,
-                    help="Page range to process, e.g. '1-10' or '5'")
+    ap = argparse.ArgumentParser(description="OCR runner — PP-DocLayoutV3 + GLM-OCR per-crop via vLLM")
+    ap.add_argument("pdf")
+    ap.add_argument("--out",             default=None)
+    ap.add_argument("--dpi",             type=int, default=150)
+    ap.add_argument("--jpeg",            type=int, default=85, dest="jpeg_quality")
+    ap.add_argument("--no-cache",        action="store_true")
+    ap.add_argument("--cache-dir",       default=None)
+    ap.add_argument("--pages",           default=None)
+    ap.add_argument("--layout-device",   default="cpu", dest="layout_device",
+                    choices=["cpu", "cuda", "cuda:0"])
+    ap.add_argument("--save-vis",        action="store_true", dest="save_visualization")
+    ap.add_argument("--max-model-len",   type=int, default=3984, dest="max_model_len",
+                    help="vLLM max_model_len (3984 for GPU-only, 6000 with --cpu-offload-gb 2)")
     args = ap.parse_args()
 
     pdf_path = Path(args.pdf)
@@ -478,57 +436,27 @@ def main() -> None:
         print(f"[ERROR] PDF not found: {pdf_path}")
         sys.exit(1)
 
-    # Engine-specific defaults
-    workers = args.workers if args.workers is not None else (4 if args.engine == "tesseract" else 2)
-    dpi     = args.dpi     if args.dpi     is not None else (150 if args.engine == "tesseract" else 120)
+    if not vllm_ocr_running():
+        print(f"[ERROR] vLLM OCR not running at {VLLM_OCR_BASE}")
+        sys.exit(1)
+    if not model_available(MODEL):
+        print(f"[ERROR] Model '{MODEL}' not served at {VLLM_OCR_BASE}")
+        sys.exit(1)
 
-    # GLM-only checks
-    if args.engine == "glm":
-        if not ollama_running():
-            print("[ERROR] Ollama is not running.\n  Start with:  ollama serve")
-            sys.exit(1)
-        if not model_available(args.model):
-            available = list_vision_models()
-            print(f"[ERROR] Model '{args.model}' not found in Ollama.")
-            print(f"  Available: {available}")
-            print(f"  Pull with: ollama pull {args.model}")
-            sys.exit(1)
-
-    out_path   = Path(args.out) if args.out else pdf_path.with_suffix(f".{args.engine}.txt")
+    out_path = Path(args.out) if args.out else pdf_path.with_suffix(".glm.txt")
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    cache_dir  = Path(args.cache_dir) if args.cache_dir else None
-    page_range = _parse_page_range(args.pages) if args.pages else None
-
-    print(f"\nOCR Runner")
-    print(f"  PDF      : {pdf_path}")
-    print(f"  Output   : {out_path}")
-    print(f"  Engine   : {args.engine}")
-    if args.engine == "glm":
-        print(f"  Model    : {args.model}")
-        print(f"  Batch    : {args.batch_size} pages/request")
-        print(f"  JPEG Q   : {args.jpeg_quality}")
-    else:
-        print(f"  Lang     : {args.lang}")
-    print(f"  DPI      : {dpi}")
-    print(f"  Workers  : {workers}")
-    print(f"  Cache    : {'off' if args.no_cache else 'on'}")
-    if page_range:
-        print(f"  Pages    : {page_range[0]}–{page_range[1]}")
-    print()
 
     process_pdf(
-        pdf_path     = str(pdf_path),
-        out_path     = out_path,
-        engine       = args.engine,
-        model        = args.model,
-        lang         = args.lang,
-        dpi          = dpi,
-        workers      = workers,
-        batch_size   = args.batch_size,
-        jpeg_quality = args.jpeg_quality,
-        use_cache    = not args.no_cache,
-        cache_dir    = cache_dir,
-        page_range   = page_range,
+        pdf_path          = str(pdf_path),
+        out_path          = out_path,
+        dpi               = args.dpi,
+        jpeg_quality      = args.jpeg_quality,
+        use_cache         = not args.no_cache,
+        cache_dir         = Path(args.cache_dir) if args.cache_dir else None,
+        page_range        = _parse_page_range(args.pages) if args.pages else None,
+        layout_device     = args.layout_device,
+        save_visualization= args.save_visualization,
+        max_model_len     = args.max_model_len,
     )
 
 

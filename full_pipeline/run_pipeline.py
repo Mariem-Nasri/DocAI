@@ -97,7 +97,7 @@ def run_ocr_on_pdf(
     the cached per-page results so OCR is not repeated unnecessarily.
     """
     try:
-        from glmocr_runner import process_pdf, ollama_running, model_available
+        from glmocr_runner import process_pdf, vllm_ocr_running, model_available
     except ImportError as e:
         raise ImportError(
             "glmocr_runner.py not found. Make sure it lives in the project root "
@@ -113,15 +113,12 @@ def run_ocr_on_pdf(
     _dpi     = dpi         if dpi         is not None else (150 if ocr_engine == "tesseract" else 120)
 
     if ocr_engine == "glm":
-        if not ollama_running():
+        if not vllm_ocr_running():
             raise RuntimeError(
-                "Ollama is not running. Start it with:  ollama serve\n"
-                "Then pull the model:  ollama pull glm-ocr"
-            )
-        if not model_available("glm-ocr"):
-            raise RuntimeError(
-                "Model 'glm-ocr' not found in Ollama.\n"
-                "Pull it with:  ollama pull glm-ocr"
+                "vLLM OCR server not running.\n"
+                "Start it with:\n"
+                "  vllm serve zai-org/GLM-OCR --port 8082 --served-model-name glm-ocr "
+                "--max-model-len 8192 --gpu-memory-utilization 0.75 --dtype bfloat16"
             )
 
     print(f"\n{BOLD}{'═'*65}{RESET}")
@@ -132,12 +129,10 @@ def run_ocr_on_pdf(
     text = process_pdf(
         pdf_path     = str(pdf_path),
         out_path     = ocr_txt_path,
-        engine       = ocr_engine,
         dpi          = _dpi,
-        workers      = _workers,
         use_cache    = use_cache,
-        batch_size   = 4,
         jpeg_quality = 85,
+        table_format = "raw",
     )
 
     print(f"  {GREEN}✓ OCR complete → {ocr_txt_path}  ({len(text):,} chars){RESET}")
@@ -436,7 +431,12 @@ def run_pipeline(ocr_path: Path, keys_path: Path,
                  ocr_engine: str = "glm",
                  ocr_workers: int | None = None,
                  ocr_dpi: int | None = None,
-                 ocr_cache: bool = True):
+                 ocr_cache: bool = True,
+                 # Phase 4 — Financial Analysis
+                 financial_analysis: bool = False,
+                 actuals_path: Path | None = None,
+                 report_type: str = "loan_memo",
+                 scenarios: list | None = None):
 
     timer = StepTimer(f"DocAI Extraction Pipeline — {(pdf_path or ocr_path).name}")
 
@@ -536,6 +536,112 @@ def run_pipeline(ocr_path: Path, keys_path: Path,
     timed.write_text( json.dumps(results, indent=2, ensure_ascii=False))
     timer.end(f"→ {latest}")
 
+    # ── Phase 4: Financial Analysis Layer ────────────────────────────────────
+    if financial_analysis:
+        timer.start("Phase 4 — Financial Analysis Layer")
+        print(f"\n{BOLD}{'═'*65}{RESET}")
+        print(f"  {BOLD}PHASE 4: FINANCIAL ANALYSIS LAYER{RESET}")
+        print(f"{'─'*65}")
+
+        try:
+            from financial_agents.role_router    import RoleRouter
+            from financial_agents.cashflow_agent import CashflowAgent
+            from financial_agents.covenant_agent import CovenantAgent
+            from financial_agents.credit_risk_agent import CreditRiskAgent
+            from financial_agents.scenario_agent import ScenarioAgent
+            from financial_agents.reporting_agent import ReportingAgent
+        except ImportError as e:
+            print(f"  {RED}✗ financial_agents not importable: {e}{RESET}")
+            return results
+
+        try:
+            router = RoleRouter()
+            agents_to_run = router.get_agents()
+            print(f"  Role={router.role}  doc_type={router.document_type}")
+            print(f"  Agents to run: {agents_to_run}")
+        except Exception as e:
+            print(f"  {RED}✗ RoleRouter failed: {e}{RESET}")
+            return results
+
+        financial_results: dict = {}
+
+        if "cashflow" in agents_to_run:
+            print(f"\n  {BOLD}[4.1] Cashflow & Pricing Agent{RESET}")
+            try:
+                financial_results["cashflow"] = CashflowAgent(
+                    clean, backend=backend
+                ).run()
+                status = financial_results["cashflow"].get("error", "✓")
+                print(f"  {'→ ' + status if 'error' in financial_results['cashflow'] else GREEN + '✓ done' + RESET}")
+            except Exception as e:
+                print(f"  {RED}✗ Cashflow agent error: {e}{RESET}")
+                financial_results["cashflow"] = {"agent": "cashflow", "error": str(e)}
+
+        if "covenant" in agents_to_run:
+            print(f"\n  {BOLD}[4.2] Covenant Monitoring Agent{RESET}")
+            try:
+                financial_results["covenant"] = CovenantAgent(
+                    clean,
+                    actuals_path    = actuals_path,
+                    cashflow_output = financial_results.get("cashflow"),
+                    backend         = backend,
+                ).run()
+                print(f"  {GREEN}✓ done{RESET}")
+            except Exception as e:
+                print(f"  {RED}✗ Covenant agent error: {e}{RESET}")
+                financial_results["covenant"] = {"agent": "covenant", "error": str(e)}
+
+        if "credit_risk" in agents_to_run:
+            print(f"\n  {BOLD}[4.3] Credit Risk Agent{RESET}")
+            try:
+                financial_results["credit_risk"] = CreditRiskAgent(
+                    clean,
+                    financial_results = financial_results,
+                    backend           = backend,
+                ).run()
+                tier = financial_results["credit_risk"].get("risk_tier", "?")
+                print(f"  {GREEN}✓ done — risk tier: {tier}{RESET}")
+            except Exception as e:
+                print(f"  {RED}✗ Credit risk agent error: {e}{RESET}")
+                financial_results["credit_risk"] = {"agent": "credit_risk", "error": str(e)}
+
+        if "scenario" in agents_to_run:
+            print(f"\n  {BOLD}[4.4] Scenario / Stress Test Agent{RESET}")
+            try:
+                financial_results["scenario"] = ScenarioAgent(
+                    financial_results,
+                    backend   = backend,
+                    scenarios = scenarios,
+                ).run()
+                print(f"  {GREEN}✓ done{RESET}")
+            except Exception as e:
+                print(f"  {RED}✗ Scenario agent error: {e}{RESET}")
+                financial_results["scenario"] = {"agent": "scenario", "error": str(e)}
+
+        if "reporting" in agents_to_run:
+            print(f"\n  {BOLD}[4.5] Reporting Agent{RESET}")
+            try:
+                financial_results["reporting"] = ReportingAgent(
+                    clean,
+                    financial_results,
+                    backend       = backend,
+                    report_type   = report_type or router.report_type,
+                    output_format = router.output_format,
+                ).run()
+                report_path = financial_results["reporting"].get("output_path", "?")
+                print(f"  {GREEN}✓ report → {report_path}{RESET}")
+            except Exception as e:
+                print(f"  {RED}✗ Reporting agent error: {e}{RESET}")
+                financial_results["reporting"] = {"agent": "reporting", "error": str(e)}
+
+        # Save financial results
+        fin_out = out_path.parent / f"financial_analysis_{timestamp}.json"
+        fin_out.write_text(
+            json.dumps(financial_results, indent=2, ensure_ascii=False, default=str)
+        )
+        timer.end(f"→ {fin_out}")
+        print(f"\n  {GREEN}Financial analysis saved → {fin_out}{RESET}")
+
     # ── Summary ───────────────────────────────────────────────────────────────
     print(f"\n{BOLD}{'═'*65}{RESET}")
     print(f"  {BOLD}RESULTS SUMMARY{RESET}")
@@ -596,7 +702,7 @@ Examples:
 
     parser.add_argument("--keys",       required=True, help="Path to keys JSON file")
     parser.add_argument("--out",        default=str(OUTPUT_DIR / "results.json"))
-    parser.add_argument("--backend",    default="groq", choices=["groq", "ollama"],
+    parser.add_argument("--backend",    default="airllm", choices=["airllm"],
                         help="LLM backend for extraction agents (default: groq)")
     parser.add_argument("--doc-type",   default="loan",
                         choices=["loan", "isda", "invoice", "compliance_report"],
@@ -606,6 +712,18 @@ Examples:
                         help="User role (default: banking)")
     parser.add_argument("--workers",    type=int, default=None,
                         help="Parallel extraction workers (default: 1 for ollama, 6 for groq)")
+
+    # ── Phase 4 — Financial Analysis ──────────────────────────────────────────
+    fin_grp = parser.add_argument_group("Phase 4 — Financial Analysis (optional)")
+    fin_grp.add_argument("--financial-analysis", action="store_true",
+                         help="Enable Phase 4 financial analysis layer")
+    fin_grp.add_argument("--actuals", default=None,
+                         help="Path to borrower financial statement JSON (covenant monitoring)")
+    fin_grp.add_argument("--report-type", default="loan_memo",
+                         choices=["loan_memo", "stress_test", "covenant_monitoring"],
+                         help="Report type for Phase 4 (default: loan_memo)")
+    fin_grp.add_argument("--scenarios", default=None,
+                         help="Comma-separated scenario names to run (default: all)")
 
     # ── OCR options (only used with --pdf) ────────────────────────────────────
     ocr_grp = parser.add_argument_group("OCR options (only with --pdf)")
@@ -627,24 +745,30 @@ Examples:
 
     # Extraction worker default depends on backend
     if args.workers is None:
-        args.workers = 1 if args.backend == "ollama" else 6
+        args.workers = 1 if args.backend in ("ollama", "airllm") else 6
 
     pdf_path = Path(args.pdf) if args.pdf else None
     ocr_path = Path(args.ocr) if args.ocr else Path(args.out).parent / "_ocr_placeholder.txt"
 
+    selected_scenarios = args.scenarios.split(",") if args.scenarios else None
+
     run_pipeline(
-        ocr_path    = ocr_path,
-        keys_path   = Path(args.keys),
-        out_path    = Path(args.out),
-        backend     = args.backend,
-        doc_type    = args.doc_type,
-        role        = args.role,
-        max_workers = args.workers,
-        pdf_path    = pdf_path,
-        ocr_engine  = args.ocr_engine,
-        ocr_workers = args.ocr_workers,
-        ocr_dpi     = args.ocr_dpi,
-        ocr_cache   = not args.no_ocr_cache,
+        ocr_path             = ocr_path,
+        keys_path            = Path(args.keys),
+        out_path             = Path(args.out),
+        backend              = args.backend,
+        doc_type             = args.doc_type,
+        role                 = args.role,
+        max_workers          = args.workers,
+        pdf_path             = pdf_path,
+        ocr_engine           = args.ocr_engine,
+        ocr_workers          = args.ocr_workers,
+        ocr_dpi              = args.ocr_dpi,
+        ocr_cache            = not args.no_ocr_cache,
+        financial_analysis   = args.financial_analysis,
+        actuals_path         = Path(args.actuals) if args.actuals else None,
+        report_type          = args.report_type,
+        scenarios            = selected_scenarios,
     )
 
 

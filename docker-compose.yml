@@ -31,6 +31,7 @@ services:
       - ./backend/.env
     environment:
       OLLAMA_HOST: http://ollama:11434
+      VLLM_OCR_HOST: http://vllm-ocr:8080
     depends_on:
       db:
         condition: service_healthy
@@ -73,6 +74,33 @@ services:
       - db
     restart: unless-stopped
 
+  # ── vLLM: GLM-OCR (vision OCR model) ─────────────────────────────────────
+  # GPU budget: ~3GB (0.9B model). External port 8082 → internal 8080.
+  # Extraction agents use AirLLM (in-process, no server needed).
+  vllm-ocr:
+    image: vllm/vllm-openai:latest
+    ports:
+      - "8082:8080"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
+    command: >
+      --model zai-org/GLM-OCR
+      --port 8080
+      --served-model-name glm-ocr
+      --max-model-len 8192
+      --gpu-memory-utilization 0.50
+      --dtype bfloat16
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
   ollama:
     image: ollama/ollama
     ports:
@@ -84,13 +112,6 @@ services:
       OLLAMA_CONTEXT_LENGTH: "16384"
       OLLAMA_NUM_PARALLEL: "1"
       OLLAMA_KEEP_ALIVE: "-1"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     restart: unless-stopped
 
   nginx:
@@ -105,3 +126,4 @@ services:
 volumes:
   pgdata:
   ollama_data:
+  hf_cache:
