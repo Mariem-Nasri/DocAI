@@ -110,15 +110,17 @@ def run_ocr_on_pdf(
 
     # Engine defaults
     _workers = ocr_workers if ocr_workers is not None else (4 if ocr_engine == "tesseract" else 2)
-    _dpi     = dpi         if dpi         is not None else (150 if ocr_engine == "tesseract" else 120)
+    _dpi     = dpi         if dpi         is not None else (150 if ocr_engine == "tesseract" else 200)
 
     if ocr_engine == "glm":
         if not vllm_ocr_running():
             raise RuntimeError(
                 "vLLM OCR server not running.\n"
                 "Start it with:\n"
-                "  vllm serve zai-org/GLM-OCR --port 8082 --served-model-name glm-ocr "
-                "--max-model-len 8192 --gpu-memory-utilization 0.75 --dtype bfloat16"
+                "  VLLM_WORKER_MULTIPROC_METHOD=spawn python3 -m vllm.entrypoints.openai.api_server "
+                "--model zai-org/GLM-OCR --served-model-name glm-ocr --port 8082 "
+                "--gpu-memory-utilization 0.78 --max-num-seqs 1 --enforce-eager "
+                "--max-model-len 2700 --trust-remote-code"
             )
 
     print(f"\n{BOLD}{'═'*65}{RESET}")

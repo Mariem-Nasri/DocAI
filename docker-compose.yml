@@ -27,14 +27,23 @@ services:
       - ./data:/data
       - .:/project:ro
       - ./OCR_platform:/OCR_platform
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
     env_file:
       - ./backend/.env
     environment:
       OLLAMA_HOST: http://ollama:11434
       VLLM_OCR_HOST: http://vllm-ocr:8080
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:-}
     depends_on:
       db:
         condition: service_healthy
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     restart: unless-stopped
 
   frontend:
@@ -90,7 +99,7 @@ services:
       --port 8080
       --served-model-name glm-ocr
       --max-model-len 8192
-      --gpu-memory-utilization 0.50
+      --gpu-memory-utilization 0.40
       --dtype bfloat16
     deploy:
       resources:

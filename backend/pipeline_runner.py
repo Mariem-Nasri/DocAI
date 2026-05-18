@@ -159,41 +159,32 @@ def _run_tesseract(pdf_path: str, out_path: Path) -> None:
 
 
 def _run_lighton(pdf_path: str, out_path: Path) -> str:
-    """Run LightOnOCR-2-1B via Ollama on pdf_path, write result to out_path."""
-    import requests as _req
-
+    """Run LightOnOCR-2-1B (HuggingFace transformers) on pdf_path, write result to out_path."""
     _backend_dir = str(Path(__file__).parent)
-    _project_dir = "/project"
+    _project_dir = str(PROJ_ROOT)
     for _p in [_backend_dir, _project_dir]:
         if _p not in sys.path:
             sys.path.insert(0, _p)
 
-    from lighton_runner import process_pdf, LIGHTON_MODEL
+    from lighton_runner import run_ocr
+    from pathlib import Path as _Path
 
-    # Check Ollama directly using the env var (avoids module-level cache issue)
-    _ollama_url = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-    try:
-        resp = _req.get(f"{_ollama_url}/api/tags", timeout=5)
-        if resp.status_code != 200:
-            raise RuntimeError("Ollama is not responding correctly.")
-        _models = [m.get("name", "") for m in resp.json().get("models", [])]
-        if not any(LIGHTON_MODEL in m for m in _models):
-            raise RuntimeError(
-                f"Model '{LIGHTON_MODEL}' not found. Pull it with: "
-                f"ollama pull Maternion/LightOnOCR-2"
-            )
-    except _req.exceptions.ConnectionError:
-        raise RuntimeError(f"Ollama is not reachable at {_ollama_url}.")
+    # Weights live in the HF hub cache populated by snapshot_download
+    _model_cache = _Path.home() / ".cache" / "huggingface" / "hub"
 
-    return process_pdf(
-        pdf_path=str(pdf_path),
-        out_path=out_path,
-        dpi=80,
-        workers=2,
-        use_cache=True,
-        jpeg_quality=85,
-        max_pages=None,
+    text = run_ocr(
+        input_path=str(pdf_path),
+        output_dir=str(out_path.parent),
+        dpi=150,
+        model_cache_dir=_model_cache,
     )
+
+    # run_ocr writes to <output_dir>/<stem>.lighton.txt — copy to expected out_path
+    lighton_out = out_path.parent / (Path(pdf_path).stem + ".lighton.txt")
+    if lighton_out.exists() and lighton_out != out_path:
+        out_path.write_text(lighton_out.read_text(encoding="utf-8"), encoding="utf-8")
+
+    return text
 
 
 # ── Pipeline helpers ──────────────────────────────────────────────────────────

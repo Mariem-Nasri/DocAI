@@ -542,6 +542,114 @@ body {
 
 .btn-sm { padding: 6px 14px; font-size: 12.5px; border-radius: 8px; }
 
+.btn-fullwidth {
+  width: 100%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-error {
+  color: #f87171;
+  font-size: 12px;
+  margin-top: 8px;
+  margin-left: 4px;
+}
+
+.loading-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  margin: 48px auto;
+}
+
+.loading-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.55;
+  animation: loading-bounce 1s infinite ease-in-out;
+}
+
+.loading-dot-1 { animation-delay: 0s; }
+.loading-dot-2 { animation-delay: 0.15s; }
+.loading-dot-3 { animation-delay: 0.3s; }
+
+@keyframes loading-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+
+.error-boundary {
+  display: flex;
+  min-height: 75vh;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+}
+
+.error-card {
+  width: min(100%, 560px);
+  padding: 32px;
+  background: rgba(17,24,39,0.97);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 22px;
+  box-shadow: 0 28px 80px rgba(0,0,0,0.4);
+}
+
+.error-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.error-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: rgba(239,68,68,0.18);
+  color: #ef4444;
+  font-size: 24px;
+}
+
+.error-card h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.error-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.error-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.error-details {
+  margin-top: 20px;
+  font-size: 13px;
+  color: rgba(226,232,240,0.75);
+}
+
 /* ─────────────────────────────────────────────────────────
    DROP ZONE
    ───────────────────────────────────────────────────────── */

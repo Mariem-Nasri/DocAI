@@ -10,7 +10,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, Link }   from 'react-router-dom'
 import toast                   from 'react-hot-toast'
 import { login }                              from '../../services/auth'
-import { loginWithPassword } from '../../services/keycloak'
+import { loginWithPassword, redirectToKeycloak } from '../../services/keycloak'
 import useAuthStore            from '../../store/useAuthStore'
 import { useTranslation }      from '../../hooks/useTranslation'
 import useLanguageStore        from '../../store/useLanguageStore'
@@ -72,37 +72,54 @@ export default function Login() {
     { icon: 'ti-chart-bar',    label: t('structuredResults'),    desc: t('structuredResultsDesc') },
   ]
 
-  const [form,     setForm]     = useState({ email: '', password: '' })
-  const [loading,  setLoading]  = useState(false)
-  const [showPass, setShowPass] = useState(false)
-  const [focused,  setFocused]  = useState(null)
+  const [form,       setForm]       = useState({ email: '', password: '' })
+  const [fieldErrors, setFieldErrors] = useState({ email: '', password: '' })
+  const [loading,    setLoading]    = useState(false)
+  const [showPass,   setShowPass]   = useState(false)
+  const [focused,    setFocused]    = useState(null)
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
+  function validateForm() {
+    const errors = { email: '', password: '' }
+    if (!form.email) {
+      errors.email = t('fillEmail') || 'Please enter your email address.'
+    } else if (!form.email.includes('@')) {
+      errors.email = t('validEmail') || 'Please enter a valid email address.'
+    }
+    if (!form.password) {
+      errors.password = t('fillPassword') || 'Please enter your password.'
+    }
+    setFieldErrors(errors)
+    return !errors.email && !errors.password
+  }
+
+  function handleKeycloakLogin() {
+    redirectToKeycloak().catch((err) => {
+      console.error('Keycloak redirect failed:', err)
+      toast.error(t('keycloakRedirectFailed') || 'Could not start Keycloak login.')
+    })
+  }
+
   async function handleSubmit(e) {
     e.preventDefault()
-    if (!form.email || !form.password) {
-      toast.error(t('fillAllFields'))
-      return
-    }
+    if (!validateForm()) return
     setLoading(true)
     try {
-      // Try Keycloak ROPC first (same UI, no redirect)
       const data = await loginWithPassword(form.email, form.password)
       setAuth(data.access_token, data.user)
       toast.success(t('loginSuccess'))
       navigate('/dashboard')
-    } catch {
-      // Keycloak failed — fall back to FastAPI local accounts
+    } catch (keycloakError) {
       try {
         const data = await login(form.email, form.password)
         setAuth(data.access_token, data.user)
         toast.success(t('loginSuccess'))
         navigate('/dashboard')
-      } catch (err) {
-        const msg = err?.response?.data?.detail || t('invalidCredentials')
+      } catch (backendError) {
+        const msg = backendError?.response?.data?.detail || keycloakError?.message || t('invalidCredentials')
         toast.error(msg)
       }
     } finally {
@@ -242,6 +259,8 @@ export default function Login() {
                   onFocus={() => setFocused('email')}
                   onBlur={() => setFocused(null)}
                   autoComplete="email"
+                  required
+                  aria-label="Email address"
                   style={{
                     paddingLeft: 44,
                     transition: 'all 0.3s',
@@ -255,6 +274,9 @@ export default function Login() {
                   fontSize: 17, transition: 'color 0.2s',
                 }} />
               </div>
+              {fieldErrors.email && (
+                <div className="field-error" role="alert">{fieldErrors.email}</div>
+              )}
             </div>
 
             {/* Password */}
@@ -302,6 +324,9 @@ export default function Login() {
                   <i className={`ti ${showPass ? 'ti-eye-off' : 'ti-eye'}`} />
                 </button>
               </div>
+              {fieldErrors.password && (
+                <div className="field-error" role="alert">{fieldErrors.password}</div>
+              )}
             </div>
 
             {/* Submit */}
@@ -323,6 +348,20 @@ export default function Login() {
               )}
             </button>
           </form>
+
+          <div style={{ marginTop: 18, textAlign: 'center', color: 'rgba(148,163,184,0.6)', fontSize: 13 }}>
+            {t('orSignInWith') || 'Or sign in with'}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleKeycloakLogin}
+            className="btn btn-outline-primary btn-fullwidth"
+            style={{ marginTop: 14 }}
+          >
+            <i className="ti ti-key" style={{ fontSize: 16 }} />
+            {t('signInWithKeycloak') || 'Sign in with Keycloak'}
+          </button>
 
           {/* Sign up link */}
           <div style={{ marginTop: 16, textAlign: 'center', fontSize: 13, color: 'rgba(148,163,184,0.6)' }}>

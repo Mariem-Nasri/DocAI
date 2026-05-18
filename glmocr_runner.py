@@ -80,7 +80,8 @@ _LABEL_TASK_MAPPING = {
 
 def vllm_ocr_running() -> bool:
     try:
-        return requests.get(f"{VLLM_OCR_BASE}/health", timeout=5).status_code == 200
+        r = requests.get(f"{VLLM_OCR_BASE}/v1/models", timeout=5)
+        return r.status_code == 200
     except Exception:
         return False
 
@@ -123,10 +124,19 @@ _MIN_OUTPUT_TOKENS = 400   # always reserve this many tokens for text output
 _PATCH_AREA        = 14 * 14  # pixels per ViT patch
 
 
+# Task prefix tokens the model was trained on — these put it in raw OCR mode
+_TASK_PROMPTS = {
+    "text":    "Text Recognition:",
+    "table":   "Table Recognition:",
+    "formula": "Formula Recognition:",
+}
+
+
 def _call_vllm_crop(
     session: requests.Session,
     crop: Image.Image,
     max_model_len: int,
+    task_type: str = "text",
 ) -> str:
     """Call GLM-OCR vLLM directly for a single cropped region.
 
@@ -152,17 +162,29 @@ def _call_vllm_crop(
     img_tok    = _estimate_img_tokens(crop)  # approximate, good enough
     max_tokens = max(_MIN_OUTPUT_TOKENS, max_model_len - img_tok - 20)
 
+    prompt = _TASK_PROMPTS.get(task_type, _TASK_PROMPTS["text"])
     payload = {
         "model": MODEL,
         "messages": [{"role": "user", "content": [
-            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}}
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}},
+            {"type": "text", "text": prompt},
         ]}],
         "max_tokens":        max(64, max_tokens),
         "temperature":       0.0,
         "top_p":             0.00001,
         "top_k":             1,
-        "repetition_penalty": 1.8,
-        "stop":              ["\n\n\n\n", "Third row", "Fourth row", "Second row"],
+        "repetition_penalty": 1.2,
+        "stop": [
+            "Third row", "Fourth row", "Second row",
+            "The word ", "I will output", "I'll output",
+            "I will transcribe", "I'll transcribe",
+            "Looking at", "Looking closely",
+            "Let's re-read", "Let me re-read",
+            "In order to make", "I'll try again",
+            "Okay let", "Actually looking",
+            "Wait let", "Wait, let",
+            "Maybe I'll", "Maybe it's",
+        ],
     }
     resp = session.post(
         f"{VLLM_OCR_BASE}/v1/chat/completions",
@@ -171,7 +193,25 @@ def _call_vllm_crop(
     )
     resp.raise_for_status()
     raw = resp.json()["choices"][0]["message"]["content"].strip()
-    return _deloop(raw)
+    return _deloop(_dechar(raw))
+
+
+def _dechar(text: str, max_char_run: int = 5, max_phrase_rep: int = 4) -> str:
+    """Truncate repeating character runs and short repeating phrases.
+
+    Catches '000000...' and ', 201, 201, 201, 201...' style loops that
+    _deloop misses because they don't contain newlines.
+    """
+    import re
+    # 1) Single character run (e.g. "0000000")
+    m = re.search(r'(.)\1{' + str(max_char_run) + r',}', text)
+    if m:
+        text = text[:m.start() + max_char_run]
+    # 2) Short repeating phrase (e.g. ", 201" × 4+)
+    m2 = re.search(r'(.{3,10})\1{' + str(max_phrase_rep) + r',}', text)
+    if m2:
+        text = text[:m2.start() + len(m2.group(1)) * max_phrase_rep]
+    return text
 
 
 def _deloop(text: str, max_repeat: int = 3) -> str:
@@ -261,21 +301,42 @@ def _process_page(
     regions.sort(key=lambda r: r["bbox_2d"][1])
 
     valid = [r for r in regions if r.get("label", "") not in _ABANDON_LABELS | _SKIP_LABELS]
+    # Drop isolated single-word crops (width < 50 normalized units) — the model
+    # hallucinates chat explanations for tiny ambiguous blobs.
+    valid = [r for r in valid if (r["bbox_2d"][2] - r["bbox_2d"][0]) >= 50]
     n_regions = len(valid)
-    tasks: list[tuple[list, bool]] = [
-        (r["bbox_2d"], r.get("label", "") in _TABLE_LABELS) for r in valid
-    ]
+
+    # Build task list; split tall text regions into sub-crops so the model
+    # doesn't lose track on dense multi-paragraph content.
+    _MAX_TEXT_HEIGHT = 60   # normalized units; ~8-10 lines of text
+    tasks: list[tuple[list, bool]] = []
+    for r in valid:
+        bbox   = r["bbox_2d"]
+        is_tbl = r.get("label", "") in _TABLE_LABELS
+        h = bbox[3] - bbox[1]
+        if not is_tbl and h > _MAX_TEXT_HEIGHT:
+            # Split into overlapping sub-crops (10-unit overlap to avoid cut words)
+            step = _MAX_TEXT_HEIGHT - 10
+            y = bbox[1]
+            while y < bbox[3]:
+                y2 = min(bbox[3], y + _MAX_TEXT_HEIGHT)
+                tasks.append(([bbox[0], y, bbox[2], y2], False))
+                if y2 == bbox[3]:
+                    break
+                y += step
+        else:
+            tasks.append((bbox, is_tbl))
 
     parts: list[str] = []
     for bbox, is_table in tasks:
         crop = _crop_region(page_img, bbox)
+        task_type = "table" if is_table else "text"
         try:
-            text = _call_vllm_crop(session, crop, max_model_len)
+            text = _call_vllm_crop(session, crop, max_model_len, task_type)
             if text:
                 parts.append(text)
         except Exception as e:
-            kind = "table" if is_table else "text"
-            print(f"  [page {page_num} {kind}] ERROR: {e}")
+            print(f"  [page {page_num} {task_type}] ERROR: {e}")
 
     return "\n\n".join(parts), n_regions
 
@@ -310,7 +371,7 @@ def process_pdf(
     pdf_path: str,
     out_path: Path,
     *,
-    dpi: int = 150,
+    dpi: int = 200,
     jpeg_quality: int = 85,
     use_cache: bool = True,
     cache_dir: Path | None = None,
@@ -318,13 +379,15 @@ def process_pdf(
     table_format: str = "ascii",
     layout_device: str = "cpu",
     save_visualization: bool = False,
-    max_model_len: int = 3984,
+    max_model_len: int = 2700,
 ) -> str:
     t_start = time.time()
 
     print(f"[runner] Rendering PDF at {dpi} DPI …")
-    all_pages = convert_from_path(pdf_path, dpi=dpi)
-    n_total   = len(all_pages)
+    # Get page count without loading all pages into RAM
+    from pdf2image.pdf2image import pdfinfo_from_path
+    info    = pdfinfo_from_path(pdf_path)
+    n_total = info["Pages"]
 
     if page_range:
         s = max(0, page_range[0] - 1)
@@ -367,10 +430,15 @@ def process_pdf(
             for idx in to_run:
                 t0     = time.time()
                 try:
+                    page_img = convert_from_path(
+                        pdf_path, dpi=dpi,
+                        first_page=idx + 1, last_page=idx + 1,
+                    )[0]
                     text, n_regions = _process_page(
-                        all_pages[idx], detector, session,
+                        page_img, detector, session,
                         max_model_len, idx + 1, vis_dir,
                     )
+                    del page_img  # free RAM immediately after use
                 except Exception as e:
                     text      = f"[OCR ERROR: {e}]"
                     n_regions = 0

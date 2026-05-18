@@ -2,251 +2,256 @@
 """
 lighton_runner.py
 ─────────────────────────────────────────────────────────────────────────────
-OCR runner using LightOnOCR-2-1B via Ollama.
+OCR inference using lightonai/LightOnOCR-2-1B via HuggingFace transformers.
 
-Setup:
-  ollama pull Maternion/LightOnOCR-2
+No official GPTQ/AWQ quantization exists under lightonai/ (only a community
+GGUF that is incompatible with transformers). The base model weighs ~2 GB at
+bfloat16 and fits comfortably within 4 GB VRAM.
 
-Speed vs GLM-OCR:
-  - 1B params (similar to GLM-OCR 891M)
-  - Higher recommended DPI (150 vs 60) → larger images → slightly slower per page
-  - But reportedly better on dense/scanned documents
+Prerequisites:
+  pip install git+https://github.com/huggingface/transformers
+  pip install torch pillow pypdfium2 accelerate
+
+Usage (library):
+  from lighton_runner import run_ocr
+  text = run_ocr("invoice.pdf", output_dir="ocr_out")
+  text = run_ocr("scan.png",   output_dir="ocr_out")
+
+Usage (CLI):
+  python lighton_runner.py document.pdf
+  python lighton_runner.py scan.png --output-dir ocr_out --dpi 200
+  python lighton_runner.py document.pdf --cache-dir /mnt/models/lighton
 ─────────────────────────────────────────────────────────────────────────────
 """
 
 from __future__ import annotations
 
-import base64
-import io
+import argparse
 import os
+import sys
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime
 from pathlib import Path
 
-import json
-
-import re
-
-import requests
-from pdf2image import convert_from_path
+import torch
 from PIL import Image
-from tqdm import tqdm
 
+# ── Constants ──────────────────────────────────────────────────────────────────
 
-# ── HTML table → ASCII pipe table converter ───────────────────────────────────
+_MODEL_ID = "lightonai/LightOnOCR-2-1B"
 
-_HTML_ENTITIES = {
-    "&lt;": "<", "&gt;": ">", "&amp;": "&", "&nbsp;": " ",
-    "&quot;": '"', "&#39;": "'", "&le;": "≤", "&ge;": "≥",
-    "&#60;": "<", "&#62;": ">",
-}
-
-def _decode_entities(text: str) -> str:
-    for entity, char in _HTML_ENTITIES.items():
-        text = text.replace(entity, char)
-    return text
-
-def _cell_text(html: str) -> str:
-    """Extract clean text from a table cell's inner HTML."""
-    html = re.sub(r"<br\s*/?>", " / ", html, flags=re.IGNORECASE)  # <br> → separator
-    html = re.sub(r"<[^>]+>", " ", html)
-    html = _decode_entities(html)
-    return re.sub(r"\s+", " ", html).strip()
-
-def _html_table_to_ascii(match: re.Match) -> str:
-    """Convert a single <table>…</table> block to a markdown pipe table."""
-    html = match.group(0)
-    rows = []
-    for row_m in re.finditer(r"<tr[^>]*>(.*?)</tr>", html, re.DOTALL | re.IGNORECASE):
-        cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row_m.group(1), re.DOTALL | re.IGNORECASE)
-        rows.append([_cell_text(c) for c in cells])
-    if not rows:
-        return ""
-    width = max(len(r) for r in rows)
-    rows = [r + [""] * (width - len(r)) for r in rows]
-    lines = []
-    for i, row in enumerate(rows):
-        lines.append("| " + " | ".join(row) + " |")
-        if i == 0:
-            lines.append("|" + "|".join(["---"] * width) + "|")
-    return "\n".join(lines)
-
-
-def clean_ocr_text(text: str) -> str:
-    """Convert HTML tables to ASCII pipes, decode entities, strip remaining tags."""
-    text = re.sub(r"<table[^>]*>.*?</table>", _html_table_to_ascii, text, flags=re.DOTALL | re.IGNORECASE)
-    text = re.sub(r"<[^>]+>", "", text)
-    text = _decode_entities(text)
-    return text.strip()
-
-
-# ── Page cache helpers (self-contained, no glmocr_runner dependency) ──────────
-
-def _cache_file(cache_dir: Path, page_idx: int) -> Path:
-    return cache_dir / f"page_{page_idx:04d}.json"
-
-def _load_cache(cache_dir: Path, page_idx: int) -> str | None:
-    f = _cache_file(cache_dir, page_idx)
-    if f.exists():
-        try:
-            return json.loads(f.read_text(encoding="utf-8"))["text"]
-        except Exception:
-            return None
-    return None
-
-def _save_cache(cache_dir: Path, page_idx: int, text: str) -> None:
-    _cache_file(cache_dir, page_idx).write_text(
-        json.dumps({"text": text}, ensure_ascii=False), encoding="utf-8"
-    )
-
-# ── Config ────────────────────────────────────────────────────────────────────
-
-OLLAMA_BASE = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-LIGHTON_MODEL = "Maternion/LightOnOCR-2:latest"
-
-# LightOnOCR is designed to receive an image and output plain text — minimal prompt
-PROMPT = (
-    "Extract all text from this document page exactly as it appears. "
-    "Output tables as ASCII pipe tables: | col | col |. "
-    "Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. "
-    "Stop immediately after the last word of the document. No notes. No commentary. No 'Note:' lines."
+# Local cache so weights are downloaded once and reused across runs.
+_DEFAULT_CACHE_DIR = Path(
+    os.environ.get("LIGHTON_CACHE_DIR", str(Path.home() / ".cache" / "lighton_ocr"))
 )
 
-_OCR_OPTIONS = {"temperature": 0.0, "top_p": 1.0, "repeat_penalty": 1.2, "repeat_last_n": 128, "num_predict": 32000}
+_DEFAULT_DPI = 150
+_MAX_NEW_TOKENS = 4096
+
+# ── Lazy model singleton ───────────────────────────────────────────────────────
+
+_model = None
+_processor = None
+_device: str | None = None
+_dtype: torch.dtype | None = None
 
 
-# ── Image helpers ─────────────────────────────────────────────────────────────
+def _load_model(cache_dir: Path = _DEFAULT_CACHE_DIR) -> None:
+    """Load model and processor once; subsequent calls are no-ops."""
+    global _model, _processor, _device, _dtype
 
-def pil_to_jpeg_b64(img: Image.Image, quality: int = 75, max_dim: int = 640) -> str:
-    w, h = img.size
-    if max(w, h) > max_dim:
-        scale = max_dim / max(w, h)
-        img = img.resize((int(w * scale), int(h * scale)), Image.LANCZOS)
-    buf = io.BytesIO()
-    img.convert("RGB").save(buf, format="JPEG", quality=quality)
-    return base64.b64encode(buf.getvalue()).decode()
+    if _model is not None:
+        return
 
-
-# ── Single page OCR ───────────────────────────────────────────────────────────
-
-def ocr_page(img: Image.Image, jpeg_quality: int = 85, timeout: int = 600) -> str:
-    base = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-    payload = {
-        "model":   LIGHTON_MODEL,
-        "prompt":  PROMPT,
-        "images":  [pil_to_jpeg_b64(img, jpeg_quality)],
-        "stream":  False,
-        "options": _OCR_OPTIONS,
-    }
     try:
-        r = requests.post(f"{base}/api/generate", json=payload, timeout=timeout)
-        r.raise_for_status()
-        return r.json().get("response", "").strip()
-    except Exception as e:
-        return f"[OCR ERROR: {e}]"
+        from transformers import LightOnOcrForConditionalGeneration, LightOnOcrProcessor
+    except ImportError as exc:
+        raise ImportError(
+            "LightOnOcrForConditionalGeneration not found. "
+            "Install transformers from source:\n"
+            "  pip install git+https://github.com/huggingface/transformers"
+        ) from exc
+
+    _device = "cuda" if torch.cuda.is_available() else "cpu"
+    _dtype  = torch.bfloat16 if _device == "cuda" else torch.float32
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cache_str = str(cache_dir)
+
+    hf_token = os.environ.get("HF_TOKEN") or None  # None = unauthenticated (slower downloads)
+    if not hf_token:
+        print("[lighton] HF_TOKEN not set — downloads may be rate-limited. Set it for faster speeds.", flush=True)
+
+    print(f"[lighton] Loading {_MODEL_ID}  ({_dtype} on {_device}) …", flush=True)
+    t0 = time.time()
+
+    _processor = LightOnOcrProcessor.from_pretrained(_MODEL_ID, cache_dir=cache_str, token=hf_token)
+    _model = (
+        LightOnOcrForConditionalGeneration.from_pretrained(
+            _MODEL_ID,
+            torch_dtype=_dtype,
+            cache_dir=cache_str,
+            token=hf_token,
+        )
+        .to(_device)
+        .eval()
+    )
+
+    print(f"[lighton] Model ready in {time.time() - t0:.1f}s", flush=True)
 
 
-# ── Main entry point ──────────────────────────────────────────────────────────
+# ── Single-image inference ─────────────────────────────────────────────────────
 
-def _get_page_count(pdf_path: str) -> int:
-    """Return number of pages without loading images into memory."""
-    from pdf2image.pdf2image import pdfinfo_from_path
-    info = pdfinfo_from_path(pdf_path)
-    return int(info["Pages"])
+def _ocr_image(img: Image.Image) -> str:
+    """Run one forward pass on a PIL image and return the extracted text."""
+    conversation = [
+        {"role": "user", "content": [{"type": "image", "image": img}]}
+    ]
+    inputs = _processor.apply_chat_template(
+        conversation,
+        add_generation_prompt=True,
+        tokenize=True,
+        return_dict=True,
+        return_tensors="pt",
+    )
+    inputs = {
+        k: v.to(device=_device, dtype=_dtype) if v.is_floating_point() else v.to(_device)
+        for k, v in inputs.items()
+    }
+
+    with torch.inference_mode():
+        output_ids = _model.generate(**inputs, max_new_tokens=_MAX_NEW_TOKENS)
+
+    # Decode only the newly generated tokens (strip the echoed prompt).
+    new_ids = output_ids[0, inputs["input_ids"].shape[1]:]
+    return _processor.decode(new_ids, skip_special_tokens=True).strip()
 
 
-def process_pdf(
-    pdf_path: str,
-    out_path: Path,
+# ── PDF rendering ──────────────────────────────────────────────────────────────
+
+def _pdf_to_images(pdf_path: str, dpi: int) -> list[Image.Image]:
+    """Render every page of a PDF to a PIL RGB image using pypdfium2."""
+    import pypdfium2 as pdfium
+
+    scale = dpi / 72.0  # pypdfium2's default unit is 72 DPI
+    pdf = pdfium.PdfDocument(pdf_path)
+    images: list[Image.Image] = []
+    try:
+        for page in pdf:
+            bitmap = page.render(scale=scale, rotation=0)
+            images.append(bitmap.to_pil().convert("RGB"))
+            page.close()
+    finally:
+        pdf.close()
+    return images
+
+
+# ── Public entry point ─────────────────────────────────────────────────────────
+
+def run_ocr(
+    input_path: str | Path,
+    output_dir: str | Path,
     *,
-    dpi: int = 150,
-    workers: int = 1,
-    jpeg_quality: int = 85,
-    use_cache: bool = True,
-    cache_dir: Path | None = None,
-    max_pages: int | None = None,
+    dpi: int = _DEFAULT_DPI,
+    model_cache_dir: Path | None = None,
 ) -> str:
     """
-    Run LightOnOCR on pdf_path, write result to out_path, return text.
+    Run LightOnOCR-2-1B on an image or PDF file.
 
-    Renders one page at a time to avoid OOM on large documents.
-    max_pages caps processing to the first N pages (useful for quick quality checks).
+    Parameters
+    ----------
+    input_path      : Path to a PNG/JPG image or a PDF.
+    output_dir      : Folder where the <stem>.lighton.txt result is written.
+    dpi             : Rendering resolution for PDF pages (default 150).
+    model_cache_dir : Local folder for model weights; defaults to
+                      ~/.cache/lighton_ocr or $LIGHTON_CACHE_DIR.
+
+    Returns
+    -------
+    str : Full extracted text.  Multi-page documents have pages separated by
+          '### Page N' headers.
     """
+    input_path = Path(input_path)
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    cache_dir = model_cache_dir if model_cache_dir is not None else _DEFAULT_CACHE_DIR
+    _load_model(cache_dir)
+
+    suffix = input_path.suffix.lower()
+
+    if suffix == ".pdf":
+        print(f"[lighton] Rendering PDF: {input_path.name}  @ {dpi} DPI …", flush=True)
+        images = _pdf_to_images(str(input_path), dpi=dpi)
+    elif suffix in {".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp", ".webp"}:
+        images = [Image.open(input_path).convert("RGB")]
+    else:
+        raise ValueError(f"Unsupported file type: {suffix!r}. Pass a PDF or image.")
+
+    n = len(images)
+    parts: list[str] = []
     t_start = time.time()
+    dt_start = datetime.now()
+    print(f"[lighton] Start  {dt_start.strftime('%H:%M:%S')}  ({n} page{'s' if n > 1 else ''})", flush=True)
 
-    total = _get_page_count(pdf_path)
-    n = min(total, max_pages) if max_pages else total
-    print(f"[lighton] {n}/{total} pages | dpi={dpi} | model={LIGHTON_MODEL}", flush=True)
-
-    if cache_dir is None:
-        cache_dir = out_path.parent / ".lighton_cache" / Path(pdf_path).stem
-    if use_cache:
-        cache_dir.mkdir(parents=True, exist_ok=True)
-
-    results: dict[int, str] = {}
-    to_run: list[int] = []
-    for idx in range(n):
-        cached = _load_cache(cache_dir, idx) if use_cache else None
-        if cached is not None:
-            results[idx] = cached
-        else:
-            to_run.append(idx)
-
-    if len(to_run) < n:
-        print(f"[lighton] {n - len(to_run)} pages from cache — {len(to_run)} remaining", flush=True)
-
-    # Warm up the model before parallel workers start to avoid cold-load on first page
-    if to_run:
-        print("[lighton] warming up model …", flush=True)
-        base = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
-        try:
-            requests.post(f"{base}/api/generate", json={
-                "model": LIGHTON_MODEL, "prompt": "", "keep_alive": "10m", "stream": False,
-            }, timeout=300)
-        except Exception:
-            pass
-        print("[lighton] model warm — starting OCR", flush=True)
-
-    _t0 = time.time()
-    _completed = [0]
-
-    def _run_page(idx: int) -> tuple[int, str]:
-        t_page = time.time()
-        pages = convert_from_path(pdf_path, dpi=dpi, first_page=idx + 1, last_page=idx + 1)
-        img = pages[0]
-        text = clean_ocr_text(ocr_page(img, jpeg_quality=jpeg_quality))
+    for i, img in enumerate(images, 1):
+        dt_page = datetime.now()
+        print(f"[lighton] Page {i}/{n}  started at {dt_page.strftime('%H:%M:%S')} …", flush=True)
+        t0 = time.time()
+        text = _ocr_image(img)
         img.close()
-        if use_cache:
-            _save_cache(cache_dir, idx, text)
-        elapsed = time.time() - t_page
-        _completed[0] += 1
-        avg = (time.time() - _t0) / _completed[0]
-        print(f"[lighton] page {idx+1}/{n} done in {elapsed:.1f}s | avg {avg:.1f}s/page", flush=True)
-        return idx, text
+        elapsed = time.time() - t0
+        print(f"[lighton] Page {i}/{n}  done in {elapsed:.1f}s  (finished {datetime.now().strftime('%H:%M:%S')})", flush=True)
 
-    if to_run:
-        pbar = tqdm(total=len(to_run), desc="LightOnOCR", unit="page")
-        if workers == 1:
-            for idx in to_run:
-                i, t = _run_page(idx)
-                results[i] = t
-                pbar.update(1)
+        if n > 1:
+            parts.append(f"### Page {i}\n{text}")
         else:
-            with ThreadPoolExecutor(max_workers=workers) as pool:
-                futures = {pool.submit(_run_page, idx): idx for idx in to_run}
-                for fut in as_completed(futures):
-                    i, t = fut.result()
-                    results[i] = t
-                    pbar.update(1)
-        pbar.close()
+            parts.append(text)
 
-    pages_text = [
-        f"── Page {idx + 1} ──\n{clean_ocr_text(results.get(idx, ''))}"
-        for idx in range(n)
-    ]
-    full_text = "\n\n".join(pages_text)
-    out_path.write_text(full_text, encoding="utf-8")
+    full_text = "\n\n".join(parts)
 
-    elapsed = time.time() - t_start
-    print(f"[lighton] Done in {elapsed:.1f}s ({elapsed / max(n, 1):.1f}s/page) → {out_path}", flush=True)
+    out_file = output_dir / (input_path.stem + ".lighton.txt")
+    out_file.write_text(full_text, encoding="utf-8")
+
+    total = time.time() - t_start
+    dt_end = datetime.now()
+    print(
+        f"[lighton] Done  {dt_end.strftime('%H:%M:%S')}  —  total {total:.1f}s"
+        f"  ({total / n:.1f}s/page avg)  → {out_file}",
+        flush=True,
+    )
     return full_text
+
+
+# ── CLI ────────────────────────────────────────────────────────────────────────
+
+def _main() -> None:
+    ap = argparse.ArgumentParser(
+        description="LightOnOCR-2-1B — end-to-end OCR for images and PDFs"
+    )
+    ap.add_argument("input", help="Path to image (PNG/JPG/…) or PDF")
+    ap.add_argument(
+        "--output-dir", "-o", default=".",
+        help="Folder to write the .txt output (default: current directory)",
+    )
+    ap.add_argument(
+        "--dpi", type=int, default=_DEFAULT_DPI,
+        help=f"PDF rendering DPI (default: {_DEFAULT_DPI})",
+    )
+    ap.add_argument(
+        "--cache-dir", default=None,
+        help=f"Local model cache folder (default: {_DEFAULT_CACHE_DIR})",
+    )
+    args = ap.parse_args()
+
+    input_path = Path(args.input)
+    if not input_path.exists():
+        print(f"[ERROR] File not found: {input_path}", file=sys.stderr)
+        sys.exit(1)
+
+    cache_dir = Path(args.cache_dir) if args.cache_dir else None
+    run_ocr(input_path, args.output_dir, dpi=args.dpi, model_cache_dir=cache_dir)
+
+
+if __name__ == "__main__":
+    _main()

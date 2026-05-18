@@ -1,16 +1,20 @@
+import { Suspense, lazy } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import MainLayout from './components/layout/MainLayout'
-import Login      from './pages/auth/Login'
-import Signup     from './pages/auth/Signup'
-import KeycloakCallback from './pages/auth/KeycloakCallback'
-import Dashboard  from './pages/Dashboard'
-import Upload     from './pages/Upload'
-import ExtractFields from './pages/ExtractFields'
-import Documents  from './pages/Documents'
-import Results    from './pages/Results'
-import RulesTerms  from './pages/RulesTerms'
-import AdminDashboard from './pages/AdminDashboard'
+import ErrorBoundary from './components/common/ErrorBoundary'
+import PageLoading from './components/common/PageLoading'
 import useAuthStore from './store/useAuthStore'
+
+const Login = lazy(() => import('./pages/auth/Login'))
+const Signup = lazy(() => import('./pages/auth/Signup'))
+const KeycloakCallback = lazy(() => import('./pages/auth/KeycloakCallback'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Upload = lazy(() => import('./pages/Upload'))
+const ExtractFields = lazy(() => import('./pages/ExtractFields'))
+const Documents = lazy(() => import('./pages/Documents'))
+const Results = lazy(() => import('./pages/Results'))
+const RulesTerms = lazy(() => import('./pages/RulesTerms'))
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
 
 // ── Protected Route wrapper ──────────────────────────────────────────────────
 function ProtectedRoute({ children }) {
@@ -30,40 +34,44 @@ function AdminRoute({ children }) {
 // ── App Routes ───────────────────────────────────────────────────────────────
 export default function App() {
   return (
-    <Routes>
-      {/* Public */}
-      <Route path="/login"  element={<Login />} />
-      <Route path="/signup" element={<Signup />} />
-      <Route path="/auth/callback" element={<KeycloakCallback />} />
+    <ErrorBoundary>
+      <Suspense fallback={<PageLoading message="Loading application..." />}>
+        <Routes>
+          {/* Public */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/auth/callback" element={<KeycloakCallback />} />
 
-      {/* Protected — wrapped inside MainLayout (sidebar + topbar) */}
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <MainLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route index element={<Navigate to="/dashboard" replace />} />
-        <Route path="dashboard"             element={<Dashboard />} />
-        <Route path="upload"              element={<Upload />} />
-        <Route path="extract-fields"      element={<ExtractFields />} />
-        <Route path="documents"             element={<Documents />} />
-        <Route path="documents/:id/results" element={<Results />} />
-        <Route path="rules-terms"           element={<RulesTerms />} />
-        <Route
-          path="admin"
-          element={
-            <AdminRoute>
-              <AdminDashboard />
-            </AdminRoute>
-          }
-        />
-      </Route>
+          {/* Protected — wrapped inside MainLayout (sidebar + topbar) */}
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <MainLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="upload" element={<Upload />} />
+            <Route path="extract-fields" element={<ExtractFields />} />
+            <Route path="documents" element={<Documents />} />
+            <Route path="documents/:id/results" element={<Results />} />
+            <Route path="rules-terms" element={<RulesTerms />} />
+            <Route
+              path="admin"
+              element={
+                <AdminRoute>
+                  <AdminDashboard />
+                </AdminRoute>
+              }
+            />
+          </Route>
 
-      {/* Catch-all */}
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
-    </Routes>
+          {/* Catch-all */}
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </Suspense>
+    </ErrorBoundary>
   )
 }
