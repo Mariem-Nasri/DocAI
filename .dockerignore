@@ -1,0 +1,22 @@
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.git
+**/.gitignore
+
+# large data/output folders — never needed in image
+data/
+images/
+models/
+light_out/*.txt
+full_pipeline/outputs/
+full_pipeline/inputs/*.txt
+OCR_platform/
+
+# node
+Frontend/react-app/node_modules/
+Frontend/react-app/.next/
+
+# HuggingFace/model caches
+**/.cache/

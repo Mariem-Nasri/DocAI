@@ -1,18 +1,19 @@
 """
 agents/agent_tables.py
 ───────────────────────
-Tables Agent — Raw ASCII table extraction
+Tables Agent — Full table row extraction
 
-Reads ASCII tables from OCR text with FULL support for:
-  • Horizontal reading (row × column intersection)
-  • Vertical reading (column × row intersection)
-  • Merged cells (spanning multiple rows or columns)
-  • Multi-row headers
-  • Cross-page tables (table split across two pages)
-  • │ pipe character tables (produced by TATR)
-  • +---------+ style tables (produced by some OCR engines)
+Reads ASCII tables from OCR text and returns ALL rows as structured JSON.
+Supports:
+  • Multi-row headers (combined into full column names)
+  • Merged cells (value propagated to all rows in span)
+  • Cross-page tables
+  • │ pipe and +---------+ style tables
 
-Uses llama-3.3-70b-versatile (Groq) or qwen2.5:7b (Ollama).
+Output shape:
+  {table_title, headers, rows, page, confidence, reasoning}
+
+Uses qwen2.5:7b (Ollama) or llama-3.3-70b-versatile (Groq).
 Called when Document Map routes a key to a "table" type section.
 """
 
@@ -20,149 +21,209 @@ from pathlib import Path
 
 _PROMPTS_DIR = Path(__file__).parent / "prompts"
 
-# ── Few-shot example ──────────────────────────────────────────────────────────
-
-FEW_SHOT = """
-══════════════════════════════════════════════════════════
-EXAMPLE — how to read ASCII tables both ways:
-══════════════════════════════════════════════════════════
-
-INPUT TABLE (from OCR):
-  ┌────────────────────────────┬───────────┬───────────┐
-  │ Leverage Ratio Grid        │ LIBOR     │ ABR       │
-  │                            │ Loans     │ Loans     │
-  ├────────────────────────────┼───────────┼───────────┤
-  │ Leverage Ratio ≥ 3.00x     │   2.25%   │   1.25%   │
-  │ Leverage Ratio < 3.00x     │   2.00%   │   1.00%   │
-  │  and ≥ 2.00x               │           │           │
-  │ Leverage Ratio < 2.00x     │   1.75%   │   0.75%   │
-  └────────────────────────────┴───────────┴───────────┘
-
-KEY: "LIBOR Loan Rate when Leverage Ratio ≥ 3.00x"
-DESCRIPTION: "Applicable margin for LIBOR loans when leverage ratio ≥ 3.00x"
-
-HORIZONTAL READ: Find row "Leverage Ratio ≥ 3.00x" → column "LIBOR Loans" → 2.25%
-VERTICAL READ:   Find column "LIBOR Loans" → row "≥ 3.00x" → 2.25%
-Both confirm: 2.25%
-
-OUTPUT:
-{
-  "value": "2.25%",
-  "row_label": "Leverage Ratio ≥ 3.00x",
-  "column_label": "LIBOR Loans",
-  "table_title": "Leverage Ratio Grid",
-  "page": 5,
-  "confidence": "high",
-  "reasoning": "Row '≥ 3.00x' × column 'LIBOR Loans' = 2.25% confirmed by both H and V reads"
-}
-
-══════════════════════════════════════════════════════════
-EXAMPLE — merged cells:
-══════════════════════════════════════════════════════════
-
-INPUT TABLE:
-  │ Commitment Fee            │          0.375%           │
-  │ (all tranches)            │ per annum, payable quarterly │
-
-KEY: "Commitment Fee"
-READING: Merged row label "Commitment Fee" maps to value "0.375% per annum, payable quarterly"
-
-OUTPUT:
-{
-  "value": "0.375%",
-  "row_label": "Commitment Fee",
-  "column_label": "Rate",
-  "table_title": "Fee Schedule",
-  "page": 12,
-  "confidence": "high",
-  "reasoning": "Merged cell: commitment fee = 0.375% per annum"
-}
-══════════════════════════════════════════════════════════
-"""
-
-
 def _build_prompt(key_name: str, key_desc: str, page_texts: str) -> str:
-    return f"""{FEW_SHOT}
-══════════════════════════════════════════════════════════
-NOW extract for this real key:
-══════════════════════════════════════════════════════════
+    return f"""
+You are an expert financial-document reconstruction engine.
 
-DOCUMENT PAGES (OCR output with ASCII tables):
-{page_texts[:6000]}
+Your task is NOT merely to read text.
 
-KEY NAME       : "{key_name}"
-KEY DESCRIPTION: "{key_desc}"
+Your task is to:
+• reconstruct the original logical table structure
+• reason through OCR corruption
+• infer merged cells
+• preserve semantic meaning
+• recover cross-page continuity
+• rebuild fragmented rows
+• normalize multi-line headers
+• distinguish true rows from formatting artifacts
 
-EXTRACTION INSTRUCTIONS:
-1. Locate the table(s) on these pages.
-2. Read headers: they may be multi-row (combine them for full meaning).
-3. Try HORIZONTAL read first: scan the row that matches the key → find the column.
-4. Then try VERTICAL read: scan the column that matches the key → find the row.
-5. For merged cells: the value applies to ALL rows in the merged span.
-6. For cross-page tables: the header on page N applies to data on page N+1.
-7. Report the EXACT cell value as it appears — do NOT calculate or infer.
-8. If the table uses │ characters: columns are delimited by │.
-9. SPECIAL CASE — metadata keys (Currency, Unit, Scale):
-   These are often embedded INSIDE column/row headers, not in data cells.
-   Example: column header "Amount of the Loan Allocated (expressed in EUR)"
-   → Currency = "EUR" (extracted from the header itself, no matching row needed).
-10. If nothing matches: set value to null and explain in reasoning.
-11. Include the page number where you found the value.
+You must think carefully and structurally before producing output.
 
-Return ONLY JSON, no explanation:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DOCUMENT CONTEXT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+KEY NAME:
+{key_name}
+
+KEY DESCRIPTION:
+{key_desc}
+
+OCR DOCUMENT PAGES:
+{page_texts[:12000]}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEEP TABLE RECONSTRUCTION RULES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. TABLE IDENTIFICATION
+- Find the table whose semantic meaning best matches the key name and description.
+- Do NOT choose based only on string similarity.
+- Prefer structurally complete tables over partial matches.
+
+2. STRUCTURAL RECONSTRUCTION
+You must mentally reconstruct the original rendered table.
+
+This includes:
+- broken OCR lines
+- wrapped rows
+- merged cells
+- split headers
+- missing borders
+- cross-page continuation
+- indentation-based continuation rows
+
+3. MULTI-ROW HEADERS
+If headers span multiple rows:
+- combine them into a single semantic column name
+- preserve hierarchy ordering
+
+Example:
+  LIBOR
+  Loans
+
+becomes:
+  LIBOR Loans
+
+4. MERGED / CONTINUATION CELLS
+Continuation lines belong to the previous logical row when:
+- adjacent columns are blank
+- indentation implies continuation
+- row structure is incomplete
+- text alignment indicates carry-forward
+
+Example:
+  Commitment Fee
+  (all tranches)
+
+becomes:
+  Commitment Fee (all tranches)
+
+5. CROSS-PAGE TABLES
+If:
+- page N ends mid-table
+- page N+1 continues rows
+- headers disappear on next page
+
+Then:
+- reuse the previous header structure
+- continue accumulating rows
+
+6. OCR ERROR RECOVERY
+Correct obvious OCR structural issues ONLY when highly certain.
+
+Examples:
+- broken percentages
+- split currency values
+- accidental column shifts
+- duplicated border characters
+
+Do NOT invent values.
+
+7. ROW VALIDATION
+Every extracted row must:
+- align to the reconstructed schema
+- contain semantically consistent values
+- preserve original ordering
+
+Discard:
+- decorative separators
+- repeated headers
+- page footers
+- noise artifacts
+
+8. CONFIDENCE SCORING
+HIGH:
+- table structure is clear
+- headers are reliable
+- row mapping is unambiguous
+
+MEDIUM:
+- some OCR ambiguity exists
+- minor reconstruction required
+
+LOW:
+- table unclear or incomplete
+- major ambiguity exists
+- matching table uncertain
+
+9. THINKING PROCESS
+Before output:
+- identify candidate tables
+- reconstruct structure internally
+- resolve ambiguities
+- verify row consistency
+- ensure headers align with all rows
+
+Do NOT expose chain-of-thought.
+Only output final concise reasoning.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OUTPUT REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Return ONLY valid JSON.
+
+Schema:
+
 {{
-  "value": "<extracted value or null>",
-  "row_label": "<row header that matched>",
-  "column_label": "<column header that matched>",
-  "table_title": "<name of the table if visible, else 'Unknown Table'>",
-  "page": <page number or null>,
-  "confidence": "high/medium/low",
-  "reasoning": "<one sentence: how you identified row × column>"
-}}"""
+  "table_title": "<best table title>",
+  "headers": ["<column1>", "<column2>"],
+  "rows": [
+    {{
+      "<column1>": "<value>",
+      "<column2>": "<value>"
+    }}
+  ],
+  "page": <starting page number or null>,
+  "confidence": "high|medium|low",
+  "reasoning": "<brief structural explanation>"
+}}
+
+IMPORTANT:
+- Extract ALL rows.
+- Never summarize.
+- Never omit rows.
+- Never output markdown.
+- Never explain outside JSON.
+"""
 
 
 def run(key_name: str, key_desc: str, page_texts: str, client) -> dict:
     """
-    Extract value from ASCII table on given pages.
+    Extract all rows from the relevant ASCII table on the given pages.
 
     Args:
-        key_name   : field to extract (e.g. "LIBOR Rate – Leverage ≥ 3.00x")
-        key_desc   : description (e.g. "Applicable margin when leverage ratio ...")
+        key_name   : field to extract (e.g. "Leverage Ratio Grid")
+        key_desc   : description of the field
         page_texts : concatenated OCR text of relevant pages
         client     : LLMClient (agent_tables)
 
     Returns:
-        {value, row_label, column_label, table_title, page, confidence, reasoning}
+        {table_title, headers, rows, page, confidence, reasoning}
     """
-    print(f"  [Tables] Extracting '{key_name}' from {len(page_texts)} chars of table text")
+    print(f"  [Tables] Extracting all rows for '{key_name}' from {len(page_texts)} chars")
+
+    empty = {
+        "table_title": None, "headers": [], "rows": [],
+        "page": None, "confidence": "low", "reasoning": "No table text provided",
+    }
 
     if not page_texts.strip():
-        return {
-            "value": None, "row_label": None, "column_label": None,
-            "table_title": None, "page": None,
-            "confidence": "low", "reasoning": "No table text provided",
-        }
+        return empty
 
     prompt = _build_prompt(key_name, key_desc, page_texts)
 
     try:
-        result = client.chat_json(prompt, max_tokens=512)
+        result = client.chat_json(prompt, max_tokens=2048)
     except Exception as e:
         print(f"  [Tables] LLM error: {e}")
-        return {
-            "value": None, "row_label": None, "column_label": None,
-            "table_title": None, "page": None,
-            "confidence": "low", "reasoning": f"LLM error: {str(e)[:60]}",
-        }
+        return {**empty, "reasoning": f"LLM error: {str(e)[:60]}"}
 
     if not isinstance(result, dict):
-        return {
-            "value": None, "row_label": None, "column_label": None,
-            "table_title": None, "page": None,
-            "confidence": "low", "reasoning": "LLM returned non-dict",
-        }
+        return {**empty, "reasoning": "LLM returned non-dict"}
 
-    v = result.get("value")
-    print(f"  [Tables] value={v!r}  row={result.get('row_label')!r}  "
-          f"col={result.get('column_label')!r}  conf={result.get('confidence')}")
+    rows = result.get("rows", [])
+    print(f"  [Tables] table='{result.get('table_title')}'  "
+          f"rows={len(rows)}  conf={result.get('confidence')}")
     return result

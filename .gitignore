@@ -60,4 +60,4 @@ images/
 
 # Data folder (PDFs, inputs, outputs — too large for git)
 data/
-*.pdf
+*.pdfwheels/*.whl

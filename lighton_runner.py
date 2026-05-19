@@ -46,7 +46,7 @@ _DEFAULT_CACHE_DIR = Path(
 )
 
 _DEFAULT_DPI = 150
-_MAX_NEW_TOKENS = 4096
+_MAX_NEW_TOKENS = 2048
 
 # ── Lazy model singleton ───────────────────────────────────────────────────────
 
@@ -75,12 +75,15 @@ def _load_model(cache_dir: Path = _DEFAULT_CACHE_DIR) -> None:
     _device = "cuda" if torch.cuda.is_available() else "cpu"
     _dtype  = torch.bfloat16 if _device == "cuda" else torch.float32
 
+    if _device == "cpu":
+        print("[lighton] WARNING: CUDA not available — running on CPU (very slow).", flush=True)
+
     cache_dir.mkdir(parents=True, exist_ok=True)
     cache_str = str(cache_dir)
 
-    hf_token = os.environ.get("HF_TOKEN") or None  # None = unauthenticated (slower downloads)
+    hf_token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN") or None
     if not hf_token:
-        print("[lighton] HF_TOKEN not set — downloads may be rate-limited. Set it for faster speeds.", flush=True)
+        print("[lighton] HF_TOKEN not set — downloads may be rate-limited.", flush=True)
 
     print(f"[lighton] Loading {_MODEL_ID}  ({_dtype} on {_device}) …", flush=True)
     t0 = time.time()
@@ -90,14 +93,34 @@ def _load_model(cache_dir: Path = _DEFAULT_CACHE_DIR) -> None:
         LightOnOcrForConditionalGeneration.from_pretrained(
             _MODEL_ID,
             torch_dtype=_dtype,
+            device_map="auto",
             cache_dir=cache_str,
             token=hf_token,
         )
-        .to(_device)
         .eval()
     )
 
-    print(f"[lighton] Model ready in {time.time() - t0:.1f}s", flush=True)
+    print(f"[lighton] Model ready in {time.time() - t0:.1f}s  (device={_device})", flush=True)
+
+
+# ── Unload model (free VRAM after OCR is done) ────────────────────────────────
+
+def unload_model() -> None:
+    """Delete the in-process model and release GPU memory."""
+    global _model, _processor, _device, _dtype
+    if _model is None:
+        return
+    del _model
+    del _processor
+    _model = _processor = _device = _dtype = None
+    try:
+        import torch
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+            torch.cuda.synchronize()
+    except Exception:
+        pass
+    print("[lighton] Model unloaded — VRAM released.", flush=True)
 
 
 # ── Single-image inference ─────────────────────────────────────────────────────
@@ -120,7 +143,13 @@ def _ocr_image(img: Image.Image) -> str:
     }
 
     with torch.inference_mode():
-        output_ids = _model.generate(**inputs, max_new_tokens=_MAX_NEW_TOKENS)
+        output_ids = _model.generate(
+            **inputs,
+            max_new_tokens=_MAX_NEW_TOKENS,
+            do_sample=False,
+            temperature=1.0,
+            repetition_penalty=1.0,
+        )
 
     # Decode only the newly generated tokens (strip the echoed prompt).
     new_ids = output_ids[0, inputs["input_ids"].shape[1]:]
@@ -203,10 +232,8 @@ def run_ocr(
         elapsed = time.time() - t0
         print(f"[lighton] Page {i}/{n}  done in {elapsed:.1f}s  (finished {datetime.now().strftime('%H:%M:%S')})", flush=True)
 
-        if n > 1:
-            parts.append(f"### Page {i}\n{text}")
-        else:
-            parts.append(text)
+        _sep = "=" * 30
+        parts.append(f"{_sep}\nPAGE {i}\n{_sep}\n{text}")
 
     full_text = "\n\n".join(parts)
 

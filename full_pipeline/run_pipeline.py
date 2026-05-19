@@ -141,6 +141,109 @@ def run_ocr_on_pdf(
     return ocr_txt_path, text
 
 
+def run_ocr_lighton(
+    input_path: Path,
+    out_dir: Path | None = None,
+    dpi: int = 150,
+) -> tuple[Path, str]:
+    """
+    Run LightOnOCR-2-1B on a PDF or image file and return
+    ``(ocr_txt_path, ocr_text)`` ready to feed into the pipeline.
+
+    When LIGHTON_OCR_URL is set (Docker), calls the HTTP service.
+    Otherwise falls back to direct library import (local runs).
+    """
+    out_dir = out_dir or input_path.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ocr_txt_path = out_dir / f"{input_path.stem}.lighton.txt"
+
+    print(f"\n{BOLD}{'═'*65}{RESET}")
+    print(f"  {BOLD}OCR PHASE  [LIGHTON]  {input_path.name}{RESET}")
+    print(f"{'─'*65}")
+
+    service_url = os.environ.get("LIGHTON_OCR_URL")
+
+    if service_url:
+        # ── Docker mode: call the persistent HTTP service ─────────────────
+        import requests as _req
+        print(f"  Calling LightOn service at {service_url} …")
+        with open(input_path, "rb") as f:
+            resp = _req.post(
+                f"{service_url}/ocr",
+                files={"file": (input_path.name, f)},
+                params={"dpi": dpi},
+                timeout=300,
+            )
+        resp.raise_for_status()
+        text = resp.json()["text"]
+    else:
+        # ── Local mode: import library directly ───────────────────────────
+        try:
+            from lighton_runner import run_ocr, unload_model
+        except ImportError as e:
+            raise ImportError(
+                "lighton_runner.py not found. Make sure it lives in the project root "
+                f"({_RUNNER_DIR}).\nOriginal error: {e}"
+            )
+        text = run_ocr(input_path, output_dir=out_dir, dpi=dpi)
+        unload_model()
+
+    ocr_txt_path.write_text(text, encoding="utf-8")
+    print(f"  {GREEN}✓ OCR complete → {ocr_txt_path}  ({len(text):,} chars){RESET}")
+    return ocr_txt_path, text
+
+
+def run_ocr_on_image(image_path: Path, out_dir: Path | None = None) -> tuple[Path, str]:
+    """
+    Run GLM-OCR on a single image file (JPG, PNG, TIFF, etc.) and return
+    ``(ocr_txt_path, ocr_text)`` ready to feed into the pipeline.
+    """
+    try:
+        from glmocr_runner import (
+            vllm_ocr_running, _build_layout_detector, _process_page
+        )
+    except ImportError as e:
+        raise ImportError(
+            "glmocr_runner.py not found. Make sure it lives in the project root "
+            f"({_RUNNER_DIR}).\nOriginal error: {e}"
+        )
+
+    if not vllm_ocr_running():
+        raise RuntimeError(
+            "vLLM OCR server not running.\n"
+            "Start it with:\n"
+            "  VLLM_WORKER_MULTIPROC_METHOD=spawn python3 -m vllm.entrypoints.openai.api_server "
+            "--model zai-org/GLM-OCR --served-model-name glm-ocr --port 8082 "
+            "--gpu-memory-utilization 0.78 --max-num-seqs 1 --enforce-eager "
+            "--max-model-len 2700 --trust-remote-code"
+        )
+
+    from PIL import Image
+    import requests
+
+    out_dir = out_dir or image_path.parent
+    out_dir.mkdir(parents=True, exist_ok=True)
+    ocr_txt_path = out_dir / f"{image_path.stem}.glm.txt"
+
+    print(f"\n{BOLD}{'═'*65}{RESET}")
+    print(f"  {BOLD}OCR PHASE  [GLM]  {image_path.name}{RESET}")
+    print(f"{'─'*65}")
+
+    img = Image.open(image_path).convert("RGB")
+    detector = _build_layout_detector("cpu")
+    session  = requests.Session()
+
+    text, n_regions = _process_page(img, detector, session, max_model_len=2700, page_num=1)
+
+    print(f"  {GREEN}✓ OCR complete — {n_regions} regions → {len(text):,} chars{RESET}")
+
+    # Wrap with page marker so the pipeline can locate content by page
+    page_text = f"=== Page 1 ===\n{text}\n"
+    ocr_txt_path.write_text(page_text, encoding="utf-8")
+
+    return ocr_txt_path, page_text
+
+
 # =============================================================================
 # INPUT LOADING
 # =============================================================================
@@ -249,6 +352,7 @@ def extract_one(key_def: dict,
     rule_context   = None
     found_in       = "not_found"
     extraction_page = None
+    table_result   = None
 
     with ThreadPoolExecutor(max_workers=2) as ex:
         # Start description agent in parallel
@@ -267,32 +371,24 @@ def extract_one(key_def: dict,
             timing["tables_agent"] = time.time() - t0
             llm_calls += 1
 
-            if table_result.get("value") is not None:
+            rows = table_result.get("rows")
+            if rows is not None and len(rows) > 0:
                 found_in = "table"
                 extraction_page = table_result.get("page")
 
-                # Always run Rules Sub-Agent to add rule context
-                # Pass table_text so surrounding search is term-driven
-                surrounding = doc_map_agent.get_surrounding_paragraphs(
-                    ocr_text, relevant_pages,
-                    context_pages=1,
-                    table_text=page_text,
-                )
-                t_rules = time.time()
-                rules_result = rules_agent.run(
-                    key_name         = key_name,
-                    key_desc         = key_desc,
-                    table_result     = table_result,
-                    surrounding_text = surrounding,
-                    client           = clients["rules"],
-                    doc_type         = doc_type,
-                )
-                timing["rules_agent"] = time.time() - t_rules
-                llm_calls += 1
+                # Rows extraction — skip rules agent (no single cell to annotate)
+                value_result = {
+                    "value":      rows,
+                    "confidence": table_result.get("confidence"),
+                    "page":       table_result.get("page"),
+                }
+                rule_context = None
+            elif rows is not None:
+                # Table was found but empty → treat as not found
+                print(f"  {YELLOW}⚠ Table agent returned 0 rows → fallback to paragraph{RESET}")
+                rows = None
 
-                value_result = rules_result
-                rule_context = rules_result.get("rule_context")
-            else:
+            if rows is None:
                 # Table agent found nothing → fallback to paragraph
                 # Include adjacent pages (cross-page table headers live there)
                 print(f"  {YELLOW}⚠ Table agent null → fallback to paragraph{RESET}")
@@ -387,11 +483,34 @@ def extract_one(key_def: dict,
         llm_calls += 1
 
     # ── Build result ──────────────────────────────────────────────────────────
+    raw_value = validated.get("value")
+
+    # Detect full-table extraction: value is a list of row dicts
+    if isinstance(raw_value, list):
+        return {
+            "keyName":            key_name,
+            "keyNameDescription": desc_result.get("definition_text") or key_desc,
+            "page":               str(extraction_page) if extraction_page else "",
+            "table_title":        table_result.get("table_title") if table_result else None,
+            "headers":            table_result.get("headers", []) if table_result else [],
+            "rows":               raw_value,
+            "score":              validated.get("score"),
+            "description":        desc_result.get("definition_text", ""),
+            "found_in":           found_in,
+            "section":            section_info.get("topic"),
+            "_debug": {
+                "content_type":  content_type,
+                "section_pages": relevant_pages,
+                "llm_calls":     llm_calls,
+                "timing":        timing,
+            },
+        }
+
     return {
         "keyName":            key_name,
         "keyNameDescription": desc_result.get("definition_text") or key_desc,
         "page":               str(extraction_page) if extraction_page else "",
-        "value":              validated.get("value"),
+        "value":              raw_value,
         "score":              validated.get("score"),
         "reason":             validated.get("reason"),
         "expected_format":    expected_format,
@@ -445,14 +564,21 @@ def run_pipeline(ocr_path: Path, keys_path: Path,
     # ── OCR Phase (optional) ──────────────────────────────────────────────────
     if pdf_path is not None:
         timer.start("OCR Phase")
-        ocr_path, ocr_text_direct = run_ocr_on_pdf(
-            pdf_path   = pdf_path,
-            ocr_engine = ocr_engine,
-            ocr_workers= ocr_workers,
-            dpi        = ocr_dpi,
-            use_cache  = ocr_cache,
-            out_dir    = out_path.parent,
-        )
+        if ocr_engine == "lighton":
+            ocr_path, ocr_text_direct = run_ocr_lighton(
+                input_path = pdf_path,
+                out_dir    = out_path.parent,
+                dpi        = ocr_dpi or 150,
+            )
+        else:
+            ocr_path, ocr_text_direct = run_ocr_on_pdf(
+                pdf_path   = pdf_path,
+                ocr_engine = ocr_engine,
+                ocr_workers= ocr_workers,
+                dpi        = ocr_dpi,
+                use_cache  = ocr_cache,
+                out_dir    = out_path.parent,
+            )
         timer.end(f"{len(ocr_text_direct):,} chars")
 
     # ── Load inputs ───────────────────────────────────────────────────────────
@@ -695,17 +821,19 @@ Examples:
         """
     )
 
-    # ── Input source (mutually exclusive: PDF or pre-OCR'd text) ─────────────
+    # ── Input source (mutually exclusive: PDF, image, or pre-OCR'd text) ────
     src = parser.add_mutually_exclusive_group(required=True)
     src.add_argument("--pdf", default=None,
                      help="Path to PDF — runs GLM-OCR then extracts keys")
+    src.add_argument("--image", default=None,
+                     help="Path to a single image (JPG/PNG/TIFF) — runs GLM-OCR then extracts keys")
     src.add_argument("--ocr", default=None,
                      help="Path to already-OCR'd text file — skips OCR step")
 
     parser.add_argument("--keys",       required=True, help="Path to keys JSON file")
     parser.add_argument("--out",        default=str(OUTPUT_DIR / "results.json"))
-    parser.add_argument("--backend",    default="airllm", choices=["airllm"],
-                        help="LLM backend for extraction agents (default: groq)")
+    parser.add_argument("--backend",    default="ollama", choices=["ollama"],
+                        help="LLM backend for extraction agents (default: ollama)")
     parser.add_argument("--doc-type",   default="loan",
                         choices=["loan", "isda", "invoice", "compliance_report"],
                         help="Document type — determines prompt variant (default: loan)")
@@ -729,7 +857,7 @@ Examples:
 
     # ── OCR options (only used with --pdf) ────────────────────────────────────
     ocr_grp = parser.add_argument_group("OCR options (only with --pdf)")
-    ocr_grp.add_argument("--ocr-engine",   default="glm", choices=["glm", "tesseract"],
+    ocr_grp.add_argument("--ocr-engine",   default="lighton", choices=["glm", "tesseract", "lighton"],
                          help="OCR engine: 'glm' (quality, GPU) or 'tesseract' (fast, CPU). Default: glm")
     ocr_grp.add_argument("--ocr-workers",  type=int, default=None,
                          help="OCR concurrent workers (default: 2 for glm, 4 for tesseract)")
@@ -747,7 +875,16 @@ Examples:
 
     # Extraction worker default depends on backend
     if args.workers is None:
-        args.workers = 1 if args.backend in ("ollama", "airllm") else 6
+        args.workers = 1 if args.backend == "ollama" else 6
+
+    # ── Image path: run OCR first, then treat result as --ocr ────────────────
+    if args.image:
+        image_path = Path(args.image)
+        if args.ocr_engine == "lighton":
+            ocr_txt, _ = run_ocr_lighton(image_path, out_dir=OUTPUT_DIR, dpi=args.ocr_dpi or 150)
+        else:
+            ocr_txt, _ = run_ocr_on_image(image_path, out_dir=OUTPUT_DIR)
+        args.ocr = str(ocr_txt)
 
     pdf_path = Path(args.pdf) if args.pdf else None
     ocr_path = Path(args.ocr) if args.ocr else Path(args.out).parent / "_ocr_placeholder.txt"

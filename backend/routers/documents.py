@@ -139,14 +139,8 @@ async def upload_document(
     except Exception:
         cfg = {}
 
-    backend      = cfg.get("backend", "groq")
+    backend      = cfg.get("backend", "ollama")
     groq_api_key = cfg.get("groq_api_key", "") or GROQ_API_KEY
-    ocr_quality  = cfg.get("ocr_quality", "high")
-    if ocr_quality not in ("high", "fast", "lighton"):
-        ocr_quality = "high"
-    table_format = cfg.get("table_format", "ascii")
-    if table_format not in ("ascii", "raw"):
-        table_format = "ascii"
 
     # ── Parse extra keys ──────────────────────────────────────────────────────
     try:
@@ -198,8 +192,7 @@ async def upload_document(
         "doc_subtype":   doc_subtype,
         "user_role":     role,
         "user_email":    _user.get("email", ""),
-        "ocr_quality":   ocr_quality,
-        "table_format":  table_format,
+        "ocr_quality":   "lighton",
     })
 
     return {
@@ -229,12 +222,10 @@ async def analyze_document(doc_id: str, body: AnalyzeRequest = AnalyzeRequest(),
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
-        backend      = doc.get("backend", "groq"),
+        backend      = doc.get("backend", "ollama"),
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
-        ocr_quality  = doc.get("ocr_quality", "high"),
-        table_format = doc.get("table_format", "ascii"),
     )
     return {"status": "processing"}
 
@@ -250,12 +241,10 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
-        backend      = doc.get("backend", "groq"),
+        backend      = doc.get("backend", "ollama"),
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
-        ocr_quality  = doc.get("ocr_quality", "high"),
-        table_format = doc.get("table_format", "ascii"),
     )
     return {"status": "processing"}
 
@@ -423,12 +412,7 @@ async def delete_document(doc_id: str, _user: dict = Depends(_require_auth)):
     # Delete OCR cache file so re-uploading the same PDF re-runs OCR
     ocr_path = doc.get("ocr_path")
     if ocr_path:
-        ocr_file = Path(ocr_path)
-        ocr_file.unlink(missing_ok=True)
-        # Also wipe the per-page GLM cache for this document
-        page_cache = ocr_file.parent / ".glm_cache" / ocr_file.stem.rsplit("_", 3)[0]
-        if page_cache.exists():
-            shutil.rmtree(page_cache, ignore_errors=True)
+        Path(ocr_path).unlink(missing_ok=True)
 
     db.delete_document(doc_id)
     return {"deleted": True, "id": doc_id}

@@ -1,35 +1,37 @@
 """
 core/llm_client.py
 ───────────────────
-Unified LLM client — AirLLM (local GPU, layer-split) primary backend.
+Unified LLM client — Ollama local REST API backend.
 All data stays on your machine. No external API calls.
 
 Agent model assignments:
 ────────────────────────────────────────────────────────────────────────────
-Agent              AirLLM model
-─────────────────  ──────────────────────
-doc_map            Llama-3.1-8B-Instruct
-tables             Llama-3.1-8B-Instruct
-rules              Llama-3.1-8B-Instruct
-terms              Llama-3.1-8B-Instruct
-description        Llama-3.1-8B-Instruct
-all_terms          Llama-3.1-8B-Instruct
-all_rules          Llama-3.1-8B-Instruct
-validator          Llama-3.1-8B-Instruct
+Agent              Model
+─────────────────  ──────────────────────────────────────
+doc_map            qwen2.5:7b-instruct-q4_K_M
+tables             qwen2.5:7b-instruct-q4_K_M
+rules              qwen2.5:7b-instruct-q4_K_M
+terms              qwen2.5:7b-instruct-q4_K_M
+description        qwen2.5:7b-instruct-q4_K_M
+all_terms          qwen2.5:7b-instruct-q4_K_M
+all_rules          qwen2.5:7b-instruct-q4_K_M
+validator          qwen2.5:7b-instruct-q4_K_M
 ────────────────────────────────────────────────────────────────────────────
 
-Speed reference (AirLLM / Llama-3.1-8B on 4GB GPU, layer-split):
-  ~5-15 tok/s → 5–20s/call (layers streamed from disk each inference)
-
 Startup:
-  # AirLLM: no server needed — model loads in-process on first call.
-  # Override model: export AIRLLM_MODEL=meta-llama/Llama-3.2-3B-Instruct
+  ollama serve
+  ollama pull qwen2.5:7b-instruct-q4_K_M   # best for RTX 2050 (4 GB VRAM)
+  ollama pull phi3.5:mini-instruct          # fallback (2.2 GB)
+
+Environment overrides:
+  OLLAMA_HOST   — base URL  (default: http://localhost:11434)
+  OLLAMA_MODEL  — model tag (default: qwen2.5:7b-instruct-q4_K_M)
 """
 
 import os
 import re
 import json
-import time
+import requests
 
 # ── Per-agent token budgets ───────────────────────────────────────────────────
 AGENT_MAX_TOKENS = {
@@ -44,8 +46,8 @@ AGENT_MAX_TOKENS = {
     "fallback":    2048,
 }
 
-# ── AirLLM max input lengths (tokens) ────────────────────────────────────────
-AGENT_AIRLLM_CTX = {
+# ── Per-agent context window lengths (tokens) ─────────────────────────────────
+AGENT_CTX = {
     "doc_map":     16384,
     "all_terms":   16384,
     "all_rules":   16384,
@@ -57,11 +59,12 @@ AGENT_AIRLLM_CTX = {
     "fallback":    8192,
 }
 
-# ── Model assignments ─────────────────────────────────────────────────────────
+# ── Ollama config ─────────────────────────────────────────────────────────────
+OLLAMA_BASE_URL  = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+OLLAMA_MODEL     = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b-instruct-q4_K_M")
+OLLAMA_FALLBACK  = "phi3.5:mini-instruct"
 
-# AirLLM — layer-split inference, runs 8B on 4GB GPU without a server
-AIRLLM_MODEL_ID = os.environ.get("AIRLLM_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
-AIRLLM_AGENT_MODELS = {agent: AIRLLM_MODEL_ID for agent in
+OLLAMA_AGENT_MODELS = {agent: OLLAMA_MODEL for agent in
     ["doc_map", "tables", "rules", "terms", "description",
      "validator", "all_terms", "all_rules", "fallback"]
 }
@@ -72,23 +75,21 @@ YELLOW = "\033[93m"
 RED    = "\033[91m"
 RESET  = "\033[0m"
 
-# ── AirLLM singleton (one model shared across all agents) ─────────────────────
-_AIRLLM_MODEL    = None
-_AIRLLM_MODEL_ID = None
 
-def _get_airllm_model(model_id: str):
-    global _AIRLLM_MODEL, _AIRLLM_MODEL_ID
-    if _AIRLLM_MODEL is None or _AIRLLM_MODEL_ID != model_id:
-        try:
-            from airllm import AutoModel
-        except ImportError:
-            raise ImportError("Run: pip install airllm")
-        compression = os.environ.get("AIRLLM_COMPRESSION", "4bit")
-        print(f"\n  {YELLOW}[airllm] Loading {model_id} (layer-split, {compression}) …{RESET}")
-        _AIRLLM_MODEL    = AutoModel.from_pretrained(model_id, compression=compression)
-        _AIRLLM_MODEL_ID = model_id
-        print(f"  {GREEN}[airllm] Model ready.{RESET}")
-    return _AIRLLM_MODEL
+def is_ollama_running(base_url: str = OLLAMA_BASE_URL) -> bool:
+    try:
+        requests.get(f"{base_url}/api/tags", timeout=3)
+        return True
+    except Exception:
+        return False
+
+
+def list_local_models(base_url: str = OLLAMA_BASE_URL) -> list[str]:
+    try:
+        resp = requests.get(f"{base_url}/api/tags", timeout=5)
+        return [m["name"] for m in resp.json().get("models", [])]
+    except Exception:
+        return []
 
 
 # =============================================================================
@@ -98,11 +99,11 @@ def _get_airllm_model(model_id: str):
 class LLMClient:
     """LLM client for one agent. Use build_agent_clients() to get all at once."""
 
-    def __init__(self, backend: str = "airllm",
+    def __init__(self, backend: str = "ollama",
                  agent: str = "terms",
                  model: str = None,
                  base_url: str = None,
-                 timeout: int = 600,
+                 timeout: int = 300,
                  max_retries: int = 3):
         self.backend     = backend.lower()
         self.agent       = agent
@@ -110,20 +111,20 @@ class LLMClient:
         self.max_retries = max_retries
         self.default_max_tokens = AGENT_MAX_TOKENS.get(agent, 2048)
 
-        if self.backend == "airllm":
-            self.model = model or AIRLLM_AGENT_MODELS.get(agent, AIRLLM_MODEL_ID)
-
+        if self.backend == "ollama":
+            self.model    = model or OLLAMA_AGENT_MODELS.get(agent, OLLAMA_MODEL)
+            self.base_url = base_url or OLLAMA_BASE_URL
         else:
-            raise ValueError(f"Unknown backend '{backend}'. Use 'airllm'.")
+            raise ValueError(f"Unknown backend '{backend}'. Use 'ollama'.")
 
-        print(f"  [llm] {agent:15s} → {self.model}  ({backend})")
+        print(f"  [llm] {agent:15s} → {self.model}  ({backend}  {self.base_url})")
 
     # ── Chat (plain text response) ─────────────────────────────────────────────
 
     def chat(self, prompt: str, max_tokens: int = None,
              temperature: float = 0.0) -> str:
         tokens = max_tokens if max_tokens is not None else self.default_max_tokens
-        return self._airllm_chat(prompt, tokens, temperature)
+        return self._ollama_chat(prompt, tokens, temperature)
 
     # ── Chat JSON (expects JSON response) ─────────────────────────────────────
 
@@ -163,54 +164,67 @@ class LLMClient:
             f"Response preview: {raw2[:200]}"
         )
 
-    # ── AirLLM backend (layer-split, runs locally, no server needed) ──────────
+    # ── Ollama backend ────────────────────────────────────────────────────────
 
-    def _airllm_chat(self, prompt: str, max_tokens: int, temperature: float) -> str:
-        import torch
-        mdl = _get_airllm_model(self.model)
-        max_ctx = AGENT_AIRLLM_CTX.get(self.agent, 4096)
+    def _ollama_chat(self, prompt: str, max_tokens: int, temperature: float) -> str:
+        num_ctx = AGENT_CTX.get(self.agent, 8192)
+        payload = {
+            "model": self.model,
+            "messages": [
+                {"role": "system", "content": "You are a helpful assistant."},
+                {"role": "user",   "content": prompt},
+            ],
+            "stream": False,
+            "options": {
+                "num_predict": max_tokens,
+                "temperature": temperature,
+                "top_p":       0.9,
+                "num_ctx":     num_ctx,
+            },
+        }
 
-        messages = [
-            {"role": "system", "content": "You are a helpful assistant."},
-            {"role": "user",   "content": prompt},
-        ]
-        chat_prompt = mdl.tokenizer.apply_chat_template(
-            messages, tokenize=False, add_generation_prompt=True
-        )
+        last_err = None
+        for attempt in range(self.max_retries):
+            try:
+                resp = requests.post(
+                    f"{self.base_url}/api/chat",
+                    json=payload,
+                    timeout=self.timeout,
+                )
+                resp.raise_for_status()
+                return resp.json()["message"]["content"].strip()
 
-        input_tokens = mdl.tokenizer(
-            [chat_prompt],
-            return_tensors="pt",
-            truncation=True,
-            max_length=max_ctx,
-            padding=False,
-        )
-        input_ids = input_tokens["input_ids"].cuda()
-        input_len = input_ids.shape[1]
+            except requests.exceptions.ConnectionError as e:
+                raise RuntimeError(
+                    f"Ollama is not running at {self.base_url}.\n"
+                    "Start it with:  ollama serve\n"
+                    f"Then pull the model:  ollama pull {self.model}"
+                ) from e
 
-        gen_kwargs = dict(
-            max_new_tokens=max_tokens,
-            use_cache=True,
-            return_dict_in_generate=True,
-        )
-        if temperature > 0:
-            gen_kwargs["do_sample"]   = True
-            gen_kwargs["temperature"] = temperature
-        else:
-            gen_kwargs["do_sample"] = False
+            except requests.exceptions.HTTPError as e:
+                last_err = e
+                if attempt == 0 and self.model != OLLAMA_FALLBACK:
+                    print(f"  [llm:{self.agent}] {YELLOW}⚠ {self.model} failed ({e}), "
+                          f"retrying with {OLLAMA_FALLBACK}{RESET}")
+                    payload["model"] = OLLAMA_FALLBACK
+                    self.model = OLLAMA_FALLBACK
+                else:
+                    print(f"  [llm:{self.agent}] {RED}✗ attempt {attempt+1} failed: {e}{RESET}")
 
-        with torch.no_grad():
-            output = mdl.generate(input_ids, **gen_kwargs)
+            except requests.exceptions.Timeout:
+                last_err = TimeoutError(f"Ollama timeout after {self.timeout}s")
+                print(f"  [llm:{self.agent}] {YELLOW}⚠ timeout on attempt {attempt+1}{RESET}")
 
-        new_tokens = output.sequences[0][input_len:]
-        return mdl.tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
+        raise RuntimeError(
+            f"[{self.agent}] Ollama failed after {self.max_retries} attempts."
+        ) from last_err
 
 
 # =============================================================================
 # FACTORY — build all agent clients at once
 # =============================================================================
 
-def build_agent_clients(backend: str = "airllm",
+def build_agent_clients(backend: str = "ollama",
                         base_url: str = None,
                         timeout: int = None) -> dict[str, LLMClient]:
     """
@@ -230,7 +244,15 @@ def build_agent_clients(backend: str = "airllm",
         }
     """
     if timeout is None:
-        timeout = 600
+        timeout = 300
+
+    if not is_ollama_running(base_url or OLLAMA_BASE_URL):
+        raise RuntimeError(
+            f"Ollama is not running at {base_url or OLLAMA_BASE_URL}.\n"
+            "Start it with:  ollama serve\n"
+            f"Then pull the model:  ollama pull {OLLAMA_MODEL}"
+        )
+
     print(f"\n  Initialising LLM clients (backend={backend}, timeout={timeout}s):")
 
     agents_to_build = ["doc_map", "tables", "rules", "terms", "description",
@@ -238,24 +260,25 @@ def build_agent_clients(backend: str = "airllm",
     clients = {}
     for agent_name in agents_to_build:
         clients[agent_name] = LLMClient(
-            backend = backend,
-            agent   = agent_name,
-            timeout = timeout,
+            backend  = backend,
+            agent    = agent_name,
+            base_url = base_url,
+            timeout  = timeout,
         )
 
     clients["keyword"] = None
     return clients
 
 
-def model_summary(backend: str = "airllm") -> None:
+def model_summary(backend: str = "ollama") -> None:
     """Print model assignments."""
-    models = AIRLLM_AGENT_MODELS
     print(f"\n  Model assignments ({backend}):")
     print(f"  {'─'*60}")
-    for agent, model in models.items():
+    for agent, model in OLLAMA_AGENT_MODELS.items():
         if agent == "fallback":
             continue
         print(f"  {agent:15s}  {model}")
     print(f"  {'─'*60}")
     print(f"\n  {GREEN}▶ Local mode: all data stays on your machine (privacy){RESET}")
-    print(f"    Model: {AIRLLM_MODEL_ID}")
+    print(f"    Base URL : {OLLAMA_BASE_URL}")
+    print(f"    Model    : {OLLAMA_MODEL}")
