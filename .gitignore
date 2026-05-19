@@ -60,4 +60,5 @@ images/
 
 # Data folder (PDFs, inputs, outputs — too large for git)
 data/
-*.pdfwheels/*.whl
+*.pdf
+backend/wheels/
