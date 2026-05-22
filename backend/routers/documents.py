@@ -26,7 +26,7 @@ from pathlib import Path
 from typing import Optional, List
 
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
 
@@ -139,7 +139,7 @@ async def upload_document(
     except Exception:
         cfg = {}
 
-    backend      = cfg.get("backend", "ollama")
+    backend      = cfg.get("backend", "groq")
     groq_api_key = cfg.get("groq_api_key", "") or GROQ_API_KEY
 
     # ── Parse extra keys ──────────────────────────────────────────────────────
@@ -192,7 +192,7 @@ async def upload_document(
         "doc_subtype":   doc_subtype,
         "user_role":     role,
         "user_email":    _user.get("email", ""),
-        "ocr_quality":   "lighton",
+        "ocr_quality":   "glm",
     })
 
     return {
@@ -222,7 +222,7 @@ async def analyze_document(doc_id: str, body: AnalyzeRequest = AnalyzeRequest(),
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
-        backend      = doc.get("backend", "ollama"),
+        backend      = doc.get("backend", "groq"),
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
@@ -241,7 +241,7 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
-        backend      = doc.get("backend", "ollama"),
+        backend      = doc.get("backend", "groq"),
         groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
@@ -397,6 +397,37 @@ async def export_results(
     )
 
 
+# ── Serve PDF ────────────────────────────────────────────────────────────────
+
+@router.get("/documents/{doc_id}/pdf")
+async def get_document_pdf(doc_id: str, token: str = None, _user: dict = Depends(_require_auth)):
+    doc = _doc_or_404(doc_id, _user)
+    pdf_path = doc.get("pdf_path")
+    if not pdf_path or not Path(pdf_path).exists():
+        raise HTTPException(status_code=404, detail="PDF file not found")
+    return FileResponse(
+        pdf_path,
+        media_type="application/pdf",
+        filename=doc.get("name", "document.pdf"),
+        headers={"Content-Disposition": "inline"},
+    )
+
+
+# ── Update results (manual edits) ────────────────────────────────────────────
+
+class UpdateResultsBody(BaseModel):
+    fields: list
+
+@router.patch("/documents/{doc_id}/results")
+async def update_results(doc_id: str, body: UpdateResultsBody, _user: dict = Depends(_require_auth)):
+    doc = _doc_or_404(doc_id, _user)
+    results_path = doc.get("results_path")
+    if not results_path or not Path(results_path).exists():
+        raise HTTPException(status_code=404, detail="Results file not found")
+    Path(results_path).write_text(json.dumps(body.fields, indent=2, ensure_ascii=False))
+    return {"ok": True}
+
+
 # ── Delete ────────────────────────────────────────────────────────────────────
 
 @router.delete("/documents/{doc_id}")
@@ -446,7 +477,7 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
     # Import pipeline modules
     import sys
     PROJ_ROOT    = Path(__file__).parent.parent.parent
-    PIPELINE_ROOT = PROJ_ROOT / "full_pipeline"
+    PIPELINE_ROOT = PROJ_ROOT / "pipeline"
     for p in [str(PROJ_ROOT), str(PIPELINE_ROOT)]:
         if p not in sys.path:
             sys.path.insert(0, p)

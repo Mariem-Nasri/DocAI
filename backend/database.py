@@ -11,9 +11,14 @@ import os
 import psycopg2
 import psycopg2.extras
 
-DATABASE_URL = os.environ.get(
-    "DATABASE_URL",
-    "postgresql://admin:vermeg2025@db:5432/docai"
+DATABASE_URL = os.environ.get("DATABASE_URL") or (
+    "postgresql://{user}:{password}@{host}:{port}/{name}".format(
+        user     = os.environ.get("DB_USER",     "admin"),
+        password = os.environ.get("DB_PASSWORD", ""),
+        host     = os.environ.get("DB_HOST",     "localhost"),
+        port     = os.environ.get("DB_PORT",     "5432"),
+        name     = os.environ.get("DB_NAME",     "docai"),
+    )
 )
 
 

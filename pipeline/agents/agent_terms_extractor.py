@@ -1,0 +1,140 @@
+"""
+agents/agent_terms_extractor.py
+──────────────────────────────────
+Terms Agent — sub-agent under Doc-Type Sub-Agent
+
+Called when the key demands rule/term extraction from prose paragraphs
+(not from a table). Handles:
+  - Obligation clauses ("The Borrower shall...")
+  - Fixed terms ("The Commitment Period shall be...")
+  - Conditions and carve-outs
+  - Cross-references between clauses
+
+Uses doc-type specific prompt context loaded from prompts/ directory.
+Uses llama-3.3-70b-versatile (Groq) or qwen2.5:7b (Ollama).
+"""
+
+from pathlib import Path
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).parent.parent))
+from utils.text_cleaner import clean_ocr_text
+
+_PROMPTS_DIR = Path(__file__).parent / "prompts"
+
+
+def _load_doc_type_terms(doc_type: str) -> str:
+    """Load doc-type-specific terms prompt context."""
+    terms_file = _PROMPTS_DIR / f"{doc_type}_terms.txt"
+    if terms_file.exists():
+        return terms_file.read_text(encoding="utf-8")
+    # Generic fallback
+    return (
+        "You are a financial document analyst extracting specific field values "
+        "from legal agreements and financial documents."
+    )
+
+
+TERMS_PROMPT = """You are a financial and legal document analyst. Extract a specific field value from the document text below.
+
+DOCUMENT TYPE: {doc_type_context}
+
+FIELD TO EXTRACT: "{key_name}"
+FIELD DESCRIPTION: "{key_desc}"
+
+DOCUMENT TEXT:
+{page_text}
+
+INSTRUCTIONS:
+- Find the value for "{key_name}" in the document text above.
+- Use the exact wording from the document. Do not invent or infer.
+- The value may appear directly, or be labeled with "hereinafter referred to as" language.
+- If the field is genuinely not present in the text, set value to null.
+
+Return ONLY valid JSON, nothing else:
+{{
+  "value": "<exact extracted value or null>",
+  "value_raw": "<verbatim sentence containing the value, or null>",
+  "page": <page number as integer or null>,
+  "found_in": "definition|clause|paragraph|not_found",
+  "confidence": "high|medium|low",
+  "reasoning": "<one sentence explanation>"
+}}"""
+
+
+def _needs_terms_extraction(key_desc: str) -> bool:
+    """
+    Determine if this key needs the Terms Agent (paragraph-based extraction)
+    vs a simple lookup. Returns True if the description suggests obligations,
+    conditions, or complex terms.
+    """
+    if not key_desc:
+        return False
+    lower = key_desc.lower()
+    term_indicators = [
+        "shall", "must", "obligation", "covenant", "condition",
+        "requirement", "clause", "agreement", "provision",
+        "permitted", "restricted", "prohibited", "allowed",
+        "period", "term", "duration", "trigger", "threshold",
+    ]
+    return any(ind in lower for ind in term_indicators)
+
+
+def run(key_name: str, key_desc: str,
+        page_text: str,
+        client,
+        doc_type: str = "loan") -> dict:
+    """
+    Extract terms/obligations from prose paragraphs.
+
+    Args:
+        key_name  : field name to extract
+        key_desc  : field description
+        page_text : concatenated text of relevant pages (paragraph content)
+        client    : LLMClient (agent_terms)
+        doc_type  : "loan", "isda", "invoice", "compliance_report"
+
+    Returns:
+        {value, value_raw, page, found_in, confidence, reasoning}
+    """
+    print(f"  [Terms] Extracting '{key_name}' from {len(page_text)} chars of paragraph text")
+
+    if not page_text.strip():
+        return {
+            "value": None, "value_raw": None, "page": None,
+            "found_in": "not_found", "confidence": "low",
+            "reasoning": "No paragraph text provided",
+        }
+
+    # Clean OCR noise (LaTeX, HTML, image refs) before feeding to LLM
+    clean_text = clean_ocr_text(page_text)
+
+    doc_type_context = _load_doc_type_terms(doc_type)
+
+    prompt = TERMS_PROMPT.format(
+        doc_type_context = doc_type_context,
+        key_name         = key_name,
+        key_desc         = key_desc or "(no description provided)",
+        page_text        = clean_text[:8000],
+    )
+
+    try:
+        result = client.chat_json(prompt, max_tokens=512)
+    except Exception as e:
+        print(f"  [Terms] LLM error for '{key_name}': {e}")
+        return {
+            "value": None, "value_raw": None, "page": None,
+            "found_in": "not_found", "confidence": "low",
+            "reasoning": f"LLM error: {str(e)[:60]}",
+        }
+
+    if not isinstance(result, dict):
+        return {
+            "value": None, "value_raw": None, "page": None,
+            "found_in": "not_found", "confidence": "low",
+            "reasoning": "LLM returned non-dict response",
+        }
+
+    print(f"  [Terms] value={result.get('value')!r}  "
+          f"found_in={result.get('found_in')}  "
+          f"conf={result.get('confidence')}")
+    return result

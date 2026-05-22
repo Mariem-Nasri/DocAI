@@ -1,0 +1,287 @@
+── Page 1 ──
+SECOND AMENDMENT
+
+CREDIT AGREEMENT
+
+DATED AS OF NOVEMBER 2, 2015
+
+AMONG
+
+CALIFORNIA RESOURCES CORPORATION, AS THE BORROWER,
+
+JPMORGAN CHASE BANK, N.A., AS ADMINISTRATIVE AGENT, SWINGLINE LENDER AND A LETTER OF CREDIT ISSUER,
+
+BANK OF AMERICA, N.A., AS SYNDICATION AGENT, SWINGLINE LENDER AND A LETTER OF CREDIT ISSUER,
+
+AND
+
+THE LENDERS PARTY HERETO
+
+Active.1810657329
+
+── Page 2 ──
+SECOND AMENDMENT TO CREDIT AGREEMENT TO CREDIT AGREEMENT
+
+This Second Amendment to the Credit Agreement (this "Amendment") dated as of November 2, 2015, is among California Resources Corporation, a Delaware corporation (the "Borrower"), each of the undersigned guarantors), each Lender (as defined below, and
+
+JPMorgan Chase Bank, N.A., as administrative agent for the Lenders (in such capacity, together with its successors and assigns, the Administrative Agent"). No text is present. The answer is "JPMorgan Chase Bank, N.A., as administrative agent for the Lenders (in such capacity, together with its successors and assigns, the Administrative Agent".
+
+RECITALS
+
+A. The Borrower, the Administrative Agent and the banks and other financial institutions from time to time party thereto (together with their respective successors and assigns in such capacity, each a "Lender") have entered into that certain Credit Agreement dated as of February 24, 20198th
+
+September 24, 2014 (as amended by the First Amendment to Credit Agreement dated as of February 25, 2019 and as further amended, restated, modified or supplemented from time to time, the "Credit Agreement". No answer.
+
+B. The Borrower has requested and the Lenders party hereto have agreed to amend certain provisions of the Credit Agreement on the terms and conditions set forth herein.
+
+C. NOW, THEREFOREEFORE to induce the Administrative Agent and the Lenders to enter into this Amendment and in consideration of the premises and the mutual covenants herein contained, for good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, that the parties hereto agree as follows:
+
+the parties hereto agree as follows:
+
+Section 1. Definitions. Unless otherwise defined in this Amendment, each capitalized term used in this Amendment has the meaning assigned to such term in the Credit Agreement. Unless otherwise indicated, all section references in this Amendment refer to sections of the Credit Agreement.
+
+Agreement.
+
+Section 2. Amendments to Credit Agreement.
+
+2.1 Amendments to Section 1.1.
+
+(a) The following defined terms are hereby amended and restated in their entirety or added in their entirety or added in their entirety, in each case to read as follows:
+
+“Applicable Margin” shall mean:
+
+(a) during an Investment Grade Period and as otherwise provided in clause (b) of this definition below, for any day, with respect to any ABR Loan or LIBOR Loan as the case may be, the rate per annum set forth in the grid below based upon the following:
+
+Leverage Ratio in effect on such day:
+
+── Page 3 ──
+Table 1
+
+<table border="1"><tr><td>Leverage Ratio</td><table border="1"><tr><td></td><strong>Leverage Ratio Grid</td><tr><td></td><br></td><span style="border: 1px solid black;</td><td></td><td></td><td></td><td>
+
+During an Investment Grade Period, each change in the Commitment Fee Rate or Applicable Margin shall apply during the period commencing on the last day of each fiscal quarter of the Borrower after the date of such change and ending on the following:
+
+last day of the succeeding fiscal quarter of the Borrower after the date of such change (the "Calculation Period").
+
+During an Investment Grade Period, if any financial statements required to be delivered under Section 10.1 are not delivered within the time periods specified in Section 10.1 then the Applicable Margin and Commitment Fee Rate previously in
+
+effect shall continue to apply until such financial statements are delivered; provided that upon delivery of such financial statements are delivered that upon delivery of such financial statements would have led to the application of a higher Applicable Margin or a
+
+statements would have led to the application of a higher Applicable Margin or a higher Commitment Fee Rate for any Applicable Period than the Applicable Margin or a higher Commitment Fee Rate for any Applicable Margin or Commitment Fee Rate for any Applicable Period than the Applicable Margin or Commitment Fee Rate for any Applicable Period than the Applicable Margin or Commitment Fee Rate, as applicable, actually applied during such time, then the Borrower shall immediately pay to the Administrative Agent the net accrued in the Application Agent the net accrued amount of the amount of money received by the Administrator.
+
+Borrower shall immediately pay to the Administrative Agent the net accrued additional interest and expense (determined after taking into account any corresponding reduction in the Applicable Margin or Commitment Fee Rate in any other period) if any owing as a result of such increased Applicable Margin or
+
+other period), if any, owing as a result of such increased Applicable Margin or Commitment Fee Rate;
+
+(b) during a Borrowing Base Trigger Period, for any day, with respect to any ABR Loan or LIBOR Loan or LIBOR Loan as the case may be the rate per annum set forth in the grid below based upon the following:
+
+Table 2
+
+The image shows a table with the title "Borrowing Base Utilization Grid" and below it is labeled as "Borrowing Base Utilization Percentage. The table has four columns: Borrowing Base, Utilization Percentage. There are three rows of text labels on the top row headers: Borrowing Base, Borrowing Base, Utilization Percentage, Borrowing Base, Borrowing Base, and Borrowing Base, and Percentage. No other text or images. The first column header text. The second row contains text that says "Borrowing Base, Utilization Percentage. The third row contains no text. The fourth row contains text. The last row contains text.
+
+── Page 4 ──
+<table border="1"><tr><td></td><td></td><td></td><td></td
+
+Active.1810657329
+
+── Page 5 ──
+provided that (i) if for any day during a Borrowing Base Trigger Period, with respect to any ABR Loan or LIBOR Loan as the case may be, the rate per annum set forth in the grid of Table 2 is lower than the rate per annum set forth in the grid
+
+of Table 1, the rate per annum set forth in the grid of Table 1 shall apply and (ii) if for any day during a Borrowing Base Trigger Period, the Leverage Ratio for the applicable Calculation Period is equal to or lower than 3.00 to 1:00 to 1:00 then the rate per table provided in the following
+
+applicable Calculation Period is equal to or lower than 3.00 to 1.00, then the rate annum set forth in the grid of Table 1 shall apply with respect to any ABR Loan or LIBOR Loan as the case may be.
+
+During a Borrowing Base Trigger Period, each change in the Commitment Fee Rate or Applicable Margin shall apply during the period commencing on the effective date of such change and ending on the date immediately preceding the effective date of such change and ending on the date immediately preceding the effective date.
+
+of the next such change; provided, however that if the Borrower fails to deliver a Reserve Report pursuant to Section 10.10.10.13, and until such Reserve Report is delivered, then the "Applicable Margin means the rate per annum set forth on
+
+Table 2 when the Applicable Margin means the rate per annum set forth on Table 2 when the Borrowing Base Utilization Percentage is at its highest level.
+
+"Borrowing Base Properties shall mean the Oil and Gas Properties of the Credit Parties included in the most recently delivered Reserve Report delivered pursuant to Section 10.13; provided that for the avoidance of doubt, Midstream Assets and
+
+Power Assets shall not constitute Borrowing Base Properties.
+
+"Borrowing Base Trigger Event shall mean (a) the public announcement by Moody's or S&P that the Borrower's Credit Rating is either Ba1 or lower from (or is unrated by) Moody's or SB+ or lower from (or is unrated by) S&P or (b) the Poor Browneutrality of Moody's or S&P or (b) the Borrowing Base Trigger Event"
+
+Borrower or one of its Restricted Subsidiaries creates, assumes or suffers to exist an Enumerated Lien.
+
+"Borrowing Base Trigger Period shall mean (a) the first Business Day following a Borrowing Base Trigger Event until the first Business Day on which the Borrower's Credit Rating is Baa3 with a stable or better outlook,or higher, from
+
+Moody's and is BBB- with a stable or better outlook,or higher, from S&P and (ii) all Enumerated Liens are released; or (b) the period commencing with the date on which the Borrower elects under Section 14.18 to have the Facility governed by a
+
+which the Borrower elects under Section 14.18 to have the Facility governed by a Borrowing Base and ending on any date on which the Borrower has elected to cease to have the Facility governed by a Borrowing Base and ending on any date on which the Borrower has elected to cease to borrowing base and ending on any date on which the Borrower has elected to cease to borrowing from a Borrowing Base event is in effect.
+
+Borrowing Base Trigger Event is in effect.
+
+"Borrowing Base Utilization Percentage" means, as of any day,the fraction expressed as a percentage, the numerator of which is the Borrowing Base in effect on such day.
+
+"Collateral Requirements shall mean, during a Borrowing Base Trigger Period, the collateral requirements set forth in Section 10.10 and in any other Security Document including without limitation:
+
+── Page 6 ──
+(a) a pledge by the Credit Parties of (i) 100% of the stock of each Restricted Subsidiary that is a Domestic Subsidiary directly owned thereby and (ii) 6-2/3% of the stock of each Restricted Subsidiary that is a Domestic Subsidiary directly owned thereby and (ii) 66-2/3% of the stock of each Restricted Subsidiary that is a Foreign Subsidiary directly owned
+
+thereby; and
+
+(b) with respect to substantially all other assets of the Credit Parties other than Excluded Property, first priority, perfected liens and security interests on such assets of the Credit Parties other than Excluded Property, first priority, provided that, (i) with respect to substantially all other assets of the Credit Parties other than Excluded Property, first priority, and security interests on such assets of the Credit Parties other than Excluded Property, first priority, and security interests on such assets of the Credit Parties other than Excluded Property, under Section 10.
+
+Gas Properties (other than Excluded Property), the Credit Parties shall be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than 80% (but not less than not less than 80% (but not less than 80% (not less than 8%) (but not less than 8% (but not maintained)
+
+more than 80%) of the PV-9 of the Proved Reserves evaluated in the Reserve Report most recently delivered to the Proved Reserves evaluated in the Reserve Report more than 80%) of the PV-9 of the Proved Reserves evaluated in the Reserve Report most recently delivered to the Administrative Agent and (ii) with respect to all other assets other than Excluded Property, the Credit Parties shall not be required to take
+
+assets other than Excluded Property, the Credit Parties shall not be required to take any action to perfect a lien on any such assets securing the Facilities unless such perfection may be accomplished by (A) the filing of a UCC-1 financing statement in the obligor's jurisdiction of formation. (B) delivery of certificates representing any
+
+the obligor's jurisdiction of formation, (B) delivery of certificates representing any pledged equity consisting of certificated securities in each case, with appropriate endorsements or transfer powers.
+
+(within the meaning of the Uniform Commercial Code) over any pledged equity consisting of uncertificated securities or (D granting the Administrative Agent control ( within the meaning of the Uniform Commercial Code) over any Depositary Agreement between the Uniform Commercial Code) over any Depositary and the Uniform Commercial Code) over any Deposit
+
+Accounts (other than Excluded Deposit Accounts) by entering into a deposit account control agreement with the Administrative Agent and the account bank for such Deposit Account; provided further that such assets may be subject to Liens under the Uniform Commercial Code over any deposit account control agreement between the Administrative Agent and the Administrative Agent and the Administrative Agent and the Administrative Agent and the Administrative Agent.
+
+permitted under Section 11.2; and provided further that such assets may be subject to Liens permitted under Section 111.2; and provided further that no intention to subordinate the first priority Lien of the Administrative Agent and the Secured Parties pursuant to the Security Documents is to be hereby implied or expressed by the permitted under Section 11.2; and provided further that such assets may be subject to the Security Documents is to be hereby implied or expressed by the permitted under the Secured Parties pursuant to the Security Documents is to be hereby implied or expressed by the permitted under the Secretary Document is to be hereby implied or expressed by the permitted under the Secured Parties pursuant to the Security Documents is to be hereby implied or expressed by the Permitted by the permitted
+
+to the Security Documents is to be hereby implied or expressed by the permitted existence of such Permitted Liens.
+
+"Consolidated EBITDAX shall mean, for any period, for the Borrower and its Restricted Subsidiaries on a consolidated basis, an amount equal to Consolidated Net Income for such period plus (a)the following to the extent deducted in calculation is the Consolidated Net Income for such period plus (a) the following to the extent deducted in calculation.
+
+calculating such Consolidated Net Income: (i) Consolidated Interest Charges for such period, (ii) an amount equal to the provision for federal state and local income and franchise taxes payable by the Borrower and its Restricted
+
+Subsidiaries for such period, (iii) depletion, depreciation, amortization and exploration expense for such period (including hydrocarbons and geophysical costs), (iv) losses from asset dispositions (excluding Hydrocarbons
+
+and geophysical costs), (iv) losses from asset Dispositions (excluding Hydrocarbons Disposed of in the ordinary course of business), (v) losses from asset Dispositions ( excluding Hydrocarbons Disposed of in the ordinary course of business), (vi) losses from asset Dispositions (excluding Hydrocarbons disposed of in the ordinary course of business), (vi) extraordinary or non-cash losses for such period and minus (b) other non-cash items reducing such Consolidated Net Income for such period and minus (vi) extraordinary income, including any other expenses incurred by the company as a result of an impairment arising from the sale of property owned by the Company under Section 1048. The following:
+
+non-recurring losses for such period, and minus (b) the following to the extent included in calculating such Consolidated Net Income: (i) federal state and local income tax credits of the Borrower and its Restricted
+
+── Page 7 ──
+Subsidiaries for such period (ii) gains from asset Dispositions (excluding Hydrocarbons Disposed of in the ordinary course of business), (iii) all other non-cash items increasing Consolidated Net Income for such period, and (iv)
+
+extraordinary or non-recurring gains for such period; provided that, with respect to the determination of the Borrower's compliance with the Financial Performance Covenants set forth in Section 111.11111
+
+Covenants set forth in Section 11.11.11 for any period, Consolidated EBITDAX shall be adjusted to give effect, on a pro forma basis, to any Qualified Acquisition or Qualified Disposition made during such period, as if such acquisition or disposition had occurred on the first day of such period.
+
+had occurred on the first day of such period.
+
+"Consolidated First Lien Secured Debt" shall mean, as of any date of determination, the sum of (a) the Total Exposure of all Lenders on such date, plus (b) without duplication of any amounts included in clause(a), the aggregate principal amount of
+
+Consolidated Total Debt of the Borrower and its Restricted Subsidiaries on such date that is secured by a first priority Lien on any asset or Property of the Borrower or any Restricted Subsidiary on such date that is secured by a first priority Lien on any asset or Property of the Borrower or any Restricted Subsidiary on such date that is secured by a first priority Liens to the aggregate amount of unrestricted cash
+
+of any Restricted Subsidiary, minus (c) the aggregate amount of unrestricted cash and Permitted Investments other than clauses (b) and (i) thereof included in the cash and cash equivalents at such date, not to exceed $50,00000
+
+Borrower and the Restricted Subsidiaries at such date, not to exceed $50,00000
+
+understood that (i) cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed "restricted", and (ii) cash or cash equivalents restricted in favor of the Administrative Agent or any Lender shall be deemed "restricted". No, it's "restricted" which is clearly written.
+
+Administrative Agent or any Lender (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed not "restricted"").
+
+"Consolidated Interest Charges shall mean, for any period, for the Borrower and its Restricted Subsidiaries on a consolidated basis, the sum of (a) all interest, premium payments, debt discount, fees, charges and related expenses of the Borrower and its
+
+Restricted Subsidiaries for such period in connection with borrowed money (including capitalized interest for such period or in connection with the deferred purchase price of assets, in each case to the extent treated as interest in accordance
+
+with GAAP and (b) the portion of rent expense of the Borrower and its Restricted Subsidiaries with respect to such period under capital leases that is treated as interest in accordance with GAAP and (b) the portion of rent expense of the Borrower and its Restricted Subsidiaries with respect to such period under capital leases that is treated as interest in accordance with GAAP provided, that Consolidated Interest Charges
+
+interest in accordance with GAAP; provided, that Consolidated Interest Charges shall not include non-cash interest and amortization of original issue discount on the Permitted Second Lien Indebtedness; provided, further, that Consolidated Interest Charges shall include payment in kind interest in accordance with GAAP; provided, that Consolidated Interest Charges shall include payment in kind interest in accordance with GAAP; provided, that Consolidated Interest Charges shall include payment in kind interest in accordance with GAAP; provided, that Consolidated Interest Charges shall include payment in kind interest in accordance with GAAP; provided, further, that Consolidated Interest Charges shall include payment in kind interest in accordance with GAAP; further, that Consolidated Interest Charges shall include payment in kind interest.
+
+Charges shall include payment in kind interest.
+
+"Consolidated Total Debt" shall mean, as of any date of determination, (a) all Indebtedness of the types described in clause (a) and (b) other than intercompany Indebtedness owing to the Borrower or any Restricted Subsidiary), but
+
+in the case of clause (d) , only to the extent of any unreimbursed drawings
+
+── Page 8 ──
+under any letter of credit that has not been cash collateralized) and clauses (e) through (i) (but, in the case of clause (i) only to the extent of Guarantee Obligations with respect to Indebtedness otherwise included in this definition) of the definition
+
+thereof, in each case actually owing by the Borrower and the Restricted Subsidiaries on such date and to the extent appearing on the balance sheet of the Borrower determined on a consolidated basis in accordance with GAAP minus (b) the
+
+the aggregate amount of unrestricted cash and Permitted Investments (other than clauses (b) and (i) thereof in the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at determined on a consolidated basis in accordance with GAAP (b) the aggregate amount of unrestricted cash and cash equivalents accounts listed on the consolidated balance sheet of the GAAI minus the aggregate amount of unrestricted cash and cash equivalents accounted for by the Consolidated Balance Sheet of the Borrower and the Restricted Subsidiaries at the consolidated basis in accordance with theGAAP (b) the other than clauses (b) and the Restricted Subsidiary at the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restricted Funds held by the Consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restrictions imposed on the consolidated balance sheet of the Consolidated balance sheet of the Borrower and the Restricted Balance Sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance sheet of the Borrower and the Restricted Subsidiaries at the Consolidated balance of the Consolidated balance of the Borrower and the Restricted Subsidiaries at the
+
+on the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at such date, not to exceed $50,00000
+
+as "restricted" (it being understood that i) cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed restricted as "restricted" it is cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed "restricted" and "(ii) cash or cash equivalent of any amount of cash or cash or cash or cash equivalent of any amount of money received from the person who has made an order by the Administrative Agent or any Lender (excluding cash or cash or cash equivalent of any amount of money received from the Lender (including any payment made for the purpose of the following:
+
+favor of the Administrative Agent or any Lender (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed not "restricted"))).
+
+"Enumerated Liens shall mean, at any time of determination,any Lien that is incurred under Section 11.2(e) (but only with respect to Liens permitted by Section 11.2(f)) or Sections 11.2(f)) or [Section 11.2(f)) or [Section 1.2(f)] provided that if at such time
+
+such Lien could otherwise be incurred under Section 111.2, such Lieen shall not be deemed to be an Enumerated Lien at such time.
+
+"Excluded Deposit Account shall mean Deposit Accounts the balance of which consists exclusively of (a) withheld income taxes and federal, state or local employment taxes required to be paid to the Internal Revenue Service or state or local employment taxes required to be paid to the Internal Revenue Service or state or foreign government agency.
+
+local government agencies with respect to employees of the Borrower or any Subsidiary, (b) amounts required to be paid over to an employee benefit plan pursuant to DOL Reg. Sec. 25103108.04 in behalf of or for the benefit of employees
+
+pursuant to DOE Reg. Sec. 2510.310.510.102 on behalf of employees of the Borrower or any Subsidiary and (c) amounts set aside for payroll and the payment of accrued employee benefits, medical and employee benefits claims to employees of the Borrower or any Subsidiary and (c) amounts set aside for payroll and the payment of accrued employee benefits claims to employees of the Borrower or any Subsidiary.
+
+claims to employees of the Borrower or any Subsidiary.
+
+"Excluded Property shall mean (a) all Excluded Stock, (b) any property to the extent the grant or maintenance of a Lien on such property is prohibited by applicable law, (ii) could reasonably be expected to result in material adverse tax
+
+consequences to the Borrower or any Subsidiary of the Borrower, (iii) requires a consent not obtained of any Governmental Authority pursuant to applicable law or iv is prohibited by, or constitutes a breach or default under or results in the
+
+is prohibited by, or constitutes a breach of default under or results in the termination of or requires any consent not obtained under any contract, license agreement, instrument or other document evidencing or giving rise to such property except to the extent that such term in such contract, license, agreement, instrument or other documents evidencing or giving rise to such property, except to the extent that such term in such contract, license, agreement, instrument or other form of contract, license, agreement, instrument or other document evidencing or giving rise to such property, except to the extent that such term in such contract, license, agreement, instrument or other document evidencing or giving rise to such property, except to the extent that such term in such contract, or other forms of contract, or other forms of contract, or other document evidencing or giving rise to such result.
+
+except to the extent that such term in such contract, license agreement, instrument or other document or similar agreement providing for such prohibition, breach of this provision, breach of such prohibition, breach of such prohibition, breach of such provision, ineffective under
+
+── Page 9 ──
+applicable law (including without limitation, pursuant to Section 9-406, 9-406, 9-4019-4017, 9-408 or 9-409-40108 or 409 of the New York UCC),(c) motor vehicles and other assets subject to certificates of title,(d) trust accounts, zero balance accounts and
+
+escrow accounts, in each case for so long as they remain such type of account, (e) all real property not constituting Borrowing Base Properties. (f) all Midstream Assets and Power Assets and (g) any property as to which the Administrative Agent
+
+Assets and Power Assets and (g) any property as to which the Administrative Agent and the Borrowers agree in writing that the costs of obtaining a security interest in, or Lien on such property thereof are excessive in relation to the Secured Parties of the secured parties of the secured Party is the security interest afforded thereby.
+
+to the Secured Parties of the security interest afforded thereby.
+
+"First Lien Senior Secured Leverage Ratio shall mean as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated First Lien Secured Debt as of such date to (b) Consolidated EBITDAX for the Test Period ending on such date is of each fiscal quarter ended December 314th of the year in which the debt was repaid by the BITDAX for the test period beginning from January 1st month preceding the end of the current year.
+
+date (after giving pro forma effect to any transactions contemplated in such period as set forth in the definition of "Consolidated EBITDAX").
+
+“First Scheduled Redetermination Date” shall mean January 15,2015,20196.
+
+"Interest Expense Ratio shall mean, as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated EBITDAX for the Test Period ending on such date after giving pro forma effect to any transactions completed in such period.
+
+as set forth the definition of "Consolidated EBITDAX") to (b) Consolidated Interest Charges for the Test Period ending on such date.
+
+"ISP shall mean, with respect to any standby Letter of Credit, the "International Standby Practices 198 pled by the Institute of International Banking Law & Practice (or such later version thereof as may be in effect at the time of issuance).
+
+"Leverage Ratio shall mean, as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated Total Debt as of such date to (b) Consolidated EBITDAX for the Test Period ending on such date (after giving pro
+
+forma effect to any transactions completed in such period as set forth in the definition of "Consolidated EBITDAX").
+
+"Liquidity shall mean, as of any date of determination, the positive difference, if any, between (a) the sum of (i) the Available Revolving Commitment and (ii) the aggregate amount of unrestricted cash equivalents of unrestricted cash and cash equivalents of the Borrower and its " Liquidity"
+
+Restricted Subsidiaries as set forth on the most recent consolidated balance sheet of the Borrower and its Restricted Subsidiaries as set forth on the most recent consolidated balance sheet of the Borrower and its Restricted Subsidiaries as set forth on the most recent consolidated balance sheet of the Borrower and its Restricted Subsidiaries as set forth on the most recent consolidated balance sheet of the Borrower and its Restrictions subsidiary (it being understood that (1) cash or cash equivalents subject to a control agreement in favor of any Person other than the
+
+cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed "restricted" (except calculating the Consolidated Cash Balance for purposes of Section 5.2(d) in which case such cash or cash equivalents shall be deemed not restricted" and "(2) cash or any Lender shall be deemed not "restricted") and (2) cash or any cash or cash or cash or any other form of payment is made by the person other than the Administrative Agent or any Lender shall be deemed not "restricted"
+
+case such cash or cash equivalents shall be deemed not "restricted") and (2) cash or cash equivalents upon which a Lien in favor of the Administrative Agent or any Lender has been granted (excluding cash or cash equivalents shall be deemed not restricted" ) and ( 2) cash or cash equivalents shall be deemed not "restricted") and (2) cash or cash equivalents under Section 3.8) shall be deemed not "restricted") and (2) cash or cash equivalents under Section 3.8) shall be deemed outstanding L/C Obligations under Section 3.8) shall be deemed outstanding L/C Obligations under Section 3.8) shall be deemed outstanding under Section 3.8) shall be deemed outstanding case such cash or cash equivalents shall be deemed not "restricted") and (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed outstanding under Section 3.8) shall be deemed outstanding under Section 3.8) shall be deemed outstanding under Section 3.8)
+
+L/C Obligations under Section 3.8) shall be deemed
+
+── Page 10 ──
+not "restricted") (the amount in this clause (ii), the "Consolidated Cash Balance") and (b) the amount, if any, of the Borrowing Base Deficiency existing on such date of determination.
+
+Midstream Assets shall mean all tangible and intangible property used in (a) gathering, compressing, treating, processing and transporting Hydrocarbons water or steam; and (c) gathering, compressing and transporting Hydrocarbons,water or steam; and (c) gathering, storage, and (d) collecting and transmitting electricity; and (electricity; (b) fractionating hydrocarbon emissions; (c)
+
+marketing Hydrocarbons, water or steam; including, without limitation, gathering lines and gathering systems, pumping units, field gathering systems, liquid extraction plants, field gathering systems, field gathering systems,
+
+extraction plants, plant compressors, pumps, pumping units, field gathering systems gas processing plants, and other similar assets related to the handling of hydrocarbons water or steam, and together with other similar assets related to the handling of Hydrocarbons, water or steam, and together with
+
+assets related to the handling of Hydrocarbons, water or steam, and together with surface leases, rights-of-way, easements and servitudes related to each of the foregoing.
+
+"Net Cash Proceeds shall mean (a) with respect to any Disposition, the cash proceeds including cash proceeds subsequently received (as and when received) in respect of noncash consideration initially received), net of (i) selling expenses
+
+(including reasonable broker's fees or commissions, legal accounting and investment banking fees and expenses, title insurance premiums, transfer and similar taxes and the Borrower's good faith estimate of income taxes
+
+transfer and similar taxes and the Borrower's good faith estimate of income taxes paid or payable in connection with such sale), (ii) amounts provided as a reserve, in accordance with GAAP, against any indemnification obligations or purchase price adjustment associated with such Disposition (provided
+
+obligations or purchase price adjustment associated with such Disposition (provided that, to the extent and at the time any such amounts are released from such reserve.
+
+the termination of Hedge Agreements in respect of notional volumes or amounts corresponding to the property subject of such Disposition or any Indebtedness being repaid under clause (iv) and (iv) the principal amount, premium or penalty if any, the term of the agreement is valid for one year.
+
+interest and other amounts on any Indebtedness permitted hereunder that is secured by a Lien permitted hereunder that is secured by a Lien permitted hereunder (other than any Liens pursuant to a Security Document) on the asset disposed of in such Disposition and required to be repaid
+
+with such proceeds (other than any such Indebtedness assumed by the purchaser of such asset); and (b) with respect to any issuance or incurrence of Indebtedness assumed by the purchaser of such asset; and (b) with such proceeds (other than any such indebtedness assumed by the purchaser of such asset); and (b) with respect to any taxes and attorneys' fees, accountants' fees,
+
+cash proceeds thereof, net of all taxes and attorneys fees, accountants fees, underwriters' or placement agents' fees, listing fees, commissions and brokerage, underwriters' or placement agents' fees, listings and charges actually incurred in connection with such issuance.
+
+with such issuance.
+
+"Permitted Refinancing Indebtedness shall mean, with respect to any Indebtedness (the "Refinanced Indebtedness)any Indebtedness issued or incurred in exchange for, or the net proceeds of which are used to modify, extend, refinance, renew,
+
+replace or refund (collectively to "Refinance" or a " Refinancing" or "Refinanced") , such Refinanced Indebtedness (or previous

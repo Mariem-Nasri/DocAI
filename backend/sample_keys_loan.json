@@ -1,0 +1,79 @@
+[
+  {
+    "keyName": "Loan Number",
+    "keyNameDescription": "The unique reference number or identifier assigned to this loan agreement, often alphanumeric (e.g. 9317-MA, P-TN-1234)",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Agreement Date",
+    "keyNameDescription": "The date on which this loan agreement was signed or became effective, usually found at the top of the first page",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Program Name",
+    "keyNameDescription": "The official name or title of the development program, project, or operation being financed by this loan",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Borrower",
+    "keyNameDescription": "The government, country, ministry, or entity that is receiving and is legally responsible for repaying the loan funds",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Lender / Bank",
+    "keyNameDescription": "The financial institution or bank providing the loan, such as the World Bank, IBRD, IDA, African Development Bank, or similar multilateral lender",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Borrower Authorized Representative - Name",
+    "keyNameDescription": "The full name of the official person authorized to sign this agreement on behalf of the borrower, typically a minister or director",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Borrower Authorized Representative - Title",
+    "keyNameDescription": "The official job title or position of the borrower's authorized signatory (e.g. Minister of Finance, Director General)",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Bank Authorized Representative - Name",
+    "keyNameDescription": "The full name of the official person authorized to sign this agreement on behalf of the lending bank or financial institution",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Bank Authorized Representative - Title",
+    "keyNameDescription": "The official job title or position of the bank's authorized signatory (e.g. Country Director, Vice President, Regional Director)",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Loan Amount",
+    "keyNameDescription": "The total principal amount of the loan being granted, expressed as a numeric value with currency (e.g. EUR 50,000,000 or USD 100 million)",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Loan Currency",
+    "keyNameDescription": "The currency in which the loan is denominated and will be disbursed and repaid (e.g. EUR, USD, XDR)",
+    "page": "",
+    "value": "",
+    "score": ""
+  }
+]

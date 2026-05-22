@@ -7,16 +7,18 @@
 
 # large data/output folders — never needed in image
 data/
-images/
 models/
-light_out/*.txt
-full_pipeline/outputs/
-full_pipeline/inputs/*.txt
-OCR_platform/
+archive/
+pipeline/outputs/
+pipeline/inputs/
 
 # node
-Frontend/react-app/node_modules/
-Frontend/react-app/.next/
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
 
 # HuggingFace/model caches
 **/.cache/
+
+# secrets
+**/.env

@@ -1,0 +1,21 @@
+{
+  "doc_subtype": "invoice",
+  "display_name": "Insurance Policy / Premium Invoice",
+  "role": "insurance",
+  "keys": [
+    {"keyName": "Policy Number", "keyNameDescription": "Unique policy reference number", "expectedFormat": "text"},
+    {"keyName": "Policyholder", "keyNameDescription": "Name of the insured entity", "expectedFormat": "text"},
+    {"keyName": "Insurer", "keyNameDescription": "Name of the insurance company", "expectedFormat": "text"},
+    {"keyName": "Coverage Period Start", "keyNameDescription": "Start date of insurance coverage", "expectedFormat": "date"},
+    {"keyName": "Coverage Period End", "keyNameDescription": "End date of insurance coverage", "expectedFormat": "date"},
+    {"keyName": "Premium Amount", "keyNameDescription": "Total premium due for the coverage period", "expectedFormat": "currency"},
+    {"keyName": "Tax Amount", "keyNameDescription": "VAT or tax component of the premium", "expectedFormat": "currency"},
+    {"keyName": "Net Premium", "keyNameDescription": "Premium amount before tax", "expectedFormat": "currency"},
+    {"keyName": "Sum Insured", "keyNameDescription": "Maximum amount the insurer will pay per occurrence", "expectedFormat": "currency"},
+    {"keyName": "Deductible", "keyNameDescription": "Amount policyholder pays before insurer covers the loss", "expectedFormat": "currency"},
+    {"keyName": "Payment Due Date", "keyNameDescription": "Date by which the premium must be paid", "expectedFormat": "date"},
+    {"keyName": "Coverage Type", "keyNameDescription": "Type of insurance coverage (Property, Liability, etc.)", "expectedFormat": "text"},
+    {"keyName": "Aggregate Limit", "keyNameDescription": "Maximum total amount payable in one policy year", "expectedFormat": "currency"},
+    {"keyName": "Governing Law", "keyNameDescription": "Jurisdiction governing the insurance policy", "expectedFormat": "text"}
+  ]
+}

@@ -1,0 +1,14 @@
+================================================================================
+RÉSUMÉ DE L'ANALYSE
+================================================================================
+
+Fichier analysé: OCR_platform/data/input/table.png
+Nom du fichier: table
+Dossier de sortie: data/output/test_1
+Numéro de test: test_1
+Date et heure: 2026-03-07 02:15:52
+
+📦 Éléments détectés: 0
+📊 Tableaux détectés: 1
+
+================================================================================

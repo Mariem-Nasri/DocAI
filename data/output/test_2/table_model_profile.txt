@@ -1,0 +1,47 @@
+================================================================================
+PROFIL DES MODÈLES DEEPDOCTECTION
+================================================================================
+
+Date: 2026-03-07 02:16:41
+
+--------------------------------------------------------------------------------
+COMPOSANTS DU PIPELINE
+--------------------------------------------------------------------------------
+
+1. ImageLayoutService
+
+2. AnnotationNmsService
+
+3. SubImageLayoutService
+
+4. PubtablesSegmentationService
+
+5. TableSegmentationRefinementService
+
+6. ImageLayoutService
+
+7. TextExtractionService
+
+8. MatchingService
+
+9. TextOrderService
+
+--------------------------------------------------------------------------------
+MODÈLES UTILISÉS
+--------------------------------------------------------------------------------
+
+Layout Detection:
+  Activé: True
+  Poids: Aryn/deformable-detr-DocLayNet/model.safetensors
+
+Table Segmentation:
+  Activé: True
+  Poids: cell/d2_model_1849999_cell_inf_only.pt
+
+OCR:
+  Activé: True
+  Tesseract: False
+  DocTr: True
+
+Device: cuda
+Library: PT

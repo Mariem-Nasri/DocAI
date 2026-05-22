@@ -29,11 +29,17 @@ from pathlib import Path
 import uuid
 from database import update_document, get_document, create_notification
 from email_service import notify_user_doc_complete, notify_user_doc_error
+from prometheus_client import Counter, Histogram
+
+
+docs_processed  = Counter("docai_documents_processed_total", "Documents processed", ["status"])
+ocr_duration    = Histogram("docai_ocr_duration_seconds", "OCR processing time in seconds")
+pipeline_duration = Histogram("docai_pipeline_duration_seconds", "Full pipeline duration")
 
 # ── Project paths ─────────────────────────────────────────────────────────────
 PROJ_ROOT      = Path(__file__).parent.parent
-OCR_OUTPUT_DIR = PROJ_ROOT / "OCR_platform" / "data" / "input" / "output"
-PIPELINE_ROOT  = PROJ_ROOT / "full_pipeline"
+OCR_OUTPUT_DIR = PROJ_ROOT / "data" / "ocr_cache"
+PIPELINE_ROOT  = PROJ_ROOT / "pipeline"
 
 OCR_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -58,31 +64,24 @@ def _pdf_hash(pdf_path: str) -> str:
     return h.hexdigest()[:10]
 
 
-_PIPELINE_VERSION_LIGHTON = "v1-lighton"
+_PIPELINE_VERSION_GLM = "v1-glm"
 
 
 def _ocr_cached_path(pdf_path: str) -> Path:
     stem = Path(pdf_path).stem
     hsh  = _pdf_hash(pdf_path)
-    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION_LIGHTON}_lighton_full_report.txt"
+    return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION_GLM}_full_report.txt"
 
 
-def _run_lighton(pdf_path: str, out_path: Path) -> str:
-    """Call the LightOnOCR HTTP service, write result to out_path."""
-    import requests as _req
+def _run_glm(pdf_path: str, out_path: Path) -> str:
+    """Call the GLM-OCR cloud API via glm_ocr.run_ocr(), write result to out_path."""
+    import sys as _sys
+    ocr_root = str(PROJ_ROOT / "ocr")
+    if ocr_root not in _sys.path:
+        _sys.path.insert(0, ocr_root)
+    from glm_ocr import run_ocr as _glm_run_ocr
 
-    service_url = os.environ.get("LIGHTON_OCR_URL", "http://lighton-ocr:8001")
-
-    with open(pdf_path, "rb") as f:
-        resp = _req.post(
-            f"{service_url}/ocr",
-            files={"file": (Path(pdf_path).name, f)},
-            params={"dpi": 100},
-            timeout=600,
-        )
-    resp.raise_for_status()
-    text = resp.json()["text"]
-
+    text = _glm_run_ocr(pdf_path, output_dir=str(out_path.parent))
     out_path.write_text(text, encoding="utf-8")
     return text
 
@@ -105,12 +104,14 @@ def run_full_pipeline(
     doc_id:       str,
     pdf_path:     str,
     keys_path:    str,
-    backend:      str  = "ollama",
+    backend:      str  = "groq",
     groq_api_key: str  = "",
     doc_type:     str  = "loan",
     role:         str  = "banking",
 ):
     try:
+        _pipeline_start = time.time()
+
         if groq_api_key:
             os.environ["GROQ_API_KEY"] = groq_api_key
 
@@ -124,7 +125,8 @@ def run_full_pipeline(
         ocr_out = _ocr_cached_path(pdf_path)
 
         if not ocr_out.exists():
-            _run_lighton(pdf_path, ocr_out)
+            with ocr_duration.time():
+                _run_glm(pdf_path, ocr_out)
 
         if not ocr_out.exists():
             raise RuntimeError(f"OCR output not found: {ocr_out}")
@@ -232,6 +234,9 @@ def run_full_pipeline(
         scores   = [r.get("score") or 0 for r in clean]
         avg_conf = round(sum(scores) / max(len(scores), 1), 3)
 
+        pipeline_duration.observe(time.time() - _pipeline_start)
+        docs_processed.labels(status="success").inc()
+
         update_document(doc_id, {
             "status":         "completed",
             "pipeline_step":  "completed",
@@ -261,6 +266,8 @@ def run_full_pipeline(
             pass
 
     except Exception as exc:
+        docs_processed.labels(status="error").inc()
+
         update_document(doc_id, {
             "status":        "error",
             "pipeline_step": "error",
@@ -288,7 +295,7 @@ def run_full_pipeline(
 
 
 def launch(doc_id: str, pdf_path: str, keys_path: str,
-           backend: str = "ollama", groq_api_key: str = "",
+           backend: str = "groq", groq_api_key: str = "",
            doc_type: str = "loan", role: str = "banking"):
     t = threading.Thread(
         target=run_full_pipeline,

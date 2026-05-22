@@ -1,0 +1,1934 @@
+── Page 1 ──
+LOAN NUMBER 9317-MA
+
+# Loan Agreement
+
+(Public Sector Performance -ENNAJAA- Program)
+
+between
+
+KINGDOM OF MOROCCO
+
+and
+
+INTERNATIONAL BANK FOR RECONSTRUCTION AND DEVELOPMENT
+
+Public Disclosure Authorized
+
+Public Disclosure Authorized
+
+
+Note: The vertical text "Public Disclosure Authorized" appears on the left margin and is repeated at the top of the page. It is included as-is in the Markdown output to preserve all content.
+
+── Page 2 ──
+LOAN NUMBER 937-MIA
+
+# LOAN AGREEMENT
+
+AGREEMENT dated as at this signature. (This between BENDONDS OF MOROCCO (“Borrower”) and INTERNATIONAL BANK FOR RECONSTRUCTION AND DEVELOPMENT (“Bank”). The Borrower and the Bank hereby agree as follows:
+
+## ARTICLE I — GENERAL CONDITIONS; DEFINITIONS
+
+1.01. The General Conditions (as defined in the Appendix to this Agreement) apply to and form part of this Agreement.
+
+1.02. Unless the consent requires otherwise, the notarized forms used in this Agreement have the meanings asserted to them by the General Conditions or in the Appendix to this Agreement.
+
+## ARTICLE II — LOAN
+
+2.01. The Bank agrees to lend to the Borrower the account of three hundred eighty-six million two hundred thousand Euro (EUR36,920,000), as such amount may be assumed from time to time through a Currency Conversion Letter(s) or any other instrument in the opinion of the Bank.
+
+2.02. The Borrower may withdraw for the proceeds of the Loan in accordance with Section IV & Schedule 2 to this Agreement. All withdrawals from the Loan Account shall be deposited by the Bank into an account specified by the Borrower and acceptable to the Bank.
+
+2.03. The Final-end Fee is one quarter of one percent (0.25%) of the Loan amount.
+
+2.04. The Commitment Charge is one quarter of one percent (0.25%) per annum from the Uncommitted Loan Balance.
+
+2.05. This interest rate is the Reference Rate plus the Variable Spread; or such rate as may apply following a Conversion, subject to Section 3.02(e) of the General Conditions.
+
+2.06. The Borrower elects to apply the Automatic Rate Fixing Conversion to the Loan. Accordingly, without limitation upon the provisions of Article IV of the General Conditions and/or other conditions attached thereto, by the Borrower in accordance with the provisions of the International Bank for Reconstruction and Development Guidelines, the interest rate shall be applied to the aggregate principal amount of the loan withdrawn during each half year period until all requirements are fulfilled. The Global Reference Rate and the Variable Spread to a Variable Rate based on a Fixed Reference Rate and the Variable Spread for the full maturity of such amount in
+
+── Page 3 ──
+- 2 -
+
+accordance with the provisions of Article IV of the General Conditions and of the Convention Guidelines.
+
+2.07. The Payment Dates are April 15 and October 15 in each year.
+
+2.08. The principal amount of the Loans shall be repaid in accordance with Schedule 3 to this Agreement.
+
+ARTICLE III — PROGRAM
+
+3.01. The Borrower declares its commitment to the objectives of the Program. To this end, the Borrower shall carry out the Program through the Ministry of Economy and Finance (“MEF”) in accordance with the provisions of Article V of the General Conditions and Schedule 2 to Agreement.
+
+ARTICLE IV — TERMINATION
+
+4.01. The Effectiveness Deadline is the date ninety (90) days after the Signature Date.
+
+ARTICLE V — REPRESENTATIVE; ADDRESSES
+
+5.01. The Borrower’s Representative in charge of finances.
+
+5.02. For purposes of Section 10.01 of the General Conditions:
+
+(a) the Borrower’s address is;
+
+Ministère de l’Economie et des Finances  
+Quartier Administratif  
+Aviation Mohammed V  
+Rabat  
+Kingdom of Morocco; and
+
+(b) the Borrower’s Electronic Address is:
+
+Facsimile:  
+MINFIN  
+(+212)-537-67-75-30/31  
+(+212)-537-76-40-81
+
+5.03. For purposes of Section 10.01 of the General Conditions:
+
+(a) the Bank’s address is;
+
+International Bank for Reconstruction and Development  
+1818 H Street, N.W.
+
+Extract all text from this document page exactly as it appears. Output tables as ASCII pipe tables: | col | col |. Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. Stop immediately after the last word of the document. No 'Note:' lines. No commentary. No 'Note:' explanations. No 'Note:' comments.
+
+── Page 4 ──
+- 3 -
+
+Washington, D.C. 20413  
+United States of America; and
+
+(b) the Bank’s Electronic Address is:  
+Telex: Facsimile:  
+248472(MCT) or (+1)-262-477-6391  
+6415(MCT)
+
+AGREED as of the Signature Date.
+
+KINGDOM OF MOROCCO
+
+By  
+Authorized Representative  
+Name: Nadia FETTAN  
+Title: Minister of Economy and Finance  
+Date: March 23rd, 2022
+
+INTERNATIONAL BANK FOR RECONSTRUCTION AND DEVELOPMENT
+
+By  
+Authorized Representative  
+Name: JESKOS HENTSCHEL  
+Title: Country Director  
+Date: March 25th 2022
+
+── Page 5 ──
+- 4 -
+
+## SCHEDULE I
+
+### Program Description
+
+The objective of the Program is to improve performance and transparency of government operations and service delivery.
+
+The Program consists of the following activities:
+
+#### Result Area 1: Improving the Efficiency of Public Expenditures
+
+Provision of support for the implementation of the Organic Budget Law and the strengthening of the value for money in public procurement through the following activities, including:
+
+(a) the adoption of quality standards of performance indicators and a management control charter;
+
+(b) the reform of the budget structure of the Regions, including a performance-based classification;
+
+(c) the integration of gender and climate responsive considerations into the Borrower’s results-based budget, including the provision of training on gender-budgeting to selected ministries;
+
+(d) the upgrading of the Borrower’s public procurement database; and
+
+(e) the preparation of an Open Contracting Data Standards readiness study.
+
+#### Result Area 2: Improving Public Revenue Management
+
+Provision of support for the strengthening of public revenue management through the following activities, including:
+
+(a) the roll-out of a multi-year risk management action plan aimed at ensuring increased tax compliance;
+
+(b) the strengthening of the data sharing with the tax administration through the interoperability of relevant platforms;
+
+(c) the introduction of digital tools to pay taxes and the digitalization of back-end processes; and
+
+(d) the upgrade of the GIB-CT system to synchronize central government systems with municipal systems.
+
+---
+
+Extract all text from this document page exactly as it appears. Output tables as ASCII pipe tables: | col | col |. Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. Stop immediately after the last word of the document. No 'Note:' lines. No 'Commentary' lines. No 'Explanation' lines. No 'Notes' lines.
+
+── Page 6 ──
+- 5 -
+
+**Result Area 1: Improving the Foundations of Digital Transformation through Interoperability and Open Data**
+
+Provision of support for the implementation of the Reviewer’s agenda on national interoperability and open data to support digital transformation and citizen-centric service delivery through the following activities, including:
+
+(a) the adoption and operationalization of the enabling legal and regulatory framework for improved data and systems interoperability;
+
+(b) the operationalization of an upgraded national interoperability platform to support administrative simplifications and e-textive delivery through integrated data exchanges (“vise cante”);
+
+(c) the strengthening of the regulatory and institutional framework for the proactive disclosure of open data;
+
+(d) the preparation of a data inventory to identify priority datasets for publication;
+
+(e) the improvement of the relevance, quality and usability of datasets through the carrying out of consultations with government entities and end users on data standards, prioritizing criteria for publication of datasets and kickathon themes to promote user demand for open data;
+
+(f) the upgrade of the national open data platform to include an integrated interactive window to collect feedback and support user engagement; and
+
+(g) the publication of open data in as open and reusable format, with the appropriate safeguards and accompanying open database license to support trusted reuse.
+
+── Page 7 ──
+- 6 -
+
+SCHEDULE 2
+
+Program Execution
+
+Section I. Imbedded Arrangements
+
+A. Program Institutions
+
+1. The Borrower shall vest the overall responsibility for the coordination, monitoring and evaluation of the Program in the MEF, and to this end, shall, through the MFF:
+
+(a) no later than thirty (30) days after the Effective Date, or such later date as agreed by the Bank, appoint and thereafter maintain, throughout Program implementation, a Program Steering Committee (“POMC”), responsible for the monitoring of day-to-day implementation of the Program, including the preparation of the Program’s annual program reports, preparation of pertinent financial statements, and staff with adequate professional, fiduciary, administrative and technical personnel, with qualifications, experience and terms of employment acceptable to the Bank, all as described in the POMC.
+
+(b) no later than ninety (90) days after the Effective Date, or such other date as agreed by the Bank, establish, and thereafter maintain, throughout Program implementation, a steering committee (“Strategic Steering Committee”), chaired by the MEF and composed of representatives of the Borrower’s ministries and institutions participating in the implementation, monitoring and evaluation of the Programs, responsible for strategic oversight and policy guidance under the Program, all under terms and conditions as described in the POMC;
+
+(c) no later than ninety (90) days after the Effective Date, or such other date as agreed by the Bank, establish, and thereafter maintain, throughout Program implementation, a technical committee (“Technical Committee”), chaired by the MEF and composed of technical representatives from the Borrower’s ministries and institutions participating in the technical implementation of the Programs, all under terms and conditions as described in the POMC; and
+
+(d) ensure, throughout Program implementation, the coordination among its directorates and with other Borrower’s ministries and agencies, including the MI, the MTNRA and the ADD, all under terms and conditions as set forth in the POM.
+
+- 6 -
+
+── Page 8 ──
+- 7 -
+
+2. The Borrower shall ensure, throughout Program implementation, the collaboration of all Regions in the coordination, monitoring and evaluation of Program activities to be carried out at the regional level.
+
+B. Additional Program Implementation Arrangements
+
+Program Operational Manual
+
+1. The Borrower shall: (a) no later than one hundred twenty (120) days after the Effective Date, or such later date as agreed by the Bank, prepare and approve a renewal order under terms and conditions acceptable to the Bank (“Program Operational Manual” or “POM”) and (b) immediately thereafter, copy to all Regions in accordance with the POM. The Borrower shall not amend or waive any provision of the POM without the bank’s prior written consent. In case of any conflict between the name of the POM and those of this Agreement, the terms of this Agreement shall prevail.
+
+Program Action Plan
+
+2. The Borrower shall carry out the Program Plans, or cause, the Program Action Plans to be carried out, in accordance with the schedule set out in said Program Action Plans and in a manner acceptable to the Bank.
+
+Verification Protocol
+
+3. The Borrower shall carry out verification missions through the IOF for the verification of achievement of the IFRS which are set forth in the table in Section IV.A.2 of this Schedule to accelerate or facilitate the Verification Protocol, and furnish to the bank no later than sixty (60) days after the verification of compliance of said IFRS, a report on the results of said verification of compliance process of such scope and in such detail as the Bank shall reasonably request.
+
+Section II. Excluded Activities
+
+The Borrower shall ensure that the following excludes any activities which:
+
+1. in the opinion of the Bank, are likely to have significant adverse impacts that are sensitive, diverse, or unprecedented on the environment and/or affected people; or
+
+2. involve the procurement of: (a) 60 weeks, estimated to cost USD 75,000,000 equivalent or more per contract; (b) goods, estimated to cost 39,000,000 equivalent or more per contract; (c) services, estimated to cost 28,000,000 equivalent or more per contract; or (d) consulting services, estimated to cost 26,000,000 equivalent or more per contract.
+
+Extract all text from this document page exactly as it appears. Output tables as ASCII pipe tables: | col | col |. Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. Stop immediately after the last word of the document. No 'Note:' lines. No commentary. No 'Note:' lines.
+
+── Page 9 ──
+- 8 -
+
+Section III. Program Monitoring, Reporting and Evaluation
+
+The Borrower shall furnish to the Bank each Program Report not later than forty-five (45) days after the end of each calendar semester, covering the calendar semester.
+
+Section IV. Withdrawal of Loan Proceeds
+
+A. General
+
+1. Without limitation upon the provisions of Article II of the General Conditions and in accordance with the Disbursement and Financial Information Letter, the Borrower may withdraw the proceeds of this Loan to (a) finance Program Hypersurplus (exclusive of Taxes), on the basis of the results (“Disbursment Linked Results”) or “DLR#1”, as provided by the Borrower, as amended against specific indicators (“Disbursement Linked Indicators” or “DLRs”), and (b) pay the Proceeds For; all in so far as in the table in paragraph 3. of this Form.
+
+2. The following table specifies each category or withdrawal of the proceeds of the Loan (including the Disbursement Linked Indicator as applicable) (“Category”), the Disbursement Linked Results for each Category (as applicable), and the allocation of the amounts of the Loans to each Category:
+
+<table>
+  <thead>
+    <tr>
+      <th>Category (Including Disbursment Linked Indicator as applicable)</th>
+      <th>Disbursment Linked Result (as applicable)</th>
+      <th>Amount of the Loan Allocated (expressed in EUR)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(1) DLR#1: Strengthening the performance approach introduced by the Organic Budget Law</td>
+      <td>DLR#1.1: The MEF has issued a circular (or equivalent administrative act) establishing the quality standards to be met for the Performance Projects.</td>
+      <td>DLR#1.1: 8,762,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#1.2: The MEF has issued a circular (or equivalent administrative act) establishing a model of management.</td>
+      <td>DLR#1.2: 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#1.3: Element (1) establishes lower requirements at least two quality standards.</td>
+      <td>DLR#1.3: 18,881,500</td>
+    </tr>
+  </tbody>
+</table>
+
+Extract all text from this document page exactly as it appears. Output tables as ASCII pipe tables: | col | col |. Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. Stop immediately after the last word of the document. No 'Note:' lines. No 'Commentary.'
+
+── Page 10 ──
+- 9 -
+
+<table>
+  <tr>
+    <td>aid out in the MEP’s circular (or equivalent administrative/legal) transmitted under DLR I.I.</td>
+    <td>For each ministry having implemented at least two quality standards as set forth in the Operational Protocol, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>DLR#1: 4- Ten (10) ministries have adopted the management charter referred to in DLR#1.2</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td></td>
+    <td>DLR#6.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#6.2: 14,328,000<br>For each climate sensitive budget published, i.e. 7,644,000 available for withdrawal, up to 18,328,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+    <td>DLR#3.2: 4,291,000</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>(C) DLR#2. Introducing a climate sensitive budget</td>
+    <td>DLR#2.1: The MEP has issued a circular establishing the procedures, the calendar, definitions and scope of application of climate hedging;</td>
+    <td>DLR#2.1: 8,582,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Annual publication of a climate sensitive budget in two (C) given years, to comply with the circular</td>
+    <td>DLR#2.1: 7,164,000<br>For each ministry having adopted the management charter, i.e. 1764,500 available for withdrawal, up to 18,893,250</td>
+  </tr>
+  <tr>
+    <td>(C) DLR#2. Enhancing the regionalization agenda by strengthening the budget programming of the Regions</td>
+    <td>DLR#2.1: Publication of MT’s circular on the operationalization of the classification by program and activities of the Regions’ budgets.</td>
+    <td>DLR#3.1: 4,591,000</td>
+  </tr>
+  <tr>
+    <td></td>
+    <td>DLR#2.2: Publication of the MT’s circular on the Regions’ budget for environment programming.</td>
+
+── Page 11 ──
+- 10 -
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>DLRJ3.2: Time (2) Regions have adopted their financial budget process in accordance with a program on budget classification.</th>
+      <th>DLRJ3.6: $,882,000 For each Region having implemented the MII circular, 4,291,000 available for withdrawal, up to 8,582,000.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td></td>
+      <td>DLRJ3.4: Issue (1) Regions have adopted their Recovery in-circulation programming in accordance with the MII circular.</td>
+      <td>DLRJ3.6: $7,564,000 For each Region having implemented the MII circular, 2,981,000 available for withdrawal, up to 17,164,000.</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLRJ3.5: Publication by Fed-Medex region of its first performance budget execution report including the three-year inclusion programing.</td>
+      <td>DLRJ3.6: $,822,000</td>
+    </tr>
+    <tr>
+      <td>(4) DLJ #4: Improving the efficiency of public procurement through data reanalysis and analysis.</td>
+      <td></td>
+      <td>DLRJ4.1: 17,164,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLRJ4.2: The national procurement observatory is operational.</td>
+      <td>DLRJ4.2: $ 13,752,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLRJ4.3: Six (6) statistical reports of the national procurement observatory have been published.</td>
+      <td>DLRJ4.3: $ 1,549,000 For each statistical report published, 858,750 available for withdrawal, up to 5,149,500.</td>
+    </tr>
+    <tr>
+      <td>(5) Improving tax compliance and performance of the tax administration</td>
+      <td>DLRJ5.1: The MEP has adopted a multi-year action plan to improve tax compliance, under terms of</td>
+      <td>DLRJ5.2: $,832,000</td>
+    </tr>
+  </tbody>
+</table>
+
+Extract all text from this document page exactly as it appears. Output tables as ASCII pipe tables: | col | col |. Do NOT output HTML tags, markdown headers, explanations, notes, or any text that is not part of the document. Stop immediately after the last word of the document. No 'Note:' lines. No commentary. No 'Note:' lines.
+
+── Page 12 ──
+- 11 -
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>reference as set forth in the POM.</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DLR85.2:</td>
+      <td>A national tax compliance management and risk analysis unit in the MEP is created and operational</td>
+      <td>DLR85.2: $, 8,582,000</td>
+    </tr>
+    <tr>
+      <td>DLR85.3:</td>
+      <td>A tax compliance risk management committee is operational.</td>
+      <td>DLR85.3: $, 587,000</td>
+    </tr>
+    <tr>
+      <td>DLR85.4:</td>
+      <td>Based on the actions proposed by the national tax compliance management and risk analysis unit by March 31, 2021, 60% of the actions proposed have been subject to decisions for action</td>
+      <td>DLR85.4: $7,163,000<br>For each treasury (29) percentage point increase, $ 721,000 is available for withdrawal, up to $721,000.</td>
+    </tr>
+    <tr>
+      <td>(a) DLR86: Increasing resources of Municipalities</td>
+      <td>DLR86.1:</td>
+      <td>The Browner’s has published an overall implementing article of Law 07-30 on local taxation management.</td>
+      <td>DLR86.1: $, 1,419,500</td>
+    </tr>
+    <tr>
+      <td>DLR86.2:</td>
+      <td>Interfacing functions of the GIB-CT with local systems is implemented at all levels (89) large Municipalities enabling these Municipalities to manage the entire local taxation chain of operations.</td>
+      <td>DLR86.2: $4,328,000<br>From a baseline of 0, for each large Municipality, $4,328,000 available for withdrawal, up to $4,328,000</td>
+    </tr>
+    <tr>
+      <td>DLR86.3:</td>
+      <td>The electronic declaration and payments system for municipal taxes is operational.</td>
+      <td>DLR86.3: $, 582,000</td>
+    </tr>
+    <tr>
+      <td>DLR86.4:</td>
+      <td>The new governance framework mandated by article of Law No. 07-30 is operational.</td>
+      <td>DLR86.4: $, 298,000<br>For each treasury (29) large Municipality, $1,859,000 available for</td>
+    </tr>
+  </tbody>
+</table>
+
+── Page 13 ──
+- 12 -
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>operations in 400 Municipality.</th>
+      <th>wildidawal, up to 30,598,000.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(7) DL#7: improving data exchange and interoperability of information systems</td>
+      <td>DLR#1.7: The Government Council has adopted and implemented interoperable draft Law No. 41-19 on digital administration.</td>
+      <td>DLR#7.2, 8,366,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#7.2: A general interoperability framework consolidating the norms, procedures and technical standards required for users to interface with the national interoperability platform, has been adopted.</td>
+      <td>DLR#7.2, 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#7.3: The national interoperability platform is operational.</td>
+      <td>DLR#7.3, 6,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#7.4: The regulatory acts implementing Law No. 41-19 on interoperability have been prepared and submitted to the Secretaría General de la Gouvernance.</td>
+      <td>DLR#7.4, 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#7.5: The list of administrative procedures provided for digitalisation in conformity with Law No. 35-17 on the simplification of administrative formation and procedures has been validated by the National Commission on Simplification of Administrative Procedures.</td>
+      <td>DLR#7.5, 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#7.6: The ADO has integrated 12 one issues with</td>
+      <td>DLR#7.6, 3,472,000</td>
+    </tr>
+  </tbody>
+</table>
+
+── Page 14 ──
+- 13 -
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>DLR7.R.6</th>
+      <th>DLR8.KI.</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>(i) Improving the proactive disclosure of open government data</td>
+      <td>DLR7.R.I: List of potential inter-revisions to be open data is established by the Open Data Steering Committee in consultation with all relevant government stakeholders.</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR7.R.7: The integration of the 13 use cases on the interoperability platform has resulted in the simplification of administrative procedures</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR7.R.8: A public administration survey with satisfaction regarding the national interoperability platform has been completed by the ADP.</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR7.R.9: One (1) end-users satisfaction survey among companies and citizens regarding the digitization of priority service has been completed by the MTNRA.</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>For each use case integrated with the national interoperability platform for digitization of associated services, $76,000 available for withdrawal, up to 3,432,000.</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>For each use case integrated with the national interoperability platform for digitization of associated services, $76,000 available for withdrawal, up to 3,432,000.</td>
+      <td>DLR8.KI.: 4,291,000</td>
+    </tr>
+  </tbody>
+</table>
+
+The national interoperability platform for digitization of associated services.
+
+For each use case integrated with the national interoperability platform for digitization of associated services, $76,000 available for withdrawal, up to 3,432,000.
+
+── Page 15 ──
+- 14 -
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>DLR#8.2: (a) The COPII’s membership is extended to include areas identified in the ODDA; and (b) the COPII has (i) defined the norms and standards for the processing and publication of data and metadata by the public administration on the open data platform; and (ii) adopted a monitoring and evaluation plan for the open data initiative.</th>
+      <th>DLR#8.2: 8,582,000</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td></td>
+      <td>DLR#8.3: The draft regulatory text on protective disclosure under the Access to Information Law No. 31.13 has been validated by the NODA; its publication to the Council of Government.</td>
+      <td>DLR#8.3: 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#8.4: The national open data portal is envisioned and intended as an interactive resource to facilitate user participation in quality control and rapid feedback.</td>
+      <td>DLR#8.4 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#8.5: A data inventory (which includes a referencing of the data sets available in the Browser’s web browser ministries and public controls has been developed, and priority data set for processing and publication have been identified.</td>
+      <td>DLR#8.5: 8,582,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#8.6: At least one (1) annual hostfile-type event to promote public access data we have been organized by the AOD.</td>
+      <td>DLR#8.6: 4,291,000</td>
+    </tr>
+  </tbody>
+</table>
+
+── Page 16 ──
+- 15 -
+
+<table>
+  <tr>
+    <td>(9) Premised: Fee to be paid pursuant to Section 2.03(b) of this Agreement in accordance with Section 2.07(a) of the General Conditions</td>
+    <td>DLR8.7: $45 quality, updated, saved priority designs published free of charge and awarded materials in an open and reusable format on the platform data.gov-nsa.net (subject to renewal into platform, from a timeline of 143 dates).</td>
+    <td>DLR9.7: $8,562,000 From a baseline of 143 datasets, for each five (5) design, up to 8,562,000.</td>
+  </tr>
+  <tr>
+    <td>TOTAL AMOUNT</td>
+    <td>$789,200,000</td>
+    <td></td>
+  </tr>
+</table>
+
+B. Withdrawal Conditions; Withdrawal Period
+
+1. Notwithstanding the provisions of Part A of this Section, no withdrawal shall be made:
+
+   (a) on the basis of DLRs achieved prior to the Signature Date;
+
+   (b) for any DLR under Categories (1)(e), (f), until and unless the Borrower has furnished evidence satisfactory to the Bank that said DLR has been achieved.
+
+2. Notwithstanding the provisions of Part B(b) of this Section, the Borrower may withdraw an amount not to exceed $8796,50,000 as an advance; provided, however, that if the DLRs in the opinion of the Bank, are not achieved by the Closing Date, the Borrower shall refund such advance to the Bank promptly upon notice thereof by the Bank. Except as otherwise agreed with the Borrower, the Bank shall cancel the amount so refunded. Any further withdrawals requested as an advance under any Category shall be permitted only on such terms and conditions in the Bank shall specify by notice to the Borrower.
+
+3. Notwithstanding the provisions of Part B(b) of this Section, if any of the DLRs under Category (1)(e)/(2)/(4)/(5)/(6), (c) or (b) has not been achieved, the Bank may, by notice to the Borrower, (a) reallocate all or a portion of the proceeds of the Loan then allocated to said DLR in any other DLR, and/or (b) cancel all or a portion of the proceeds of the Loan then allocated to said DLR.
+
+4. The Closing Date is December 31, 2025.
+
+── Page 17 ──
+- 16 -
+
+## SCHEDULE 3
+
+### Amortization Schedule
+
+The following table sets forth the Principal Payment Dates of the Loan and the percentage of the total principal amount of the Loan payable on each Principal Payment Date (“Installment Share”).
+
+<table>
+  <thead>
+    <tr>
+      <th>Principal Payment Date</th>
+      <th>Installment Share</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>On each April 15 and October 15:<br>Beginning April 15, 2028 through October 15, 2031</td>
+      <td>3.56%</td>
+    </tr>
+    <tr>
+      <td>Beginning April 15, 2033 through October 15, 2041</td>
+      <td>2.89%</td>
+    </tr>
+    <tr>
+      <td>Beginning April 15, 2043 through October 15, 2046</td>
+      <td>2.17%</td>
+    </tr>
+    <tr>
+      <td>On April 15, 2047</td>
+      <td>2.14%</td>
+    </tr>
+  </tbody>
+</table>
+
+── Page 18 ──
+- 17 -
+
+## APPENDIX
+
+### Definitions
+
+1. “ADD” means Agence pour le Développement Digital, the Borrower’s Digital Development Agency established within the MTBDR.
+
+2. “Anti-corruption Guidelines” means, for purposes of paragraph 6 of the Appendix to the General Conditions, the Body’s Guidelines on Preventing and Combating Fraud and Corruption in Program-for-Results Financing,” dated February 1, 2012, and revised July 10, 2015.
+
+3. “Category” means a category set forth in the table in Section IV.A.2 of Schedule 2 to this Agreement.
+
+4. “COPIL” means Commission Nationale de Contrôle de la Protection des Données d’Entreprise Personnel, the Borrower’s National Commission for the Control and Protection of Personal Data.
+
+5. “COPIL” means the Conseil de Pénalisation du Gouvernement Ouest, the Borrower’s Open Government Steering Committee.
+
+6. “DAAC” means Direction des Affaires Administratives et Générales, the Borrower’s Directorate for Administrative and General Affairs established within the MTBDR.
+
+7. “Deboursement Linked Indicator” or “DLR” means in respect of a given Category, the indicator related to said Category as set forth in the table in Section IV.A.2 of Schedule 2 to this Agreement.
+
+8. “Disbursement Linked Result” or “DLK” means in respect of a given Category, the result under said Category as set forth in the table in Section IV.A.2 of Schedule 2 to this Agreement, on the basis of the achievement of which, the amount of the Loan allocated to said result may be withdrawn in accordance with the provisions of said Section IV.
+
+9. “General Conditions” means the International Bank for Reconstruction and Development General Conditions, for IBDR Financing: Program-for-Results Financing,” dated December 1, 2018 printed on August 1, 2020, Decatural 21, 2023, July 1, 2021, and January 1, 2022.
+
+10. “GIR-CT” means Integrated Revenue Management System for Local Governments.
+
+── Page 19 ──
+- 18 -
+
+11. “IGF” means Inspection Générale des Finances, the Borrower’s General Inspectorate of Finance.
+
+12. “MEI” means Ministère de l’Economie et du Financement, the Borrower’s ministry in charge of economy and finance, or any successor thereto.
+
+13. “MIT” means Ministeré d’Intérieur, the Borrower’s ministry in charge of interior affairs, or any successor thereto.
+
+14. “METHA” means Ministère Afrique du Chef de gouvernement chargé de la Transition mondiale et de la Législature administrative, the Borrower’s Ministry Delegate to the Head of Governments in charge of Digital Transition and Administrative Reform, or any successor thereto.
+
+15. “Municipalities” means the Borrower’s municipalities participating in the Program, as set forth in the POM.
+
+16. “ODRA” means Open Data Readiness Assessment.
+
+17. “Open Contracting Data Standard” means a standard enabling the disclosure of data and documents at all stages of its contracting process by defining a common definition for each stage of contract, established to support analysis of contracting data by a wide range of users.
+
+18. “Organic Budget Law” means the Borrower’s 2015 Organic Budget Law No. 130-13.
+
+19. “Performance Project” means projet de performance, annexes to the Borrower’s annual budget law outlining the strategy, the objectives, the indicators and the target for each audit programme.
+
+20. “Program Management Unit” or “PMU” means the program management unit within the DAAG referred to in Section 1A.1(a) of Schedule 2 to this Agreement.
+
+21. “Program Action Plan” means the Borrower’s plan dated November 18, 2021 and referred to in Section I.B.2 of Schedule 2 to this Agreement, as may be amended from time to time with the agreement of the Bank.
+
+22. “Program Operational Manual” or “POM” means the Borrower’s manual referred to in Section B.I.3 of Schedule 4 to this Agreement, setting forth its technical, administrative and financial functions, including the definition of the Regions and Municipalities participating in the Program, the Verification Protocol and the Program Action Plan.
+
+23. “Regimes” means the Borrower’s regions participating in the Program, as set forth in the POM.
+
+── Page 20 ──
+- 19 -
+
+24. “Signature Date” means the later of the two dates on which the Borrower and the Bank signed this Agreement and such definition applies to all references to “the date of the Loan Agreement” in the General Conditions.
+
+25. “Strategic Steering Committee” means the committee referred to in Section 1.A.(b) of Schedule 2 to this Agreement.
+
+26. “TGR” means Trésorerie Générale du Royaume, the Borrower’s Treasury General
+
+27. “Verification Protocol” means the protocol referred to in Section I.B.3 of Schedule 2 to this Agreement and included in the POM.

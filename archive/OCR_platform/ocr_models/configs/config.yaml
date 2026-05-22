@@ -1,0 +1,40 @@
+# Model configurations
+table_detection:
+  model_name: "microsoft/table-transformer-detection"
+  threshold: 0.7
+
+table_structure:
+  model_name: "microsoft/table-transformer-structure-recognition"
+  detection_threshold: 0.9
+  nms_iou_threshold: 0.3
+
+ocr:
+  engine: "doctr"  # Options: "paddleocr", "doctr"
+  paddleocr:
+    lang: "en"
+    use_textline_orientation: true
+    show_log: false
+  doctr:
+    det_arch: "db_resnet50"
+    reco_arch: "crnn_vgg16_bn"
+    pretrained: true
+
+# Processing settings
+processing:
+  cell_padding: 2
+  spanning_cell_iou_threshold: 0.5
+  min_cell_size: 10
+
+# Output settings
+output:
+  save_visualization: true
+  save_json: true
+  save_csv: true
+  output_dir: "data/output"
+
+# Paths
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  output_dir: "data/output"
+  results_dir: "results"

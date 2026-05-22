@@ -1,0 +1,26 @@
+Invoice no: 54795998
+Date of issue: 04/24/2012
+
+Seller:
+Williams, Norman and Caldwell
+8892 Rebekah Squares
+Hernandezfort, VT 23586
+
+Client:
+Duarte, Grant and Moran
+066 Johns Ramp Apt. 144
+Ballside, NJ 80080
+
+Tax Id: 954-96-7661
+IBAN: GB29OFAO76533419352401
+
+ITEMS
+No. Description Qty UM Net price Net worth VAT [%] Gross worth
+1. Bronze Dragon Codex (The Dragon Codices) by R.D. Henham 3,00 each 4,49 13,47 10% 14,82
+2. Michael Jackson: A Life in Music (Paperback or Softback) 4,00 each 12,33 49,32 10% 54,25
+3. Tumbling by Caela Carter 3,00 each 4,49 13,47 10% 14,82
+
+SUMMARY
+VAT [%] Net worth VAT Gross worth
+10% 76,26 7,63 83,89
+Total $ 76,26 $ 7,63 $ 83,89

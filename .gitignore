@@ -1,64 +1,58 @@
-# Python cache and artifacts
+# ── Embedded / downloaded repos ───────────────────────────────────────────────
+archive/OCR_platform/ocrs/repos/neoxie_pdf2md/
+archive/OCR_platform/ocrs/repos/pdfmd/
+
+# ── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
-.Python
 *.egg-info/
+.Python
 
-# Big project folders to ignore
-/OCR_platform/
-/Agentic_platform/
+# ── Virtual environments ──────────────────────────────────────────────────────
+.venv/
+venv/
+agent_env/
+ocr_env/
 
-# Pipeline outputs and cache
-outputs/
-*.pkl
-*.json
-*.jar
-results_*.json
+# ── Environment files ─────────────────────────────────────────────────────────
+.env
+docker/.env
+!.env.example
+!docker/.env.example
 
-# Model cache
-.cache/
+# ── Runtime data (uploads, OCR cache, logs, DB) ───────────────────────────────
+data/ocr_cache/
+data/logs/
+backend/uploads/
+backend/docai.db
+
+# ── Frontend build artifacts ──────────────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.next/
+
+# ── Model weights and ML artifacts ───────────────────────────────────────────
 models/
 *.safetensors
 *.pt
 *.bin
+*.onnx
+*.pkl
 
-# Virtual environments
-agent_env/
-ocr_env/
-.venv/
-venv/
-.env
+# ── Pipeline outputs (dev runs, not app data) ─────────────────────────────────
+pipeline/outputs/
+pipeline/inputs/
+pipeline/full_pipeline/
 
-# VSCode
+# ── Editor and OS ─────────────────────────────────────────────────────────────
 .vscode/
-
-# Logs and temp files
-*.log
+.idea/
 *.tmp
-/tmp/
+.DS_Store
+Thumbs.db
 
-# Backend runtime data
-backend/uploads/
-backend/docai.db
-backend/__pycache__/
-backend/routers/__pycache__/
-
-# Frontend build artifacts
-Frontend/react-app/node_modules/
-Frontend/react-app/dist/
-Frontend/react-app/.next/
-
-# OCR data output (if not already ignored by /OCR_platform/)
-# OCR_platform/data/  <-- optional, since /OCR_platform/ already ignores all
-
-# Images and other large data files
-images/
-*.png
-*.txt
-
-# Data folder (PDFs, inputs, outputs — too large for git)
-data/
+# ── Misc large files ──────────────────────────────────────────────────────────
 *.pdf
 backend/wheels/

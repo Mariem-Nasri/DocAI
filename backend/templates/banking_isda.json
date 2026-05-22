@@ -1,0 +1,22 @@
+{
+  "doc_subtype": "isda",
+  "display_name": "ISDA Master Agreement",
+  "role": "banking",
+  "keys": [
+    {"keyName": "Party A", "keyNameDescription": "First party to the ISDA Master Agreement", "expectedFormat": "text"},
+    {"keyName": "Party B", "keyNameDescription": "Second party to the ISDA Master Agreement", "expectedFormat": "text"},
+    {"keyName": "Trade Date", "keyNameDescription": "Date on which the transaction was agreed", "expectedFormat": "date"},
+    {"keyName": "Effective Date", "keyNameDescription": "Date from which the agreement becomes legally binding", "expectedFormat": "date"},
+    {"keyName": "Notional Amount", "keyNameDescription": "Face value of the derivative contract with currency", "expectedFormat": "currency"},
+    {"keyName": "Floating Rate Option", "keyNameDescription": "Reference rate index used for floating payment leg", "expectedFormat": "text"},
+    {"keyName": "Designated Maturity", "keyNameDescription": "Tenor of the floating rate (e.g. 3 months, 6 months)", "expectedFormat": "text"},
+    {"keyName": "Threshold Amount Party A", "keyNameDescription": "Exposure threshold above which Party A must post collateral", "expectedFormat": "currency"},
+    {"keyName": "Threshold Amount Party B", "keyNameDescription": "Exposure threshold above which Party B must post collateral", "expectedFormat": "currency"},
+    {"keyName": "Minimum Transfer Amount", "keyNameDescription": "Minimum amount of collateral transfer required", "expectedFormat": "currency"},
+    {"keyName": "Independent Amount Party A", "keyNameDescription": "Initial margin / independent collateral required from Party A", "expectedFormat": "currency"},
+    {"keyName": "Independent Amount Party B", "keyNameDescription": "Initial margin / independent collateral required from Party B", "expectedFormat": "currency"},
+    {"keyName": "Termination Currency", "keyNameDescription": "Currency used for close-out netting calculations", "expectedFormat": "text"},
+    {"keyName": "Governing Law", "keyNameDescription": "Jurisdiction governing the ISDA Master Agreement", "expectedFormat": "text"},
+    {"keyName": "Credit Support Document", "keyNameDescription": "Type of credit support annex (English Law CSA, NY Law CSA)", "expectedFormat": "text"}
+  ]
+}

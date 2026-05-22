@@ -1,0 +1,145 @@
+--Detectron2 installations--
+python -m pip install 'git+https://github.com/facebookresearch/detectron2.git'
+# (add --user if you don't have permission)
+
+# Or, to install it from a local clone:
+git clone https://github.com/facebookresearch/detectron2.git
+python -m pip install -e detectron2
+
+------wsl ----
+wsl --install
+wsl
+cd /mnt/c/Users/marie/Desktop/OCR_Project
+sudo apt update && sudo apt install -y python3-pip python3-venv git
+python3 -m venv venv
+source venv/bin/activate
+pip install --upgrade pip
+
+# CPU-only PyTorch example
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+pip install deepdoctection
+---still--
+pip install torch==2.1.0+cpu torchvision==0.16.1+cpu torchaudio==2.1.1+cpu -f https://download.pytorch.org/whl/cpu
+
+HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': 
+'/root/.cache/deepdoctection/weights/Aryn/deformable-detr-DocLayNet/model.safetensors'. 
+Use `repo_type` argument if needed
+------------------
+(detectron_env) C:\Users\marie>pip install torch==2.6.0+cu118 torchvision==0.21.0+cu118 torchaudio==2.6.0+cu118 --index-url https://download.pytorch.org/whl/cu118
+
+
+
+(cd /home/mariem/deepdoctection_project/backend && uvicorn main:app --reload --port 8000 &) && (cd /home/mariem/deepdoctection_project/Frontend/react-app && npm run dev)
+
+
+docker compose logs -f backend 2>&1 | grep lighton
+
+//run glm on pdf ith timesptams
+python3 glmocr_runner.py \
+  /home/mariem/deepdoctection_project/data/output/scanned_test2.pdf \
+  --engine glm \
+  --workers 1 \
+  --batch 1 \
+  --no-cache \
+  --out /tmp/test2_ocr_timed.txt
+
+
+
+
+vllm serve zai-org/GLM-OCR \
+  --port 8082 \
+  --served-model-name glm-ocr \
+  --max-model-len 3984 \
+  --gpu-memory-utilization 0.80 \
+  --enforce-eager \
+  --dtype bfloat16
+
+
+  max_model_len = 3984 tokens  (total budget for ONE request)
+│
+├── INPUT  (consumed before generation starts)
+│   ├── Image tokens      ~1750  (page at 120 DPI, 14px patches)
+│   ├── Chat template        20  (<|im_start|>user, <|im_end|>, etc.)
+│   └── ─────────────────────────
+│         Input total     ~1770
+│
+└── OUTPUT (what's left for the model to generate)
+          3984 - 1770  =  2214  tokens max
+          max_tokens we set  =  2200  ✓
+
+
+THE PROBLEM — dense table page:
+─────────────────────────────────────────────────────
+A full DLR table page is ~800-1200 lines of content.
+800 lines × ~6 tokens/line = ~4800 tokens needed.
+
+But we only have 2200 output tokens.
+                              ↓
+         Model hits the limit mid-table
+                              ↓
+         Last thing in context is "0.25" or "1."
+                              ↓
+         repetition_penalty can't help — it just
+         keeps generating what fits in 2200 tokens
+                              ↓
+         Output: "1.1.1.1.1.1.1..." or "000000..."
+
+REAL FIX:
+─────────────────────────────────────────────────────
+The model shouldn't be processing a full dense page
+as ONE region. PP-DocLayoutV3 should split it into
+smaller table chunks → fewer tokens per call.
+
+The core issue: one region = one vLLM call,
+ and dense table pages produce regions too large for the output budget. 
+ The GPU-only setup is fast but the output window is too small
+  for your documents
+
+  //q8
+  python3 -c "
+from huggingface_hub import hf_hub_download
+import os
+
+dest = '/home/mariem/deepdoctection_project/models/glm-ocr-gguf'
+os.makedirs(dest, exist_ok=True)
+
+for f in ['GLM-OCR.Q8_0.gguf', 'GLM-OCR.mmproj-f16.gguf']:
+    print(f'Downloading {f}...')
+    hf_hub_download(repo_id='mradermacher/GLM-OCR-GGUF', filename=f, local_dir=dest)
+print('Done.')
+"
+
+//q4
+python3 -c "
+from huggingface_hub import hf_hub_download
+import os
+
+dest = '/home/mariem/deepdoctection_project/models/glm-ocr-gguf'
+os.makedirs(dest, exist_ok=True)
+
+for f in ['GLM-OCR.Q4_K_M.gguf', 'GLM-OCR.mmproj-f16.gguf']:
+    print(f'Downloading {f}...')
+    hf_hub_download(
+        repo_id='mradermacher/GLM-OCR-GGUF',
+        filename=f,
+        local_dir=dest,
+    )
+    print(f'  → {dest}/{f}')
+print('Done.')
+"
+
+
+python3 lighton_runner.py /home/mariem/deepdoctection_project/data/output/scanned_test2.pdf --output-dir light_out
+
+
+python3 run_pipeline.py \
+  --ocr outputs/scanned_test2.glm.txt \
+  --keys inputs/keys.json \
+  --backend groq \
+  --doc-type loan
+
+  cd /home/mariem/deepdoctection_project && \
+python3 -c "
+from glm_ocr import run_ocr
+run_ocr('data/output/scanned_test2.pdf', output_dir='full_pipeline/outputs')
+"

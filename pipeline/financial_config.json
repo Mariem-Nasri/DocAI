@@ -1,0 +1,15 @@
+{
+  "role": "banker",
+  "enabled_agents": ["cashflow"],
+  "document_type": "loan_agreement",
+  "output_format": "pdf",
+  "report_type": "loan_memo",
+  "eba_data_url": "https://www.eba.europa.eu/sites/default/files/2024-12/c8f7e0d1-a4b2-4b5e-9f8a-2c1d3e4f5a6b/EBA+Dashboard+-+Q3+2024.xlsx",
+  "risk_thresholds": {
+    "dscr_healthy": 1.25,
+    "dscr_floor": 1.00,
+    "ltv_healthy": 0.70,
+    "ltv_ceiling": 0.85,
+    "debt_equity_healthy": 2.00
+  }
+}

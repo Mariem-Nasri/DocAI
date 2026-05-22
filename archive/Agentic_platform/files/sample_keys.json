@@ -1,0 +1,169 @@
+[
+  {
+    "keyName": "Agreement Date",
+    "keyNameDescription": "The date on which this credit agreement or amendment became effective",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "LIBOR Loan Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 90%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 75%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 50%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 25%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "ABR Loan Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 90%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 75%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 50%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 25%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "Commitment Fee Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 90%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 75%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 50%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 25%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": "", "value": "", "score": ""
+  },
+
+  {
+    "keyName": "Leverage Ratio Covenant (Investment Grade Period)",
+    "keyNameDescription": "The maximum Leverage Ratio the borrower must not exceed during an Investment Grade Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section, not in the rate grid table.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "First Lien Senior Secured Leverage Ratio Covenant",
+    "keyNameDescription": "The maximum First Lien Senior Secured Leverage Ratio the borrower must not exceed during a Borrowing Base Trigger Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Interest Expense Ratio Covenant (Borrowing Base Trigger Period)",
+    "keyNameDescription": "The minimum Interest Expense Ratio the borrower must maintain during a Borrowing Base Trigger Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": "", "value": "", "score": ""
+  },
+  {
+    "keyName": "Interest Expense Ratio Covenant (Investment Grade Period)",
+    "keyNameDescription": "The minimum Interest Expense Ratio the borrower must maintain during an Investment Grade Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": "", "value": "", "score": ""
+  }
+]

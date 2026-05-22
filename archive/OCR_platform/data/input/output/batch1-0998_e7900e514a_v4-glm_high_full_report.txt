@@ -1,0 +1,4 @@
+==============================
+PAGE 1
+==============================
+[OCR ERROR: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))]

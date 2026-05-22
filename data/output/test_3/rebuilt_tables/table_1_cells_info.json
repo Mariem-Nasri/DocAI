@@ -1,0 +1,575 @@
+[
+  {
+    "cell_id": 0,
+    "annotation_id": "9ffb354f-7ede-30ea-aff0-4602bdd71130",
+    "bbox": [
+      31,
+      29,
+      451,
+      58
+    ],
+    "text": "Leverage Grid",
+    "category_name": "CellType.SPANNING",
+    "row_number": 1,
+    "column_number": 1,
+    "row_span": 1,
+    "column_span": 5,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY",
+      "CellType.COLUMN_HEADER"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": true,
+    "score": 0.87869805
+  },
+  {
+    "cell_id": 1,
+    "annotation_id": "72fb678a-e3cc-3681-a941-f1a9f54fcfa7",
+    "bbox": [
+      31,
+      58,
+      185,
+      173
+    ],
+    "text": "Leverage Ratio",
+    "category_name": "LayoutType.CELL",
+    "row_number": 2,
+    "column_number": 1,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.COLUMN_HEADER",
+      "CellType.BODY"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 2,
+    "annotation_id": "ce6feca8-b04b-3233-8aa1-6ea0d8ce44d9",
+    "bbox": [
+      185,
+      58,
+      255,
+      173
+    ],
+    "text": "- 3.00x",
+    "category_name": "LayoutType.CELL",
+    "row_number": 2,
+    "column_number": 2,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.COLUMN_HEADER",
+      "CellType.BODY"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 3,
+    "annotation_id": "6c40e705-b0cc-3822-9cad-7bf7963f0432",
+    "bbox": [
+      255,
+      58,
+      320,
+      173
+    ],
+    "text": "3.00x and > 2.00x",
+    "category_name": "LayoutType.CELL",
+    "row_number": 2,
+    "column_number": 3,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.COLUMN_HEADER",
+      "CellType.BODY"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 4,
+    "annotation_id": "aaef8b8e-b434-344d-a664-339ff78a1d90",
+    "bbox": [
+      320,
+      58,
+      387,
+      173
+    ],
+    "text": "<2.00x and N 1.00x",
+    "category_name": "LayoutType.CELL",
+    "row_number": 2,
+    "column_number": 4,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.COLUMN_HEADER",
+      "CellType.BODY"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 5,
+    "annotation_id": "163aac4f-0140-36a7-9c18-def76a88c476",
+    "bbox": [
+      387,
+      58,
+      445,
+      173
+    ],
+    "text": "1.00x",
+    "category_name": "LayoutType.CELL",
+    "row_number": 2,
+    "column_number": 5,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.COLUMN_HEADER",
+      "CellType.BODY"
+    ],
+    "is_column_header": true,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 6,
+    "annotation_id": "4adf3d8d-dc1a-3fe8-be83-a5a93cbe3a9a",
+    "bbox": [
+      31,
+      173,
+      185,
+      204
+    ],
+    "text": "LIBOR Loans",
+    "category_name": "LayoutType.CELL",
+    "row_number": 3,
+    "column_number": 1,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 7,
+    "annotation_id": "b2f1c68f-6d4d-36fc-9cdb-b657012a65d4",
+    "bbox": [
+      185,
+      173,
+      255,
+      204
+    ],
+    "text": "2.25%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 3,
+    "column_number": 2,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 8,
+    "annotation_id": "4a5a2efd-3419-3b6e-9895-af1f13734cb2",
+    "bbox": [
+      255,
+      173,
+      320,
+      204
+    ],
+    "text": "2.00%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 3,
+    "column_number": 3,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 9,
+    "annotation_id": "81fd1e88-c595-3b92-a8b6-8ab104ce6667",
+    "bbox": [
+      320,
+      173,
+      387,
+      204
+    ],
+    "text": "1.75%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 3,
+    "column_number": 4,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 10,
+    "annotation_id": "eacc7c2f-90fa-386a-bbb4-bc36dfae32da",
+    "bbox": [
+      387,
+      173,
+      445,
+      204
+    ],
+    "text": "1.50%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 3,
+    "column_number": 5,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 11,
+    "annotation_id": "7f1c2160-d04e-3ed9-955a-d9f3e9e28b96",
+    "bbox": [
+      31,
+      204,
+      185,
+      232
+    ],
+    "text": "ABR Loans",
+    "category_name": "LayoutType.CELL",
+    "row_number": 4,
+    "column_number": 1,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 12,
+    "annotation_id": "1e8dfd96-72f4-39c6-9e36-897a7057e0a5",
+    "bbox": [
+      185,
+      204,
+      255,
+      232
+    ],
+    "text": "1.25%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 4,
+    "column_number": 2,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 13,
+    "annotation_id": "04771576-2702-30f7-9de4-0eb74a639fbf",
+    "bbox": [
+      255,
+      204,
+      320,
+      232
+    ],
+    "text": "1.00%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 4,
+    "column_number": 3,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 14,
+    "annotation_id": "716e1245-5ff6-361b-b715-10a65155726b",
+    "bbox": [
+      320,
+      204,
+      387,
+      232
+    ],
+    "text": "0.75%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 4,
+    "column_number": 4,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 15,
+    "annotation_id": "7440fcf5-4884-33c8-ac25-10328e04eb75",
+    "bbox": [
+      387,
+      204,
+      445,
+      232
+    ],
+    "text": "0.50%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 4,
+    "column_number": 5,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 16,
+    "annotation_id": "be33a9f7-02a5-3961-bcd1-a6e76932880f",
+    "bbox": [
+      31,
+      231,
+      185,
+      281
+    ],
+    "text": "Commitment Fee Rate",
+    "category_name": "LayoutType.CELL",
+    "row_number": 5,
+    "column_number": 1,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 17,
+    "annotation_id": "bd77356a-433d-32cf-b70d-7b7621a83a6e",
+    "bbox": [
+      185,
+      231,
+      255,
+      281
+    ],
+    "text": "0.50%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 5,
+    "column_number": 2,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 18,
+    "annotation_id": "7e8f7ff4-7e88-37c9-bee1-3ba91ce8dd87",
+    "bbox": [
+      255,
+      231,
+      320,
+      281
+    ],
+    "text": "0.50%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 5,
+    "column_number": 3,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 19,
+    "annotation_id": "08591953-5da5-3533-9327-7593f9fc5f81",
+    "bbox": [
+      320,
+      231,
+      387,
+      281
+    ],
+    "text": "0.375%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 5,
+    "column_number": 4,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  },
+  {
+    "cell_id": 20,
+    "annotation_id": "85f1a333-cc3b-3cc0-914d-97a7ef012c1b",
+    "bbox": [
+      387,
+      231,
+      445,
+      281
+    ],
+    "text": "0.30%",
+    "category_name": "LayoutType.CELL",
+    "row_number": 5,
+    "column_number": 5,
+    "row_span": 1,
+    "column_span": 1,
+    "sub_categories": [
+      "CellType.ROW_NUMBER",
+      "CellType.COLUMN_NUMBER",
+      "CellType.ROW_SPAN",
+      "CellType.COLUMN_SPAN",
+      "CellType.BODY"
+    ],
+    "is_column_header": false,
+    "is_row_header": false,
+    "is_spanning": false,
+    "score": null
+  }
+]

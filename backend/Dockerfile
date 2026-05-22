@@ -2,19 +2,16 @@ FROM python:3.10-slim
 
 ENV PYTHONUNBUFFERED=1 \
     DEBIAN_FRONTEND=noninteractive \
-    PIP_DEFAULT_TIMEOUT=600
+    PIP_DEFAULT_TIMEOUT=600 \
+    PYTHONPATH=/app:/pipeline:/ocr
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y \
-    libgl1 libglib2.0-0 \
-    && rm -rf /var/lib/apt/lists/*
-
-COPY requirements.txt .
+COPY backend/requirements.txt .
 RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+    pip install -r requirements.txt
 
-COPY . .
+COPY backend/ .
 
 EXPOSE 8000
 

@@ -1,0 +1,662 @@
+── Page 1 ──
+dezirohtuA
+erusolcsiD
+cilbuP
+dezirohtuA
+erusolcsiD
+cilbuP
+LOAN NUMBER 9317-MA
+Loan Agreement
+(Public Sector Performance -ENNAJAA- Program)
+between
+KINGDOM OF MOROCCO
+and
+INTERNATIONAL BANK FOR RECONSTRUCTION
+AND DEVELOPMENT
+
+── Page 2 ──
+LOAN NUMBER 9317-MA
+LOAN AGREEMENT
+AGREEMENT dated as of the Signature Date between KINGDOM OF
+MOROCCO (“Borrower”) and INTERNATIONAL BANK FOR RECONSTRUCTION
+AND DEVELOPMENT (“Bank”). The Borrower and the Bank hereby agree as follows:
+ARTICLE 1 — GENERAL CONDITIONS; DEFINITIONS
+LC. The General Conditions (as defined in the Appendix 1o this Agreement) apply to
+and form part of this Agreement.
+1.02, Unless the context requires otherwise, the capitalized terms used in this Agreement
+have the meanings ascribed te them in the General Conditions or in the Appendix
+to this Agreement.
+ARTICLE II — LOAN
+2.01. The Bank agrees to Jend to the Borrower the amount of three hundred eighty-six
+inillion two hundred thousand Euro (EUR386,200,000), as such amount may be
+converted from time to time through a Currency Conversion (“Loan”), to assist in
+financing the program described tn Schedule | to this Agreement (“Program”).
+2.02. The Borrower may withdraw the proceeds of the Loan in accordance with Section
+TV of Schedule 2 to this Agreement. All withdrawats from the Loan Account shall
+be deposited by the Bank into an account specified by the Borrower and acceptable
+to the Bank.
+The Front-end Fee is one quarter of one percent (0.25%) of the Loan amount.
+2.04. The Commitment Charge 1s one quarter cf one percent (0.25%) per annum on the
+Unwithdrawn Loan Balance.
+2.05, The interest rate ts the Reference Rate plus the Variable Spread; or such rate as
+may apply following a Conversion; subject to Section 3.02fe) of the General
+Conditions.
+2.06. The Borrower elects to apply the Automatic Rate Fixing Conversion to the Loan.
+Accordingly, without limitation upon the provisions of Article IV of the General
+Conditions and unfess otherwise notified by the Borrower to the Bank in
+accordance with the provisions of the Conversion Guidelines, the interesi rate basis
+applicable ta the aggregate principal amount of the Loan withdrawn during each
+Interest Period shall be converted from the initial Variable Rate based on a
+Reference Rate and the Variable Spread to a Variable Rate based on a Fixed
+Reference Rate and the Variable Spread for the full maturity of such amount in
+
+── Page 3 ──
+accordance with the provisions of Article IV of the General Conditions and of the
+Conversion Guidelines.
+The Payment Dates are April 15 and October 15 in each year.
+The principal amount of the Loan shall be repaid in accordance with Schedule 3 to
+this Agreement.
+ARTICLE I — PROGRAM
+The Borrower declares its commitment to the objectives of the Program. Ta this
+end, the Borrower shall carry out the Program through the Ministry of Economy
+and Finances (“MEF”) in accordance with the provisions of Article V of the
+General Conditions and Schedule 2 to this Agreement.
+ARTICLE IV — TERMINATION
+4.01. The Effectiveness Deadline is the date ninety (90) days after the Signature Date.
+ARTICLE V — REPRESENTATIVE; ADDRESSES
+5.01. The Borrower’s Representative is the Minister in charge of finances.
+3.02. For purposes of Section 10.01 of the General Conditions:
+{a} the Borrower’s address is:
+Ministère de l'Economie et des Finances
+Quartier Administratif
+Avenue Mohammed V
+Rabat
+Kingdom of Morocco; and
+(b} the Borrower's Electranic Address is:
+Cable address: Facsimile:
+MENFIN (+2]2)-537-67-75-30/3|
+(+212)-537-76-40-8 ]
+5.03. For purposes of Section 10.01 of the General Conditions:
+(a) the Bank’s address 15:
+International Bank for Reconstruction and Development
+1818 H Street, N.W.
+
+── Page 4 ──
+Washington, D.C. 20433
+United States of America; and
+(b) the Bank’s Electronic Address is:
+Telex: Facsimile:
+248423(MCI) or (+1)-202-477-6391
+64145(MCI)
+AGREED as of the Signature Date.
+KINGDOM OF MOROCCO
+, —$@
+Authorized Representative
+Name: Nad > FE TYAN
+Title: Mo lsfer af Eto son y ond Rin ot
+Date: aie x 33" } 90 22
+INTERNATIONAL BANK FOR RECONSTRUCTION
+AND DEVELOPMENT
+‘ | yatetil
+Name: || EAnSsiAor d1eStR epHreLseEntMat LivSe CHE |
+Title: (Or Y LDiREc ZR
+Date: Park 12% LOZE
+
+── Page 5 ──
+SCHEDULE #
+Program Description
+The objective of the Program is to improve performance and iransparency of
+government operations and service delivery.
+The Program consists of the following activities:
+Result Area 1. Improving the Effictency of Public Expenditure
+Provision of support for the implementation of the Organic Budget Law and the
+strengthening of the value for money in public procurement through the following
+activities, including:
+(a} the adoption of quality standards of performance indicators and a
+management control charter;
+(b) the reform of the budget structure of the Regions, including a
+performance-based classification;
+(c) the integration of gender and climate responsive considerations into the
+Borrower's results-based budget, including the prevision of training on
+gender-budgeting ta selected ministries;
+(d) the upgrading of the Borrower's public procurement database; and
+{e) the preparation of an Open Contracting Data Standards readiness study.
+Result Area 2. Improving Public Revemie Management
+Provision of support for the strengthening of public revenue management through the
+following activities, including:
+(a) the roll-out of a multi-year risk management action pian aimed at ensuring
+iticreased tax compliance;
+(b) the strengtheningof the data sharing with the tax administration through
+the interoperability of retevant platforms;
+(c) the introduction of digital toats to pay taxes and the digitalization of back-
+end processes; and
+(d) the upgrade of the GIR-CT system to synchronize central government
+systems with municipal systems.
+
+── Page 6 ──
+Result Area 3. Improving the Foundations of Digital Transformation through
+Interoperability and Open Data
+Provision of support for the implementation of the Borrower’s agendas on national
+interoperability and open data to support digital transformation and citizen-centric service
+delivery through the following activities, including:
+(a} the adoption and operationalization of the enabling legal and regulatory
+framework for improved data and systems interoperability;
+{b) the operationaiization of an upgraded national interoperability platform to
+support administrative simplification and e-service delivery through
+integrated data exchanges (“use cases”);
+(c} the strengthening of the regulatory and institutional framework for the
+proactive disclosure of open data;
+(d} the preparation of a data inventory to identify priority datasets for
+publication;
+(e) the improvement of the relevance, quality and usability of datasets through
+the carrying out of consultations with government entities and end users
+on data standards, prioritization criteria for publication of datasets and
+hackathon themes to promote user demand for open data;
+(f} the upgrade of the national open data platform te include an integrated
+interactive window to collect feedback and support user engagement; and
+{g} the publication of open data in an open and reusable format, with the
+appropriate safeguards and accompanying open database license to
+support trusted reuse,
+
+── Page 7 ──
+SCHEDULE 2
+Program Execution
+Section f. Implementation Arrangements
+A. Program Institutions
+The Borrower shall vest the avera!} responsibility for the coordination, menitoring
+and evaluation of the Program in the MEF, and to this end, shall, through the MEF:
+(a) no later than thirty (30) days after the Effective Date, or such later date as
+agreed by the Bank, appoint and thereafter maintain, throughout Program
+implementation, a Program Management Unit (“PMU”), responsible for
+the monitoring of day-to-day implementation of the Program, including
+the preparation of the Program’s annual progress reports, preparation of
+pertinent financial statements, and siaffed with adequate professional,
+fiduciary, adiministrative and technical personnel, with qualifications,
+experience and terms of employment acceptable to the Bank, all as
+described in the POM;
+(b) no later than ninety (90) days after the Effective Date, or such other date
+as agreed by the Bank, establish, and thereafter maintain, throughout
+Program implementation, a steering committee (“Strategic Steering
+Committee”), chaired by the MEF and composed of representatives of the
+Borrower’s ministries and institutions participating in the implementation,
+monitoring and evaluation of the Program, responsible for strategic
+oversight and policy guidance under the Program, all under terms and
+conditions as described in the POM;
+(c} no later than ninety (90) days after the Effective Date, or such other date
+as agreed by the Bank, establish, and thereafler maintain, throughout
+Program implementation, a technical committee (“Technical
+Committee”), chaired by the Director of the DAAG, and composed of
+technical representatives from the Borrower's munistries and institutions
+participating in the technica] implementation of the Program, all under
+terms and conditions as described in the POM; and
+(d) ensure, throughout Program implementation, the coordination among its
+directorates and with other Borrower’s ministries and agencies, including
+the MI, the MTNRA and the ADD, all under terms and conditions as set
+forth in the POM.
+
+── Page 8 ──
+Hr
+daL
+The Borrower shal] ensure, throughout Program implementation, the collaboration
+ofthe Regions in the coordination, monitoring and evaluation of Program activities
+to be carried out at the regional level.
+Additional Program Implementation Arrangements
+Program Operational Manual
+The Borrower shall: (a) no later than one hundred twenty (120) days after the
+Effective Date, or such later date as agreed by the Bank, prepare and approve a
+manual under terms and conditions acceptable to the Bank (“Program Operational
+Manual” or “POM”); and (5) immediately thereafter, carry out the Program in
+accordance with the POM. The Borrower shall not amend or waive any provision
+of the POM without the Bank’s prior written consent. In case of any conflict
+between the terms of the POM and those of this Agreement, the terms of this
+Agreement shall prevail.
+Program Action Plan
+The Borrower shall carry owl the Program Action Plan, or cause the Program
+Action Plan to be carried out, in accordance with the schedule set out in said
+Program Action Plan and in a manner acceptable to the Bank.
+Verification Protocol
+The Borrower shall carry out verification missions theough the IGF for the
+verification of achievement of ihe DLRs which are set forth in the table in Section
+TV.A.2 of this Schedule in accordance with the Verification Protocol, and furnish
+to the Bank net later than sixty (60) days after the verification of compliance of
+said DLRs, a report on the results of said verification of compliance process of
+such scope and in such detail as the Bank shall reasonably request.
+Section IE. Exciuded Activities
+The Borrower shall ensure that the Program excludes any activities which:
+in the opinion of the Bank, are likely to have significant adverse impacts that are
+sensitive, diverse, or unprecedented on the environment and/or affected peaple; or
+involve the procurement of: (a) works, estimated to cost USD 75,000,000
+equivalent or more per contract; (b) goods, estimated to cost 50,000,000 equivalent
+or more per contract; (c) non-consulting services, estimated to cost 50,000,000
+equivalent or more per contract; or (d} consulting services, estimated to cost
+20,000,000 equivalent or more per contract.
+
+── Page 9 ──
+Section HI. Program Menitoring, Reporting and Evaluation
+The Borrower shali furnish to the Bank each Program Report not later than forty-
+five (45} days after the end of each calendar semester, covering the calendar
+semester.
+Section LY. Withdrawai of Loan Proceeds
+A. General
+I. Without limitation upon the provisions of Article Il of the General Conditions and
+in accordance with the Disbursement and Financial Information Letter, the
+Borrower may withdraw the proceeds of ithe Loan to: (a) finance Program
+Expenditures {inclusive of Taxes}, on the basis of the resuits (“Disbursement
+Linked Results” or “DLRs”) achieved by the Borrower, as measured against
+specific indicators (“Disbursement Linked Indicators” or “DLIs"”)}; and (b) pay the
+Front-end Fee; all as set forth in the table in paragraph 2 of this Part A.
+The following table specifies cach category of withdrawal of the proceeds of the
+Loan (including the Disbursement Linked Indicators as applicable) (“Category”),
+the Disbursement Linked Results for each Category (as applicable), and the
+allocation of the amounts of the Loan to each Category:
+Category
+(including Disbursement Linked Resuit | Mount of the Loan
+Disbursement Linked {as applicable Allocated
+Indicator as applicable) PP ) (expressed in EUR)
+(1) DLI #1: Strengthening | DLR#1.1: (he MEF has issued | DLR#1.1: 8,582,000
+the performance approach| a circular (or equivalent
+introduced by the Organic | administrative/legal act)
+Budget Law establishing the quality
+slandards to be met by the
+Performance Projects.
+DLR# 1.2:
+the MEF has issued a circular | DLR#1.2: 8,582,000
+{or equivalent
+administrative/legal act)
+establishing a model of
+management charter.
+DLR#1.3: Eleven (11)
+minisiries have implemented DLR#1.3: $8,881,500
+at least two quality standards
+
+── Page 10 ──
+laid out in the MEF’s circular For each ministry having
+{cr equivalent implemented at least two.
+administrative/legal} quality standards as set
+mentioned under DLR. f.1. forth in the Verification
+Protocol, [,7§6,500
+available for withdrawal,
+up fo 18,881,500.
+DLR#1.4: Ten (10) ministries DLR#1.4: 17,164,006
+have adopted the management For each ministry having
+charter referred to in DLR#1.2. adopted the management
+charter, t,716,400
+available for withdrawal,
+up 1017,164,000.
+{2) DLI#2: Introducing a DLR#2.1: The MEF has issued DLR#2.1: 8,582,000
+climate sensitive budget a circular establishing the
+procedures, the calendar,
+definitions and scope of
+application of climate
+budgeting.
+DLR#2.2: DLR#2.2: 34,528,000
+For each climate
+Annual publication of a sensitive budget
+climate sensitive budget in two published, 17,164,000
+(2) given years, in compliance available for withdrawal,
+with the circular up to34,328,000.
+(3) DLI#3: Enhancing the DLR#3.1: Publication of MI’s DLR#3.1: 4,291,000
+repionalization agenda by circular on the
+strengthening the budget operationalization of the
+programming of the classification by program and
+Regions activities of the Regions’
+budgets.
+DLR#3.2: Publication of the DLR#3.2: 4,291,000
+Mis circular on the Regions’
+three-year investment
+programming.
+
+── Page 11 ──
+- JÜ-
+DLR#3.3: Two (2) Regions DLR#3.3: 8,582,000
+have adopted their triennial For each Region having
+budget program in accordance implemented the circular
+with ihe circular on budget on budget classification,
+classification. 4.291.000 available for
+withdrawal, up to
+8,582,000.
+DLR#3.4: Four (4) Regions DLR#3.4: 17,164,000
+have adopted their three-year For each Region having
+investment programming in implemented the MI
+accordance with the MI circular, 4,291,000
+circular. avatlable for withdrawal,
+up to 17,164,000.
+DLR#3.5: Publication by Fes- DLR#3.5: 8,582,000
+Meknes region of its first
+performance budget execution
+report including the three-year
+investment programming.
+(4) DL] #4: Improving DLR#4,1: The TGR has DLR#4.1: 17,164,000
+the efficiencyof public upgraded the procurement
+procurement through data database under terms of
+production and analysis reference set forth in the POM
+to inform the future national
+procurement obseryatory.
+DLR#4,2: The national DLR#4.2: 13,732,000
+procurement observatory is
+operational.
+DLR#4.3: Six (6) statistical DLR#4.3: 5,149,500
+reports of the national For each statistical
+procurement observatory have report published,
+been published. 858,250 available for
+withdrawal, up to
+5,149,500.
+(5) Improving tax DLR#5.1: The MEF has DLR#5.1: 8,582,000
+compliance and adopted a multi-year action
+performance of the tax plan to improve tax
+administration compliance, under terms of
+
+── Page 12 ──
+I]-
+reference as set forth in the
+POM.
+DLR#5.2: A national 1ax DLR#5.2: 8,582,000
+compliance management and
+risk analysis unit in the MEF is
+created and operational
+DLR#5.3: A tax compliance DLR#5.3: 8,582,000
+risk management committee is
+operational,
+DLR#5.4: Based on the DLR#S.4: 17,163,000
+actions proposed by the For each twenty (20)
+national tax compliance percentage point
+management and risk analysis increase, 5,721,000 is
+unit by March 31, 2024, 60% available for withdrawal,
+of the actions proposed have up to 17,163,000.
+been subject to decision for
+action.
+(6) DLI#6: Increasing DLR#6.1: The Borrower’s has DLR#6. 1: 5,149,500
+resources of published an arrêté
+Municipalities implementing article 6 of Law
+07-20 on local taxation
+management.
+DLR#6.2: Interfacing DELR#6.2: 34,328,006
+functions of the GIR-CT with From a baseline of 0, for
+local systems is implemented each large Municipality,
+in at least 100 large 343,280 available for
+Municipalities enabling these withdrawal, up to
+Municipaiities to manage the 34,328,000.
+entire local taxation chain of
+operations.
+DLR#6.3: The electronic
+declaration and payments DER#6.3: 8,582,000
+system for municipal taxes is
+operational.
+DLR#6.4: the new governance DLR#6.4: 20,598 000
+framework mandated by For each twenty (20)
+article 6 of Law No. 07-20 is targe Municipality,
+1,629,900 available [or
+
+── Page 13 ──
+- [2-
+operational in 400 withdrawal, up to
+Municipalities. 20,398,000.
+(7) DLI#7: Improving DLR#7.1: The Government DLR#7.1:6,866,000
+data exchange and Council has adopted and
+intcroperability of submitted to Parliament draft
+information systems Law No. 41-19 on digital
+administration.
+DLR#7.2: A general
+interoperability framework DLR#7.2: 4,291,000
+consolidating the norms,
+procedures and technical
+standards required for users to
+interface with the national
+interoperability platform, has
+been adopted.
+DLR#7.3: The national DLR#7.3: 4,291,000
+interoperability platform is
+operational.
+DLR#7.4: The regulatory acts
+implementing Law No. 41-19 DLR#7.4: 8,582,000
+on interoperability have been
+prepared and submitted to the
+Secrétariat Général du
+Gouvernement.
+DLR#7.5: The list of
+administrative procedures
+prioritized for digitalization in DLR#7.5: 8,582,060
+conformity with Law No. 55-
+[9 on the simplification of
+administrative formalities and
+procedures has been validated
+by the National Commission
+on Simplification of
+Administralive Procedures.
+DLR#7.6: the ADD has DLR#7.6: 3,452,000
+integrated 12 use cases with
+
+── Page 14 ──
+- ]3-
+the nationaf interoperability For each use case
+platform for digitalization of integrated with the
+associated services. national interoperability
+platform for
+digitaljzation of
+associated services,
+286,000 available for
+withdrawal, up to
+3,432,000.
+DLR#7.7: The integration of DLR#7.7: 3,432,000
+the 12 use cases on the For each use case
+interoperability platform has integrated on the
+resulted in the simplification interoperability platform
+of administrative procedures resulting in the
+simplification of
+administrative
+procedures, 286,000
+available for withdrawal,
+up to 3,432,060.
+DLR#7.8: A public DLR#7.8: 4,291,000
+administration users
+satisfaction survey of the
+platform regarding the national
+interoperability platform has
+been completed by the ADD.
+DLR#7.9: One (1) end-users
+satisfaction survey among
+companies and citizens DLR#7.9: 3, 334,000
+regarding the digitalization of
+priority service has been
+completed by the MTNRA.
+(8) Improving the DLR#8.1: List of potential DLR#8.1: 4,291,000
+proactive disclosure of interventions to be
+open government data implemented for open data is
+established by the Open Data
+Steering Committee in
+consultation with non-
+government stakeholders.
+
+── Page 15 ──
+-14-
+DLR#8.2: (a} The COPIL’s
+membership is extended to DLR#8.2: 8,582,000
+include actors identified in the
+ODRA; and (6) the COPIL
+has: {i) defined the norms and
+standards for the processing
+and publication of data and
+metadata by the public
+administration on the open
+data platform; and (ii) adopted
+a monitoring and evaluation
+plan for the open data
+initiative.
+DLR#8.3: The draft regulatory
+text on proactive disclosure
+under the Access to
+Information Law No. 31.13 DLR#8.3: 8,582,000
+has been validated by the
+MNTR.A for its submission to
+the Council of Government.
+DLR#8.4: The national open
+data portal is operational and DLR#8.4: 8,582,000
+include an interactive moduie
+to facilitate user participation
+in quality control and rapid
+feedback.
+DLR#8.5: A data inventory
+{which includes a referencing
+of the data sets available in the DLR#8.5: 8,582,000
+Borrower’s selected ministries
+and public entities} has been
+developed, and priority data
+sets for processing and
+publication have been
+identified.
+DLR#8.6: At least one (i) DLRH#8.6: 4,291,000
+annual hackathon-lype event
+to promote public sector data
+use has been organized by the
+ADD.
+
+── Page 16 ──
+-15-
+DLR#8.7: 245 quality, DLR#8.7: 8,582,000
+updated, saved priority From a baseline of 145
+datasets published free of datasets, for each five (5)
+charge with essential metadata | new datasets, 429,100
+in an open and reusable format | available for withdrawal,
+on the platform data-gov-ma up to 8,582,000.
+(or linked to a sectoral data
+platform, from a baseline of
+{45 datasets.
+(9) Front-end Fee to be| column to be left blank 965,500
+paid pursuant to Section
+2,03 of this Agreement in
+accordance with Section
+2.05(b} of the General
+Conditions
+TOTAL AMOUNT 386,200,000
+B.
+I
+ah
+Withdrawal Conditions; Withdrawal Period
+Notwithstanding the provisions of Part A of this Section, no withdrawal shall be
+made:
+(a} on the basis of DLRs achieved prior to the Signature Date; or
+(b} for any DLR under Categories (1) to (8), until and unless the Borrawer has
+furnished evidence satisfactory to the Bank that said DLR has been
+achieved,
+Notwithstanding the provisions of Part B. f(b) of this Section, the Borrower may
+withdraw an amount not to exceed EUR96,550,000 as an advance; provided,
+however, that if the DLRs tn the opinion of the Bank, are not achieved by the
+Closing Date, the Borrower shall refund such advance the Bank promptly upon
+notice thereof by the Bank. Except as otherwise agreed with the Borrower, the
+Bank shall cancel the amount so refunded. Any further withdrawals requested as
+an advance under any Category shall be permitted only on such terms and
+conditions as the Bank shall specify by notice to the Borrower.
+Notwithstanding the provisions of Part B.1(b) of this Section, if any of the DLRs
+under Category {1},(2).(3),(4),(5),(6), (7) or (8} has not been achieved, the Bank
+may, by notice to the Borrower: (a) reallocate all or a portion of the proceeds of
+the Loan then allocated to said DLR 10 any other DLR; and/or (b) cancel all or a
+portion of the proceeds of the Loan then allocated to said DLR.
+The Closing Date is December 31, 2025.
+
+── Page 17 ──
+- 16-
+SCHEDULE 3
+Amortization Schedule
+The following table sets forth the Principal Payment Dates of the Loan and the
+percentage of the total principal amount of the Loan payable on cach Principal Payment
+Date (“Installment Share”).
+Principai Payment Date Installment Share
+On each April 15 and October 15:
+Beginning April 15,2028 through October 3.56%
+15, 2031
+Beginning April 15, 2033 through October 2.89%
+15, 2041
+Beginning April 15, 2043 through October 2.17%
+15, 2046
+On April 15, 2047 2.14%
+
+── Page 18 ──
+rb
+dal
+-17-
+APPENDIX
+Definitions
+“ADD” means Agence pour le Dévelonpement Digital, the Borrower’s Digital
+Development Agency) established within the MTNRA.
+“Anti-corruplion Guidelines” means, for purposes of paragraph 6 of the Appendix
+to the General Conditions, the Bank’s “Guidelines on Preventing and Combating
+Fraud and Corruption in Program-for-Results Financing,” dated February 1, 2012,
+and revised Juiy 10, 2015.
+“Category” means a category set forth in the table in Section [V.A.2 of Schedule
+2 fo this Agreement.
+“CNDP” means Comnission Nationale de Cantréle de la Protection des Données
+a Caractere Personnel, the Barrower’s National Commission for the Control and
+Protection of Personal Data.
+“COPIL” means the Comité de Pilotage du Gouvernement Ouvert, the Borrower's
+Open Government Steering Committee.
+“DAAG” means Direction des Affaires Administratives et Générales, the
+Borrower's Directorate for Administrative and General Affairs established within
+the MEF.
+“Disbursement Linked Indicator” or “DLJ” means in respect of a given Category,
+the indicator reiated to said Category as set forth in the table in Section IV.A.2 of
+Schedule 2 to this Agreement.
+“Disbursement Linked Result” or “DLR” means in respect of a given Categary,
+the result under said Category as set forth in the table in Section 'V.A.2 of Schedule
+2 to this Agreement, on the basis of the achievement of which, the amount of the
+Loan allocated to said result may be withdrawn in accordance with the provisions
+of said Section IV.
+“General Conditions” means the “International Bank for Reconstruction and
+Development General Conditions for [BRD Financing, Program-for-Results
+Financing”, dated December 14, 2018 (revised on August I, 2020, December 21,
+2020, April 1, 2021, and January 1, 2022).
+16. “GIR-CT” means Integrated Revenue Management System for Local
+Governments.
+
+── Page 19 ──
+18.
+20.
+21.
+er
+eh
+- 18-
+“IGF” means /espection Générale des Finances, the Borrower's General
+Inspectorate of Finances.
+“MEF” means Ministére de f’economie et des finances, the Borrower’s ministry in
+charge of economy and finance, or any successor thereto.
+“MI” means Ministére de l'intérieur, the Borrower's ministry in charge of interior
+affairs, or any successor thereto.
+“MTNRA” means Ministere délégué auprés du Chef du gouvernement chargé de
+la Transition numérique et de la Réforme administrative, the Borrower's Ministry
+Delegate to the Head of Government in charge of Digital Transition and
+Administrative Reform, or any successor thereto.
+“Municipalities” means the Borrower's municipalities participating in the
+Program, as set forth in the POM.
+“ODRA” means Open Data Readiness Assessment.
+“Open Contracting Data Standards” means a standard enabling the disclosure of
+data and documents at all stages of the contracting process by defining a common
+data model, established to support organizations and allow deeper analysis of
+contracting data by a wide range of users.
+“Organic Budget Law” means the Borrower's 2015 Organic Budget Law
+No. 130-13.
+“Performance Projects” means profets de performance, annexes to the Borrower’s
+anntal budget law outlining the strategy, the objectives, the indicators and the
+targets for each budget program,
+“Program Management Unit” or “PMU” means the program management unit
+within the DAAG referred to in Section 1.A.1(a} of Schedule 2 to this Agreement.
+“Program Action Plan” means the Borrower's plan dated November 10, 2021 and
+referred to in Section 1.8.2 af Schedute 2 to this Agreement, as may be amended
+from time to time with the agreement of the Bank.
+“Program Operational Manual” or “POM” means the Borrower’s manual referred
+to in Section 1.B.] of Schedule 2 to this Agreement, setting forth the technical,
+administrative, and fiduciary procedures applicable to the Program, and including
+the Regions and Municipalities participating in the Program, the Verification
+Protoco] and the Program Action Plan.
+“Regions” means the Borrower’s regions participating in the Program, as set forth
+in the POM.
+
+── Page 20 ──
+- 19-
+24. “Signature Date” means the later of the two dates on which the Borrower and the
+Bank signed this Agreement and such definition apples to all references to “the
+date of the Loan Agreement” in the General Conditions.
+“Strategic Steering Committee” means the committee referred to in Section
+LA.1(b) of Schedule 2 to this Agreement.
+26. “TGR” means Trésorerie Générale du Royaume, the Borrower's Treasury
+General.
+27. “Verification Protocol” means the protocol referred to in Section 1.B.3 of Schedute
+2 to this Agreement and included in the POM.

@@ -1,0 +1,22 @@
+{
+  "doc_subtype": "compliance_report",
+  "display_name": "Compliance / Risk Assessment Report",
+  "role": "compliance",
+  "keys": [
+    {"keyName": "Report Reference", "keyNameDescription": "Unique identifier of the compliance report", "expectedFormat": "text"},
+    {"keyName": "Reporting Entity", "keyNameDescription": "Organization submitting or subject to the report", "expectedFormat": "text"},
+    {"keyName": "Regulatory Authority", "keyNameDescription": "Regulator receiving or requiring the report (EBA, FCA, FINMA, etc.)", "expectedFormat": "text"},
+    {"keyName": "Reporting Period Start", "keyNameDescription": "Start date of the period covered by the report", "expectedFormat": "date"},
+    {"keyName": "Reporting Period End", "keyNameDescription": "End date of the period covered by the report", "expectedFormat": "date"},
+    {"keyName": "Report Date", "keyNameDescription": "Date on which the report was produced", "expectedFormat": "date"},
+    {"keyName": "CET1 Ratio", "keyNameDescription": "Common Equity Tier 1 capital as percentage of risk-weighted assets", "expectedFormat": "percentage"},
+    {"keyName": "Tier 1 Capital Ratio", "keyNameDescription": "Tier 1 capital ratio as percentage of risk-weighted assets", "expectedFormat": "percentage"},
+    {"keyName": "Total Capital Ratio", "keyNameDescription": "Total regulatory capital as percentage of risk-weighted assets", "expectedFormat": "percentage"},
+    {"keyName": "LCR", "keyNameDescription": "Liquidity Coverage Ratio as percentage", "expectedFormat": "percentage"},
+    {"keyName": "NSFR", "keyNameDescription": "Net Stable Funding Ratio as percentage", "expectedFormat": "percentage"},
+    {"keyName": "Overall Risk Rating", "keyNameDescription": "Composite risk rating assigned to the entity (High/Medium/Low)", "expectedFormat": "text"},
+    {"keyName": "Number of Findings", "keyNameDescription": "Total number of compliance findings or observations", "expectedFormat": "number"},
+    {"keyName": "Material Finding", "keyNameDescription": "Description of the most critical finding requiring immediate action", "expectedFormat": "text"},
+    {"keyName": "Remediation Deadline", "keyNameDescription": "Date by which identified findings must be remediated", "expectedFormat": "date"}
+  ]
+}

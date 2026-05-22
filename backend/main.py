@@ -33,6 +33,7 @@ from routers           import auth as auth_router
 from routers           import documents as docs_router
 from routers           import admin as admin_router
 from routers           import notifications as notif_router
+from prometheus_fastapi_instrumentator import Instrumentator
 
 # ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(
@@ -43,6 +44,9 @@ app = FastAPI(
     redoc_url   = "/api/redoc",
     openapi_url = "/api/openapi.json",
 )
+
+Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+
 
 # ── CORS — allow Vite dev server ──────────────────────────────────────────────
 app.add_middleware(

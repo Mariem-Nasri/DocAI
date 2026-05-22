@@ -1,0 +1,22 @@
+{
+  "doc_subtype": "invoice",
+  "display_name": "Commercial Invoice",
+  "role": "admin",
+  "keys": [
+    {"keyName": "Invoice Number",     "keyNameDescription": "Unique invoice reference number",                   "expectedFormat": "text"},
+    {"keyName": "Invoice Date",       "keyNameDescription": "Date the invoice was issued",                       "expectedFormat": "date"},
+    {"keyName": "Seller Name",        "keyNameDescription": "Name of the seller or vendor",                      "expectedFormat": "text"},
+    {"keyName": "Seller Address",     "keyNameDescription": "Full address of the seller",                        "expectedFormat": "text"},
+    {"keyName": "Seller Tax ID",      "keyNameDescription": "Tax identification number of the seller",           "expectedFormat": "text"},
+    {"keyName": "Seller IBAN",        "keyNameDescription": "Bank IBAN of the seller",                           "expectedFormat": "text"},
+    {"keyName": "Client Name",        "keyNameDescription": "Name of the buyer or client",                       "expectedFormat": "text"},
+    {"keyName": "Client Address",     "keyNameDescription": "Full address of the client",                        "expectedFormat": "text"},
+    {"keyName": "Client Tax ID",      "keyNameDescription": "Tax identification number of the client",           "expectedFormat": "text"},
+    {"keyName": "Net Worth Total",    "keyNameDescription": "Total net value before tax (sum of all line items)", "expectedFormat": "currency"},
+    {"keyName": "VAT Amount",         "keyNameDescription": "Total VAT or tax amount",                           "expectedFormat": "currency"},
+    {"keyName": "Gross Total",        "keyNameDescription": "Total amount due including tax",                     "expectedFormat": "currency"},
+    {"keyName": "VAT Rate",           "keyNameDescription": "VAT percentage applied (e.g. 10%)",                 "expectedFormat": "percentage"},
+    {"keyName": "Number of Items",    "keyNameDescription": "Total number of line items on the invoice",         "expectedFormat": "number"},
+    {"keyName": "Payment Terms",      "keyNameDescription": "Payment conditions or due date",                    "expectedFormat": "text"}
+  ]
+}

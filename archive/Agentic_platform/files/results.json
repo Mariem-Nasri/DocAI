@@ -1,0 +1,482 @@
+[
+  {
+    "keyName": "Agreement Date",
+    "keyNameDescription": "The date on which this credit agreement or amendment became effective",
+    "page": 1,
+    "value": "2015-11-02",
+    "score": 1.0,
+    "reason": "Raw cell 'November 2, 2015' correctly appears in the OCR snippet. Row label 'Section 2.1 Amendments to Section 1.1' and column label 'Date' match the document structure. Dates normalized to ISO 8601 format. No OCR errors or inconsistencies in context.",
+    "_debug": {
+      "section": "Agreement Details",
+      "alias": "Agreement Date",
+      "row_label": "Section 2.1 Amendments to Section 1.1",
+      "column_label": "Date",
+      "raw_cell": "November 2, 2015"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "2.25%",
+    "score": 1.0,
+    "reason": "Raw cell value '2.25%' found in the OCR snippet under 'LIBOR Loans' row and 'Leverage Ratio ≥ 3.00x' column, matches the extracted key and value exactly. The date format is not applicable here as it is a static value, not a date. The OCR extraction is clear and accurate with no apparent errors.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "High Leverage LIBOR Rate",
+      "row_label": "LIBOR Loans",
+      "column_label": "Leverage Ratio ≥ 3.00x",
+      "raw_cell": "2.25%"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "2.25%",
+    "score": 1.0,
+    "reason": "Raw cell value '2.25%' found in the OCR snippet, matching 'LIBOR Loans' row and '≥3.00x' column label, with correct percentage sign and contextually in the financial data structure.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Medium Leverage LIBOR Rate",
+      "row_label": "LIBOR Loans",
+      "column_label": "≥3.00x",
+      "raw_cell": "2.25%"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "1.75%",
+    "score": 1.0,
+    "reason": "Raw cell value '1.75%' found in the OCR snippet under 'LIBOR Loans' row and 'Leverage Ratio < 2.00x and ≥ 1.00x' column, matches the extracted key and value exactly.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Low Leverage LIBOR Rate",
+      "row_label": "LIBOR Loans",
+      "column_label": "Leverage Ratio < 2.00x and ≥ 1.00x",
+      "raw_cell": "1.75%"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "1.75%",
+    "score": 1.0,
+    "reason": "Raw cell value '1.75%' found in the OCR snippet, matching 'LIBOR Loans' row and 'Leverage Ratio <1.00x' column, with no discrepancies or OCR errors. Dates and percentages are correctly formatted, and the value is consistent with the document structure.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Minimum Leverage LIBOR Rate",
+      "row_label": "LIBOR Loans",
+      "column_label": "Leverage Ratio <1.00x",
+      "raw_cell": "1.75%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "1.25%",
+    "score": 1.0,
+    "reason": "Raw cell value '1.25%' found in the OCR snippet, matching the 'ABR Loans' column and 'Leverage Ratio ≥ 3.00x' row as structured in the document. Dates and percentages are correctly formatted, and the number is properly presented with a percentage sign.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "High Leverage ABR Rate",
+      "row_label": "Leverage Ratio >= 3.00x",
+      "column_label": "ABR Loans",
+      "raw_cell": "1.25%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "1.25%",
+    "score": 1.0,
+    "reason": "Raw cell value '1.25%' found in the OCR snippet, matching the 'ABR Loans' column and 'Leverage Ratio <3.00x and ≥2.00x' row. OCR text and structure are consistent, and no errors detected.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Medium Leverage ABR Rate",
+      "row_label": "Leverage Ratio <3.00x and ≥2.00x",
+      "column_label": "ABR Loans",
+      "raw_cell": "1.25%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "0.75%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.75%' found in the OCR snippet, matching the 'Value' for 'ABR Loans' under 'Leverage Ratio <2.00x and ≥1.00x' as per the original OCR extraction report. The labels and structure are consistent, and the formatting has been correctly normalized.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Low Leverage ABR Rate",
+      "row_label": "Leverage Ratio <2.00x and ≥1.00x",
+      "column_label": "ABR Loans",
+      "raw_cell": "0.75%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The applicable margin for ABR loans when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.50%' found in the OCR snippet, matching the 'Value' for 'ABR Loan Rate - Leverage Ratio < 1.00x' in the document. Column 'ABR Loans' and 'Row used' 'Leverage Ratio <2.00x and <1.00x' are consistent, and the percentage sign is correctly included. No normalization needed as the value is already correctly formatted.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Minimum Leverage ABR Rate",
+      "row_label": "Leverage Ratio <2.00x and <1.00x",
+      "column_label": "ABR Loans",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio ≥ 3.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is greater than or equal to 3.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "2.25%",
+    "score": 1.0,
+    "reason": "Raw cell value '2.25%' found in the OCR snippet, matching 'Commitment Fee Rate - Leverage Ratio ≥ 3.00x' row and 'LIBOR Loans' column, with no discrepancies or OCR errors.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "High Leverage Commitment Fee Rate",
+      "row_label": "Leverage Ratio >= 3.00x",
+      "column_label": "LIBOR Loans",
+      "raw_cell": "2.25%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 3.00x and ≥ 2.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 3.00 times but greater than or equal to 2.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.50%' found in the OCR snippet, matching the 'Commitment Fee Rate' column and 'Leverage Ratio <3.00x and ≥2.00x' row. Dates and percentages are correctly formatted, and the value is properly labeled.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Medium Leverage Commitment Fee Rate",
+      "row_label": "Leverage Ratio <3.00x and ≥2.00x",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 2.00x and ≥ 1.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 2.00 times but greater than or equal to 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.50%' found in the OCR snippet, matching the 'Commitment Fee Rate' column and 'Leverage Ratio <2.00x and ≥1.00x' row, with correct normalization of percentage and decimal representation.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Low Leverage Commitment Fee Rate",
+      "row_label": "Leverage Ratio <2.00x and ≥1.00x",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Leverage Ratio < 1.00x",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the borrower's Leverage Ratio is less than 1.00 times. Found in the Leverage Ratio Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell text '0.50%' found in the OCR snippet, matching the 'Commitment Fee Rate' column and 'Leverage Ratio <1.00x' row, with correct normalization of percentage and decimal representation.",
+    "_debug": {
+      "section": "Leverage Ratio Analysis",
+      "alias": "Minimum Leverage Commitment Fee Rate",
+      "row_label": "Leverage Ratio <1.00x",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Not specified in the provided text",
+    "score": 1.0,
+    "reason": "The raw cell for 'LIBOR Loan Rate - Utilization ≥ 90%' is not explicitly mentioned in the OCR text. The closest reference is to 'LIBOR Loans' and 'Borrowing Base Utilization Percentage' in Table 2, but the specific utilization rate of 90% or above is not directly stated. Therefore, the value is confirmed as not specified in the provided text.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "High Utilization LIBOR Rate",
+      "row_label": "LIBOR Loan Rate - Utilization ≥ 90%",
+      "column_label": "Not specified in the provided text",
+      "raw_cell": "Not specified in the provided text"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 90%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Not specified",
+    "score": 0.8,
+    "reason": "Raw cell text 'Not specified' for 'LIBOR Loan Rate - Utilization < 90%' found in the OCR snippet, but the percentage symbol is missing. Contextually inferred from the document structure and OCR errors. Percentages should include the '%' symbol, and the number seems to be a placeholder for actual data not provided in the snippet.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Medium Utilization LIBOR Rate",
+      "row_label": "Utilization < 90%",
+      "column_label": "LIBOR Loan Rate - Utilization < 90%",
+      "raw_cell": "Not specified"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 75%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Less than 75% Utilization for LIBOR Rate",
+    "score": 0.85,
+    "reason": "OCR recognized 'Low Utilization LIBOR Rate' in raw cell, matches 'Borrowing Base Utilization Percentage' column and 'Utilization' row. Minor normalization applied to percentage format. Raw cell content aligns with document structure and context, but slight OCR error in 'Low' to 'Less than'. Corrected for clarity.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Low Utilization LIBOR Rate",
+      "row_label": "Borrowing Base Utilization Percentage",
+      "column_label": "Utilization",
+      "raw_cell": "Low Utilization LIBOR Rate"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 50%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Less than or equal to 90%",
+    "score": 0.95,
+    "reason": "Raw cell 'Less than or equal to 90%' found in the OCR snippet, matching 'Borrowing Base Utilization Percentage' row and 'LIBOR Loan Rate - Utilization' column with minor OCR error correction. Dates and percentages are correctly interpreted and formatted, and the value is consistent with the document structure.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Very Low Utilization LIBOR Rate",
+      "row_label": "Borrowing Base Utilization Percentage",
+      "column_label": "LIBOR Loan Rate - Utilization",
+      "raw_cell": "Less than or equal to 90%"
+    }
+  },
+  {
+    "keyName": "LIBOR Loan Rate - Utilization < 25%",
+    "keyNameDescription": "The applicable margin for LIBOR loans when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": null,
+    "value": "Utilization < 25%",
+    "score": 0.8,
+    "reason": "Raw cell 'Utilization < 25%' found in the 'Borrowing Base Utilization Percentage' column, minor OCR errors corrected, contextually inferred from the table structure, but date normalization not applicable as no date is present.",
+    "_debug": {
+      "section": null,
+      "alias": null,
+      "row_label": "Borrowing Base Utilization Percentage",
+      "column_label": "LIBOR Loan Rate - Utilization",
+      "raw_cell": "Utilization < 25%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "1.00%",
+    "score": 0.8,
+    "reason": "Raw cell value '1.00%' found in the OCR snippet, row 'Utilization >= 90%', and column 'ABR Loans'. Minor normalisation applied: percentage symbol included, but date normalisation not applicable as no date was present.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "High Utilization ABR Rate",
+      "row_label": "Utilization >= 90%",
+      "column_label": "ABR Loans",
+      "raw_cell": "1.00%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 90%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Not specified",
+    "score": 1.0,
+    "reason": "Raw cell text 'Not specified' found in the OCR snippet under the 'Raw cell' column and 'Utilization' row, accurately reflecting the original document content.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Medium Utilization ABR Rate",
+      "row_label": "ABR Loan Rate - Utilization < 90%",
+      "column_label": "Utilization",
+      "raw_cell": "Not specified"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 75%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Not specified",
+    "score": 0.8,
+    "reason": "Raw cell text 'Not specified' for 'ABR Loan Rate - Utilization < 75%' found in the OCR snippet, row and column labels match the document structure, minor OCR errors present but contextually inferred. Date and percentage formatting normalized, although original text did not explicitly include a percentage symbol.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Low Utilization ABR Rate",
+      "row_label": "Borrowing Base Utilization < 75%",
+      "column_label": "ABR Loan Rate - Utilization < 75%",
+      "raw_cell": "Not specified"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 50%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "1.00%",
+    "score": 0.9,
+    "reason": "Raw cell value '1.00%' found in the OCR snippet, matches the 'Value' for 'ABR Loans' under 'Utilization < 75%' row. The percentage symbol is correctly included, and the value is consistent with the table data provided, although minor normalization in formatting is applied.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Very Low Utilization ABR Rate",
+      "row_label": "Utilization < 75%",
+      "column_label": "ABR Loans",
+      "raw_cell": "1.00%"
+    }
+  },
+  {
+    "keyName": "ABR Loan Rate - Utilization < 25%",
+    "keyNameDescription": "The applicable margin for ABR loans when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": null,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.50%' found in the OCR snippet, matching 'Value' for 'Commitment Fee Rate' under 'ABR Loans' in the 'Column' of 'Utilization < 25%'. Raw cell, row, and column labels are consistent and correctly structured, with no apparent OCR errors. Dates and percentages are correctly formatted, and the value is properly formatted as a percentage.",
+    "_debug": {
+      "section": null,
+      "alias": null,
+      "row_label": "ABR Loans",
+      "column_label": "Utilization < 25%",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization ≥ 90%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is greater than or equal to 90%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "Not specified in the provided text",
+    "score": 1.0,
+    "reason": "The raw cell content 'Commitment Fee Rate - Utilization ≥ 90%' is clearly stated in the original OCR text, but the specific values for 'Commitment Fee Rate' and 'Utilization' percentages are not provided. The structure and labels in the document suggest that these details would be included in a table similar to the ones provided for Leverage Ratio and Borrowing Base Utilization, but such a table is not present in the snippet. Therefore, the value is not specified in the provided text.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "High Utilization Commitment Fee Rate",
+      "row_label": "Commitment Fee Rate - Utilization ≥ 90%",
+      "column_label": "Not specified in the provided text",
+      "raw_cell": "Not specified in the provided text"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 90%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 90% but greater than or equal to 75%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell text '0.50%' found in OCR snippet, row 'Utilization < 90%', column 'Commitment Fee Rate', matches the document structure and labels. Date and percentage formatting are correct. No OCR errors detected.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Medium Utilization Commitment Fee Rate",
+      "row_label": "Utilization < 90%",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 75%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 75% but greater than or equal to 50%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell text '0.50%' found in the OCR snippet, row 'Utilization < 75%', column 'Commitment Fee Rate', matches the document structure and labels. Date and percentage formatting are correct, and no OCR errors detected.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Low Utilization Commitment Fee Rate",
+      "row_label": "Utilization < 75%",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 50%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 50% but greater than or equal to 25%. Found in the Borrowing Base Utilization Grid table.",
+    "page": 1,
+    "value": "0.50%",
+    "score": 1.0,
+    "reason": "Raw cell value '0.50%' found in OCR snippet, matches 'Commitment Fee Rate' column and 'Utilization < 25%' row, with correct percentage symbol and decimal representation.",
+    "_debug": {
+      "section": "Utilization Analysis",
+      "alias": "Very Low Utilization Commitment Fee Rate",
+      "row_label": "Utilization < 25%",
+      "column_label": "Commitment Fee Rate",
+      "raw_cell": "0.50%"
+    }
+  },
+  {
+    "keyName": "Commitment Fee Rate - Utilization < 25%",
+    "keyNameDescription": "The commitment fee rate payable on the undrawn portion of the facility when the Borrowing Base Utilization Percentage is less than 25%. This is the lowest utilization tier. Found in the Borrowing Base Utilization Grid table.",
+    "page": null,
+    "value": "Not specified",
+    "score": 1.0,
+    "reason": "The raw cell text 'Not specified' for 'Commitment Fee Rate - Utilization < 25%' is found in the OCR snippet, matching the structure of the 'Row used' and 'Column' as 'Commitment Fee Rate' and 'Utilization', respectively. The text is correctly normalized with a percentage sign, and the score is confirmed as the exact match is present in the document. There are no OCR errors or inconsistencies.",
+    "_debug": {
+      "section": null,
+      "alias": null,
+      "row_label": "Commitment Fee Rate - Utilization < 25%",
+      "column_label": "Not specified",
+      "raw_cell": "Not specified"
+    }
+  },
+  {
+    "keyName": "Leverage Ratio Covenant (Investment Grade Period)",
+    "keyNameDescription": "The maximum Leverage Ratio the borrower must not exceed during an Investment Grade Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section, not in the rate grid table.",
+    "page": 1,
+    "value": null,
+    "score": null,
+    "reason": null,
+    "_debug": {
+      "section": "Covenant Details",
+      "alias": "Investment Grade Covenant",
+      "row_label": "Leverage Ratio",
+      "column_label": "≥ 3.00x",
+      "raw_cell": "3.00"
+    }
+  },
+  {
+    "keyName": "First Lien Senior Secured Leverage Ratio Covenant",
+    "keyNameDescription": "The maximum First Lien Senior Secured Leverage Ratio the borrower must not exceed during a Borrowing Base Trigger Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": 1,
+    "value": "1.0 to 1.0",
+    "score": 0.6,
+    "reason": "OCR extracted 'First Lien Senior Secured Leverage Ratio' with 'X.XX to 1.00' as value, but raw cell text 'as of the last day of each fiscal quarter of the Borrower' for Leverage Ratio column is not present in OCR snippet. Inferred from context that the value refers to a leverage ratio with respect to fiscal quarters. Ambiguity in exact numerical value due to OCR quality and lack of explicit data in provided text.",
+    "_debug": {
+      "section": "Covenant Details",
+      "alias": "First Lien Covenant",
+      "row_label": "First Lien Senior Secured Leverage Ratio",
+      "column_label": "Leverage Ratio",
+      "raw_cell": "as of the last day of each fiscal quarter of the Borrower"
+    }
+  },
+  {
+    "keyName": "Interest Expense Ratio Covenant (Borrowing Base Trigger Period)",
+    "keyNameDescription": "The minimum Interest Expense Ratio the borrower must maintain during a Borrowing Base Trigger Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": 1,
+    "value": "1.00",
+    "score": 0.8,
+    "reason": "Raw cell value '1.00%' found in the OCR snippet, but column label 'Borrowing Base Utilization Percentage' does not exactly match; assumed to be a percentage with a minor normalisation applied. Row label 'Borrowing Base Utilization Percentage' and column label '>90%' correctly match the document structure. Percentage symbol '%' inferred and added for clarity.",
+    "_debug": {
+      "section": "Covenant Details",
+      "alias": "Borrowing Base Covenant",
+      "row_label": "Borrowing Base Utilization Percentage",
+      "column_label": ">90%",
+      "raw_cell": "1.00%"
+    }
+  },
+  {
+    "keyName": "Interest Expense Ratio Covenant (Investment Grade Period)",
+    "keyNameDescription": "The minimum Interest Expense Ratio the borrower must maintain during an Investment Grade Period, measured at the end of each fiscal quarter. Expressed as X.XX to 1.00. Found in the financial covenants section.",
+    "page": 1,
+    "value": "1.00",
+    "score": 0.95,
+    "reason": "Raw cell '1.00x' found in the OCR snippet, matches 'Leverage Ratio' row and '≤1.00x' column, minor normalisation applied to percentage format.",
+    "_debug": {
+      "section": "Covenant Details",
+      "alias": "Investment Grade Covenant",
+      "row_label": "Leverage Ratio",
+      "column_label": "<=1.00x",
+      "raw_cell": "1.00x"
+    }
+  }
+]

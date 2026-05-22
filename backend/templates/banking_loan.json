@@ -1,0 +1,27 @@
+{
+  "doc_subtype": "loan",
+  "display_name": "Loan / Credit Agreement",
+  "role": "banking",
+  "keys": [
+    {"keyName": "Borrower", "keyNameDescription": "Legal name of the borrower entity", "expectedFormat": "text"},
+    {"keyName": "Lender", "keyNameDescription": "Legal name of the lending institution", "expectedFormat": "text"},
+    {"keyName": "Facility Agent", "keyNameDescription": "Bank acting as agent for the lender syndicate", "expectedFormat": "text"},
+    {"keyName": "Loan Amount", "keyNameDescription": "Total principal amount of the loan facility with currency", "expectedFormat": "currency"},
+    {"keyName": "Currency", "keyNameDescription": "ISO 4217 currency code of the loan principal", "expectedFormat": "text"},
+    {"keyName": "Interest Rate", "keyNameDescription": "Applicable interest rate or margin above reference rate", "expectedFormat": "percentage"},
+    {"keyName": "Reference Rate", "keyNameDescription": "Base rate used for interest calculation (LIBOR, SOFR, EURIBOR)", "expectedFormat": "text"},
+    {"keyName": "Margin", "keyNameDescription": "Spread above the reference rate in basis points or percentage", "expectedFormat": "percentage"},
+    {"keyName": "Maturity Date", "keyNameDescription": "Final repayment date of the loan", "expectedFormat": "date"},
+    {"keyName": "Signing Date", "keyNameDescription": "Date on which the loan agreement was signed", "expectedFormat": "date"},
+    {"keyName": "Availability Period End Date", "keyNameDescription": "Last date on which the borrower may draw down funds", "expectedFormat": "date"},
+    {"keyName": "Commitment Fee", "keyNameDescription": "Fee on undrawn portion of the facility, per annum", "expectedFormat": "percentage"},
+    {"keyName": "Upfront Fee", "keyNameDescription": "One-time fee paid at signing as percentage of facility amount", "expectedFormat": "percentage"},
+    {"keyName": "Leverage Ratio Covenant", "keyNameDescription": "Maximum permitted ratio of total debt to EBITDA", "expectedFormat": "ratio"},
+    {"keyName": "Interest Coverage Ratio Covenant", "keyNameDescription": "Minimum ratio of EBITDA to interest expense", "expectedFormat": "ratio"},
+    {"keyName": "Borrower Authorized Representative", "keyNameDescription": "Name of individual authorized to sign on behalf of borrower", "expectedFormat": "text"},
+    {"keyName": "Lender Authorized Representative", "keyNameDescription": "Name of individual authorized to sign on behalf of lender", "expectedFormat": "text"},
+    {"keyName": "Governing Law", "keyNameDescription": "Jurisdiction whose law governs the agreement", "expectedFormat": "text"},
+    {"keyName": "Repayment Schedule", "keyNameDescription": "Frequency and method of principal repayment", "expectedFormat": "text"},
+    {"keyName": "Grace Period", "keyNameDescription": "Number of business days allowed after default before acceleration", "expectedFormat": "number"}
+  ]
+}

@@ -1,0 +1,1 @@
+{"text": "[OCR ERROR: HTTPConnectionPool(host='ollama', port=11434): Max retries exceeded with url: /api/generate (Caused by NewConnectionError(\"HTTPConnection(host='ollama', port=11434): Failed to establish a new connection: [Errno 111] Connection refused\"))]"}

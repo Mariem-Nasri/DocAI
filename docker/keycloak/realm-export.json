@@ -1,0 +1,102 @@
+{
+  "realm": "docai",
+  "enabled": true,
+  "displayName": "DocAI Platform",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "accessTokenLifespan": 28800,
+  "roles": {
+    "realm": [
+      { "name": "admin",      "description": "Full admin access" },
+      { "name": "banking",    "description": "Banking documents access" },
+      { "name": "insurance",  "description": "Insurance documents access" },
+      { "name": "compliance", "description": "Compliance documents access" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "docai-client",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://localhost/*",
+        "http://127.0.0.1:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000",
+        "http://localhost",
+        "http://127.0.0.1:3000"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": ""
+      },
+      "protocolMappers": [
+        {
+          "name": "realm-roles-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@vermeg.com",
+      "email": "admin@vermeg.com",
+      "firstName": "Admin",
+      "lastName": "VERMEG",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "admin2025", "temporary": false }],
+      "realmRoles": ["admin"]
+    },
+    {
+      "username": "mariem@vermeg.com",
+      "email": "mariem@vermeg.com",
+      "firstName": "Mariem",
+      "lastName": "Nasri",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "vermeg2025", "temporary": false }],
+      "realmRoles": ["banking"]
+    },
+    {
+      "username": "insurance@vermeg.com",
+      "email": "insurance@vermeg.com",
+      "firstName": "Insurance",
+      "lastName": "Analyst",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "insurance2025", "temporary": false }],
+      "realmRoles": ["insurance"]
+    },
+    {
+      "username": "compliance@vermeg.com",
+      "email": "compliance@vermeg.com",
+      "firstName": "Compliance",
+      "lastName": "Officer",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "compliance2025", "temporary": false }],
+      "realmRoles": ["compliance"]
+    }
+  ]
+}

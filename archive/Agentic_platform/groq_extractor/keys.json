@@ -1,0 +1,51 @@
+[
+  {
+    "keyName": "ABR Loan Rate (Utilization < 25%)",
+    "keyNameDescription": "Interest rate for ABR loans when borrowing base utilization is below 25%",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "ABR Loan Rate (Utilization ≥ 90%)",
+    "keyNameDescription": "Interest rate for ABR loans when borrowing base utilization is 90% or above",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate (Utilization < 25%)",
+    "keyNameDescription": "LIBOR-based interest rate when borrowing base utilization is below 25%",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "LIBOR Loan Rate (Utilization ≥ 90%)",
+    "keyNameDescription": "LIBOR-based interest rate when borrowing base utilization is 90% or above",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Leverage Ratio (Investment Grade Period)",
+    "keyNameDescription": "Maximum leverage ratio covenant during Investment Grade Period, expressed as X.XX to 1.00, found in financial covenants section NOT the rate grid table",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Leverage Ratio (Borrowing Base Trigger Period)",
+    "keyNameDescription": "Maximum First Lien Senior Secured Leverage Ratio during Borrowing Base Trigger Period, expressed as X.XX to 1.00",
+    "page": "",
+    "value": "",
+    "score": ""
+  },
+  {
+    "keyName": "Agreement Date",
+    "keyNameDescription": "The effective date of this credit agreement or amendment",
+    "page": "",
+    "value": "",
+    "score": ""
+  }
+]

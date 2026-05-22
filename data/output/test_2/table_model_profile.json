@@ -1,0 +1,343 @@
+{
+  "timestamp": "2026-03-07 02:16:41",
+  "configuration": {
+    "LANGUAGE": null,
+    "LIB": "PT",
+    "DEVICE": "cuda",
+    "USE_ROTATOR": false,
+    "USE_LAYOUT": true,
+    "USE_LAYOUT_NMS": true,
+    "USE_TABLE_SEGMENTATION": true,
+    "USE_TABLE_REFINEMENT": true,
+    "USE_PDF_MINER": false,
+    "USE_OCR": true,
+    "USE_LAYOUT_LINK": false,
+    "USE_LINE_MATCHER": false,
+    "USE_LM_LANGUAGE_DETECTION": false,
+    "USE_LM_SEQUENCE_CLASS": false,
+    "USE_LM_TOKEN_CLASS": false,
+    "ROTATOR": {
+      "MODEL": "tesseract"
+    },
+    "ENFORCE_WEIGHTS": {
+      "LAYOUT": true,
+      "ITEM": true,
+      "CELL": true
+    },
+    "LAYOUT": {
+      "WEIGHTS": "Aryn/deformable-detr-DocLayNet/model.safetensors",
+      "WEIGHTS_TS": "layout/d2_model_0829999_layout_inf_only.ts",
+      "FILTER": null,
+      "PADDING": false,
+      "PAD": {
+        "TOP": 0,
+        "RIGHT": 0,
+        "BOTTOM": 0,
+        "LEFT": 0
+      }
+    },
+    "LAYOUT_NMS_PAIRS": {
+      "COMBINATIONS": [
+        [
+          "table",
+          "title"
+        ],
+        [
+          "table",
+          "text"
+        ],
+        [
+          "table",
+          "key_value_area"
+        ],
+        [
+          "table",
+          "list_item"
+        ],
+        [
+          "table",
+          "list"
+        ],
+        [
+          "table",
+          "figure"
+        ],
+        [
+          "title",
+          "text"
+        ],
+        [
+          "text",
+          "key_value_area"
+        ],
+        [
+          "text",
+          "list_item"
+        ],
+        [
+          "text",
+          "caption"
+        ],
+        [
+          "key_value_area",
+          "list_item"
+        ],
+        [
+          "figure",
+          "caption"
+        ]
+      ],
+      "THRESHOLDS": [
+        0.001,
+        0.01,
+        0.01,
+        0.001,
+        0.01,
+        0.01,
+        0.05,
+        0.01,
+        0.01,
+        0.01,
+        0.01,
+        0.001
+      ],
+      "PRIORITY": [
+        "table",
+        "table",
+        "table",
+        "table",
+        "table",
+        "table",
+        "text",
+        "text",
+        null,
+        "caption",
+        "key_value_area",
+        "figure"
+      ]
+    },
+    "ITEM": {
+      "WEIGHTS": "deepdoctection/tatr_tab_struct_v2/model.safetensors",
+      "WEIGHTS_TS": "item/d2_model_1639999_item_inf_only.ts",
+      "FILTER": [
+        "table"
+      ],
+      "PADDING": false,
+      "PAD": {
+        "TOP": 60,
+        "RIGHT": 60,
+        "BOTTOM": 60,
+        "LEFT": 60
+      }
+    },
+    "CELL": {
+      "WEIGHTS": "cell/d2_model_1849999_cell_inf_only.pt",
+      "WEIGHTS_TS": "cell/d2_model_1849999_cell_inf_only.ts",
+      "FILTER": null,
+      "PADDING": false,
+      "PAD": {
+        "TOP": 60,
+        "RIGHT": 60,
+        "BOTTOM": 60,
+        "LEFT": 60
+      }
+    },
+    "SEGMENTATION": {
+      "ASSIGNMENT_RULE": "ioa",
+      "THRESHOLD_ROWS": 0.4,
+      "THRESHOLD_COLS": 0.4,
+      "REMOVE_IOU_THRESHOLD_ROWS": 0.2,
+      "REMOVE_IOU_THRESHOLD_COLS": 0.2,
+      "FULL_TABLE_TILING": true,
+      "STRETCH_RULE": "equal",
+      "TABLE_NAME": "table",
+      "CELL_NAMES": [
+        "column_header",
+        "body",
+        "cell"
+      ],
+      "PUBTABLES_CELL_NAMES": [
+        "cell"
+      ],
+      "PUBTABLES_SPANNING_CELL_NAMES": [
+        "spanning"
+      ],
+      "ITEM_NAMES": [
+        "row",
+        "column"
+      ],
+      "PUBTABLES_ITEM_NAMES": [
+        "row",
+        "column"
+      ],
+      "SUB_ITEM_NAMES": [
+        "row_number",
+        "column_number"
+      ],
+      "PUBTABLES_SUB_ITEM_NAMES": [
+        "row_number",
+        "column_number"
+      ],
+      "PUBTABLES_ITEM_HEADER_CELL_NAMES": [
+        "column_header",
+        "row_header",
+        "projected_row_header"
+      ],
+      "PUBTABLES_ITEM_HEADER_THRESHOLDS": [
+        0.6,
+        0.0001
+      ]
+    },
+    "PDF_MINER": {
+      "X_TOLERANCE": 3,
+      "Y_TOLERANCE": 3
+    },
+    "OCR": {
+      "USE_TESSERACT": false,
+      "CONFIG": {
+        "TESSERACT": "dd/conf_tesseract.yaml"
+      },
+      "USE_DOCTR": true,
+      "USE_TEXTRACT": false,
+      "WEIGHTS": {
+        "DOCTR_WORD": "doctr/db_resnet50/db_resnet50-ac60cadc.pt",
+        "DOCTR_RECOGNITION": "doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt"
+      }
+    },
+    "TEXT_CONTAINER": "word",
+    "WORD_MATCHING": {
+      "PARENTAL_CATEGORIES": [
+        "text",
+        "title",
+        "list_item",
+        "list",
+        "caption",
+        "page_header",
+        "page_footer",
+        "page_number",
+        "mark",
+        "key_value_area",
+        "figure",
+        "spanning",
+        "cell"
+      ],
+      "RULE": "ioa",
+      "THRESHOLD": 0.3,
+      "MAX_PARENT_ONLY": true
+    },
+    "TEXT_ORDERING": {
+      "TEXT_BLOCK_CATEGORIES": [
+        "text",
+        "title",
+        "list_item",
+        "list",
+        "caption",
+        "page_header",
+        "page_footer",
+        "page_number",
+        "mark",
+        "key_value_area",
+        "figure",
+        "spanning",
+        "cell"
+      ],
+      "FLOATING_TEXT_BLOCK_CATEGORIES": [
+        "text",
+        "title",
+        "list",
+        "key_value_area"
+      ],
+      "INCLUDE_RESIDUAL_TEXT_CONTAINER": true,
+      "STARTING_POINT_TOLERANCE": 0.005,
+      "BROKEN_LINE_TOLERANCE": 0.003,
+      "HEIGHT_TOLERANCE": 2.0,
+      "PARAGRAPH_BREAK": 0.035
+    },
+    "LAYOUT_LINK": {
+      "PARENTAL_CATEGORIES": [
+        "figure",
+        "table"
+      ],
+      "CHILD_CATEGORIES": [
+        "caption"
+      ]
+    },
+    "LM_LANGUAGE_DETECT_CLASS": {
+      "WEIGHTS": null
+    },
+    "LM_SEQUENCE_CLASS": {
+      "WEIGHTS": null,
+      "USE_OTHER_AS_DEFAULT_CATEGORY": false
+    },
+    "LM_TOKEN_CLASS": {
+      "WEIGHTS": null,
+      "USE_OTHER_AS_DEFAULT_CATEGORY": false,
+      "SEGMENT_POSITIONS": null,
+      "SLIDING_WINDOW_STRIDE": 0
+    }
+  },
+  "pipeline_components": [
+    {
+      "index": 1,
+      "name": "ImageLayoutService",
+      "type": "<class 'deepdoctection.pipe.layout.ImageLayoutService'>"
+    },
+    {
+      "index": 2,
+      "name": "AnnotationNmsService",
+      "type": "<class 'deepdoctection.pipe.common.AnnotationNmsService'>"
+    },
+    {
+      "index": 3,
+      "name": "SubImageLayoutService",
+      "type": "<class 'deepdoctection.pipe.sub_layout.SubImageLayoutService'>"
+    },
+    {
+      "index": 4,
+      "name": "PubtablesSegmentationService",
+      "type": "<class 'deepdoctection.pipe.segment.PubtablesSegmentationService'>"
+    },
+    {
+      "index": 5,
+      "name": "TableSegmentationRefinementService",
+      "type": "<class 'deepdoctection.pipe.refine.TableSegmentationRefinementService'>"
+    },
+    {
+      "index": 6,
+      "name": "ImageLayoutService",
+      "type": "<class 'deepdoctection.pipe.layout.ImageLayoutService'>"
+    },
+    {
+      "index": 7,
+      "name": "TextExtractionService",
+      "type": "<class 'deepdoctection.pipe.text.TextExtractionService'>"
+    },
+    {
+      "index": 8,
+      "name": "MatchingService",
+      "type": "<class 'deepdoctection.pipe.common.MatchingService'>"
+    },
+    {
+      "index": 9,
+      "name": "TextOrderService",
+      "type": "<class 'deepdoctection.pipe.order.TextOrderService'>"
+    }
+  ],
+  "models_used": {
+    "layout": {
+      "enabled": true,
+      "weights": "Aryn/deformable-detr-DocLayNet/model.safetensors"
+    },
+    "table_segmentation": {
+      "enabled": true,
+      "weights": "cell/d2_model_1849999_cell_inf_only.pt"
+    },
+    "ocr": {
+      "enabled": true,
+      "tesseract": false,
+      "doctr": true
+    },
+    "device": "cuda",
+    "library": "PT"
+  }
+}
