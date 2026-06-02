@@ -178,6 +178,20 @@ services:
         limits:
           memory: 256m
 
+  # ── Promtail (Loki log shipper) ────────────────────────────────────────────────
+  promtail:
+    image: grafana/promtail:latest
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./promtail-config.yml:/etc/promtail/config.yml:ro
+    depends_on:
+      - loki
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
   # ── Grafana (metrics dashboard) ───────────────────────────────────────────────
   grafana:
     image: grafana/grafana:latest
@@ -187,9 +201,12 @@ services:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
     volumes:
       - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
     depends_on:
       - prometheus
       - loki
+      - promtail
     restart: unless-stopped
     deploy:
       resources:
