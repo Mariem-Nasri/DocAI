@@ -49,9 +49,19 @@ def _extract_candidate_snippets(ocr_text: str, key_name: str,
         re.IGNORECASE
     )
 
-    # Build search terms from key_name (words ≥ 3 chars)
-    key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 3]
+    # Common stopwords to exclude from key words check
+    STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "each", "such", "shall", "will", "what", "who", "whom", "whose", "which"}
+
+    # Build search terms from key_name (words >= 3 chars, excluding stopwords)
+    key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 3 and w.lower() not in STOPWORDS]
+    if not key_words:
+        # Fallback to including stopwords if no other words are present
+        key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 3]
+
     key_pattern = re.compile('|'.join(re.escape(w) for w in key_words), re.IGNORECASE)
+
+    # Cleaned key name for exact substring checks
+    clean_key = re.sub(r'^(the|a|an)\s+', '', key_name, flags=re.IGNORECASE).strip()
 
     snippets = []
 
@@ -63,11 +73,22 @@ def _extract_candidate_snippets(ocr_text: str, key_name: str,
                 continue
             if not key_pattern.search(sent):
                 continue
+            
             score = priority
             if def_signals.search(sent):
                 score += 2
-            if re.search(re.escape(key_name), sent, re.IGNORECASE):
-                score += 1
+            
+            # Substring match boosts
+            if clean_key.lower() in sent.lower():
+                score += 5
+            elif key_name.lower() in sent.lower():
+                score += 5
+                
+            # Word overlap ratio boost
+            matched_words = sum(1 for w in key_words if w.lower() in sent.lower())
+            if key_words:
+                score += int((matched_words / len(key_words)) * 4)
+
             snippets.append({"snippet": sent, "page": page_num, "score": score})
 
     # Priority 1: definitions pages

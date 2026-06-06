@@ -14,12 +14,65 @@ Uses doc-type specific prompt context loaded from prompts/ directory.
 Uses llama-3.3-70b-versatile (Groq) or qwen2.5:7b (Ollama).
 """
 
+import re
 from pathlib import Path
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).parent.parent))
 from utils.text_cleaner import clean_ocr_text
 
 _PROMPTS_DIR = Path(__file__).parent / "prompts"
+
+
+def _extract_relevant_windows(text: str, key_name: str,
+                               window: int = 1500,
+                               max_chars: int = 12000) -> str:
+    """
+    Find every occurrence of key_name words in text and return a merged
+    context window around each hit. Handles keys appearing anywhere in the
+    document — no blind prefix/tail truncation.
+    """
+    key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 4]
+    if not key_words:
+        return text[:max_chars]
+
+    pattern = re.compile('|'.join(re.escape(w) for w in key_words), re.IGNORECASE)
+    matches = list(pattern.finditer(text))
+
+    if not matches:
+        # Key words not found at all — fall back to document start
+        return text[:max_chars]
+
+    # Build a window around each match position
+    intervals = []
+    for m in matches:
+        start = max(0, m.start() - window // 2)
+        end   = min(len(text), m.end() + window // 2)
+        intervals.append((start, end))
+
+    # Merge overlapping windows
+    merged: list[list[int]] = []
+    for start, end in sorted(intervals):
+        if merged and start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    # Collect chunks until max_chars is reached
+    parts: list[str] = []
+    total = 0
+    for start, end in merged:
+        chunk = text[start:end]
+        remaining = max_chars - total
+        if remaining <= 200:
+            break
+        if len(chunk) > remaining:
+            parts.append(chunk[:remaining])
+            total += remaining
+            break
+        parts.append(chunk)
+        total += len(chunk)
+
+    return "\n\n[...]\n\n".join(parts)
 
 
 def _load_doc_type_terms(doc_type: str) -> str:
@@ -108,13 +161,18 @@ def run(key_name: str, key_desc: str,
     # Clean OCR noise (LaTeX, HTML, image refs) before feeding to LLM
     clean_text = clean_ocr_text(page_text)
 
+    # Dynamic extraction: find where the key actually appears in the text and
+    # build context windows around those positions. Falls back to the document
+    # start only when the key words are absent entirely.
+    clean_text = _extract_relevant_windows(clean_text, key_name)
+
     doc_type_context = _load_doc_type_terms(doc_type)
 
     prompt = TERMS_PROMPT.format(
         doc_type_context = doc_type_context,
         key_name         = key_name,
         key_desc         = key_desc or "(no description provided)",
-        page_text        = clean_text[:8000],
+        page_text        = clean_text,
     )
 
     try:

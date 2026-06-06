@@ -1,5 +1,34 @@
 import { Component } from 'react'
 import { Link } from 'react-router-dom'
+import { useTranslation } from '../../hooks/useTranslation'
+
+function ErrorDisplay({ error }) {
+  const { t } = useTranslation()
+  return (
+    <div className="error-boundary">
+      <div className="error-card">
+        <div className="error-header">
+          <span className="error-icon">⚠️</span>
+          <div>
+            <h2>{t('errorUnexpected')}</h2>
+            <p>{t('errorPageDesc')}</p>
+          </div>
+        </div>
+        <div className="error-actions">
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>
+            {t('reloadPage')}
+          </button>
+          <Link to="/dashboard" className="btn btn-outline-primary">
+            {t('goToDashboard')}
+          </Link>
+        </div>
+        <div className="error-details" aria-live="polite">
+          <strong>{t('errorLabel')}:</strong> {String(error?.message || t('unknownError'))}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -16,33 +45,7 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    if (!this.state.hasError) {
-      return this.props.children
-    }
-
-    return (
-      <div className="error-boundary">
-        <div className="error-card">
-          <div className="error-header">
-            <span className="error-icon">⚠️</span>
-            <div>
-              <h2>Unexpected error</h2>
-              <p>Something went wrong while loading this page. Please refresh or return to the dashboard.</p>
-            </div>
-          </div>
-          <div className="error-actions">
-            <button className="btn btn-primary" onClick={() => window.location.reload()}>
-              Reload page
-            </button>
-            <Link to="/dashboard" className="btn btn-outline-primary">
-              Go to Dashboard
-            </Link>
-          </div>
-          <div className="error-details" aria-live="polite">
-            <strong>Error:</strong> {String(this.state.error?.message || 'Unknown error')}
-          </div>
-        </div>
-      </div>
-    )
+    if (!this.state.hasError) return this.props.children
+    return <ErrorDisplay error={this.state.error} />
   }
 }

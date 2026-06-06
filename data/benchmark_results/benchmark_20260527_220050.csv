@@ -1,0 +1,12 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM),glmocr,unavailable,,,,,
+LightOn OCR 2.1B,lighton,unavailable,,,,,
+Tesseract,tesseract,success,173.21921753883362,0.4,,"PDF,PNG,JPG",
+DocTR,doctr,failed,,,,,'Page' object has no attribute 'pages'
+PaddleOCR,paddleocr,unavailable,,,,,
+YOLO11 Layout Detection,yolo11,unavailable,,,,,
+Table Transformer,tatr,failed,,,,,cannot import name 'TableTransformerImageProcessor' from 'transformers' (/home/mariem/.local/lib/python3.10/site-packages/transformers/__init__.py)
+Neoxie pdf2md,neoxie,unavailable,,,,,
+pdfmd,pdfmd,unavailable,,,,,
+VisionFusion OCR,visionfusion,success,66.20510840415955,0.4,,"PDF,PNG,JPG",
+OCRmyPDF,ocrmypdf,failed,,,,,"Choose only one of --force-ocr, --skip-text, --redo-ocr."

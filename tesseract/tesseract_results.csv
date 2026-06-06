@@ -1,0 +1,2 @@
+document,pages_evaluated,CER (%),WER (%),Char Accuracy (%),predicted_length,ground_truth_length
+scanned_Test2.pdf,20,20.86,38.23,4.9,28227,33898

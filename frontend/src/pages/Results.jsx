@@ -23,6 +23,8 @@ import {
 } from '../services/documents'
 import usePolling  from '../hooks/usePolling'
 import { formatDate } from '../utils/formatters'
+import { useTranslation } from '../hooks/useTranslation'
+import { usePageTitle }   from '../hooks/usePageTitle'
 
 const PIPELINE_STEPS = [
   { key: 'ocr',       label: 'OCR',        icon: 'ti-scan' },
@@ -34,16 +36,11 @@ const PIPELINE_STEPS = [
   { key: 'completed', label: 'Completed',  icon: 'ti-check' },
 ]
 
-const CONFIDENCE_FILTERS = [
-  { value: '',       label: 'All confidence levels' },
-  { value: 'high',   label: '≥ 80% (high)' },
-  { value: 'medium', label: '50–79% (medium)' },
-  { value: 'low',    label: '< 50% (low)' },
-]
-
 export default function Results() {
+  const { t }           = useTranslation()
   const { id }          = useParams()
   const [data,          setData]          = useState(null)
+  usePageTitle(data?.name ? `${t('results')} — ${data.name}` : t('results'))
   const [loading,       setLoading]       = useState(true)
   const [activeTab,     setActiveTab]     = useState('results')
   const [search,        setSearch]        = useState('')
@@ -55,6 +52,13 @@ export default function Results() {
   const [dirty,         setDirty]         = useState(false)
   const [exporting,     setExporting]     = useState(false)
   const [pdfBlobUrl,    setPdfBlobUrl]    = useState(null)
+
+  const CONFIDENCE_FILTERS = [
+    { value: '',       label: t('allConfidenceLevels') },
+    { value: 'high',   label: t('highConfidence') },
+    { value: 'medium', label: t('mediumConfidence') },
+    { value: 'low',    label: t('lowConfidence') },
+  ]
 
   // ── Fetch results ────────────────────────────────────────────────────────
   async function fetchData() {
@@ -71,11 +75,14 @@ export default function Results() {
 
   useEffect(() => { fetchData() }, [id])
 
-  // Load PDF as blob so iframe can render with auth
+  const [docMimeType, setDocMimeType] = useState('application/pdf')
+
+  // Load document as blob so viewer can render with auth
   useEffect(() => {
     let url = null
     api.get(`/documents/${id}/pdf`, { responseType: 'blob' })
       .then(res => {
+        setDocMimeType(res.data.type || 'application/pdf')
         url = URL.createObjectURL(res.data)
         setPdfBlobUrl(url)
       })
@@ -177,7 +184,7 @@ export default function Results() {
   if (loading) return (
     <div className="text-center py-5">
       <div className="spinner-border text-primary" />
-      <p className="mt-2 text-muted small">Loading results...</p>
+      <p className="mt-2 text-muted small">{t('loadingResults')}</p>
     </div>
   )
 
@@ -237,7 +244,7 @@ export default function Results() {
           {dirty && (
             <button className="btn btn-success btn-sm" onClick={handleSave} disabled={saving}>
               {saving ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="ti ti-device-floppy me-1" />}
-              Save changes
+              {t('saveChanges')}
             </button>
           )}
 
@@ -279,8 +286,8 @@ export default function Results() {
         <div className="alert alert-danger d-flex gap-2 mb-3">
           <i className="ti ti-alert-circle mt-1" />
           <div>
-            <strong>Processing error</strong>
-            <div style={{ fontSize: 13 }}>{data?.error_msg || 'Please retry extraction.'}</div>
+            <strong>{t('processingError')}</strong>
+            <div style={{ fontSize: 13 }}>{data?.error_msg || t('retryExtraction')}</div>
           </div>
         </div>
       )}
@@ -301,7 +308,7 @@ export default function Results() {
               display: 'flex', alignItems: 'center', gap: 8,
               fontSize: 13, fontWeight: 600,
             }}>
-              <i className="ti ti-file-type-pdf text-danger" />
+              <i className={`ti ${docMimeType.startsWith('image/') ? 'ti-photo' : 'ti-file-type-pdf text-danger'}`} />
               {data?.name}
               {pdfBlobUrl && (
                 <a
@@ -311,19 +318,27 @@ export default function Results() {
                   className="btn btn-sm btn-outline-secondary ms-auto"
                   style={{ fontSize: 11, padding: '2px 8px' }}
                 >
-                  <i className="ti ti-external-link me-1" />Open
+                  <i className="ti ti-external-link me-1" />{t('open')}
                 </a>
               )}
             </div>
             {pdfBlobUrl ? (
-              <iframe
-                src={pdfBlobUrl}
-                title="Document PDF"
-                style={{ width: '100%', height: 'calc(100% - 44px)', border: 'none' }}
-              />
+              docMimeType.startsWith('image/') ? (
+                <img
+                  src={pdfBlobUrl}
+                  alt={data?.name}
+                  style={{ width: '100%', height: 'calc(100% - 44px)', objectFit: 'contain', display: 'block' }}
+                />
+              ) : (
+                <iframe
+                  src={pdfBlobUrl}
+                  title="Document"
+                  style={{ width: '100%', height: 'calc(100% - 44px)', border: 'none' }}
+                />
+              )
             ) : (
               <div className="d-flex align-items-center justify-content-center h-100" style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-                <div className="spinner-border spinner-border-sm me-2" />Loading PDF...
+                <div className="spinner-border spinner-border-sm me-2" />{t('loadingPdf')}
               </div>
             )}
           </div>
@@ -335,10 +350,10 @@ export default function Results() {
           {/* Tabs */}
           <ul className="nav nav-tabs mb-3" style={{ borderBottom: '2px solid var(--border-color)' }}>
             {[
-              { key: 'results', label: 'Results',    icon: 'ti-table-export' },
-              { key: 'json',    label: 'Raw JSON',   icon: 'ti-braces' },
-              { key: 'stats',   label: 'Stats',      icon: 'ti-chart-bar' },
-              { key: 'ocr',     label: 'OCR Text',   icon: 'ti-scan' },
+              { key: 'results', label: t('results'),    icon: 'ti-table-export' },
+              { key: 'json',    label: t('rawJSON'),   icon: 'ti-braces' },
+              { key: 'stats',   label: t('tabStats'),  icon: 'ti-chart-bar' },
+              { key: 'ocr',     label: t('tabOCRText'),icon: 'ti-scan' },
             ].map(tab => (
               <li key={tab.key} className="nav-item">
                 <button
@@ -374,8 +389,9 @@ export default function Results() {
                       <div className="search-bar-wrap">
                         <i className="ti ti-search" />
                         <input
-                          type="text" className="form-control" placeholder="Search field..."
+                          type="text" className="form-control"
                           value={search} onChange={e => setSearch(e.target.value)}
+                          placeholder={t('searchField')}
                         />
                       </div>
                     </div>
@@ -389,7 +405,7 @@ export default function Results() {
                       {(search || confFilter) && (
                         <button className="btn btn-outline-secondary btn-sm w-100"
                           onClick={() => { setSearch(''); setConfFilter('') }}>
-                          <i className="ti ti-x me-1" />Reset
+                          <i className="ti ti-x me-1" />{t('reset')}
                         </button>
                       )}
                     </div>
@@ -401,7 +417,7 @@ export default function Results() {
               {data?.status !== 'completed' && data?.status !== 'error' ? (
                 <div className="card text-center py-5">
                   <div className="spinner-border text-primary mx-auto" />
-                  <p className="mt-2 text-muted small">Pipeline running...</p>
+                  <p className="mt-2 text-muted small">{t('pipelineRunning')}</p>
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -426,7 +442,7 @@ export default function Results() {
                   })}
                   {filtered.length === 0 && (
                     <div className="card text-center py-4" style={{ color: 'var(--text-secondary)' }}>
-                      No fields match the filters
+                      {t('noFieldsMatch')}
                     </div>
                   )}
                 </div>
@@ -438,7 +454,7 @@ export default function Results() {
           {activeTab === 'json' && (
             <div className="card">
               <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-braces text-primary-app" />Raw JSON
+                <i className="ti ti-braces text-primary-app" />{t('rawJSON')}
                 <button className="btn btn-outline-secondary btn-sm ms-auto" style={{ fontSize: 12 }}
                   onClick={() => {
                     const blob = new Blob([JSON.stringify(mergedFields(), null, 2)], { type: 'application/json' })
@@ -447,7 +463,7 @@ export default function Results() {
                     a.href = url; a.download = `${data?.name?.replace('.pdf','') ?? 'results'}.json`; a.click()
                     URL.revokeObjectURL(url)
                   }}>
-                  <i className="ti ti-download me-1" />Download
+                  <i className="ti ti-download me-1" />{t('download')}
                 </button>
               </div>
               <div className="card-body p-0">
@@ -465,13 +481,13 @@ export default function Results() {
           {activeTab === 'ocr' && (
             <div className="card">
               <div className="card-header d-flex align-items-center gap-2">
-                <i className="ti ti-scan text-primary-app" />OCR Text
-                <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--text-secondary)' }}>Read only</span>
+                <i className="ti ti-scan text-primary-app" />{t('tabOCRText')}
+                <span style={{ marginLeft: 'auto', fontSize: 11, color: 'var(--text-secondary)' }}>{t('readOnly')}</span>
               </div>
               <div className="card-body">
                 {data?.ocr_text
                   ? <div className="ocr-viewer">{data.ocr_text}</div>
-                  : <div className="empty-state py-4"><i className="ti ti-scan" style={{ fontSize: 40 }} /><p>Not available</p></div>
+                  : <div className="empty-state py-4"><i className="ti ti-scan" style={{ fontSize: 40 }} /><p>{t('notAvailable')}</p></div>
                 }
               </div>
             </div>
@@ -567,7 +583,10 @@ function FieldCard({ field, realIdx, isTable, isEditing, onStartEdit, onCancelEd
         )}
 
         {/* ── Reason ── */}
-        {field.reason && field.reason !== 'Value not found in document text.' && (
+        {field.reason
+          && field.reason !== 'Value not found in document text.'
+          && field.reason !== 'Table extracted directly — validator skipped'
+          && (
           <div style={{ fontSize: 11.5, color: 'var(--text-secondary)', marginTop: 6, fontStyle: 'italic' }}>
             <i className="ti ti-info-circle me-1" />{field.reason}
           </div>

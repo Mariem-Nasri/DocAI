@@ -1,0 +1,2 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+DeepDoctection,deepdoctection,success,6.346483945846558,0.85,,"PDF,PNG,JPG",

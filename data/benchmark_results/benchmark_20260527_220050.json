@@ -1,0 +1,120 @@
+{
+  "timestamp": "2026-05-27T21:55:46.932322",
+  "input_file": "data/output/scanned_test2.pdf",
+  "input_size": "8.5 MB",
+  "models_tested": 5,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM)",
+      "key": "glmocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "unavailable"
+    },
+    {
+      "model": "Tesseract",
+      "key": "tesseract",
+      "status": "success",
+      "speed": 173.21921753883362,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR",
+      "key": "doctr",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "'Page' object has no attribute 'pages'"
+      ],
+      "details": {}
+    },
+    {
+      "model": "PaddleOCR",
+      "key": "paddleocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "YOLO11 Layout Detection",
+      "key": "yolo11",
+      "status": "unavailable"
+    },
+    {
+      "model": "Table Transformer",
+      "key": "tatr",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "cannot import name 'TableTransformerImageProcessor' from 'transformers' (/home/mariem/.local/lib/python3.10/site-packages/transformers/__init__.py)"
+      ],
+      "details": {}
+    },
+    {
+      "model": "Neoxie pdf2md",
+      "key": "neoxie",
+      "status": "unavailable"
+    },
+    {
+      "model": "pdfmd",
+      "key": "pdfmd",
+      "status": "unavailable"
+    },
+    {
+      "model": "VisionFusion OCR",
+      "key": "visionfusion",
+      "status": "success",
+      "speed": 66.20510840415955,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "OCRmyPDF",
+      "key": "ocrmypdf",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "Choose only one of --force-ocr, --skip-text, --redo-ocr."
+      ],
+      "details": {}
+    }
+  ],
+  "summary": {
+    "total_tested": 11,
+    "successful": 2,
+    "failed": 3,
+    "unavailable": 6,
+    "fastest_model": "VisionFusion OCR",
+    "fastest_speed": 66.20510840415955,
+    "slowest_speed": 173.21921753883362,
+    "avg_speed": 119.71216297149658,
+    "best_quality_model": "Tesseract",
+    "best_quality_score": 0.4,
+    "avg_quality": 0.4
+  }
+}

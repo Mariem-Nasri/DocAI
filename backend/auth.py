@@ -30,45 +30,14 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
 # ── Users DB (extend to DB later) ────────────────────────────────────────────
 # Passwords are pre-hashed to avoid hashing at import time.
 # To regenerate: python3 -c "from passlib.context import CryptContext; c=CryptContext(schemes=['bcrypt']); print(c.hash('yourpassword'))"
-USERS_DB = {
-    "mariem@vermeg.com": {
-        "email":           "mariem@vermeg.com",
-        "name":            "Mariem Nasri",
-        "role":            "banking",
-        "hashed_password": "$2b$12$SK/aDO6SnkWlPNkszxym1.pk.VBJVAk786duE34DrYMpFtZoxwYqq",  # vermeg2025
-    },
-    "admin@vermeg.com": {
-        "email":           "admin@vermeg.com",
-        "name":            "Admin VERMEG",
-        "role":            "admin",
-        "hashed_password": "$2b$12$x2SRugsvGe.MHd/9qPdQle3.0X2ptPx3I7nkWxy3X9rT2CJslVFBG",  # admin2025
-    },
-    "insurance@vermeg.com": {
-        "email":           "insurance@vermeg.com",
-        "name":            "Insurance Analyst",
-        "role":            "insurance",
-        "hashed_password": "$2b$12$eW4frUtDdhZYeGQyquEJeOHBY54ILd5ydCjMDYTc30NZXltFx4Djm",  # insurance2025
-    },
-    "compliance@vermeg.com": {
-        "email":           "compliance@vermeg.com",
-        "name":            "Compliance Officer",
-        "role":            "compliance",
-        "hashed_password": "$2b$12$aEVehQLeFiQOIvSQckrs.eoNkZdMmcglO.a.Ys5ACFksC9bQytcDm",  # compliance2025
-    },
-}
-
-
 def verify_password(plain: str, hashed: str) -> bool:
     return pwd_context.verify(plain, hashed)
 
 
 def _lookup_user(email: str) -> Optional[dict]:
-    """Return user dict from DB first, then fall back to hardcoded USERS_DB."""
+    """Return user dict from DB only."""
     import database as db
-    row = db.get_user(email)
-    if row:
-        return row
-    return USERS_DB.get(email)
+    return db.get_user(email)
 
 
 def authenticate_user(email: str, password: str) -> Optional[dict]:

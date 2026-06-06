@@ -1,0 +1,3 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM + API Key),glmocr,success,112.12882328033447,0.7,,PDF,
+LightOn OCR 2.1B,lighton,success,414.56050515174866,1.0,,"PDF,PNG,JPG",

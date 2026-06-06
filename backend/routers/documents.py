@@ -401,13 +401,16 @@ async def export_results(
 
 @router.get("/documents/{doc_id}/pdf")
 async def get_document_pdf(doc_id: str, token: str = None, _user: dict = Depends(_require_auth)):
+    import mimetypes
     doc = _doc_or_404(doc_id, _user)
     pdf_path = doc.get("pdf_path")
     if not pdf_path or not Path(pdf_path).exists():
         raise HTTPException(status_code=404, detail="PDF file not found")
+    mime, _ = mimetypes.guess_type(pdf_path)
+    media_type = mime or "application/octet-stream"
     return FileResponse(
         pdf_path,
-        media_type="application/pdf",
+        media_type=media_type,
         filename=doc.get("name", "document.pdf"),
         headers={"Content-Disposition": "inline"},
     )
@@ -463,9 +466,22 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
     if doc["status"] != "completed":
         raise HTTPException(status_code=425, detail="Document not yet processed")
 
-    cache_path = Path(doc["keys_path"]).parent / "terms_rules.json"
+    cache_path      = Path(doc["keys_path"]).parent / "terms_rules.json"
+    processing_path = cache_path.with_suffix(".processing")
+    cancel_path     = cache_path.with_suffix(".cancel")
+
+    # Return cached result immediately
     if cache_path.exists() and not refresh:
         return json.loads(cache_path.read_text(encoding="utf-8"))
+
+    # Cancelled — clear the flag so the user can re-launch
+    if cancel_path.exists() and not refresh:
+        cancel_path.unlink(missing_ok=True)
+        return {"status": "cancelled", "doc_id": doc_id, "terms": [], "rules": [], "total_terms": 0, "total_rules": 0}
+
+    # Background extraction already running — don't spawn a second thread
+    if processing_path.exists() and not refresh:
+        return {"status": "processing", "doc_id": doc_id, "terms": [], "rules": [], "total_terms": 0, "total_rules": 0}
 
     ocr_path = doc.get("ocr_path")
     if not ocr_path or not Path(ocr_path).exists():
@@ -474,21 +490,21 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
     ocr_text = Path(ocr_path).read_text(encoding="utf-8")
     backend  = doc.get("backend", "groq")
 
-    # Import pipeline modules
+    # Import pipeline modules (path setup done once; imports are cached by Python)
     import sys
-    PROJ_ROOT    = Path(__file__).parent.parent.parent
+    PROJ_ROOT     = Path(__file__).parent.parent.parent
     PIPELINE_ROOT = PROJ_ROOT / "pipeline"
     for p in [str(PROJ_ROOT), str(PIPELINE_ROOT)]:
         if p not in sys.path:
             sys.path.insert(0, p)
 
-    from core.llm_client import build_agent_clients
+    from core.llm_client import get_or_build_clients
     import agents.agent_extract_all_terms as terms_agent
     import agents.agent_extract_all_rules as rules_agent
 
-    clients = build_agent_clients(backend=backend)
+    # Clients are built once and reused across all subsequent requests
+    clients = get_or_build_clients(backend=backend)
 
-    # Run both agents in parallel
     terms_result, rules_result = [], []
     errors = []
 
@@ -506,25 +522,30 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
         except Exception as e:
             errors.append(f"Rules agent: {e}")
 
-    # Write a "processing" marker so the frontend knows extraction is running
-    processing_path = cache_path.with_suffix(".processing")
+    cancel_path.unlink(missing_ok=True)   # clear any leftover cancel flag before starting
     processing_path.touch()
 
     def _run_and_cache():
-        t1 = threading.Thread(target=_run_terms)
-        t2 = threading.Thread(target=_run_rules)
-        t1.start(); t2.start()
-        t1.join();  t2.join()
+        # Sequential — avoids simultaneous TPM burst on Groq free tier.
+        # all_terms uses 8b-instant (separate pool), all_rules uses 70b-versatile.
+        _run_terms()
+        _run_rules()
+
+        # Honour a stop request that arrived while LLM threads were running
+        if cancel_path.exists():
+            cancel_path.unlink(missing_ok=True)
+            processing_path.unlink(missing_ok=True)
+            return
 
         result = {
-            "doc_id":       doc_id,
-            "name":         doc.get("name"),
-            "terms":        terms_result,
-            "rules":        rules_result,
-            "errors":       errors,
-            "total_terms":  len(terms_result),
-            "total_rules":  len(rules_result),
-            "status":       "completed",
+            "doc_id":      doc_id,
+            "name":        doc.get("name"),
+            "terms":       terms_result,
+            "rules":       rules_result,
+            "errors":      errors,
+            "total_terms": len(terms_result),
+            "total_rules": len(rules_result),
+            "status":      "error" if errors and not terms_result and not rules_result else "completed",
         }
         cache_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         if processing_path.exists():
@@ -532,6 +553,21 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
 
     threading.Thread(target=_run_and_cache, daemon=True).start()
     return {"status": "processing", "doc_id": doc_id, "terms": [], "rules": [], "total_terms": 0, "total_rules": 0}
+
+
+@router.delete("/documents/{doc_id}/terms-rules")
+async def cancel_terms_rules(doc_id: str, _user: dict = Depends(_require_auth)):
+    """Signal a running terms/rules extraction to stop after its current LLM call."""
+    doc = _doc_or_404(doc_id, _user)
+    cache_path      = Path(doc["keys_path"]).parent / "terms_rules.json"
+    processing_path = cache_path.with_suffix(".processing")
+    cancel_path     = cache_path.with_suffix(".cancel")
+
+    if not processing_path.exists():
+        raise HTTPException(status_code=409, detail="No extraction is currently running for this document")
+
+    cancel_path.touch()
+    return {"status": "cancelled", "doc_id": doc_id}
 
 
 # ── Stats ─────────────────────────────────────────────────────────────────────

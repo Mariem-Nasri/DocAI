@@ -25,6 +25,7 @@ export default function Sidebar({ isOpen, onClose }) {
         { to: '/upload',      icon: 'ti-cloud-upload',     text: t('uploadDocument') },
         { to: '/documents',   icon: 'ti-files',            text: t('documents') },
         { to: '/rules-terms', icon: 'ti-book-2',           text: 'Rules & Terms' },
+        { to: '/settings',    icon: 'ti-settings',          text: t('settings') },
       ],
     },
     ...(user?.role === 'admin' ? [{

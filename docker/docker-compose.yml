@@ -130,11 +130,6 @@ services:
       resources:
         limits:
           memory: 6g
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     restart: unless-stopped
 
   # ── Nginx (reverse proxy) ─────────────────────────────────────────────────────
@@ -213,16 +208,71 @@ services:
         limits:
           memory: 256m
           
-    # ── Node Exporter (system metrics) ───────────────────────────────────────────
+  # ── Node Exporter (host system metrics) ─────────────────────────────────────
   node-exporter:
     image: prom/node-exporter:latest
     ports:
       - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+      - "--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)"
+      - "--no-collector.netstat"
+      - "--no-collector.softnet"
+      - "--no-collector.filesystem"
     restart: unless-stopped
     deploy:
       resources:
         limits:
           memory: 128m
+
+  # ── cAdvisor (per-container CPU / RAM / network / disk) ───────────────────
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    ports:
+      - "8082:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    privileged: true
+    devices:
+      - /dev/kmsg
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  # dcgm-exporter (NVIDIA GPU metrics) is disabled — requires GPU + working nvidia-container-runtime.
+  # To re-enable: ensure nvidia-container-toolkit is installed and a CUDA-capable GPU is available,
+  # then uncomment the block below and add port 9400 to prometheus.yml scrape targets.
+  #
+  # dcgm-exporter:
+  #   image: nvcr.io/nvidia/k8s/dcgm-exporter:3.3.5-3.4.0-ubuntu22.04
+  #   ports:
+  #     - "9400:9400"
+  #   environment:
+  #     - DCGM_EXPORTER_LISTEN=:9400
+  #     - DCGM_EXPORTER_KUBERNETES=false
+  #   cap_add:
+  #     - SYS_ADMIN
+  #   deploy:
+  #     resources:
+  #       reservations:
+  #         devices:
+  #           - driver: nvidia
+  #             count: all
+  #             capabilities: [gpu]
+  #       limits:
+  #         memory: 256m
+  #   restart: unless-stopped
 
 
 volumes:

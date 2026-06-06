@@ -10,10 +10,12 @@
  *   4. Search + category filter
  */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import toast                   from 'react-hot-toast'
 import PageHeader              from '../components/common/PageHeader'
-import { getDocuments, getTermsRules } from '../services/documents'
+import { getDocuments, getTermsRules, cancelTermsRules } from '../services/documents'
+
+const LS_KEY = 'rulesTerms_selectedId'
 
 // ── Category styles ───────────────────────────────────────────────────────────
 const CATEGORY_STYLE = {
@@ -46,13 +48,15 @@ function PagePill({ page }) {
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 export default function RulesTerms() {
-  const [docs,         setDocs]         = useState([])
-  const [selectedId,   setSelectedId]   = useState('')
-  const [data,         setData]         = useState(null)   // {terms, rules, ...}
-  const [loading,      setLoading]      = useState(false)
-  const [search,       setSearch]       = useState('')
-  const [activeSection, setActiveSection] = useState('terms') // 'terms' | 'rules'
-  const [categoryFilter, setCategoryFilter] = useState('')
+  const [docs,          setDocs]          = useState([])
+  const [selectedId,    setSelectedId]    = useState(() => localStorage.getItem(LS_KEY) || '')
+  const [data,          setData]          = useState(null)
+  const [loading,       setLoading]       = useState(false)
+  const [search,        setSearch]        = useState('')
+  const [activeSection, setActiveSection] = useState('terms')
+  const [categoryFilter,setCategoryFilter]= useState('')
+  const cancelRef   = useRef(false)
+  const [stopping, setStopping] = useState(false)
 
   // ── Load completed documents ──────────────────────────────────────────────
   useEffect(() => {
@@ -61,49 +65,83 @@ export default function RulesTerms() {
       .catch(() => toast.error('Could not load documents'))
   }, [])
 
-  // ── Select document and run extraction ────────────────────────────────────
-  async function handleSelect(docId) {
-    setSelectedId(docId)
-    setData(null)
-    setSearch('')
-    setCategoryFilter('')
-    if (!docId) return
-
+  // ── Core polling logic — shared by handleSelect and mount restore ─────────
+  const pollUntilDone = useCallback(async (docId, forceRefresh = false) => {
+    cancelRef.current = false
+    setStopping(false)
     setLoading(true)
+    setData(null)
     try {
-      let res = await getTermsRules(docId)
-      // Backend returns immediately with status="processing" — poll until done
-      while (res.status === 'processing') {
+      let res = await getTermsRules(docId, forceRefresh)
+      while (res.status === 'processing' && !cancelRef.current) {
         await new Promise(r => setTimeout(r, 4000))
+        if (cancelRef.current) break
         res = await getTermsRules(docId)
       }
-      setData(res)
-      if (res.errors?.length) {
-        toast.error(`Extraction completed with warnings: ${res.errors[0]}`)
+      if (!cancelRef.current) {
+        if (res.status === 'cancelled') {
+          toast('Extraction stopped.', { icon: '⏹' })
+          setData(null)
+        } else {
+          setData(res)
+          if (res.errors?.length) {
+            toast.error(`Extraction completed with warnings: ${res.errors[0]}`)
+          }
+        }
       }
     } catch (err) {
-      toast.error(err?.response?.data?.detail || 'Extraction failed')
+      if (!cancelRef.current) {
+        toast.error(err?.response?.data?.detail || 'Extraction failed')
+      }
     } finally {
-      setLoading(false)
+      if (!cancelRef.current) { setLoading(false); setStopping(false) }
     }
+  }, [])
+
+  // ── On mount: restore last selected doc and resume polling if needed ──────
+  useEffect(() => {
+    const saved = localStorage.getItem(LS_KEY)
+    if (saved) {
+      setSelectedId(saved)
+      pollUntilDone(saved)
+    }
+    return () => { cancelRef.current = true }
+  }, [pollUntilDone])
+
+  // ── Select document ───────────────────────────────────────────────────────
+  function handleSelect(docId) {
+    cancelRef.current = true          // stop any in-flight poll
+    setSelectedId(docId)
+    setSearch('')
+    setCategoryFilter('')
+    if (!docId) {
+      localStorage.removeItem(LS_KEY)
+      setData(null)
+      setLoading(false)
+      return
+    }
+    localStorage.setItem(LS_KEY, docId)
+    // give the cancel flag a tick to settle before starting a new poll
+    setTimeout(() => pollUntilDone(docId), 0)
   }
 
   // ── Force re-extraction ───────────────────────────────────────────────────
   async function handleRefresh() {
     if (!selectedId) return
-    setLoading(true)
+    await pollUntilDone(selectedId, true)
+    toast.success('Re-extraction complete')
+  }
+
+  // ── Stop in-progress extraction ───────────────────────────────────────────
+  async function handleStop() {
+    if (!selectedId || stopping) return
+    setStopping(true)
     try {
-      let res = await getTermsRules(selectedId, true)
-      while (res.status === 'processing') {
-        await new Promise(r => setTimeout(r, 4000))
-        res = await getTermsRules(selectedId)
-      }
-      setData(res)
-      toast.success('Re-extraction complete')
-    } catch {
-      toast.error('Re-extraction failed')
-    } finally {
-      setLoading(false)
+      await cancelTermsRules(selectedId)
+      // polling loop will see "cancelled" on next poll and exit cleanly
+    } catch (err) {
+      toast.error(err?.response?.data?.detail || 'Could not stop extraction')
+      setStopping(false)
     }
   }
 
@@ -187,12 +225,35 @@ export default function RulesTerms() {
 
       {/* ── Loading ── */}
       {loading && (
-        <div className="text-center py-5">
-          <div className="spinner-border text-primary mb-3" />
+        <div className="card py-5 text-center">
+          <div className={`spinner-border mx-auto mb-3 ${stopping ? 'text-danger' : 'text-primary'}`} />
           <p className="text-muted" style={{ fontSize: 13 }}>
-            Scanning full document for terms and rules...<br />
-            <span style={{ fontSize: 12 }}>This may take 30–90 seconds for long documents.</span>
+            {stopping ? 'Stopping extraction…' : 'Scanning full document for terms and rules…'}
           </p>
+          <p style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+            {stopping
+              ? 'Waiting for the current LLM call to finish before stopping.'
+              : 'This may take 30–90 seconds. You can navigate away — extraction continues in the background.'}
+          </p>
+          {selectedId && (
+            <div style={{ marginTop: 8 }}>
+              <span style={{ fontSize: 11, background: 'rgba(0,167,111,0.1)', color: 'var(--primary)', padding: '3px 10px', borderRadius: 20, fontWeight: 600 }}>
+                <i className="ti ti-loader-2 me-1" />
+                {docs.find(d => d.id === selectedId)?.name || selectedId.slice(0, 8) + '…'}
+              </span>
+            </div>
+          )}
+          {!stopping && (
+            <div style={{ marginTop: 20 }}>
+              <button
+                className="btn btn-sm btn-outline-danger"
+                onClick={handleStop}
+                style={{ borderRadius: 8, fontSize: 12 }}
+              >
+                <i className="ti ti-player-stop me-1" />Stop extraction
+              </button>
+            </div>
+          )}
         </div>
       )}
 

@@ -102,23 +102,48 @@ def _split_pages(ocr_text: str) -> dict[int, str]:
 def _build_page_summaries(pages: dict[int, str], max_chars: int = 350) -> str:
     """
     Build a compact summary of each page for the LLM.
-    Detects tables by presence of │ characters.
+    For pages with ## headings (invoices, structured docs), emits one line per
+    section so the LLM sees every section — not just the first 350 chars.
     """
     lines = []
     for page_num in sorted(pages.keys()):
         content = pages[page_num]
-        # Clean OCR noise before summarizing so the LLM sees plain text
         content_clean = clean_ocr_text(content)
-        preview = content_clean[:max_chars].replace("\n", " ").strip()
 
-        # Heuristic: page has a table if it contains │ pipe chars or ─ borders
-        has_table = (content.count("│") >= 3
-                     or content.count("|") >= 6
-                     or content.count("─") >= 10
-                     or content.count("+") >= 4)
-        tag = " [TABLE DETECTED]" if has_table else ""
+        # Split on markdown headings (## Section, # Section) so each sub-section
+        # gets its own line in the summary, regardless of page length.
+        heading_pattern = re.compile(r'^(#{1,3})\s+(.+)$', re.MULTILINE)
+        heading_matches  = list(heading_pattern.finditer(content_clean))
 
-        lines.append(f"[Page {page_num}]{tag} {preview}")
+        if heading_matches:
+            # Emit one summary line per section found on this page
+            for i, m in enumerate(heading_matches):
+                section_title = m.group(2).strip().rstrip(':')
+                section_start = m.end()
+                section_end   = heading_matches[i + 1].start() if i + 1 < len(heading_matches) else len(content_clean)
+                section_body  = content_clean[section_start:section_end].strip()
+
+                # Detect if this section contains a table (ASCII or HTML)
+                raw_body = content[section_start:section_end]
+                has_tbl  = (raw_body.count("<td>") >= 2
+                            or raw_body.count("<tr>") >= 1
+                            or raw_body.count("│") >= 3
+                            or raw_body.count("|") >= 4)
+                tbl_tag  = " [TABLE]" if has_tbl else ""
+
+                snippet = section_body[:200].replace("\n", " ").strip()
+                lines.append(f"[Page {page_num}]{tbl_tag} {section_title}: {snippet}")
+        else:
+            # No headings — fall back to page-level summary
+            preview = content_clean[:max_chars].replace("\n", " ").strip()
+            has_table = (content.count("│") >= 3
+                         or content.count("|") >= 6
+                         or content.count("─") >= 10
+                         or content.count("+") >= 4
+                         or content.count("<td>") >= 4
+                         or content.count("<tr>") >= 2)
+            tag = " [TABLE DETECTED]" if has_table else ""
+            lines.append(f"[Page {page_num}]{tag} {preview}")
 
     return "\n".join(lines)
 
@@ -131,7 +156,9 @@ def _detect_table_pages(pages: dict[int, str]) -> set[int]:
     for page_num, content in pages.items():
         if (content.count("│") >= 3
                 or content.count("|") >= 6
-                or content.count("─") >= 10):
+                or content.count("─") >= 10
+                or content.count("<td>") >= 4
+                or content.count("<tr>") >= 2):
             table_pages.add(page_num)
     return table_pages
 

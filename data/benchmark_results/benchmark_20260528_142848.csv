@@ -1,0 +1,5 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM + API Key),glmocr,success,85.74714350700378,0.7,,PDF,
+LightOn OCR 2.1B,lighton,success,421.655565738678,1.0,,"PDF,PNG,JPG",
+DocTR + YOLO11 Table Pipeline,doctr_yolo,failed,,,,,No module named 'ultralytics'
+DeepDoctection,deepdoctection,failed,,,,,No module named 'deepdoctection'

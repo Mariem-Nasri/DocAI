@@ -1,0 +1,49 @@
+{
+  "timestamp": "2026-05-27T22:21:47.963739",
+  "input_file": "data/output/scanned_test2.pdf",
+  "input_size": "8.5 MB",
+  "models_tested": 2,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM)",
+      "key": "glmocr",
+      "status": "success",
+      "speed": 112.14397144317627,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "success",
+      "speed": 396.4080467224121,
+      "output_quality": 1.0,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "summary": {
+    "total_tested": 2,
+    "successful": 2,
+    "failed": 0,
+    "unavailable": 0,
+    "fastest_model": "GLM-OCR (vLLM)",
+    "fastest_speed": 112.14397144317627,
+    "slowest_speed": 396.4080467224121,
+    "avg_speed": 254.2760090827942,
+    "best_quality_model": "LightOn OCR 2.1B",
+    "best_quality_score": 1.0,
+    "avg_quality": 0.85
+  }
+}

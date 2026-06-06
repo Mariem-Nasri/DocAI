@@ -4,6 +4,14 @@
    Primary: #00a76f | Deep: #0a0f1e
    ============================================================ */
 
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: pageFadeIn 0.18s ease-out;
+}
+
 :root {
   --primary:            #00a76f;
   --primary-dark:       #007a52;
@@ -1306,3 +1314,171 @@ pre, code { font-family: 'JetBrains Mono', 'Courier New', monospace; }
   .topbar { padding: 0 16px; }
   .kpi-value { font-size: 24px; }
 }
+
+/* ═════════════════════════════════════════════════════════
+   LIGHT MODE OVERRIDES  — applied via [data-theme="light"]
+   on <html>. The sidebar intentionally stays dark.
+   ═════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  --bg-deep:        #f0f4f8;
+  --bg-card:        #ffffff;
+  --bg-hover:       #f8fafc;
+  --text-primary:   #0f172a;
+  --text-secondary: #374151;
+  --border-color:   rgba(0, 0, 0, 0.11);
+  --shadow-sm:      0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-md:      0 8px 32px rgba(0, 0, 0, 0.10);
+  --shadow-glow:    0 0 32px rgba(0, 167, 111, 0.10);
+}
+
+/* Ensure all text is dark enough in light mode */
+[data-theme="light"] body { color: #0f172a; }
+[data-theme="light"] .kpi-label { color: #374151; }
+[data-theme="light"] .kpi-value { color: #0f172a; }
+[data-theme="light"] .nav-section-label { color: rgba(0,0,0,0.35); }
+[data-theme="light"] .drop-zone-text { color: #374151; }
+[data-theme="light"] .drop-zone-hint { color: #4b5563; }
+[data-theme="light"] .doc-id-cell { color: #374151 !important; }
+[data-theme="light"] .doc-name-cell { color: #0f172a !important; }
+[data-theme="light"] .step-label { color: #374151; }
+[data-theme="light"] .empty-state { color: #374151; }
+[data-theme="light"] .empty-state h5 { color: #1e293b; }
+[data-theme="light"] .empty-state p  { color: #4b5563; }
+[data-theme="light"] .text-muted { color: #374151 !important; }
+[data-theme="light"] .breadcrumb-item + .breadcrumb-item::before { color: #374151; }
+
+/* Topbar */
+[data-theme="light"] .topbar {
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .topbar-title {
+  background: linear-gradient(90deg, #0f172a, var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+[data-theme="light"] .breadcrumb-item.active { color: var(--text-secondary); }
+
+/* Topbar icon buttons */
+[data-theme="light"] .btn-icon-topbar {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.09);
+  color: var(--text-secondary);
+}
+[data-theme="light"] .btn-icon-topbar:hover {
+  background: var(--primary-light);
+  border-color: rgba(0, 167, 111, 0.25);
+}
+
+/* Cards */
+[data-theme="light"] .card-header {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.07) !important;
+}
+
+/* Tables */
+[data-theme="light"] .table thead th {
+  background: rgba(0, 0, 0, 0.025) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+[data-theme="light"] .table tbody td {
+  border-bottom-color: rgba(0, 0, 0, 0.05) !important;
+}
+[data-theme="light"] .table tbody tr:hover td {
+  background: rgba(0, 167, 111, 0.04) !important;
+}
+
+/* Forms */
+[data-theme="light"] .form-control,
+[data-theme="light"] .form-select {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="light"] .form-control::placeholder { color: #94a3b8 !important; }
+[data-theme="light"] .form-control:focus,
+[data-theme="light"] .form-select:focus {
+  background: #ffffff !important;
+  border-color: rgba(0, 167, 111, 0.5) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="light"] .form-select option { background: #ffffff; color: #0f172a; }
+[data-theme="light"] .form-label { color: var(--text-primary); }
+
+/* Search bar */
+[data-theme="light"] .search-bar-wrap input {
+  background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* Buttons */
+[data-theme="light"] .btn-outline-secondary {
+  background: rgba(0, 0, 0, 0.04) !important;
+  border-color: rgba(0, 0, 0, 0.12) !important;
+  color: #475569 !important;
+}
+[data-theme="light"] .btn-outline-secondary:hover {
+  background: rgba(0, 0, 0, 0.08) !important;
+  color: #0f172a !important;
+}
+
+/* KPI cards */
+[data-theme="light"] .kpi-card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.10), var(--shadow-glow);
+}
+
+/* Confidence bar track */
+[data-theme="light"] .confidence-bar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* Field items */
+[data-theme="light"] .field-item {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+[data-theme="light"] .field-item:hover {
+  background: rgba(0, 167, 111, 0.04);
+}
+
+/* Drop zone */
+[data-theme="light"] .drop-zone { background: rgba(0, 167, 111, 0.03); }
+[data-theme="light"] .drop-zone:hover,
+[data-theme="light"] .drop-zone.drag-over { background: rgba(0, 167, 111, 0.07); }
+[data-theme="light"] .drop-zone.has-file  { background: rgba(0, 196, 159, 0.06); }
+
+/* Skeleton */
+[data-theme="light"] .skeleton {
+  background: linear-gradient(90deg,
+    rgba(0, 0, 0, 0.04) 25%,
+    rgba(0, 0, 0, 0.08) 50%,
+    rgba(0, 0, 0, 0.04) 75%);
+  background-size: 200% 100%;
+}
+
+/* Alerts */
+[data-theme="light"] .alert-light {
+  background: rgba(0, 0, 0, 0.02) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Range slider track */
+[data-theme="light"] .form-range::-webkit-slider-runnable-track {
+  background: rgba(0, 0, 0, 0.10);
+}
+
+/* Stepper connector line */
+[data-theme="light"] .step-item:not(:last-child)::after {
+  background: rgba(0, 0, 0, 0.10);
+}
+
+/* OCR viewer */
+[data-theme="light"] .ocr-viewer {
+  background: rgba(0, 0, 0, 0.03);
+  color: #334155;
+}
+
+/* Settings terminal — keep dark regardless of theme */
+[data-theme="light"] .settings-terminal {
+  background: #0a0f1e !important;
+}
+

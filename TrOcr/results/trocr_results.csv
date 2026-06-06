@@ -1,0 +1,2 @@
+model,device,pages_evaluated,CER (%),WER (%),Char Accuracy (%),TEDS,Tables Found,Avg Speed (s/page),Total Time (s)
+TrOCR (trocr-base-printed),cuda,20,99.24,99.93,0.04,N/A — no table structure detection,0,0.74,14.85

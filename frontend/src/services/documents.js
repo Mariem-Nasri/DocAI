@@ -120,6 +120,11 @@ export async function getTermsRules(docId, refresh = false) {
   return data
 }
 
+export async function cancelTermsRules(docId) {
+  const { data } = await api.delete(`/documents/${docId}/terms-rules`)
+  return data
+}
+
 // ── Templates (role-aware) ────────────────────────────────────────────────────
 /**
  * Get document subtypes allowed for the current user's role.

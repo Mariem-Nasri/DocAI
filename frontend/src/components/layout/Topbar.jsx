@@ -6,6 +6,8 @@ import { useLocation, Link, useNavigate }  from 'react-router-dom'
 import { useEffect, useRef, useState }      from 'react'
 import useLanguageStore                     from '../../store/useLanguageStore'
 import useAuthStore                         from '../../store/useAuthStore'
+import useThemeStore                        from '../../store/useThemeStore'
+import { useTranslation }                   from '../../hooks/useTranslation'
 import { getNotifications, markRead, markAllRead } from '../../services/notifications'
 
 const ROUTE_LABELS = {
@@ -42,6 +44,8 @@ export default function Topbar({ onMenuToggle }) {
   const navigate                         = useNavigate()
   const { language, toggleLanguage }     = useLanguageStore()
   const { token }                        = useAuthStore()
+  const { theme, toggleTheme }           = useThemeStore()
+  const { t }                            = useTranslation()
   const crumbs                           = getBreadcrumb(pathname)
   const pageTitle                        = crumbs[crumbs.length - 1]
 
@@ -122,12 +126,21 @@ export default function Topbar({ onMenuToggle }) {
 
       {/* ── Right: actions ── */}
       <div className="topbar-right">
-        <Link to="/upload" className="btn btn-primary btn-sm d-none d-md-flex align-items-center gap-1">
+        <Link to="/upload" className="btn btn-primary btn-sm d-none d-md-flex align-items-center gap-1" title={t('uploadDocument')}>
           <i className="ti ti-plus" style={{ fontSize: 16 }} />
-          Nouveau
+          {t('new')}
         </Link>
 
-        <button className="btn-icon-topbar" onClick={toggleLanguage} title={language === 'fr' ? 'Switch to English' : 'Passer au français'}>
+        <button
+          className="btn-icon-topbar"
+          onClick={toggleTheme}
+          title={t('toggleTheme')}
+          aria-label={t('toggleTheme')}
+        >
+          <i className={`ti ${theme === 'dark' ? 'ti-sun' : 'ti-moon'}`} />
+        </button>
+
+        <button className="btn-icon-topbar" onClick={toggleLanguage} title={t('changeLanguage')} aria-label={t('changeLanguage')}>
           <i className="ti ti-language" />
           <span style={{ fontSize: 11, fontWeight: 600, marginLeft: 4 }}>{language.toUpperCase()}</span>
         </button>
@@ -136,7 +149,8 @@ export default function Topbar({ onMenuToggle }) {
         <div ref={dropdownRef} style={{ position: 'relative' }}>
           <button
             className="btn-icon-topbar"
-            aria-label="Notifications"
+            aria-label={t('openNotifications')}
+            title={t('openNotifications')}
             onClick={() => setOpen(o => !o)}
             style={{ position: 'relative' }}
           >
@@ -159,18 +173,19 @@ export default function Topbar({ onMenuToggle }) {
             <div style={{
               position: 'absolute', top: 'calc(100% + 8px)', right: 0,
               width: 360, maxHeight: 480,
-              background: '#1e293b', border: '1px solid rgba(255,255,255,0.08)',
-              borderRadius: 12, boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
+              background: theme === 'light' ? '#ffffff' : '#1e293b',
+              border: `1px solid ${theme === 'light' ? 'rgba(0,0,0,0.09)' : 'rgba(255,255,255,0.08)'}`,
+              borderRadius: 12, boxShadow: '0 20px 60px rgba(0,0,0,0.2)',
               zIndex: 2000, display: 'flex', flexDirection: 'column', overflow: 'hidden',
             }}>
               {/* Header */}
-              <div style={{ padding: '14px 18px', borderBottom: '1px solid rgba(255,255,255,0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontWeight: 700, color: '#e2e8f0', fontSize: 14 }}>
-                  Notifications {unread > 0 && <span style={{ background: '#ef4444', color: '#fff', borderRadius: 20, fontSize: 10, padding: '1px 6px', marginLeft: 6 }}>{unread}</span>}
+              <div style={{ padding: '14px 18px', borderBottom: `1px solid ${theme === 'light' ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.06)'}`, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: 14 }}>
+                  {t('openNotifications')} {unread > 0 && <span style={{ background: '#ef4444', color: '#fff', borderRadius: 20, fontSize: 10, padding: '1px 6px', marginLeft: 6 }}>{unread}</span>}
                 </span>
                 {unread > 0 && (
                   <button onClick={handleMarkAll} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#00a76f', fontSize: 12, fontWeight: 600 }}>
-                    Mark all read
+                    {language === 'fr' ? 'Tout marquer lu' : 'Mark all read'}
                   </button>
                 )}
               </div>
@@ -179,11 +194,12 @@ export default function Topbar({ onMenuToggle }) {
               <div style={{ overflowY: 'auto', flex: 1 }}>
                 {notifs.length === 0 ? (
                   <div style={{ padding: 32, textAlign: 'center' }}>
-                    <i className="ti ti-bell-off" style={{ fontSize: 32, color: '#334155', display: 'block', marginBottom: 8 }} />
-                    <span style={{ color: '#475569', fontSize: 13 }}>No notifications</span>
+                    <i className="ti ti-bell-off" style={{ fontSize: 32, color: 'var(--text-secondary)', display: 'block', marginBottom: 8, opacity: 0.4 }} />
+                    <span style={{ color: 'var(--text-secondary)', fontSize: 13 }}>{language === 'fr' ? 'Aucune notification' : 'No notifications'}</span>
                   </div>
                 ) : notifs.map(n => {
                   const { icon, color } = TYPE_ICON[n.type] || TYPE_ICON.info
+                  const hoverBg = theme === 'light' ? 'rgba(0,0,0,0.04)' : 'rgba(255,255,255,0.04)'
                   return (
                     <div
                       key={n.id}
@@ -191,10 +207,10 @@ export default function Topbar({ onMenuToggle }) {
                       style={{
                         padding: '12px 18px', cursor: 'pointer', display: 'flex', gap: 12, alignItems: 'flex-start',
                         background: n.read ? 'transparent' : 'rgba(0,167,111,0.05)',
-                        borderBottom: '1px solid rgba(255,255,255,0.04)',
+                        borderBottom: `1px solid ${theme === 'light' ? 'rgba(0,0,0,0.05)' : 'rgba(255,255,255,0.04)'}`,
                         transition: 'background 0.15s',
                       }}
-                      onMouseEnter={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
+                      onMouseEnter={e => e.currentTarget.style.background = hoverBg}
                       onMouseLeave={e => e.currentTarget.style.background = n.read ? 'transparent' : 'rgba(0,167,111,0.05)'}
                     >
                       <div style={{ width: 34, height: 34, borderRadius: '50%', background: color + '18', border: `1px solid ${color}33`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -202,13 +218,13 @@ export default function Topbar({ onMenuToggle }) {
                       </div>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
-                          <span style={{ fontWeight: n.read ? 500 : 700, color: '#e2e8f0', fontSize: 13, lineHeight: 1.4 }}>{n.title}</span>
+                          <span style={{ fontWeight: n.read ? 500 : 700, color: 'var(--text-primary)', fontSize: 13, lineHeight: 1.4 }}>{n.title}</span>
                           {!n.read && <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#00a76f', flexShrink: 0, marginTop: 4 }} />}
                         </div>
-                        <p style={{ margin: '3px 0 4px', color: '#64748b', fontSize: 12, lineHeight: 1.5, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                        <p style={{ margin: '3px 0 4px', color: 'var(--text-secondary)', fontSize: 12, lineHeight: 1.5, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                           {n.message}
                         </p>
-                        <span style={{ color: '#475569', fontSize: 11 }}>{timeAgo(n.created_at)}</span>
+                        <span style={{ color: 'var(--text-secondary)', fontSize: 11 }}>{timeAgo(n.created_at)}</span>
                       </div>
                     </div>
                   )
@@ -217,8 +233,8 @@ export default function Topbar({ onMenuToggle }) {
 
               {/* Footer */}
               {notifs.length > 0 && (
-                <div style={{ padding: '10px 18px', borderTop: '1px solid rgba(255,255,255,0.06)', textAlign: 'center' }}>
-                  <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', fontSize: 12 }}>
+                <div style={{ padding: '10px 18px', borderTop: `1px solid ${theme === 'light' ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.06)'}`, textAlign: 'center' }}>
+                  <button onClick={() => setOpen(false)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', fontSize: 12 }}>
                     Close
                   </button>
                 </div>
@@ -227,9 +243,9 @@ export default function Topbar({ onMenuToggle }) {
           )}
         </div>
 
-        <button className="btn-icon-topbar" aria-label="Settings">
+        <Link to="/settings" className="btn-icon-topbar" aria-label={t('openSettings')} title={t('openSettings')}>
           <i className="ti ti-settings" />
-        </button>
+        </Link>
       </div>
     </div>
   )

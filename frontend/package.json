@@ -9,18 +9,19 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^6.26.0",
-    "axios": "^1.7.2",
-    "zustand": "^4.5.4",
-    "react-apexcharts": "^1.9.0",
     "apexcharts": "^4.0.0",
+    "axios": "^1.7.2",
+    "react": "^18.3.1",
+    "react-apexcharts": "^1.9.0",
+    "react-dom": "^18.3.1",
     "react-dropzone": "^14.2.3",
+    "react-hook-form": "^7.52.1",
     "react-hot-toast": "^2.4.1",
-    "react-hook-form": "^7.52.1"
+    "react-router-dom": "^6.26.0",
+    "zustand": "^4.5.4"
   },
   "devDependencies": {
+    "@vitalets/google-translate-api": "^9.2.1",
     "@vitejs/plugin-react": "^4.3.1",
     "vite": "^5.3.4"
   }

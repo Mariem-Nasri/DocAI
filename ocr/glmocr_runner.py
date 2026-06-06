@@ -32,7 +32,15 @@ for _d in (_PROJECT / "ocrs", _PROJECT / "OCR_platform" / "ocrs"):
 from ocr_benchmark import clean_glmocr_output, DynamicTableCorrector, markdown_tables_to_ascii
 
 VLLM_OCR_BASE = os.environ.get("VLLM_OCR_HOST", "http://localhost:8082")
+VLLM_API_KEY  = os.environ.get("VLLM_API_KEY")
 MODEL         = "glm-ocr"
+
+
+def _build_vllm_headers() -> dict:
+    headers = {}
+    if VLLM_API_KEY:
+        headers["Authorization"] = f"Bearer {VLLM_API_KEY}"
+    return headers
 
 # ViT vision encoder constants (GLM-OCR / SigLIP)
 _MAX_PIXELS = 14 * 14 * 4 * 1280   # 1,003,520
@@ -80,7 +88,7 @@ _LABEL_TASK_MAPPING = {
 
 def vllm_ocr_running() -> bool:
     try:
-        r = requests.get(f"{VLLM_OCR_BASE}/v1/models", timeout=5)
+        r = requests.get(f"{VLLM_OCR_BASE}/v1/models", headers=_build_vllm_headers(), timeout=5)
         return r.status_code == 200
     except Exception:
         return False
@@ -88,7 +96,11 @@ def vllm_ocr_running() -> bool:
 
 def model_available(model: str = MODEL) -> bool:
     try:
-        models = requests.get(f"{VLLM_OCR_BASE}/v1/models", timeout=5).json().get("data", [])
+        models = requests.get(
+            f"{VLLM_OCR_BASE}/v1/models",
+            headers=_build_vllm_headers(),
+            timeout=5,
+        ).json().get("data", [])
         return any(model in m.get("id", "") for m in models)
     except Exception:
         return False
@@ -424,6 +436,7 @@ def process_pdf(
         print("[runner] Loading PP-DocLayoutV3 layout detector …")
         detector = _build_layout_detector(layout_device)
         session  = requests.Session()
+        session.headers.update(_build_vllm_headers())
         cumulative = 0.0
 
         try:

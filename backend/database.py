@@ -8,6 +8,7 @@ Schema:
 """
 
 import os
+from datetime import datetime
 import psycopg2
 import psycopg2.extras
 
@@ -25,6 +26,47 @@ DATABASE_URL = os.environ.get("DATABASE_URL") or (
 def get_conn():
     conn = psycopg2.connect(DATABASE_URL)
     return conn
+
+DEFAULT_USERS = [
+    {
+        "email":           "mariem@vermeg.com",
+        "name":            "Mariem Nasri",
+        "role":            "banking",
+        "hashed_password": "$2b$12$SK/aDO6SnkWlPNkszxym1.pk.VBJVAk786duE34DrYMpFtZoxwYqq",
+        "status":          "approved",
+    },
+    {
+        "email":           "admin@vermeg.com",
+        "name":            "Admin VERMEG",
+        "role":            "admin",
+        "hashed_password": "$2b$12$x2SRugsvGe.MHd/9qPdQle3.0X2ptPx3I7nkWxy3X9rT2CJslVFBG",
+        "status":          "approved",
+    },
+    {
+        "email":           "insurance@vermeg.com",
+        "name":            "Insurance Analyst",
+        "role":            "insurance",
+        "hashed_password": "$2b$12$eW4frUtDdhZYeGQyquEJeOHBY54ILd5ydCjMDYTc30NZXltFx4Djm",
+        "status":          "approved",
+    },
+    {
+        "email":           "compliance@vermeg.com",
+        "name":            "Compliance Officer",
+        "role":            "compliance",
+        "hashed_password": "$2b$12$aEVehQLeFiQOIvSQckrs.eoNkZdMmcglO.a.Ys5ACFksC9bQytcDm",
+        "status":          "approved",
+    },
+]
+
+
+def bootstrap_default_users():
+    now = datetime.utcnow().isoformat()
+    for user in DEFAULT_USERS:
+        if not get_user(user["email"]):
+            insert_user({
+                **user,
+                "created_at": user.get("created_at") or now,
+            })
 
 
 def init_db():
@@ -98,6 +140,7 @@ def init_db():
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'approved'"
             )
         conn.commit()
+    bootstrap_default_users()
 
 
 def reset_stale_documents():

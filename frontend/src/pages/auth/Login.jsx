@@ -7,11 +7,9 @@
  */
 
 import { useState, useEffect } from 'react'
-import { useNavigate, Link }   from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import toast                   from 'react-hot-toast'
-import { login }                              from '../../services/auth'
-import { loginWithPassword, redirectToKeycloak } from '../../services/keycloak'
-import useAuthStore            from '../../store/useAuthStore'
+import { redirectToKeycloak } from '../../services/keycloak'
 import { useTranslation }      from '../../hooks/useTranslation'
 import useLanguageStore        from '../../store/useLanguageStore'
 import PDFExtractVisual        from '../../components/visuals/PDFExtractVisual'
@@ -60,10 +58,8 @@ function StatBox({ value, label, suffix = '' }) {
 
 // ── Main Login component ───────────────────────────────────────────────────────
 export default function Login() {
-  const navigate           = useNavigate()
   const { t }             = useTranslation()
   const { language, toggleLanguage } = useLanguageStore()
-  const { setAuth }       = useAuthStore()
 
   // Features with translations
   const FEATURES = [
@@ -72,75 +68,17 @@ export default function Login() {
     { icon: 'ti-chart-bar',    label: t('structuredResults'),    desc: t('structuredResultsDesc') },
   ]
 
-  const [form,       setForm]       = useState({ email: '', password: '' })
-  const [fieldErrors, setFieldErrors] = useState({ email: '', password: '' })
-  const [loading,    setLoading]    = useState(false)
-  const [showPass,   setShowPass]   = useState(false)
-  const [focused,    setFocused]    = useState(null)
-
-  function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value })
-  }
-
-  function validateForm() {
-    const errors = { email: '', password: '' }
-    if (!form.email) {
-      errors.email = t('fillEmail') || 'Please enter your email address.'
-    } else if (!form.email.includes('@')) {
-      errors.email = t('validEmail') || 'Please enter a valid email address.'
-    }
-    if (!form.password) {
-      errors.password = t('fillPassword') || 'Please enter your password.'
-    }
-    setFieldErrors(errors)
-    return !errors.email && !errors.password
-  }
+  const [error, setError] = useState(null)
+  const [loading, setLoading] = useState(false)
 
   function handleKeycloakLogin() {
+    setLoading(true)
     redirectToKeycloak().catch((err) => {
       console.error('Keycloak redirect failed:', err)
-      toast.error(t('keycloakRedirectFailed') || 'Could not start Keycloak login.')
+      setError(err.message || 'Unable to redirect to Keycloak.')
+      setLoading(false)
+      toast.error('Could not start Keycloak login.')
     })
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    if (!validateForm()) return
-    setLoading(true)
-    try {
-      const data = await loginWithPassword(form.email, form.password)
-      setAuth(data.access_token, data.user)
-      toast.success(t('loginSuccess'))
-      navigate('/dashboard')
-    } catch (keycloakError) {
-      try {
-        const data = await login(form.email, form.password)
-        setAuth(data.access_token, data.user)
-        toast.success(t('loginSuccess'))
-        navigate('/dashboard')
-      } catch (backendError) {
-        const msg = backendError?.response?.data?.detail || keycloakError?.message || t('invalidCredentials')
-        toast.error(msg)
-      }
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  async function loginAsDemo() {
-    setLoading(true)
-    try {
-      const data = await login('mariem@vermeg.com', 'vermeg2025')
-      setAuth(data.access_token, data.user)
-      toast.success(t('welcomeDocAI'))
-      navigate('/dashboard')
-    } catch {
-      // Backend not running — set form fields so user can see credentials
-      setForm({ email: 'mariem@vermeg.com', password: 'vermeg2025' })
-      toast.error(t('backendNotAvailable'))
-    } finally {
-      setLoading(false)
-    }
   }
 
   return (
@@ -239,192 +177,66 @@ export default function Login() {
             </p>
           </div>
 
-          {/* Form */}
-          <form className="login-form" onSubmit={handleSubmit}>
+          {/* Auth actions */}
+          <div className="login-form">
+            <div style={{ textAlign: 'center', padding: '28px 0' }}>
+              {error && (
+                <div style={{
+                  color: '#f87171', marginBottom: 20, fontSize: 14,
+                  background: 'rgba(248,113,113,0.12)', border: '1px solid rgba(248,113,113,0.2)',
+                  borderRadius: 12, padding: '14px 16px', textAlign: 'left',
+                }}>
+                  {error}
+                </div>
+              )}
 
-            {/* Email */}
-            <div className="mb-3">
-              <label className="form-label">
-                <i className="ti ti-mail me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                {t('emailAddress')}
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="email"
-                  name="email"
-                  className="form-control"
-                  placeholder="mariem@vermeg.com"
-                  value={form.email}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('email')}
-                  onBlur={() => setFocused(null)}
-                  autoComplete="email"
-                  required
-                  aria-label="Email address"
-                  style={{
-                    paddingLeft: 44,
-                    transition: 'all 0.3s',
-                    boxShadow: focused === 'email' ? '0 0 20px rgba(0,167,111,0.2)' : 'none',
-                  }}
-                />
-                <i className="ti ti-mail" style={{
-                  position: 'absolute', left: 14, top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: focused === 'email' ? 'var(--primary)' : 'rgba(148,163,184,0.5)',
-                  fontSize: 17, transition: 'color 0.2s',
-                }} />
+              <button
+                type="button"
+                onClick={handleKeycloakLogin}
+                className="btn btn-outline-primary btn-fullwidth"
+                disabled={loading}
+              >
+                <i className="ti ti-key" style={{ fontSize: 16 }} />
+                {loading ? (t('redirectingToKeycloak') || 'Redirecting…') : (t('signInWithKeycloak') || 'Sign in with Keycloak')}
+              </button>
+
+              <div style={{ margin: '20px 0', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
+                <span style={{ fontSize: 12, color: 'rgba(148,163,184,0.5)' }}>{t('or') || 'or'}</span>
+                <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.08)' }} />
               </div>
-              {fieldErrors.email && (
-                <div className="field-error" role="alert">{fieldErrors.email}</div>
-              )}
+
+              <Link
+                to="/signup"
+                className="btn btn-fullwidth"
+                style={{
+                  display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+                  padding: '10px 20px', borderRadius: 10, fontWeight: 600, fontSize: 14,
+                  background: 'rgba(255,255,255,0.05)',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  color: 'rgba(226,232,240,0.85)',
+                  textDecoration: 'none', transition: 'all 0.2s',
+                }}
+                onMouseEnter={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.09)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.18)' }}
+                onMouseLeave={e => { e.currentTarget.style.background = 'rgba(255,255,255,0.05)'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.1)' }}
+              >
+                <i className="ti ti-user-plus" style={{ fontSize: 16 }} />
+                {t('createAccount') || 'Create an account'}
+              </Link>
             </div>
 
-            {/* Password */}
-            <div className="mb-4">
-              <label className="form-label">
-                <i className="ti ti-lock me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                {t('password')}
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showPass ? 'text' : 'password'}
-                  name="password"
-                  className="form-control"
-                  placeholder="••••••••"
-                  value={form.password}
-                  onChange={handleChange}
-                  onFocus={() => setFocused('pass')}
-                  onBlur={() => setFocused(null)}
-                  autoComplete="current-password"
-                  style={{
-                    paddingLeft: 44, paddingRight: 46,
-                    transition: 'all 0.3s',
-                    boxShadow: focused === 'pass' ? '0 0 20px rgba(0,167,111,0.2)' : 'none',
-                  }}
-                />
-                <i className="ti ti-lock" style={{
-                  position: 'absolute', left: 14, top: '50%',
-                  transform: 'translateY(-50%)',
-                  color: focused === 'pass' ? 'var(--primary)' : 'rgba(148,163,184,0.5)',
-                  fontSize: 17, transition: 'color 0.2s',
+            <div style={{ marginTop: 28, textAlign: 'center', fontSize: 11, color: 'rgba(148,163,184,0.4)', lineHeight: 1.8 }}>
+              <div style={{ marginBottom: 4 }}>
+                <span style={{
+                  display: 'inline-block', width: 6, height: 6, borderRadius: '50%',
+                  background: '#00c49f', marginRight: 6, verticalAlign: 'middle',
+                  boxShadow: '0 0 8px rgba(0,196,159,0.8)',
+                  animation: 'pulse-ring 2s infinite',
                 }} />
-                <button
-                  type="button"
-                  onClick={() => setShowPass(!showPass)}
-                  style={{
-                    position: 'absolute', right: 12, top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    color: 'rgba(148,163,184,0.5)', fontSize: 17, padding: 0,
-                    transition: 'color 0.2s',
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'var(--primary)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(148,163,184,0.5)'}
-                >
-                  <i className={`ti ${showPass ? 'ti-eye-off' : 'ti-eye'}`} />
-                </button>
+                {t('systemOperational')}
               </div>
-              {fieldErrors.password && (
-                <div className="field-error" role="alert">{fieldErrors.password}</div>
-              )}
+              {t('vermegProject')} · Powered by Keycloak
             </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              className="login-submit"
-              disabled={loading}
-            >
-              {loading ? (
-                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                  <span className="spinner-border spinner-border-sm" style={{ width: 16, height: 16 }} />
-                  Connexion en cours…
-                </span>
-              ) : (
-                <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                  <i className="ti ti-login" />
-                  Se connecter
-                </span>
-              )}
-            </button>
-          </form>
-
-          <div style={{ marginTop: 18, textAlign: 'center', color: 'rgba(148,163,184,0.6)', fontSize: 13 }}>
-            {t('orSignInWith') || 'Or sign in with'}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleKeycloakLogin}
-            className="btn btn-outline-primary btn-fullwidth"
-            style={{ marginTop: 14 }}
-          >
-            <i className="ti ti-key" style={{ fontSize: 16 }} />
-            {t('signInWithKeycloak') || 'Sign in with Keycloak'}
-          </button>
-
-          {/* Sign up link */}
-          <div style={{ marginTop: 16, textAlign: 'center', fontSize: 13, color: 'rgba(148,163,184,0.6)' }}>
-            Don't have an account?{' '}
-            <Link to="/signup" style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'none' }}>
-              Create one
-            </Link>
-          </div>
-
-          {/* Divider */}
-          <div style={{
-            display: 'flex', alignItems: 'center', gap: 12, margin: '20px 0',
-          }}>
-            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-            <span style={{ fontSize: 12, color: 'rgba(148,163,184,0.5)', fontWeight: 500 }}>ou</span>
-            <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.06)' }} />
-          </div>
-
-          {/* Demo login */}
-          <button
-            type="button"
-            onClick={loginAsDemo}
-            style={{
-              width: '100%', padding: '13px',
-              background: 'rgba(0,167,111,0.08)',
-              border: '1px solid rgba(0,167,111,0.25)',
-              borderRadius: 12,
-              color: '#00a76f',
-              fontSize: 14, fontWeight: 600, cursor: 'pointer',
-              transition: 'all 0.25s',
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.background = 'rgba(0,167,111,0.16)'
-              e.currentTarget.style.boxShadow = '0 0 20px rgba(0,167,111,0.2)'
-              e.currentTarget.style.transform = 'translateY(-1px)'
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.background = 'rgba(0,167,111,0.08)'
-              e.currentTarget.style.boxShadow = 'none'
-              e.currentTarget.style.transform = 'none'
-            }}
-          >
-            <i className="ti ti-player-play" style={{ fontSize: 16 }} />
-            Quick demo — no backend
-          </button>
-
-          {/* Footer */}
-          <div style={{
-            marginTop: 28, textAlign: 'center',
-            fontSize: 11, color: 'rgba(148,163,184,0.4)',
-            lineHeight: 1.6,
-          }}>
-            <div style={{ marginBottom: 6 }}>
-              <span style={{
-                display: 'inline-block', width: 6, height: 6, borderRadius: '50%',
-                background: '#00c49f', marginRight: 6, verticalAlign: 'middle',
-                boxShadow: '0 0 8px rgba(0,196,159,0.8)',
-                animation: 'pulse-ring 2s infinite',
-              }} />
-              System operational
-            </div>
-            VERMEG — Final Year Project 2025–2026
           </div>
         </div>
       </div>

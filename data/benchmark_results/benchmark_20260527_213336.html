@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>OCR Models Benchmark Report</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        h1 { color: #333; border-bottom: 3px solid #2196F3; padding-bottom: 10px; }
+        h2 { color: #555; margin-top: 30px; }
+        .summary { background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #2196F3; color: white; }
+        tr:nth-child(even) { background: #f9f9f9; }
+        .success { color: green; font-weight: bold; }
+        .failed { color: red; font-weight: bold; }
+        .unavailable { color: orange; font-weight: bold; }
+        .metric { display: inline-block; margin: 10px 20px; }
+        .metric-value { font-size: 20px; font-weight: bold; color: #2196F3; }
+        .timestamp { color: #999; font-size: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 OCR Models Comprehensive Benchmark Report</h1>
+        
+        <div class="summary">
+            <h2>Summary</h2>
+            <div class="metric">
+                <span>Models Tested:</span>
+                <div class="metric-value">11</div>
+            </div>
+            <div class="metric">
+                <span>Successful:</span>
+                <div class="metric-value" style="color: green;">2</div>
+            </div>
+            <div class="metric">
+                <span>Failed:</span>
+                <div class="metric-value" style="color: red;">2</div>
+            </div>
+            <div class="metric">
+                <span>Unavailable:</span>
+                <div class="metric-value" style="color: orange;">4</div>
+            </div>
+        </div>
+
+        <h2>Input File</h2>
+        <p><strong>File:</strong> /home/mariem/deepdoctection_project/data/input/Test2.pdf</p>
+        <p><strong>Size:</strong> 841.8 KB</p>
+
+        <h2>Performance Metrics</h2>
+        <table>
+            <tr>
+                <th>Model</th>
+                <th>Status</th>
+                <th>Speed (s)</th>
+                <th>Quality Score</th>
+                <th>Supported Formats</th>
+            </tr>
+
+            <tr>
+                <td>GLM-OCR (vLLM)</td>
+                <td><span class="unavailable">UNAVAILABLE</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>LightOn OCR 2.1B</td>
+                <td><span class="unavailable">UNAVAILABLE</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>Tesseract</td>
+                <td><span class="success">SUCCESS</span></td>
+                <td>22.17</td>
+                <td>40.0%</td>
+                <td>PDF, PNG, JPG</td>
+            </tr>
+
+            <tr>
+                <td>DocTR</td>
+                <td><span class="failed">FAILED</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>PaddleOCR</td>
+                <td><span class="unavailable">UNAVAILABLE</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>YOLO11 Layout Detection</td>
+                <td><span class="success">SUCCESS</span></td>
+                <td>2.23</td>
+                <td>70.0%</td>
+                <td>PDF, PNG, JPG</td>
+            </tr>
+
+            <tr>
+                <td>Table Transformer</td>
+                <td><span class="failed">FAILED</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>Neoxie pdf2md</td>
+                <td><span class="unavailable">UNAVAILABLE</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>pdfmd</td>
+                <td><span class="not_implemented">NOT_IMPLEMENTED</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>VisionFusion OCR</td>
+                <td><span class="not_implemented">NOT_IMPLEMENTED</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+            <tr>
+                <td>OCRmyPDF</td>
+                <td><span class="not_implemented">NOT_IMPLEMENTED</span></td>
+                <td>—</td>
+                <td>—</td>
+                <td></td>
+            </tr>
+
+        </table>
+
+        <h2>Key Findings</h2>
+        <ul>
+<li>Fastest model: <strong>YOLO11 Layout Detection</strong> (2.23s)</li><li>Best quality: <strong>YOLO11 Layout Detection</strong> (70.0%)</li><li>Average speed: 12.20s</li>
+        </ul>
+
+        <div class="timestamp">
+            Generated: 2026-05-27T21:32:57.470571
+        </div>
+    </div>
+</body>
+</html>

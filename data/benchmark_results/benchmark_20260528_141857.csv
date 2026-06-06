@@ -1,0 +1,5 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM + API Key),glmocr,success,87.99218606948853,0.7,,PDF,
+LightOn OCR 2.1B,lighton,success,439.08475613594055,1.0,,"PDF,PNG,JPG",
+DocTR + YOLO11 Table Pipeline,doctr_yolo,unavailable,,,,,
+DeepDoctection,deepdoctection,unavailable,,,,,

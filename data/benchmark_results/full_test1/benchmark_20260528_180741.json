@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-05-28T17:57:49.603767",
+  "input_file": "/home/mariem/deepdoctection_project/data/output/scanned_test2.pdf",
+  "input_size": "8.5 MB",
+  "models_tested": 4,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM + API Key)",
+      "key": "glmocr",
+      "status": "success",
+      "speed": 114.34992337226868,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "success",
+      "speed": 435.48326778411865,
+      "output_quality": 1.0,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR + YOLO11 Table Pipeline",
+      "key": "doctr_yolo",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "conv2d() received an invalid combination of arguments - got (list, Parameter, Parameter, tuple, tuple, tuple, int), but expected one of:\n * (Tensor input, Tensor weight, Tensor bias = None, tuple of ints stride = 1, tuple of ints padding = 0, tuple of ints dilation = 1, int groups = 1)\n      didn't match because some of the arguments have invalid types: (\u001b[31;1mlist of [numpy.ndarray]\u001b[0m, \u001b[31;1mParameter\u001b[0m, \u001b[31;1mParameter\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mint\u001b[0m)\n * (Tensor input, Tensor weight, Tensor bias = None, tuple of ints stride = 1, str padding = \"valid\", tuple of ints dilation = 1, int groups = 1)\n      didn't match because some of the arguments have invalid types: (\u001b[31;1mlist of [numpy.ndarray]\u001b[0m, \u001b[31;1mParameter\u001b[0m, \u001b[31;1mParameter\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mtuple of (int, int)\u001b[0m, \u001b[31;1mint\u001b[0m)\n"
+      ],
+      "details": {}
+    },
+    {
+      "model": "DeepDoctection",
+      "key": "deepdoctection",
+      "status": "success",
+      "speed": 7.531899929046631,
+      "output_quality": 0.85,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {
+        "layouts_detected": 8,
+        "tables_detected": 1
+      }
+    }
+  ],
+  "summary": {
+    "total_tested": 4,
+    "successful": 3,
+    "failed": 1,
+    "unavailable": 0,
+    "fastest_model": "DeepDoctection",
+    "fastest_speed": 7.531899929046631,
+    "slowest_speed": 435.48326778411865,
+    "avg_speed": 185.78836369514465,
+    "best_quality_model": "LightOn OCR 2.1B",
+    "best_quality_score": 1.0,
+    "avg_quality": 0.85
+  },
+  "decision_rationale": "### Why GLM-OCR with API Key?\nGLM-OCR (via vLLM) is chosen as the primary production model because:\n1. **Layout-Aware Extraction**: Vision Language Model naturally preserves document structure.\n2. **API Key Authentication**: Supports optional VLLM_API_KEY for secure, authenticated access.\n3. **Cost-Effective**: Averages 3-4s per page, balancing speed and quality.\n\n### 4GB VRAM GPU Limitations\nOn a local GPU with 4GB VRAM:\n- **Max Model Length**: Constrained to ~2700-3000 tokens (vs 6000+ with CPU offload).\n- **Page Resolution**: May need to reduce DPI from 200 to 150 to stay within memory.\n- **Batch Processing**: Cannot process multiple pages in parallel; sequential processing required.\n- **Alternative**: LightOn OCR (377s/doc) is slower but may be more stable on low-VRAM systems.\n\n### Structured Table Extraction\n- **DocTR + YOLO11 Pipeline**: Detects tables via YOLO11, extracts cell text with DocTR (specialized for tabular data).\n- **DeepDoctection**: Full document analysis with layout detection and table structure recovery.\n- **Comparison**: GLM-OCR handles all content in one pass; dedicated pipelines excel at table-specific tasks.\n\n### Benchmark Conclusion\nThis benchmark compares production-ready OCR models to guide selection based on your document types and hardware constraints."
+}

@@ -1,0 +1,42 @@
+
+\begin{table}[h!]
+\centering
+\caption{OCR Models Performance Comparison}
+\begin{tabular}{|l|l|c|c|l|}
+\hline
+\textbf{Model} & \textbf{Status} & \textbf{Speed (s)} & \textbf{Quality} & \textbf{Formats} \\
+\hline
+GLM-OCR (vLLM) & success & 77.15 & 70.0% & PDF \\
+LightOn OCR 2.1B & success & 377.17 & 100.0% & PDF, PNG \\
+Tesseract & success & 19.75 & 40.0% & PDF, PNG \\
+DocTR & success & 10.30 & 70.0% & PDF, PNG \\
+PaddleOCR & unavailable & — & — &  \\
+YOLO11 Layout Detection & success & 1.85 & 70.0% & PDF, PNG \\
+DocTR + YOLO11 Table Pipeline & failed & — & — &  \\
+DeepDoctection & failed & — & — &  \\
+Table Transformer & unavailable & — & — &  \\
+Neoxie pdf2md & unavailable & — & — &  \\
+pdfmd & unavailable & — & — &  \\
+VisionFusion OCR & success & 14.46 & 40.0% & PDF, PNG \\
+OCRmyPDF & success & 20.84 & 70.0% & PDF \\
+
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{Benchmark Summary}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Models Tested & 13 \\
+Successful Runs & 7 \\
+Average Speed & 74.50s \\
+Average Quality & 65.7% \\
+Fastest Model & YOLO11 Layout Detection \\
+
+\hline
+\end{tabular}
+\end{table}

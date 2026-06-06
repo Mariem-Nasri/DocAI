@@ -1,0 +1,177 @@
+{
+  "timestamp": "2026-05-28T12:24:55.413701",
+  "input_file": "/home/mariem/deepdoctection_project/data/input/Test2.pdf",
+  "input_size": "841.8 KB",
+  "models_tested": 9,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM)",
+      "key": "glmocr",
+      "status": "success",
+      "speed": 77.14912581443787,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "success",
+      "speed": 377.1688482761383,
+      "output_quality": 1.0,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "Tesseract",
+      "key": "tesseract",
+      "status": "success",
+      "speed": 19.753918409347534,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR",
+      "key": "doctr",
+      "status": "success",
+      "speed": 10.296661853790283,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "PaddleOCR",
+      "key": "paddleocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "YOLO11 Layout Detection",
+      "key": "yolo11",
+      "status": "success",
+      "speed": 1.8501663208007812,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR + YOLO11 Table Pipeline",
+      "key": "doctr_yolo",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "No module named 'doctr_yolo_pipeline'"
+      ],
+      "details": {}
+    },
+    {
+      "model": "DeepDoctection",
+      "key": "deepdoctection",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "No module named 'deepdoctection'"
+      ],
+      "details": {}
+    },
+    {
+      "model": "Table Transformer",
+      "key": "tatr",
+      "status": "unavailable",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "microsoft/table-transformer-structure is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'\nIf this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`"
+      ],
+      "details": {}
+    },
+    {
+      "model": "Neoxie pdf2md",
+      "key": "neoxie",
+      "status": "unavailable"
+    },
+    {
+      "model": "pdfmd",
+      "key": "pdfmd",
+      "status": "unavailable"
+    },
+    {
+      "model": "VisionFusion OCR",
+      "key": "visionfusion",
+      "status": "success",
+      "speed": 14.455086946487427,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "OCRmyPDF",
+      "key": "ocrmypdf",
+      "status": "success",
+      "speed": 20.840835094451904,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "summary": {
+    "total_tested": 13,
+    "successful": 7,
+    "failed": 2,
+    "unavailable": 4,
+    "fastest_model": "YOLO11 Layout Detection",
+    "fastest_speed": 1.8501663208007812,
+    "slowest_speed": 377.1688482761383,
+    "avg_speed": 74.50209181649345,
+    "best_quality_model": "LightOn OCR 2.1B",
+    "best_quality_score": 1.0,
+    "avg_quality": 0.6571428571428571
+  },
+  "decision_rationale": "GLM-OCR is benchmarked as the primary production candidate because it provides strong layout-aware extraction through vLLM. The benchmark supports authenticated VLLM access via the VLLM_API_KEY environment variable. When running locally on a 4GB VRAM GPU, vLLM can be constrained by model size, page resolution, and memory budget, so this benchmark also compares alternative pipelines. The hybrid DocTR + YOLO11 table pipeline and the DeepDoctection pipeline are included to measure structured table extraction capability against GLM-OCR."
+}

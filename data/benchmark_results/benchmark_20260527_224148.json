@@ -1,0 +1,150 @@
+{
+  "timestamp": "2026-05-27T22:31:29.804632",
+  "input_file": "/home/mariem/deepdoctection_project/data/input/Test2.pdf",
+  "input_size": "841.8 KB",
+  "models_tested": 7,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM)",
+      "key": "glmocr",
+      "status": "success",
+      "speed": 127.49762654304504,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "success",
+      "speed": 404.5425953865051,
+      "output_quality": 1.0,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "Tesseract",
+      "key": "tesseract",
+      "status": "success",
+      "speed": 23.705512046813965,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR",
+      "key": "doctr",
+      "status": "success",
+      "speed": 9.190768241882324,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "PaddleOCR",
+      "key": "paddleocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "YOLO11 Layout Detection",
+      "key": "yolo11",
+      "status": "success",
+      "speed": 2.0662755966186523,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "Table Transformer",
+      "key": "tatr",
+      "status": "unavailable",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "microsoft/table-transformer-structure is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'\nIf this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`"
+      ],
+      "details": {}
+    },
+    {
+      "model": "Neoxie pdf2md",
+      "key": "neoxie",
+      "status": "unavailable"
+    },
+    {
+      "model": "pdfmd",
+      "key": "pdfmd",
+      "status": "unavailable"
+    },
+    {
+      "model": "VisionFusion OCR",
+      "key": "visionfusion",
+      "status": "success",
+      "speed": 21.016274452209473,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "OCRmyPDF",
+      "key": "ocrmypdf",
+      "status": "success",
+      "speed": 23.690553903579712,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF"
+      ],
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "summary": {
+    "total_tested": 11,
+    "successful": 7,
+    "failed": 0,
+    "unavailable": 4,
+    "fastest_model": "YOLO11 Layout Detection",
+    "fastest_speed": 2.0662755966186523,
+    "slowest_speed": 404.5425953865051,
+    "avg_speed": 87.38708659580776,
+    "best_quality_model": "LightOn OCR 2.1B",
+    "best_quality_score": 1.0,
+    "avg_quality": 0.6571428571428571
+  }
+}

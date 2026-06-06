@@ -1,0 +1,10 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM + API Key),glmocr,success,64.90986037254333,1.0,,PDF,
+LightOn OCR 2.1B,lighton,success,231.69824600219727,0.7,,"PDF,PNG,JPG",
+DocTR + YOLO11 Table Pipeline,doctr_yolo,failed,,,,,"conv2d() received an invalid combination of arguments - got (list, Parameter, Parameter, tuple, tuple, tuple, int), but expected one of:
+ * (Tensor input, Tensor weight, Tensor bias = None, tuple of ints stride = 1, tuple of ints padding = 0, tuple of ints dilation = 1, int groups = 1)
+      didn't match because some of the arguments have invalid types: ([31;1mlist of [numpy.ndarray][0m, [31;1mParameter[0m, [31;1mParameter[0m, [31;1mtuple of (int, int)[0m, [31;1mtuple of (int, int)[0m, [31;1mtuple of (int, int)[0m, [31;1mint[0m)
+ * (Tensor input, Tensor weight, Tensor bias = None, tuple of ints stride = 1, str padding = ""valid"", tuple of ints dilation = 1, int groups = 1)
+      didn't match because some of the arguments have invalid types: ([31;1mlist of [numpy.ndarray][0m, [31;1mParameter[0m, [31;1mParameter[0m, [31;1mtuple of (int, int)[0m, [31;1mtuple of (int, int)[0m, [31;1mtuple of (int, int)[0m, [31;1mint[0m)
+"
+DeepDoctection,deepdoctection,success,6.470505952835083,0.85,,"PDF,PNG,JPG",

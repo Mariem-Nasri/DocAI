@@ -13,19 +13,23 @@ import { useNavigate }                       from 'react-router-dom'
 import { useDropzone }                       from 'react-dropzone'
 import toast                                 from 'react-hot-toast'
 import PageHeader                            from '../components/common/PageHeader'
+import { useTranslation }                    from '../hooks/useTranslation'
+import { usePageTitle }                      from '../hooks/usePageTitle'
 import { uploadDocument, analyzeDocument, getTemplates, getTemplateFields } from '../services/documents'
 
 const PDF_TYPES = { 'application/pdf': ['.pdf'], 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'], 'image/tiff': ['.tiff'] }
 const JSON_TYPES = { 'application/json': ['.json'] }
 const MAX_PDF   = 200 * 1024 * 1024
 
-const STEPS = ['PDF Document', 'Fields to Extract', 'Launch']
-
 const ROLE_ICONS  = { banking: 'ti-building-bank', insurance: 'ti-shield-check', compliance: 'ti-license', admin: 'ti-crown' }
 const ROLE_COLORS = { banking: '#2e86ab', insurance: '#00a76f', compliance: '#b45309', admin: '#7c3aed' }
 
 export default function Upload() {
+  const { t }    = useTranslation()
   const navigate = useNavigate()
+  usePageTitle(t('uploadTitle'))
+
+  const STEPS = [t('stepPDFDoc'), t('stepFieldsToExtract'), t('launch')]
 
   // ── Step & PDF ────────────────────────────────────────────────────────────
   const [step,       setStep]      = useState(0)
@@ -66,7 +70,7 @@ export default function Upload() {
         setSubtypes(allowed)
         if (allowed.length > 0) setDocSubtype(allowed[0].subtype)
       })
-      .catch(() => toast.error('Could not load document types — check your session'))
+      .catch(() => toast.error(t('couldNotLoadDocTypes')))
   }, [])
 
   // ── Fetch template fields whenever docSubtype changes ─────────────────────
@@ -87,7 +91,7 @@ export default function Upload() {
   const onDropPdf = useCallback((accepted, rejected) => {
     if (rejected.length > 0) {
       const err = rejected[0].errors[0]
-      toast.error(err.code === 'file-too-large' ? 'File too large (max 200 MB)' : 'Unsupported format')
+      toast.error(err.code === 'file-too-large' ? t('fileTooLarge') : t('unsupportedFormat'))
       return
     }
     setPdfFile(accepted[0])
@@ -98,7 +102,7 @@ export default function Upload() {
 
   // ── JSON dropzone ─────────────────────────────────────────────────────────
   const onDropJson = useCallback((accepted, rejected) => {
-    if (rejected.length > 0) { toast.error('Invalid JSON file'); return }
+    if (rejected.length > 0) { toast.error(t('invalidJSON')); return }
     const file = accepted[0]
     const reader = new FileReader()
     reader.onload = (e) => {
@@ -119,7 +123,7 @@ export default function Upload() {
 
   // ── Custom field helpers ──────────────────────────────────────────────────
   function addCustomField() {
-    setCustomFields(f => [...f, { id: Date.now(), keyName: '', keyNameDescription: '' }])
+    setCustomFields(f => [{ id: Date.now(), keyName: '', keyNameDescription: '' }, ...f])
   }
 
   function updateCustomField(id, patch) {
@@ -132,7 +136,7 @@ export default function Upload() {
   }
 
   function applySuggestion(field, sug) {
-    updateCustomField(field.id, { keyName: sug.keyName, keyNameDescription: sug.keyNameDescription || '' })
+    updateCustomField(field.id, { keyName: sug.keyName })
     setSuggestion(s => { const c = { ...s }; delete c[field.id]; return c })
   }
 
@@ -147,16 +151,16 @@ export default function Upload() {
 
   // ── Navigation ────────────────────────────────────────────────────────────
   function next() {
-    if (step === 0 && !pdfFile)    { toast.error('Please select a PDF file'); return }
-    if (step === 0 && !docSubtype) { toast.error('Please select a document type'); return }
-    if (step === 0 && loadingFields) { toast.error('Loading template fields — please wait a moment'); return }
+    if (step === 0 && !pdfFile)    { toast.error(t('selectPDF')); return }
+    if (step === 0 && !docSubtype) { toast.error(t('selectDocumentType')); return }
+    if (step === 0 && loadingFields) { toast.error(t('loadingTemplate')); return }
     if (step === 1) {
-      if (fieldMode === 'template' && loadingFields) { toast.error('Template still loading — please wait'); return }
-      if (fieldMode === 'template' && templateFields.length === 0) { toast.error('Template failed to load — try switching to Custom mode'); return }
-      if (fieldMode === 'template' && selectedKeys.size === 0) { toast.error('Select at least one field'); return }
-      if (fieldMode === 'custom'   && customFields.length === 0)         { toast.error('Add at least one field'); return }
-      if (fieldMode === 'custom'   && !customFields.every(f => f.keyName.trim())) { toast.error('All fields need a name'); return }
-      if (fieldMode === 'import'   && !jsonFile)                         { toast.error('Import a JSON file first'); return }
+      if (fieldMode === 'template' && loadingFields) { toast.error(t('loadingTemplate')); return }
+      if (fieldMode === 'template' && templateFields.length === 0) { toast.error(t('noDefaultTemplate')); return }
+      if (fieldMode === 'template' && selectedKeys.size === 0) { toast.error(t('addAtLeastOneField')); return }
+      if (fieldMode === 'custom'   && customFields.length === 0)         { toast.error(t('addAtLeastOneField')); return }
+      if (fieldMode === 'custom'   && !customFields.every(f => f.keyName.trim())) { toast.error(t('allFieldsRequired')); return }
+      if (fieldMode === 'import'   && !jsonFile)                         { toast.error(t('importJSONOrManual')); return }
     }
     setStep(s => Math.min(s + 1, STEPS.length - 1))
   }
@@ -195,15 +199,15 @@ export default function Upload() {
       form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat }))
 
       const { id } = await uploadDocument(form)
-      toast.success('Document uploaded!')
+      toast.success(t('documentUploaded'))
       await analyzeDocument(id, notifyEmail)
-      toast.success('Pipeline launched — track progress in Documents')
+      toast.success(t('pipelineLaunched'))
       navigate('/documents')
     } catch (err) {
       if (!err.response) {
-        toast.error('Cannot reach backend — run: uvicorn main:app --reload --port 8000', { duration: 6000 })
+        toast.error(t('backendError'), { duration: 6000 })
       } else if (err.response.status === 401) {
-        toast.error('Session expired — please log in again')
+        toast.error(t('sessionExpired'))
       } else {
         toast.error(err.response?.data?.detail || `Error ${err.response?.status}`)
       }
@@ -224,7 +228,7 @@ export default function Upload() {
 
   return (
     <div>
-      <PageHeader title="Upload Document" subtitle="Import your PDF and launch extraction in 3 steps" />
+      <PageHeader title={t('uploadTitle')} subtitle={t('uploadSubtitle')} />
 
       {/* ── Step indicator ── */}
       <div className="card mb-4">
@@ -262,8 +266,8 @@ export default function Upload() {
           <div className="col-lg-7">
             <div className="card h-100">
               <div className="card-header d-flex align-items-center gap-2">
-                <i className="ti ti-file-type-pdf text-primary-app" />Document File
-                <span className="badge bg-danger ms-1" style={{ fontSize: 10 }}>Required</span>
+                <i className="ti ti-file-type-pdf text-primary-app" />{t('documentFile')}
+                <span className="badge bg-danger ms-1" style={{ fontSize: 10 }}>{t('required')}</span>
               </div>
               <div className="card-body">
                 <div {...pdfRoot()} className={`drop-zone ${pdfDrag ? 'drag-over' : ''} ${pdfFile ? 'has-file' : ''}`}>
@@ -272,14 +276,14 @@ export default function Upload() {
                     <>
                       <div className="drop-zone-icon"><i className="ti ti-file-check" style={{ color: 'var(--success)' }} /></div>
                       <div className="fw-600">{pdfFile.name}</div>
-                      <div className="drop-zone-hint">{(pdfFile.size / 1024 / 1024).toFixed(2)} MB · Click to change</div>
+                      <div className="drop-zone-hint">{(pdfFile.size / 1024 / 1024).toFixed(2)} MB · {t('clickToChange')}</div>
                     </>
                   ) : (
                     <>
                       <div className="drop-zone-icon"><i className="ti ti-cloud-upload" /></div>
-                      <div className="fw-600">Drag your file here</div>
-                      <div className="drop-zone-text">or click to browse</div>
-                      <div className="drop-zone-hint mt-2">PDF, PNG, JPG, TIFF — Max 200 MB</div>
+                      <div className="fw-600">{t('dragHere')}</div>
+                      <div className="drop-zone-text">{t('orClickToBrowse')}</div>
+                      <div className="drop-zone-hint mt-2">{t('maxSize')}</div>
                     </>
                   )}
                 </div>
@@ -290,7 +294,7 @@ export default function Upload() {
           <div className="col-lg-5">
             <div className="card h-100">
               <div className="card-header d-flex align-items-center gap-2">
-                <i className="ti ti-tag text-primary-app" />Document Type
+                <i className="ti ti-tag text-primary-app" />{t('type')}
                 {userRole && (
                   <span style={{
                     marginLeft: 'auto',
@@ -306,10 +310,10 @@ export default function Upload() {
                 )}
               </div>
               <div className="card-body">
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>Available document types for your role.</p>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{t('availableDocTypes')}</p>
                 {subtypes.length === 0 ? (
                   <div className="text-center py-3" style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-                    <span className="spinner-border spinner-border-sm me-2" />Loading…
+                    <span className="spinner-border spinner-border-sm me-2" />{t('loading')}
                   </div>
                 ) : (
                   <div className="d-flex flex-column gap-2">
@@ -339,8 +343,8 @@ export default function Upload() {
       {step === 1 && (
         <div className="card">
           <div className="card-header d-flex align-items-center gap-2">
-            <i className="ti ti-braces text-primary-app" />Fields to Extract
-            <span className="badge bg-danger ms-1" style={{ fontSize: 10 }}>Required</span>
+            <i className="ti ti-braces text-primary-app" />{t('fieldsToExtract')}
+            <span className="badge bg-danger ms-1" style={{ fontSize: 10 }}>{t('required')}</span>
             <span className="ms-auto" style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
               {subtypes.find(s => s.subtype === docSubtype)?.display_name ?? docSubtype}
             </span>
@@ -350,19 +354,19 @@ export default function Upload() {
             {/* ── Mode tabs ── */}
             <div style={{ display: 'flex', gap: 8, marginBottom: 24 }}>
               <button type="button" style={tabBtn('template')} onClick={() => setFieldMode('template')}>
-                <i className="ti ti-layout-list" />Default Template
+                <i className="ti ti-layout-list" />{t('defaultTemplate')}
                 {fieldMode === 'template' && selectedKeys.size > 0 &&
                   <span style={{ background: 'var(--primary)', color: '#fff', borderRadius: 10, padding: '0 6px', fontSize: 11 }}>{selectedKeys.size}</span>
                 }
               </button>
               <button type="button" style={tabBtn('custom')} onClick={() => setFieldMode('custom')}>
-                <i className="ti ti-pencil" />Custom Fields
+                <i className="ti ti-pencil" />{t('customFieldsMode')}
                 {fieldMode === 'custom' && customFields.length > 0 &&
                   <span style={{ background: 'var(--primary)', color: '#fff', borderRadius: 10, padding: '0 6px', fontSize: 11 }}>{customFields.length}</span>
                 }
               </button>
               <button type="button" style={tabBtn('import')} onClick={() => setFieldMode('import')}>
-                <i className="ti ti-upload" />Import JSON
+                <i className="ti ti-upload" />{t('importJSONMode')}
                 {fieldMode === 'import' && jsonFile &&
                   <span style={{ background: 'var(--primary)', color: '#fff', borderRadius: 10, padding: '0 6px', fontSize: 11 }}>{parsedKeys.length}</span>
                 }
@@ -374,27 +378,27 @@ export default function Upload() {
               <div>
                 <div className="d-flex align-items-center justify-content-between mb-3">
                   <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-                    Default fields for this document type. Uncheck any you don't need.
+                    {t('defaultFieldsDesc')}
                   </div>
                   <div className="d-flex gap-2">
                     <button type="button" className="btn btn-sm btn-outline-secondary"
                       onClick={() => setSelectedKeys(new Set(templateFields.map(f => f.keyName)))}>
-                      Select all
+                      {t('selectAll')}
                     </button>
                     <button type="button" className="btn btn-sm btn-outline-secondary"
                       onClick={() => setSelectedKeys(new Set())}>
-                      Clear
+                      {t('clearAll')}
                     </button>
                   </div>
                 </div>
 
                 {loadingFields ? (
                   <div className="text-center py-4" style={{ color: 'var(--text-secondary)' }}>
-                    <span className="spinner-border spinner-border-sm me-2" />Loading template…
+                    <span className="spinner-border spinner-border-sm me-2" />{t('loadingTemplate')}
                   </div>
                 ) : templateFields.length === 0 ? (
                   <div className="text-center py-4" style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
-                    No default template for this document type.
+                    {t('noDefaultTemplate')}
                   </div>
                 ) : (
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 8 }}>
@@ -451,7 +455,7 @@ export default function Upload() {
 
                 {selectedKeys.size > 0 && (
                   <div className="mt-3" style={{ fontSize: 13, color: 'var(--primary)' }}>
-                    <i className="ti ti-check me-1" />{selectedKeys.size} field{selectedKeys.size > 1 ? 's' : ''} selected
+                    <i className="ti ti-check me-1" />{selectedKeys.size} {t('fieldsSelected')}
                   </div>
                 )}
               </div>
@@ -462,19 +466,19 @@ export default function Upload() {
               <div>
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-                    Type a field name — suggestions from the template will appear.
+                    {t('typeFieldName')}
                   </div>
                   <button className="btn btn-sm btn-primary" onClick={addCustomField}>
-                    <i className="ti ti-plus me-1" />Add field
+                    <i className="ti ti-plus me-1" />{t('addField')}
                   </button>
                 </div>
 
                 {customFields.length === 0 ? (
                   <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
                     <i className="ti ti-list-details" style={{ fontSize: 44, opacity: 0.25, display: 'block', marginBottom: 12 }} />
-                    <p style={{ fontSize: 13 }}>No fields yet</p>
+                    <p style={{ fontSize: 13 }}>{t('noFieldsYet')}</p>
                     <button className="btn btn-sm btn-primary" onClick={addCustomField}>
-                      <i className="ti ti-plus me-1" />Add first field
+                      <i className="ti ti-plus me-1" />{t('addFirstField')}
                     </button>
                   </div>
                 ) : (
@@ -493,7 +497,7 @@ export default function Upload() {
                                 <input
                                   type="text"
                                   className="form-control form-control-sm"
-                                  placeholder="Field name (e.g. Loan Amount)"
+                                  placeholder={t('fieldNamePlaceholder')}
                                   value={field.keyName}
                                   onChange={e => {
                                     updateCustomField(field.id, { keyName: e.target.value })
@@ -535,7 +539,7 @@ export default function Upload() {
                               <input
                                 type="text"
                                 className="form-control form-control-sm"
-                                placeholder="Description (optional)"
+                                placeholder={t('descriptionOptional')}
                                 value={field.keyNameDescription}
                                 onChange={e => updateCustomField(field.id, { keyNameDescription: e.target.value })}
                                 style={{ fontSize: 12 }}
@@ -556,7 +560,7 @@ export default function Upload() {
                 {templateFields.length > 0 && (
                   <div className="mt-4">
                     <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 8 }}>
-                      <i className="ti ti-bolt me-1" />Quick-add from template:
+                      <i className="ti ti-bolt me-1" />{t('quickAddTemplate')}
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                       {templateFields
@@ -565,11 +569,11 @@ export default function Upload() {
                           <button
                             key={f.keyName}
                             type="button"
-                            onClick={() => setCustomFields(prev => [...prev, {
+                            onClick={() => setCustomFields(prev => [{
                               id: Date.now() + Math.random(),
                               keyName: f.keyName,
                               keyNameDescription: f.keyNameDescription || '',
-                            }])}
+                            }, ...prev])}
                             style={{
                               padding: '4px 10px', borderRadius: 20, fontSize: 12,
                               border: '1px solid rgba(0,167,111,0.3)',
@@ -599,12 +603,12 @@ export default function Upload() {
                     <>
                       <div className="drop-zone-icon"><i className="ti ti-file-check" style={{ color: 'var(--success)', fontSize: 32 }} /></div>
                       <div className="fw-600">{jsonFile.name}</div>
-                      <div className="drop-zone-hint">{parsedKeys.length} field(s) · Click to change</div>
+                      <div className="drop-zone-hint">{parsedKeys.length} field(s) · {t('clickToChange')}</div>
                     </>
                   ) : (
                     <>
                       <div className="drop-zone-icon" style={{ fontSize: 32 }}><i className="ti ti-braces" /></div>
-                      <div className="fw-600">Drag your JSON file here</div>
+                      <div className="fw-600">{t('dragJSONHere')}</div>
                       <div className="drop-zone-hint mt-1">
                         Format: <code>[&#123;"keyName": "Loan Number", "keyNameDescription": "..."&#125;]</code>
                       </div>
@@ -613,7 +617,7 @@ export default function Upload() {
                 </div>
                 <div className="alert alert-light border mt-3 d-flex gap-2" style={{ fontSize: 12.5 }}>
                   <i className="ti ti-info-circle mt-1 text-primary-app" />
-                  <div>JSON array where each object has <code>keyName</code> (required) and <code>keyNameDescription</code> (optional).</div>
+                  <div>{t('jsonArrayInfo')}</div>
                 </div>
               </div>
             )}
@@ -625,13 +629,13 @@ export default function Upload() {
       {step === 2 && (
         <div className="card">
           <div className="card-header d-flex align-items-center gap-2">
-            <i className="ti ti-rocket text-primary-app" />Summary before launch
+            <i className="ti ti-rocket text-primary-app" />{t('summaryBeforeLaunch')}
           </div>
           <div className="card-body">
             <div className="row g-3 mb-4">
               <div className="col-md-4">
                 <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-file-text me-1 text-primary-app" />Document</div>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-file-text me-1 text-primary-app" />{t('uploadDocument')}</div>
                   <div style={{ fontSize: 13 }}>{pdfFile?.name}</div>
                   <div className="text-muted" style={{ fontSize: 12 }}>
                     {(pdfFile?.size / 1024 / 1024).toFixed(2)} MB · {subtypes.find(s => s.subtype === docSubtype)?.display_name ?? docSubtype}
@@ -640,18 +644,18 @@ export default function Upload() {
               </div>
               <div className="col-md-4">
                 <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-braces me-1 text-primary-app" />Fields</div>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-braces me-1 text-primary-app" />{t('fieldsSection')}</div>
                   <div style={{ fontSize: 13 }}>{fieldCount()} field{fieldCount() !== 1 ? 's' : ''}</div>
                   <div className="text-muted" style={{ fontSize: 12 }}>
-                    {fieldMode === 'template' ? 'From default template' : fieldMode === 'custom' ? 'Custom fields' : jsonFile?.name}
+                    {fieldMode === 'template' ? t('defaultTemplate') : fieldMode === 'custom' ? t('customFieldsMode') : jsonFile?.name}
                   </div>
                 </div>
               </div>
               <div className="col-md-4">
                 <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-cpu me-1 text-primary-app" />Pipeline</div>
-                  <div style={{ fontSize: 13 }}>4 AI Agents</div>
-                  <div className="text-muted" style={{ fontSize: 12 }}>OCR → Indexing → Extraction → Validation</div>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-cpu me-1 text-primary-app" />{t('pipelineSection')}</div>
+                  <div style={{ fontSize: 13 }}>{t('aiAgentsCount')}</div>
+                  <div className="text-muted" style={{ fontSize: 12 }}>{t('pipelineStepsDesc')}</div>
                 </div>
               </div>
             </div>
@@ -659,7 +663,7 @@ export default function Upload() {
             {/* OCR Quality toggle */}
             <div className="mb-4">
               <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-scan me-1 text-primary-app" />OCR Engine
+                <i className="ti ti-scan me-1 text-primary-app" />{t('ocrEngine')}
               </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 {[
@@ -720,7 +724,7 @@ export default function Upload() {
             {/* Table Output Format toggle */}
             <div className="mb-4">
               <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-table me-1 text-primary-app" />Table Output Format
+                <i className="ti ti-table me-1 text-primary-app" />{t('tableOutputFormat')}
               </div>
               <div style={{ display: 'flex', gap: 10 }}>
                 {[
@@ -759,7 +763,7 @@ export default function Upload() {
                           marginLeft: 'auto', fontSize: 11, fontWeight: 600,
                           background: '#7c3aed18', color: '#7c3aed',
                           padding: '1px 7px', borderRadius: 10,
-                        }}>Recommended</span>
+                        }}>{t('recommended')}</span>
                       )}
                     </div>
                     <div style={{ fontSize: 11.5, color: 'rgba(148,163,184,0.6)', lineHeight: 1.4 }}>{opt.sub}</div>
@@ -770,7 +774,7 @@ export default function Upload() {
 
             <div className="alert alert-light border d-flex align-items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }}>
               <i className="ti ti-info-circle text-primary-app" />
-              <span>Pipeline stages:</span>
+              <span>{t('pipelineStagesLabel')}</span>
               {[
                 { icon: 'ti-scan',         label: 'OCR',         color: '#2e86ab' },
                 { icon: 'ti-database',     label: 'Indexation',  color: '#7c3aed' },
@@ -794,11 +798,11 @@ export default function Upload() {
       {/* ── Navigation ── */}
       <div className="d-flex justify-content-between mt-4">
         <button className="btn btn-outline-secondary" onClick={prev} disabled={step === 0}>
-          <i className="ti ti-arrow-left me-1" />Previous
+          <i className="ti ti-arrow-left me-1" />{t('previous')}
         </button>
         {step < STEPS.length - 1 ? (
           <button className="btn btn-primary" onClick={next}>
-            Next <i className="ti ti-arrow-right ms-1" />
+            {t('next')} <i className="ti ti-arrow-right ms-1" />
           </button>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
@@ -810,12 +814,12 @@ export default function Upload() {
                 style={{ width: 15, height: 15, accentColor: '#00a76f', cursor: 'pointer' }}
               />
               <i className="ti ti-mail" style={{ fontSize: 14, color: notifyEmail ? '#00a76f' : '#64748b' }} />
-              Notify me by email when done
+              {t('notifyByEmail')}
             </label>
             <button className="btn btn-primary px-4" onClick={onSubmit} disabled={submitting}>
               {submitting
-                ? <><span className="spinner-border spinner-border-sm me-2" />Processing...</>
-                : <><i className="ti ti-rocket me-1" />Launch extraction</>
+                ? <><span className="spinner-border spinner-border-sm me-2" />{t('loading')}</>
+                : <><i className="ti ti-rocket me-1" />{t('launchExtraction')}</>
               }
             </button>
           </div>

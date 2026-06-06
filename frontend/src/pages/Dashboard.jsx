@@ -20,7 +20,8 @@ import { getStats, getDocuments } from '../services/documents'
 import { formatDate }          from '../utils/formatters'
 import useAuthStore            from '../store/useAuthStore'
 import { useTranslation }      from '../hooks/useTranslation'
-import PipelineFlowVisual     from '../components/visuals/PipelineFlowVisual'
+import { usePageTitle }        from '../hooks/usePageTitle'
+import PipelineFlowVisual      from '../components/visuals/PipelineFlowVisual'
 
 // ── KPI Card component (local to this page) ───────────────────────────────────
 function KPICard({ icon, label, value, variant = 'primary' }) {
@@ -75,6 +76,7 @@ function buildChartOptions(labels) {
 // ── Main component ────────────────────────────────────────────────────────────
 export default function Dashboard() {
   const { t } = useTranslation()
+  usePageTitle(t('dashboard'))
   const { user }  = useAuthStore()
   const [stats,   setStats]   = useState(null)
   const [docs,    setDocs]    = useState([])
@@ -112,7 +114,7 @@ export default function Dashboard() {
       <div className="welcome-banner mb-4">
         <div className="row align-items-center">
           <div className="col-md-8">
-            <h2>👋 {t('hello')}, {user?.name || 'Mariem'}</h2>
+            <h2>{t('hello')}, {user?.name || t('user') || 'User'}</h2>
             <p>
               {t('welcome')}
             </p>
@@ -222,8 +224,8 @@ export default function Dashboard() {
               {docs.length === 0 && (
                 <div className="empty-state">
                   <i className="ti ti-inbox" />
-                  <h5>No documents</h5>
-                  <p>Upload your first document to get started</p>
+                  <h5>{t('noDocumentsYet')}</h5>
+                  <p>{t('uploadFirstDoc')}</p>
                 </div>
               )}
             </div>
@@ -239,7 +241,7 @@ export default function Dashboard() {
             {t('recentDocuments')}
           </span>
           <Link to="/documents" className="btn btn-outline-primary btn-sm">
-            Voir tout
+            {t('viewAll')}
           </Link>
         </div>
         <div className="card-body p-0">
@@ -288,7 +290,7 @@ export default function Dashboard() {
                           to={`/documents/${doc.id}/results`}
                           className="btn btn-sm btn-outline-primary"
                         >
-                          <i className="ti ti-eye me-1" />Voir
+                          <i className="ti ti-eye me-1" />{t('view')}
                         </Link>
                       )}
                     </td>
@@ -297,7 +299,7 @@ export default function Dashboard() {
                 {docs.length === 0 && (
                   <tr>
                     <td colSpan={7} className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
-                      No documents processed yet
+                      {t('noDocumentsYet')}
                     </td>
                   </tr>
                 )}

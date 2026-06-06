@@ -1,0 +1,130 @@
+{
+  "timestamp": "2026-05-27T21:54:50.083112",
+  "input_file": "/home/mariem/deepdoctection_project/data/input/Test2.pdf",
+  "input_size": "841.8 KB",
+  "models_tested": 6,
+  "results": [
+    {
+      "model": "GLM-OCR (vLLM)",
+      "key": "glmocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "LightOn OCR 2.1B",
+      "key": "lighton",
+      "status": "unavailable"
+    },
+    {
+      "model": "Tesseract",
+      "key": "tesseract",
+      "status": "success",
+      "speed": 22.65696358680725,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "DocTR",
+      "key": "doctr",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "'Page' object has no attribute 'pages'"
+      ],
+      "details": {}
+    },
+    {
+      "model": "PaddleOCR",
+      "key": "paddleocr",
+      "status": "unavailable"
+    },
+    {
+      "model": "YOLO11 Layout Detection",
+      "key": "yolo11",
+      "status": "success",
+      "speed": 4.456672668457031,
+      "output_quality": 0.7,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "Table Transformer",
+      "key": "tatr",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "cannot import name 'TableTransformerImageProcessor' from 'transformers' (/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/__init__.py)"
+      ],
+      "details": {}
+    },
+    {
+      "model": "Neoxie pdf2md",
+      "key": "neoxie",
+      "status": "unavailable"
+    },
+    {
+      "model": "pdfmd",
+      "key": "pdfmd",
+      "status": "unavailable"
+    },
+    {
+      "model": "VisionFusion OCR",
+      "key": "visionfusion",
+      "status": "success",
+      "speed": 17.448565006256104,
+      "output_quality": 0.4,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {}
+    },
+    {
+      "model": "OCRmyPDF",
+      "key": "ocrmypdf",
+      "status": "failed",
+      "speed": null,
+      "output_quality": null,
+      "memory_usage": null,
+      "supported_formats": [],
+      "errors": [
+        "Choose only one of --force-ocr, --skip-text, --redo-ocr."
+      ],
+      "details": {}
+    }
+  ],
+  "summary": {
+    "total_tested": 11,
+    "successful": 3,
+    "failed": 3,
+    "unavailable": 5,
+    "fastest_model": "YOLO11 Layout Detection",
+    "fastest_speed": 4.456672668457031,
+    "slowest_speed": 22.65696358680725,
+    "avg_speed": 14.854067087173462,
+    "best_quality_model": "YOLO11 Layout Detection",
+    "best_quality_score": 0.7,
+    "avg_quality": 0.5
+  }
+}

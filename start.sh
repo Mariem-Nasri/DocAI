@@ -23,19 +23,8 @@ else
     die "PostgreSQL is not running. Start it with: sudo service postgresql start"
 fi
 
-# ── 2. Check / start Ollama ────────────────────────────────────────────────────
-if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then
-    ok "Ollama is running"
-else
-    warn "Ollama not detected — starting it in background..."
-    ollama serve > "$LOG_DIR/ollama.log" 2>&1 &
-    sleep 3
-    if curl -s http://localhost:11434/api/tags > /dev/null 2>&1; then
-        ok "Ollama started"
-    else
-        warn "Ollama failed to start — LLM agents will not work (GLM-OCR still works)"
-    fi
-fi
+# ── 2. Skip Ollama startup in local host mode ──────────────────────────────────
+# Ollama is optional for this local startup flow; use GROQ or another backend instead.
 
 # ── 3. Free ports if occupied ──────────────────────────────────────────────────
 fuser -k 8000/tcp > /dev/null 2>&1 && warn "Killed stale process on :8000"

@@ -1,0 +1,5 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+DocTR,doctr,success,32.386571645736694,0.7,,"PDF,PNG,JPG",
+Table Transformer,tatr,unavailable,,,,,"microsoft/table-transformer-structure is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`"
+OCRmyPDF,ocrmypdf,success,34.34187698364258,0.4,,PDF,

@@ -1,0 +1,40 @@
+{
+  "timestamp": "2026-05-28T17:46:14.091698",
+  "input_file": "data/input/Test2.pdf",
+  "input_size": "841.8 KB",
+  "models_tested": 1,
+  "results": [
+    {
+      "model": "DeepDoctection",
+      "key": "deepdoctection",
+      "status": "success",
+      "speed": 9.603351831436157,
+      "output_quality": 0.85,
+      "memory_usage": null,
+      "supported_formats": [
+        "PDF",
+        "PNG",
+        "JPG"
+      ],
+      "errors": [],
+      "details": {
+        "layouts_detected": 8,
+        "tables_detected": 1
+      }
+    }
+  ],
+  "summary": {
+    "total_tested": 1,
+    "successful": 1,
+    "failed": 0,
+    "unavailable": 0,
+    "fastest_model": "DeepDoctection",
+    "fastest_speed": 9.603351831436157,
+    "slowest_speed": 9.603351831436157,
+    "avg_speed": 9.603351831436157,
+    "best_quality_model": "DeepDoctection",
+    "best_quality_score": 0.85,
+    "avg_quality": 0.85
+  },
+  "decision_rationale": "### Why GLM-OCR with API Key?\nGLM-OCR (via vLLM) is chosen as the primary production model because:\n1. **Layout-Aware Extraction**: Vision Language Model naturally preserves document structure.\n2. **API Key Authentication**: Supports optional VLLM_API_KEY for secure, authenticated access.\n3. **Cost-Effective**: Averages 3-4s per page, balancing speed and quality.\n\n### 4GB VRAM GPU Limitations\nOn a local GPU with 4GB VRAM:\n- **Max Model Length**: Constrained to ~2700-3000 tokens (vs 6000+ with CPU offload).\n- **Page Resolution**: May need to reduce DPI from 200 to 150 to stay within memory.\n- **Batch Processing**: Cannot process multiple pages in parallel; sequential processing required.\n- **Alternative**: LightOn OCR (377s/doc) is slower but may be more stable on low-VRAM systems.\n\n### Structured Table Extraction\n- **DocTR + YOLO11 Pipeline**: Detects tables via YOLO11, extracts cell text with DocTR (specialized for tabular data).\n- **DeepDoctection**: Full document analysis with layout detection and table structure recovery.\n- **Comparison**: GLM-OCR handles all content in one pass; dedicated pipelines excel at table-specific tasks.\n\n### Benchmark Conclusion\nThis benchmark compares production-ready OCR models to guide selection based on your document types and hardware constraints."
+}

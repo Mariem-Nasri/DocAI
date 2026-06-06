@@ -1,0 +1,13 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM),glmocr,success,127.49762654304504,0.7,,PDF,
+LightOn OCR 2.1B,lighton,success,404.5425953865051,1.0,,"PDF,PNG,JPG",
+Tesseract,tesseract,success,23.705512046813965,0.4,,"PDF,PNG,JPG",
+DocTR,doctr,success,9.190768241882324,0.7,,"PDF,PNG,JPG",
+PaddleOCR,paddleocr,unavailable,,,,,
+YOLO11 Layout Detection,yolo11,success,2.0662755966186523,0.7,,"PDF,PNG,JPG",
+Table Transformer,tatr,unavailable,,,,,"microsoft/table-transformer-structure is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `hf auth login` or by passing `token=<your_token>`"
+Neoxie pdf2md,neoxie,unavailable,,,,,
+pdfmd,pdfmd,unavailable,,,,,
+VisionFusion OCR,visionfusion,success,21.016274452209473,0.4,,"PDF,PNG,JPG",
+OCRmyPDF,ocrmypdf,success,23.690553903579712,0.7,,PDF,

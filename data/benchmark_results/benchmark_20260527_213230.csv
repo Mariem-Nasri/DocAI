@@ -1,0 +1,12 @@
+model,key,status,speed_seconds,quality_score,memory_mb,formats,errors
+GLM-OCR (vLLM),glmocr,unavailable,,,,,
+LightOn OCR 2.1B,lighton,unavailable,,,,,
+Tesseract,tesseract,success,22.574708938598633,0.4,,"PDF,PNG,JPG",
+DocTR,doctr,failed,,,,,'Page' object has no attribute 'pages'
+PaddleOCR,paddleocr,unavailable,,,,,
+YOLO11 Layout Detection,yolo11,success,5.065863370895386,0.7,,"PDF,PNG,JPG",
+Table Transformer,tatr,failed,,,,,cannot import name 'TableTransformerImageProcessor' from 'transformers' (/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/__init__.py)
+Neoxie pdf2md,neoxie,unavailable,,,,,
+pdfmd,pdfmd,not_implemented,,,,,
+VisionFusion OCR,visionfusion,not_implemented,,,,,
+OCRmyPDF,ocrmypdf,not_implemented,,,,,

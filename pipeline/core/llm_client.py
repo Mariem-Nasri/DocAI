@@ -25,7 +25,35 @@ import os
 import re
 import json
 import time
+import random
+import threading
 import requests
+
+# ── Per-model Groq rate-limiters ──────────────────────────────────────────────
+# Groq enforces rate limits per model independently, so we use one lock+timestamp
+# per model. This allows calls to different models to run truly in parallel while
+# still serializing calls within the same model's RPM pool.
+#
+# Intervals are tuned to the Groq free-tier TPM limits:
+#   llama-3.3-70b-versatile : 6,000  TPM  → ~1 large call/min fits; 12 s gap = 5 RPM
+#   llama-3.1-8b-instant    : 131,072 TPM → comfortable at 24 RPM (2.5 s gap)
+_GROQ_MIN_INTERVAL: dict[str, float] = {
+    "llama-3.3-70b-versatile": 12.0,
+    "llama-3.1-8b-instant":     2.5,
+}
+_GROQ_DEFAULT_INTERVAL = 4.0        # fallback for any other model
+
+_groq_model_locks: dict[str, threading.Lock] = {}
+_groq_model_last_ts: dict[str, float]        = {}
+_groq_registry_lock  = threading.Lock()      # guards creation of per-model entries
+
+
+def _get_model_lock(model: str) -> tuple[threading.Lock, dict]:
+    with _groq_registry_lock:
+        if model not in _groq_model_locks:
+            _groq_model_locks[model] = threading.Lock()
+            _groq_model_last_ts[model] = 0.0
+    return _groq_model_locks[model], _groq_model_last_ts
 
 # ── Per-agent token budgets ───────────────────────────────────────────────────
 AGENT_MAX_TOKENS = {
@@ -57,14 +85,14 @@ AGENT_CTX = {
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 
 GROQ_AGENT_MODELS = {
-    "doc_map":     "llama-3.3-70b-versatile",
-    "tables":      "llama-3.3-70b-versatile",
+    "doc_map":     "llama-3.1-8b-instant",
+    "tables":      "llama-3.1-8b-instant",
     "rules":       "llama-3.3-70b-versatile",
-    "terms":       "llama-3.3-70b-versatile",
+    "terms":       "llama-3.1-8b-instant",
     "description": "llama-3.1-8b-instant",
     "validator":   "llama-3.1-8b-instant",
-    "all_terms":   "llama-3.3-70b-versatile",
-    "all_rules":   "llama-3.3-70b-versatile",
+    "all_terms":   "llama-3.1-8b-instant",
+    "all_rules":   "llama-3.1-8b-instant",
     "fallback":    "llama-3.1-8b-instant",
 }
 
@@ -109,7 +137,7 @@ class LLMClient:
                  model: str = None,
                  base_url: str = None,
                  timeout: int = 60,
-                 max_retries: int = 3):
+                 max_retries: int = 8):
         self.backend     = backend.lower()
         self.agent       = agent
         self.timeout     = timeout
@@ -192,33 +220,70 @@ class LLMClient:
                 {"role": "user",   "content": prompt},
             ],
             "max_tokens":  max_tokens,
-            "temperature": temperature,
+            "temperature": max(temperature, 0.01),  # gemma2 rejects exactly 0.0
             "stream":      False,
         }
 
         last_err = None
         for attempt in range(self.max_retries):
             try:
-                resp = requests.post(
-                    GROQ_API_URL,
-                    headers=headers,
-                    json=payload,
-                    timeout=self.timeout,
-                )
+                # Serialize calls to the same model and enforce minimum inter-call
+                # gap. Different models run independently (separate RPM pools).
+                model_lock, ts_map = _get_model_lock(self.model)
+                min_gap = _GROQ_MIN_INTERVAL.get(self.model, _GROQ_DEFAULT_INTERVAL)
+                with model_lock:
+                    gap = time.time() - ts_map[self.model]
+                    if gap < min_gap:
+                        time.sleep(min_gap - gap)
+                    resp = requests.post(
+                        GROQ_API_URL,
+                        headers=headers,
+                        json=payload,
+                        timeout=self.timeout,
+                    )
+                    ts_map[self.model] = time.time()
                 resp.raise_for_status()
                 return resp.json()["choices"][0]["message"]["content"].strip()
 
             except requests.exceptions.HTTPError as e:
                 last_err = e
-                status = e.response.status_code if e.response else 0
+                status = e.response.status_code if e.response is not None else 0
+                # Groq sometimes raises HTTPError with no response object attached;
+                # fall back to parsing the error message for the status code.
+                if status == 0 and "429" in str(e):
+                    status = 429
+                elif status == 0:
+                    import re as _re
+                    m = _re.search(r"\b([45]\d{2})\b", str(e))
+                    if m:
+                        status = int(m.group(1))
+
                 if status == 429:
-                    wait = 2 ** attempt
-                    print(f"  [llm:{self.agent}] {YELLOW}⚠ Groq rate limit — waiting {wait}s{RESET}")
+                    retry_after = None
+                    if e.response is not None:
+                        retry_after = (
+                            e.response.headers.get("Retry-After")
+                            or e.response.headers.get("x-ratelimit-reset-requests")
+                        )
+                    if retry_after:
+                        try:
+                            wait = float(retry_after)
+                        except ValueError:
+                            wait = 5 * (2 ** attempt)
+                    else:
+                        wait = 5 * (2 ** attempt)
+                    wait = min(wait + random.uniform(0, 2), 120)
+                    print(f"  [llm:{self.agent}] {YELLOW}⚠ Groq rate limit — waiting {wait:.1f}s (attempt {attempt+1}/{self.max_retries}){RESET}")
+                    time.sleep(wait)
+                elif 500 <= status < 600:
+                    wait = min(2 ** attempt + random.uniform(0, 1), 30)
+                    print(f"  [llm:{self.agent}] {YELLOW}⚠ Groq server error {status} — retrying in {wait:.1f}s{RESET}")
                     time.sleep(wait)
                 else:
                     print(f"  [llm:{self.agent}] {RED}✗ Groq HTTP {status}: {e}{RESET}")
                     if attempt >= self.max_retries - 1:
                         raise
+                    time.sleep(min(2 ** attempt, 10))
 
             except requests.exceptions.Timeout:
                 last_err = TimeoutError(f"Groq timeout after {self.timeout}s")
@@ -311,6 +376,31 @@ def build_agent_clients(backend: str = "groq",
 
     clients["keyword"] = None
     return clients
+
+
+# =============================================================================
+# SINGLETON CACHE — call this instead of build_agent_clients in request handlers
+# =============================================================================
+
+_client_cache: dict[str, dict] = {}
+_cache_lock = threading.Lock()
+
+
+def get_or_build_clients(backend: str = "groq",
+                         base_url: str = None,
+                         timeout: int = None) -> dict[str, LLMClient]:
+    """
+    Returns a cached set of agent clients for the given backend config.
+    Clients are built only once per (backend, base_url, timeout) combination
+    so that repeated API calls do not re-initialize the LLM stack.
+    """
+    key = f"{backend}:{base_url or ''}:{timeout or ''}"
+    with _cache_lock:
+        if key not in _client_cache:
+            _client_cache[key] = build_agent_clients(
+                backend=backend, base_url=base_url, timeout=timeout
+            )
+        return _client_cache[key]
 
 
 def model_summary(backend: str = "groq") -> None:

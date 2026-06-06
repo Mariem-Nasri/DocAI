@@ -338,7 +338,7 @@ def extract_one(key_def: dict,
 
     page_text = doc_map_agent.get_page_texts(ocr_text, relevant_pages)
 
-    # ── Description Agent (always runs, parallel) ─────────────────────────────
+    # ── Description Agent ─────────────────────────────────────────────────────
     t_desc_start = time.time()
     def _run_description():
         return description_agent.run(
@@ -356,7 +356,6 @@ def extract_one(key_def: dict,
     table_result   = None
 
     with ThreadPoolExecutor(max_workers=2) as ex:
-        # Start description agent in parallel
         desc_future = ex.submit(_run_description)
 
         t0 = time.time()
@@ -449,7 +448,7 @@ def extract_one(key_def: dict,
                         found_in        = broad_result.get("found_in", "paragraph")
                         extraction_page = broad_result.get("page")
 
-        # Wait for description agent
+        # Wait for description agent (ran in parallel with extraction)
         try:
             desc_result = desc_future.result(timeout=30)
         except Exception as e:
@@ -461,6 +460,34 @@ def extract_one(key_def: dict,
     # ── Phase 3: Validator ────────────────────────────────────────────────────
     extracted_value = value_result.get("value")
     raw_confidence  = _confidence_from_result(value_result)
+
+    # Table rows are already structured — skip the text validator entirely.
+    # Passing a list through format_check() would str()-ify it into a Python
+    # repr string and lose all structure.
+    if isinstance(extracted_value, list):
+        conf = table_result.get("confidence", 0.85) if table_result else raw_confidence or 0.85
+        return {
+            "keyName":            key_name,
+            "keyNameDescription": key_desc,
+            "page":               str(extraction_page) if extraction_page else "",
+            "table_title":        table_result.get("table_title") if table_result else None,
+            "headers":            table_result.get("headers", []) if table_result else [],
+            "rows":               extracted_value,
+            "score":              conf if isinstance(conf, float) else 0.85,
+            "reason":             "Table extracted directly — validator skipped",
+            "expected_format":    expected_format,
+            "format_valid":       True,
+            "description":        desc_result.get("definition_text", ""),
+            "rule_context":       None,
+            "found_in":           found_in,
+            "section":            section_info.get("topic"),
+            "_debug": {
+                "content_type":  content_type,
+                "section_pages": relevant_pages,
+                "llm_calls":     llm_calls,
+                "timing":        timing,
+            },
+        }
 
     # Give the validator all relevant text + a window of the full doc for rescue scans
     all_section_pages = doc_map_agent.get_page_texts(ocr_text, relevant_pages)
@@ -486,30 +513,9 @@ def extract_one(key_def: dict,
     # ── Build result ──────────────────────────────────────────────────────────
     raw_value = validated.get("value")
 
-    # Detect full-table extraction: value is a list of row dicts
-    if isinstance(raw_value, list):
-        return {
-            "keyName":            key_name,
-            "keyNameDescription": desc_result.get("definition_text") or key_desc,
-            "page":               str(extraction_page) if extraction_page else "",
-            "table_title":        table_result.get("table_title") if table_result else None,
-            "headers":            table_result.get("headers", []) if table_result else [],
-            "rows":               raw_value,
-            "score":              validated.get("score"),
-            "description":        desc_result.get("definition_text", ""),
-            "found_in":           found_in,
-            "section":            section_info.get("topic"),
-            "_debug": {
-                "content_type":  content_type,
-                "section_pages": relevant_pages,
-                "llm_calls":     llm_calls,
-                "timing":        timing,
-            },
-        }
-
     return {
         "keyName":            key_name,
-        "keyNameDescription": desc_result.get("definition_text") or key_desc,
+        "keyNameDescription": key_desc,
         "page":               str(extraction_page) if extraction_page else "",
         "value":              raw_value,
         "score":              validated.get("score"),
@@ -602,6 +608,10 @@ def run_pipeline(ocr_path: Path, keys_path: Path,
     timer.end(f"{len(doc_map.get('sections', []))} sections identified")
 
     # ── Phase 2: Extract all keys in parallel ─────────────────────────────────
+    if backend == "groq" and max_workers > 1:
+        max_workers = 1
+        print(f"  [run_pipeline] backend=groq: forcing max_workers=1 to reduce rate-limit failures")
+
     timer.start("Phase 2 — Parallel key extraction")
     print(f"\n{BOLD}{'═'*65}{RESET}")
     print(f"  {BOLD}PHASE 2: EXTRACTING {len(keys)} KEYS ({max_workers} workers){RESET}")

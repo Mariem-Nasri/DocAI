@@ -5,7 +5,8 @@ import ErrorBoundary from './components/common/ErrorBoundary'
 import PageLoading from './components/common/PageLoading'
 import useAuthStore from './store/useAuthStore'
 
-const Login = lazy(() => import('./pages/auth/Login'))
+const Login    = lazy(() => import('./pages/auth/Login'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 const Signup = lazy(() => import('./pages/auth/Signup'))
 const KeycloakCallback = lazy(() => import('./pages/auth/KeycloakCallback'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -15,6 +16,7 @@ const Documents = lazy(() => import('./pages/Documents'))
 const Results = lazy(() => import('./pages/Results'))
 const RulesTerms = lazy(() => import('./pages/RulesTerms'))
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'))
+const Settings = lazy(() => import('./pages/Settings'))
 
 // ── Protected Route wrapper ──────────────────────────────────────────────────
 function ProtectedRoute({ children }) {
@@ -58,6 +60,7 @@ export default function App() {
             <Route path="documents" element={<Documents />} />
             <Route path="documents/:id/results" element={<Results />} />
             <Route path="rules-terms" element={<RulesTerms />} />
+            <Route path="settings" element={<Settings />} />
             <Route
               path="admin"
               element={
@@ -68,8 +71,8 @@ export default function App() {
             />
           </Route>
 
-          {/* Catch-all */}
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          {/* Catch-all — 404 */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </ErrorBoundary>

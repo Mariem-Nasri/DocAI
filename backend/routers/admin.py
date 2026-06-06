@@ -4,7 +4,7 @@ routers/admin.py
 Admin-only endpoints. Every route requires role == 'admin'.
 
 GET    /admin/stats                    — system-wide KPIs
-GET    /admin/users                    — all users (DB + hardcoded)
+GET    /admin/users                    — all users
 POST   /admin/users                    — create a new approved user
 PATCH  /admin/users/{email}/role       — change a user's role
 DELETE /admin/users/{email}            — delete a user
@@ -22,7 +22,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 import database as db
-from auth import oauth2_scheme, get_current_user, pwd_context, USERS_DB
+from auth import oauth2_scheme, get_current_user, pwd_context
 
 router = APIRouter()
 
@@ -42,8 +42,7 @@ def _require_admin(token: str = Depends(oauth2_scheme)) -> dict:
 async def admin_stats(_admin: dict = Depends(_require_admin)):
     stats = db.get_stats(is_admin=True)
     db_users = db.list_users()
-    hardcoded_count = len(USERS_DB)
-    stats["total_users"] = len(db_users) + hardcoded_count
+    stats["total_users"] = len(db_users)
     stats["pending_users"] = sum(1 for u in db_users if u.get("status") == "pending")
     return stats
 
@@ -60,26 +59,12 @@ async def list_users(_admin: dict = Depends(_require_admin)):
     db_users = db.list_users()
     doc_counts = db.get_user_doc_counts()
 
-    # Merge hardcoded users (always approved, built-in)
-    hardcoded = [
-        {
-            "email":      email,
-            "name":       info["name"],
-            "role":       info["role"],
-            "created_at": None,
-            "status":     "approved",
-            "source":     "hardcoded",
-            "doc_count":  doc_counts.get(email, 0),
-        }
-        for email, info in USERS_DB.items()
-    ]
-
     db_enriched = [
         {**u, "source": "database", "doc_count": doc_counts.get(u["email"], 0)}
         for u in db_users
     ]
 
-    return {"users": hardcoded + db_enriched}
+    return {"users": db_enriched}
 
 
 class CreateUserRequest(BaseModel):
@@ -96,7 +81,7 @@ async def create_user(body: CreateUserRequest, _admin: dict = Depends(_require_a
         raise HTTPException(status_code=400, detail=f"Invalid role. Choose from: {', '.join(VALID_ROLES)}")
     if len(body.password) < 6:
         raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
-    if db.get_user(email) or email in USERS_DB:
+    if db.get_user(email):
         raise HTTPException(status_code=409, detail="Email already registered")
     db.insert_user({
         "email":           email,
@@ -117,8 +102,6 @@ class RoleUpdate(BaseModel):
 async def update_user_role(email: str, body: RoleUpdate, _admin: dict = Depends(_require_admin)):
     if body.role not in VALID_ROLES:
         raise HTTPException(status_code=400, detail=f"Invalid role. Choose from: {', '.join(VALID_ROLES)}")
-    if email in USERS_DB:
-        raise HTTPException(status_code=400, detail="Cannot modify hardcoded accounts")
     user = db.get_user(email)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
@@ -130,8 +113,6 @@ async def update_user_role(email: str, body: RoleUpdate, _admin: dict = Depends(
 async def delete_user(email: str, admin: dict = Depends(_require_admin)):
     if email == admin.get("email"):
         raise HTTPException(status_code=400, detail="Cannot delete your own account")
-    if email in USERS_DB:
-        raise HTTPException(status_code=400, detail="Cannot delete hardcoded accounts")
     user = db.get_user(email)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

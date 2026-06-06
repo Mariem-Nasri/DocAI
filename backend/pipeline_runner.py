@@ -29,12 +29,17 @@ from pathlib import Path
 import uuid
 from database import update_document, get_document, create_notification
 from email_service import notify_user_doc_complete, notify_user_doc_error
-from prometheus_client import Counter, Histogram
+from prometheus_client import Counter, Gauge, Histogram
 
 
 docs_processed  = Counter("docai_documents_processed_total", "Documents processed", ["status"])
+pipeline_errors = Counter("docai_document_errors_total", "Document processing errors", ["stage"])
 ocr_duration    = Histogram("docai_ocr_duration_seconds", "OCR processing time in seconds")
 pipeline_duration = Histogram("docai_pipeline_duration_seconds", "Full pipeline duration")
+pipeline_step_duration = Histogram("docai_pipeline_step_duration_seconds", "Duration of each pipeline step", ["step"])
+docs_in_progress = Gauge("docai_documents_in_progress", "Documents currently processing")
+ocr_cache_hits = Counter("docai_ocr_cache_hits_total", "OCR cache hits")
+ocr_cache_misses = Counter("docai_ocr_cache_misses_total", "OCR cache misses")
 
 # ── Project paths ─────────────────────────────────────────────────────────────
 PROJ_ROOT      = Path(__file__).parent.parent
@@ -91,10 +96,10 @@ def _run_glm(pdf_path: str, out_path: Path) -> str:
 def _get_pipeline():
     global _pipeline_fns
     if _pipeline_fns is None:
-        from core.llm_client import build_agent_clients
+        from core.llm_client import get_or_build_clients
         from run_pipeline    import load_inputs, extract_one
         import agents.agent_document_map as doc_map_mod
-        _pipeline_fns = (build_agent_clients, load_inputs, extract_one, doc_map_mod)
+        _pipeline_fns = (get_or_build_clients, load_inputs, extract_one, doc_map_mod)
     return _pipeline_fns
 
 
@@ -109,6 +114,7 @@ def run_full_pipeline(
     doc_type:     str  = "loan",
     role:         str  = "banking",
 ):
+    docs_in_progress.inc()
     try:
         _pipeline_start = time.time()
 
@@ -125,8 +131,11 @@ def run_full_pipeline(
         ocr_out = _ocr_cached_path(pdf_path)
 
         if not ocr_out.exists():
+            ocr_cache_misses.inc()
             with ocr_duration.time():
                 _run_glm(pdf_path, ocr_out)
+        else:
+            ocr_cache_hits.inc()
 
         if not ocr_out.exists():
             raise RuntimeError(f"OCR output not found: {ocr_out}")
@@ -144,7 +153,7 @@ def run_full_pipeline(
         # ══════════════════════════════════════════════════════════════════
         update_document(doc_id, {"pipeline_step": "initializing_agents", "progress": 25})
 
-        build_agent_clients, load_inputs, extract_one, doc_map_mod = _get_pipeline()
+        get_or_build_clients, load_inputs, extract_one, doc_map_mod = _get_pipeline()
 
         ocr_text_clean, keys = load_inputs(Path(ocr_out), Path(keys_path))
 
@@ -154,14 +163,15 @@ def run_full_pipeline(
             "progress": 30,
         })
 
-        clients = build_agent_clients(backend=backend)
+        clients = get_or_build_clients(backend=backend)
 
         # ══════════════════════════════════════════════════════════════════
         # STEP 3 — Phase 1: Document Map  (1 LLM call)
         # ══════════════════════════════════════════════════════════════════
         update_document(doc_id, {"pipeline_step": "building_document_map", "progress": 35})
 
-        doc_map = doc_map_mod.build_document_map(ocr_text_clean, clients["doc_map"])
+        with pipeline_step_duration.labels(step="document_map").time():
+            doc_map = doc_map_mod.build_document_map(ocr_text_clean, clients["doc_map"])
 
         update_document(doc_id, {"pipeline_step": "document_map_ready", "progress": 45})
 
@@ -175,6 +185,10 @@ def run_full_pipeline(
         results_map      = {}
         processed_count  = 0
         lock             = threading.Lock()
+
+        max_workers = 1 if backend == "groq" else MAX_PARALLEL_KEYS
+        if backend == "groq":
+            print("  [pipeline] Groq backend: limiting parallel key workers to 1 to reduce rate-limit failures")
 
         def process_key(args):
             nonlocal processed_count
@@ -203,15 +217,16 @@ def run_full_pipeline(
             return i, result
 
         tasks = [
-            (i, kd, (i % MAX_PARALLEL_KEYS) * WORKER_START_DELAY)
+            (i, kd, (i % max_workers) * WORKER_START_DELAY)
             for i, kd in enumerate(keys)
         ]
 
-        with ThreadPoolExecutor(max_workers=MAX_PARALLEL_KEYS) as pool:
-            futures = {pool.submit(process_key, t): t[0] for t in tasks}
-            for future in as_completed(futures):
-                i, result = future.result()
-                results_map[i] = result
+        with pipeline_step_duration.labels(step="key_extraction").time():
+            with ThreadPoolExecutor(max_workers=max_workers) as pool:
+                futures = {pool.submit(process_key, t): t[0] for t in tasks}
+                for future in as_completed(futures):
+                    i, result = future.result()
+                    results_map[i] = result
 
         results = [results_map[i] for i in range(n_keys)]
 
@@ -229,7 +244,8 @@ def run_full_pipeline(
             entry["llm_calls"]    = debug.get("llm_calls", 0)
             entry["section"]      = entry.get("section", "")
             clean.append(entry)
-        results_file.write_text(json.dumps(clean, indent=2, ensure_ascii=False))
+        with pipeline_step_duration.labels(step="save_results").time():
+            results_file.write_text(json.dumps(clean, indent=2, ensure_ascii=False))
 
         scores   = [r.get("score") or 0 for r in clean]
         avg_conf = round(sum(scores) / max(len(scores), 1), 3)
@@ -267,6 +283,7 @@ def run_full_pipeline(
 
     except Exception as exc:
         docs_processed.labels(status="error").inc()
+        pipeline_errors.labels(stage="full_pipeline").inc()
 
         update_document(doc_id, {
             "status":        "error",
@@ -292,6 +309,8 @@ def run_full_pipeline(
                 })
         except Exception:
             pass
+    finally:
+        docs_in_progress.dec()
 
 
 def launch(doc_id: str, pdf_path: str, keys_path: str,

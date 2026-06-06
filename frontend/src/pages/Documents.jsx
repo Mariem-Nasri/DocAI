@@ -14,15 +14,9 @@ import ConfidenceBadge                      from '../components/common/Confidenc
 import { getDocuments, deleteDocument, reanalyzeDocument } from '../services/documents'
 import { formatDate }                       from '../utils/formatters'
 import { useTranslation }                   from '../hooks/useTranslation'
+import { usePageTitle }                     from '../hooks/usePageTitle'
 
-// ── Status filter options ─────────────────────────────────────────────────────
-const STATUS_OPTIONS = [
-  { value: '',           label: 'All statuses' },
-  { value: 'completed',  label: 'Completed' },
-  { value: 'processing', label: 'Processing' },
-  { value: 'error',      label: 'Error' },
-  { value: 'pending',    label: 'Pending' },
-]
+// STATUS_OPTIONS built inside component so labels react to language changes
 
 // ── Mock data (dev fallback) ──────────────────────────────────────────────────
 const MOCK_DOCS = [
@@ -35,6 +29,15 @@ const MOCK_DOCS = [
 
 export default function Documents() {
   const { t } = useTranslation()
+  usePageTitle(t('documents'))
+
+  const STATUS_OPTIONS = [
+    { value: '',           label: t('allStatuses') },
+    { value: 'completed',  label: t('completed') },
+    { value: 'processing', label: t('processing') },
+    { value: 'error',      label: t('error') },
+    { value: 'pending',    label: t('pending') },
+  ]
   const [allDocs,     setAllDocs]     = useState([])
   const [filtered,    setFiltered]    = useState([])
   const [search,      setSearch]      = useState('')
@@ -82,9 +85,9 @@ export default function Documents() {
     try {
       await deleteDocument(doc.id)
       setAllDocs(prev => prev.filter(d => d.id !== doc.id))
-      toast.success('Document deleted')
+      toast.success(t('deleted'))
     } catch {
-      toast.error('Failed to delete document')
+      toast.error(t('deleteFailed'))
     } finally {
       setDeleting(null)
     }
@@ -94,21 +97,21 @@ export default function Documents() {
   async function handleReanalyze(docId) {
     try {
       await reanalyzeDocument(docId)
-      toast.success('Extraction restarted')
+      toast.success(t('reanalyzed'))
       load()
     } catch {
-      toast.error('Could not restart extraction')
+      toast.error(t('reanalyzeFailed'))
     }
   }
 
   return (
     <div>
       <PageHeader
-        title="Documents"
-        subtitle={`${filtered.length} document(s) found`}
+        title={t('documents')}
+        subtitle={`${filtered.length} document(s)`}
         action={
           <Link to="/upload" className="btn btn-primary">
-            <i className="ti ti-plus me-1" /> New
+            <i className="ti ti-plus me-1" /> {t('new')}
           </Link>
         }
       />
@@ -124,7 +127,7 @@ export default function Documents() {
                 <input
                   type="text"
                   className="form-control"
-                  placeholder="Search by name or ID..."
+                  placeholder={t('searchPlaceholder')}
                   value={search}
                   onChange={e => setSearch(e.target.value)}
                 />
@@ -152,7 +155,7 @@ export default function Documents() {
                   className="btn btn-outline-secondary btn-sm"
                   onClick={() => { setSearch(''); setStatusFilter('') }}
                 >
-                  <i className="ti ti-x me-1" /> Reset
+                  <i className="ti ti-x me-1" /> {t('reset')}
                 </button>
               )}
             </div>
@@ -166,15 +169,15 @@ export default function Documents() {
           {loading ? (
             <div className="text-center py-5">
               <div className="spinner-border text-primary" role="status" />
-              <div className="mt-2 text-muted small">Loading...</div>
+              <div className="mt-2 text-muted small">{t('loading')}</div>
             </div>
           ) : filtered.length === 0 ? (
             <div className="empty-state">
               <i className="ti ti-file-off" />
-              <h5>No documents found</h5>
-              <p>Try different search criteria or upload a new document</p>
+              <h5>{t('noDocuments')}</h5>
+              <p>{t('noDocsDesc')}</p>
               <Link to="/upload" className="btn btn-primary btn-sm">
-                <i className="ti ti-plus me-1" /> Upload document
+                <i className="ti ti-plus me-1" /> {t('uploadDoc')}
               </Link>
             </div>
           ) : (
@@ -182,13 +185,13 @@ export default function Documents() {
               <table className="table mb-0">
                 <thead>
                   <tr>
-                    <th>ID</th>
-                    <th>Document Name</th>
-                    <th>Type</th>
-                    <th>Upload Date</th>
-                    <th>Status</th>
-                    <th>Avg Confidence</th>
-                    <th>Actions</th>
+                    <th>{t('id')}</th>
+                    <th>{t('documentName')}</th>
+                    <th>{t('type')}</th>
+                    <th>{t('uploadDate')}</th>
+                    <th>{t('status')}</th>
+                    <th>{t('avgConfidence')}</th>
+                    <th>{t('actions')}</th>
                   </tr>
                 </thead>
                 <tbody>

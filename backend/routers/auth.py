@@ -19,7 +19,6 @@ from auth import (
     pwd_context,
     oauth2_scheme,
     get_current_user,
-    USERS_DB,
 )
 import database as db
 from email_service import notify_admin_new_user, ADMIN_EMAIL
@@ -50,8 +49,8 @@ async def register(body: RegisterRequest):
     if len(body.password) < 6:
         raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
 
-    # Check uniqueness in DB and hardcoded dict
-    if db.get_user(email) or email in USERS_DB:
+    # Check uniqueness in DB only
+    if db.get_user(email):
         raise HTTPException(status_code=409, detail="Email already registered")
 
     db.insert_user({
