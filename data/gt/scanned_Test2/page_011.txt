@@ -1,0 +1,46 @@
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td></td>
+      <td>DLR#3.3: Two (2) Regions have adopted their triennial budget program in accordance with the circular on budget classification.</td>
+      <td>DLR#3.3: 8,582,000<br>For each Region having implemented the circular on budget classification, 4,291,000 available for withdrawal, up to 8,582,000.</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#3.4: Four (4) Regions have adopted their three-year investment programming in accordance with the MI circular.</td>
+      <td>DLR#3.4: 17,164,000<br>For each Region having implemented the MI circular, 4,291,000 available for withdrawal, up to 17,164,000.</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#3.5: Publication by Fes-Meknes region of its first performance budget execution report including the three-year investment programming.</td>
+      <td>DLR#3.5: 8,582,000</td>
+    </tr>
+    <tr>
+      <td>(4) DLJ #4: Improving the efficiency of public procurement through data production and analysis</td>
+      <td>DLR#4.1: The TGR has upgraded the procurement database under terms of reference set forth in the POM to inform the future national procurement observatory.</td>
+      <td>DLR#4.1: 17,164,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#4.2: The national procurement observatory is operational.</td>
+      <td>DLR#4.2: 13,732,000</td>
+    </tr>
+    <tr>
+      <td></td>
+      <td>DLR#4.3: Six (6) statistical reports of the national procurement observatory have been published.</td>
+      <td>DLR#4.3: 5,149,500<br>For each statistical report published, 858,250 available for withdrawal, up to 5,149,500.</td>
+    </tr>
+    <tr>
+      <td>(5) Improving tax compliance and performance of the tax administration</td>
+      <td>DLR#5.1: The MEF has adopted a multi-year action plan to improve tax compliance, under terms of</td>
+      <td>DLR#5.1: 8,582,000</td>
+    </tr>
+  </tbody>
+</table>

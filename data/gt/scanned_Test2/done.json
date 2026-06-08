@@ -1,0 +1,91 @@
+{
+  "stem": "scanned_Test2",
+  "pdf": "/home/mariem/deepdoctection_project/data/output/scanned_Test2.pdf",
+  "pages_in_doc": 20,
+  "pages_processed": 20,
+  "total_chars": 32469,
+  "total_seconds": 389.0,
+  "avg_seconds_per_page": 19.5,
+  "pages": [
+    {
+      "page": 1,
+      "chars": 243
+    },
+    {
+      "page": 2,
+      "chars": 2246
+    },
+    {
+      "page": 3,
+      "chars": 1349
+    },
+    {
+      "page": 4,
+      "chars": 561
+    },
+    {
+      "page": 5,
+      "chars": 1614
+    },
+    {
+      "page": 6,
+      "chars": 1469
+    },
+    {
+      "page": 7,
+      "chars": 2140
+    },
+    {
+      "page": 8,
+      "chars": 2254
+    },
+    {
+      "page": 9,
+      "chars": 2029
+    },
+    {
+      "page": 10,
+      "chars": 1870
+    },
+    {
+      "page": 11,
+      "chars": 2071
+    },
+    {
+      "page": 12,
+      "chars": 2002
+    },
+    {
+      "page": 13,
+      "chars": 1693
+    },
+    {
+      "page": 14,
+      "chars": 1705
+    },
+    {
+      "page": 15,
+      "chars": 1653
+    },
+    {
+      "page": 16,
+      "chars": 2158
+    },
+    {
+      "page": 17,
+      "chars": 735
+    },
+    {
+      "page": 18,
+      "chars": 1899
+    },
+    {
+      "page": 19,
+      "chars": 2214
+    },
+    {
+      "page": 20,
+      "chars": 564
+    }
+  ]
+}

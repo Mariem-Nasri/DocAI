@@ -36,6 +36,18 @@ stop_pid_file "Frontend" "$LOG_DIR/frontend.pid"
 fuser -k 8000/tcp > /dev/null 2>&1 && ok "Cleared port 8000"
 fuser -k 3000/tcp > /dev/null 2>&1 && ok "Cleared port 3000"
 
+# Restore Docker backend/frontend if they were stopped by start.sh
+if command -v docker &>/dev/null; then
+    if ! docker compose -f "$PROJ/docker/docker-compose.yml" ps --quiet backend 2>/dev/null | grep -q .; then
+        warn "Restarting Docker backend…"
+        docker compose -f "$PROJ/docker/docker-compose.yml" start backend 2>/dev/null && ok "Docker backend restarted"
+    fi
+    if ! docker compose -f "$PROJ/docker/docker-compose.yml" ps --quiet frontend 2>/dev/null | grep -q .; then
+        warn "Restarting Docker frontend…"
+        docker compose -f "$PROJ/docker/docker-compose.yml" start frontend 2>/dev/null && ok "Docker frontend restarted"
+    fi
+fi
+
 echo ""
 echo "  All services stopped."
 echo "  ─────────────────────────────────────────────"

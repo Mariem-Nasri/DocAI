@@ -1,0 +1,35 @@
+03/02/2026 10:51
+
+sec.gov/Archives/edgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm
+
+(b) Borrower, for any reason, ceases to be the holder of equity interests in the Domestic Company or reduces his proportion of equity interests in the Domestic Company from that set forth in Recital (A) above except for transfers of equity interests in the Domestic Company to which Lender has consented;
+
+(c) Borrower (i) ceases to be employed by or to provide service to Lender or any affiliate of Lender for any reason, (ii) breaches his obligations set forth in the Equity Pledge Agreement, the Shareholder Voting Right Trust Agreement, the Exclusive Purchase Option Agreement or the Operating Agreement (collectively, the “Transaction Documents”) or breaches his obligations set forth in this Agreement, or (iii) engages in any criminal act or is involved in any criminal activities; provided, that upon the occurrence of any of (i), (ii) or (iii) above, Borrower shall transfer his rights and obligation under this Agreement, together with his rights and obligations under the Transaction Documents, to a person designated by Lender and shall complete such transfer within 10 days after the occurrence of circumstance under this Article 1.3(c);
+
+2
+
+(d) Lender is permitted to acquire a direct equity interest in Domestic Company due to a change in PRC laws or regulations or the application or interpretation thereof; or
+
+(e) A court or other government authority deems this Agreement or any of the Transaction Documents or a substantial portion thereof to be invalid, illegal or unenforceable.
+
+Notwithstanding the foregoing, Lender may at any time, in its sole and absolute discretion, issue a written repayment notice to Borrower requiring the repayment of the Loan, upon the occurrence of which the entire amount of the Loan shall become due and payable upon the expiry of thirty (30) days from the date of Lender’s written notice to Borrower.
+
+1.4. Both Parties hereby agree and confirm that Borrower may repay the Loan only in one of the following repayment methods as determined by Lender in its sole discretion, and Borrower agrees to take all actions (including executing and delivering documents or calling shareholders’ meetings) necessary or advisable to implement either of these methods:
+
+(a) Equity Option. If selected by Lender, Borrower shall repay the Loan by transferring his equity interests in the Domestic Company (“Borrower’s Equity”) to Lender or Lender’s designated persons; or
+
+(b) Alternative Repayment. As an alternative to the repayment method specified in Article 1.4(a) above, Lender may in its sole discretion determine that the Loan shall be repaid by another method upon delivering a written notice of such decision to Borrower. In such case, Borrower shall pay to Lender the outstanding amount of the Loan (including any interest) in cash or other property, as determined by Lender, following any conditions or procedures specified by Lender.
+
+1.5. If the transfer price for Borrower’s Equity pursuant to Article 1.4(a) or the other consideration provided by Borrower pursuant to Article 1.4(b) exceeds the outstanding principal of the Loan hereunder, then such excess shall be deemed the aggregate interest upon the loan (calculated by the highest permitted by the PRC laws) and financing cost. Borrower shall repay all interest on the Loan, together with principal and financing cost, at the expiry or termination of the Term or when otherwise required hereunder.
+
+1.6. Provided Borrower repays the Loan by transferring all of Borrower’s Equity to Lender or Lender’s designated persons pursuant to Article 1.4(a) or provides the other required consideration pursuant to Article 1.4(b) and subject to Borrower’s indemnification obligations set forth in Article 4.2 herein, Borrower shall have no further obligation to Lender for any principal, interest or penalty (if any) under the Loan.
+
+3
+
+1.7. Any part or whole of the Loan repaid by Borrower may not be re-borrowed under this Agreement without Lender’s consent.
+
+2. **Representations and Warranties**
+
+https://www.sec.gov/Archives/edgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm
+
+2/8

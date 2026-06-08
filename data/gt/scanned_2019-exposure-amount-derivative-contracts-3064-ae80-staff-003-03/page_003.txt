@@ -1,0 +1,68 @@
+Table 1
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="5">Leverage Ratio Grid</th>
+    </tr>
+    <tr>
+      <th>Leverage Ratio</th>
+      <th>≥ 3.00x</th>
+      <th>&lt; 3.00x and ≥ 2.00x</th>
+      <th>&lt; 2.00x and ≥ 1.00x</th>
+      <th>&lt; 1.00x</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LIBOR Loans</td>
+      <td>2.25%</td>
+      <td>2.00%</td>
+      <td>1.75%</td>
+      <td>1.50%</td>
+    </tr>
+    <tr>
+      <td>ABR Loans</td>
+      <td>1.25%</td>
+      <td>1.00%</td>
+      <td>0.75%</td>
+      <td>0.50%</td>
+    </tr>
+    <tr>
+      <td>Commitment Fee Rate</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+      <td>0.375%</td>
+      <td>0.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+During an Investment Grade Period, each change in the Commitment Fee Rate or Applicable Margin shall apply during the period commencing on the last day of each fiscal quarter of the Borrower after the date of such change and ending on the last day of the succeeding fiscal quarter of the Borrower after the date of such change (the “Calculation Period”).
+
+During an Investment Grade Period, if any financial statements required to be delivered under Section 10.1 are not delivered within the time periods specified in Section 10.1, then the Applicable Margin and Commitment Fee Rate previously in effect shall continue to apply until such financial statements are delivered; provided that upon delivery of such financial statements, if timely delivery of such financial statements would have led to the application of a higher Applicable Margin or a higher Commitment Fee Rate for any Applicable Period than the Applicable Margin or Commitment Fee Rate, as applicable, actually applied during such time, then the Borrower shall immediately pay to the Administrative Agent the net accrued additional interest and expense (determined after taking into account any corresponding reduction in the Applicable Margin or Commitment Fee Rate in any other period), if any, owing as a result of such increased Applicable Margin or Commitment Fee Rate;
+
+and
+
+(b) during a Borrowing Base Trigger Period, for any day, with respect to any ABR Loan or LIBOR Loan, as the case may be, the rate per annum set forth in the grid below based upon the Borrowing Base Utilization in effect on such day:
+
+Table 2
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="5">Borrowing Base Utilization Grid</th>
+    </tr>
+    <tr>
+      <th>Borrowing Base Utilization Percentage</th>
+      <th>≥ 90%</th>
+      <th>&lt; 90%</th>
+      <th>&lt; 75%</th>
+      <th>&lt; 50%</th>
+      <th>&lt; 25%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- No data rows provided for Table 2 -->
+  </tbody>
+</table>

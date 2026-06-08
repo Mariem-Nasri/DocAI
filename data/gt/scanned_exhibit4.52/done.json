@@ -1,0 +1,43 @@
+{
+  "stem": "scanned_exhibit4.52",
+  "pdf": "/home/mariem/deepdoctection_project/data/output/scanned_exhibit4.52.pdf",
+  "pages_in_doc": 8,
+  "pages_processed": 8,
+  "total_chars": 28585,
+  "total_seconds": 245.9,
+  "avg_seconds_per_page": 30.7,
+  "pages": [
+    {
+      "page": 1,
+      "chars": 4243
+    },
+    {
+      "page": 2,
+      "chars": 4186
+    },
+    {
+      "page": 3,
+      "chars": 4181
+    },
+    {
+      "page": 4,
+      "chars": 3623
+    },
+    {
+      "page": 5,
+      "chars": 3784
+    },
+    {
+      "page": 6,
+      "chars": 4622
+    },
+    {
+      "page": 7,
+      "chars": 3218
+    },
+    {
+      "page": 8,
+      "chars": 728
+    }
+  ]
+}

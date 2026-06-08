@@ -131,6 +131,8 @@ def init_db():
                 ("doc_subtype",   "TEXT DEFAULT ''"),
                 ("ocr_quality",   "TEXT DEFAULT 'high'"),
                 ("notify_email",  "BOOLEAN DEFAULT FALSE"),
+                ("ocr_tokens",    "INTEGER DEFAULT 0"),
+                ("ocr_cost",      "REAL DEFAULT 0"),
             ]:
                 cur.execute(
                     f"ALTER TABLE documents ADD COLUMN IF NOT EXISTS {col} {definition}"
@@ -138,6 +140,12 @@ def init_db():
             # users table migrations
             cur.execute(
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS status TEXT DEFAULT 'approved'"
+            )
+            cur.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS notify_doc_complete BOOLEAN DEFAULT TRUE"
+            )
+            cur.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS notify_doc_error BOOLEAN DEFAULT TRUE"
             )
         conn.commit()
     bootstrap_default_users()
@@ -241,6 +249,21 @@ def list_users() -> list:
             cur.execute("SELECT email, name, role, created_at FROM users ORDER BY created_at DESC")
             rows = cur.fetchall()
     return [dict(r) for r in rows]
+
+
+def update_user_profile(email: str, updates: dict):
+    allowed = {"name", "hashed_password", "notify_doc_complete", "notify_doc_error"}
+    fields  = {k: v for k, v in updates.items() if k in allowed}
+    if not fields:
+        return
+    set_clause = ", ".join(f"{k} = %s" for k in fields)
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                f"UPDATE users SET {set_clause} WHERE email = %s",
+                [*fields.values(), email],
+            )
+        conn.commit()
 
 
 def update_user_role(email: str, new_role: str):
@@ -347,6 +370,23 @@ def get_stats(user_email: str = "", is_admin: bool = False) -> dict:
             )
             by_type = cur.fetchall()
 
+            cur.execute(f"SELECT COUNT(*) FROM documents WHERE status = 'error'{scope_clause}", scope_params)
+            error_count = cur.fetchone()[0]
+
+            cur.execute(f"SELECT COUNT(*) FROM documents WHERE pipeline_step = 'error_ocr'{scope_clause}", scope_params)
+            ocr_fail_count = cur.fetchone()[0]
+
+            cur.execute(f"SELECT COUNT(*) FROM documents WHERE pipeline_step = 'error_agents'{scope_clause}", scope_params)
+            agent_fail_count = cur.fetchone()[0]
+
+            cur.execute(f"SELECT COALESCE(SUM(ocr_tokens), 0), COALESCE(SUM(ocr_cost), 0) FROM documents WHERE 1=1{scope_clause}", scope_params)
+            tokens_row = cur.fetchone()
+            total_ocr_tokens = int(tokens_row[0])
+            total_ocr_cost   = round(float(tokens_row[1]), 6)
+
+            cur.execute(f"SELECT COALESCE(AVG(ocr_cost), 0) FROM documents WHERE ocr_cost > 0{scope_clause}", scope_params)
+            avg_ocr_cost = round(float(cur.fetchone()[0]), 6)
+
     avg_processing_time = 0
     if processing_data:
         total_time = 0
@@ -363,6 +403,10 @@ def get_stats(user_email: str = "", is_admin: bool = False) -> dict:
         avg_processing_time = round(total_time / total_fields if total_fields > 0 else 0, 2)
 
     success_rate = round((completed / total * 100) if total > 0 else 0, 1)
+    error_rate   = round((error_count / total * 100) if total > 0 else 0, 1)
+    ocr_fail_rate   = round((ocr_fail_count / error_count * 100) if error_count > 0 else 0, 1)
+    agent_fail_rate = round((agent_fail_count / error_count * 100) if error_count > 0 else 0, 1)
+
     return {
         "total_documents":     total,
         "success_rate":        success_rate,
@@ -370,6 +414,15 @@ def get_stats(user_email: str = "", is_admin: bool = False) -> dict:
         "processing_count":    processing,
         "avg_confidence":      round(avg_conf_row or 0, 3),
         "by_type":             {r[0]: r[1] for r in by_type},
+        "error_count":         error_count,
+        "error_rate":          error_rate,
+        "ocr_fail_count":      ocr_fail_count,
+        "agent_fail_count":    agent_fail_count,
+        "total_ocr_tokens":    total_ocr_tokens,
+        "total_ocr_cost":      total_ocr_cost,
+        "avg_ocr_cost":        avg_ocr_cost,
+        "ocr_fail_rate":       ocr_fail_rate,
+        "agent_fail_rate":     agent_fail_rate,
     }
 
 

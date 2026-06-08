@@ -1,0 +1,32 @@
+[RESUME] Continuing: /home/mariem/deepdoctection_project/data/benchmark_results/full_benchmark_20260607_141118
+[RESUME] Skipping 4 already-completed model×doc pairs.
+
+============================================================
+Document: scanned_Test2  (20p total, testing 20p)
+GT available: yes
+============================================================
+
+  [Tesseract] SKIP (already done)
+
+  [TrOCR] SKIP (already done)
+
+  [DocTR] SKIP (already done)
+
+  [DeepDoctection] SKIP (already done)
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    ERROR: 500 Server Error: Internal Server Error for url: https://api.z.ai/api/paas/v4/layout_parsing
+    failed | 166.8s total | 8.34s/page | 0 chars
+Traceback (most recent call last):
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 485, in <module>
+    run_benchmark(out_dir)
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 372, in run_benchmark
+    _write_csv(rows, csv_path)
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 388, in _write_csv
+    writer.writerows(rows)
+  File "/usr/lib/python3.10/csv.py", line 157, in writerows
+    return self.writer.writerows(map(self._dict_to_list, rowdicts))
+  File "/usr/lib/python3.10/csv.py", line 149, in _dict_to_list
+    raise ValueError("dict contains fields not in fieldnames: "
+ValueError: dict contains fields not in fieldnames: 'TEDS'

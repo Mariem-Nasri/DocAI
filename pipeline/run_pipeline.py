@@ -355,9 +355,12 @@ def extract_one(key_def: dict,
     extraction_page = None
     table_result   = None
 
-    with ThreadPoolExecutor(max_workers=2) as ex:
-        desc_future = ex.submit(_run_description)
+    # Use manual executor management so a hung Groq call in the description
+    # thread doesn't block the pipeline after the 30s timeout is caught.
+    ex = ThreadPoolExecutor(max_workers=2)
+    desc_future = ex.submit(_run_description)
 
+    try:
         t0 = time.time()
 
         if content_type == "table":
@@ -426,10 +429,11 @@ def extract_one(key_def: dict,
             found_in        = value_result.get("found_in", "not_found")
             extraction_page = value_result.get("page")
 
-            # If nothing found in primary pages, extend search to nearby pages
+            # If nothing found in primary pages, search the rest of the document.
+            # Sort remaining pages so we cover the whole doc, not just the front.
             if value_result.get("value") is None:
-                all_pages = list(doc_map.get("_page_index", {}).keys())
-                broader_pages = [p for p in all_pages if p not in relevant_pages][:4]
+                all_pages = sorted(doc_map.get("_page_index", {}).keys())
+                broader_pages = [p for p in all_pages if p not in relevant_pages]
                 if broader_pages:
                     print(f"  {YELLOW}⚠ Not found in p.{relevant_pages} → trying p.{broader_pages}{RESET}")
                     broader_text = doc_map_agent.get_page_texts(ocr_text, broader_pages)
@@ -456,6 +460,10 @@ def extract_one(key_def: dict,
             desc_result = {"definition_text": "", "source_page": None}
         timing["description_agent"] = time.time() - t_desc_start
         llm_calls += 1
+
+    finally:
+        # Don't block on a hung description thread — let it finish in the background.
+        ex.shutdown(wait=False)
 
     # ── Phase 3: Validator ────────────────────────────────────────────────────
     extracted_value = value_result.get("value")

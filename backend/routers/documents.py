@@ -139,7 +139,7 @@ async def upload_document(
     except Exception:
         cfg = {}
 
-    backend      = cfg.get("backend", "groq")
+    backend      = cfg.get("backend", "ollama")
     groq_api_key = cfg.get("groq_api_key", "") or GROQ_API_KEY
 
     # ── Parse extra keys ──────────────────────────────────────────────────────
@@ -334,6 +334,15 @@ async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)
         raise HTTPException(status_code=404, detail="Fichier de résultats introuvable")
 
     fields   = json.loads(Path(results_path).read_text())
+
+    # Retroactively annotate old results that have no highlight bbox yet.
+    if any(not f.get("highlight") for f in fields) and doc.get("pdf_path"):
+        try:
+            from pipeline_runner import _annotate_with_bboxes
+            _annotate_with_bboxes(fields, doc["pdf_path"])
+        except Exception as _ann_err:
+            print(f"[highlight] retroactive annotation failed: {_ann_err}")
+
     ocr_text = ""
     if doc.get("ocr_path") and Path(doc["ocr_path"]).exists():
         ocr_text = Path(doc["ocr_path"]).read_text(encoding="utf-8")
@@ -443,13 +452,49 @@ async def delete_document(doc_id: str, _user: dict = Depends(_require_auth)):
     if doc_dir.exists():
         shutil.rmtree(doc_dir, ignore_errors=True)
 
-    # Delete OCR cache file so re-uploading the same PDF re-runs OCR
+    # Delete OCR cache files (text + regions sidecar) so re-uploading re-runs OCR
     ocr_path = doc.get("ocr_path")
     if ocr_path:
-        Path(ocr_path).unlink(missing_ok=True)
+        p = Path(ocr_path)
+        p.unlink(missing_ok=True)
+        # Remove the regions sidecar: <stem>.glm.regions.json lives next to the txt
+        stem = p.stem.replace(".glm", "")  # strip .glm suffix from cached filename
+        (p.parent / f"{stem}.glm.regions.json").unlink(missing_ok=True)
 
     db.delete_document(doc_id)
     return {"deleted": True, "id": doc_id}
+
+
+@router.post("/documents/{doc_id}/upgrade-bboxes")
+async def upgrade_document_bboxes(doc_id: str, _user: dict = Depends(_require_auth)):
+    """Re-run doctr word-bbox extraction on an already-OCR'd document.
+
+    Updates the regions sidecar without calling z.ai (free, no API cost).
+    Useful for documents processed before doctr was integrated.
+    """
+    import threading
+    doc = _doc_or_404(doc_id, _user)
+
+    pdf_path = doc.get("pdf_path")
+    ocr_path = doc.get("ocr_path")
+    if not pdf_path or not Path(pdf_path).exists():
+        raise HTTPException(status_code=404, detail="PDF not found for this document")
+    if not ocr_path or not Path(ocr_path).exists():
+        raise HTTPException(status_code=425, detail="Document has not been OCR'd yet")
+
+    output_dir = str(Path(ocr_path).parent)
+
+    def _run():
+        try:
+            import sys, os
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + "/../ocr")
+            from glm_ocr import run_doctr_only
+            run_doctr_only(pdf_path, output_dir)
+        except Exception as e:
+            print(f"[upgrade-bboxes] {doc_id}: {e}", flush=True)
+
+    threading.Thread(target=_run, daemon=True).start()
+    return {"status": "started", "doc_id": doc_id}
 
 
 # ── Terms & Rules (full-document extraction) ──────────────────────────────────

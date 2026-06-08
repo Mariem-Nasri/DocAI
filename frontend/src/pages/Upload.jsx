@@ -12,7 +12,6 @@ import { useState, useCallback, useEffect } from 'react'
 import { useNavigate }                       from 'react-router-dom'
 import { useDropzone }                       from 'react-dropzone'
 import toast                                 from 'react-hot-toast'
-import PageHeader                            from '../components/common/PageHeader'
 import { useTranslation }                    from '../hooks/useTranslation'
 import { usePageTitle }                      from '../hooks/usePageTitle'
 import { uploadDocument, analyzeDocument, getTemplates, getTemplateFields } from '../services/documents'
@@ -53,14 +52,31 @@ export default function Upload() {
   // custom mode: [{id, keyName, keyNameDescription}]
   const [customFields, setCustomFields] = useState([])
   const [suggestion,   setSuggestion]   = useState({})          // {fieldId: matchedSuggestion}
+  const [focusedFieldId, setFocusedFieldId] = useState(null)    // which field input is focused
 
   // import mode
   const [jsonFile,   setJsonFile]   = useState(null)
   const [parsedKeys, setParsedKeys] = useState([])
 
-  const [ocrQuality,   setOcrQuality]   = useState('high')   // 'high' | 'fast' | 'lighton'
-  const [tableFormat,  setTableFormat]  = useState('ascii')  // 'ascii' | 'raw'
-  const [submitting, setSubmitting] = useState(false)
+  const ocrQuality  = 'high'
+  const tableFormat = 'raw'
+  const [submitting,     setSubmitting]     = useState(false)
+  const [docNickname,    setDocNickname]    = useState('')
+  const [fieldsExpanded, setFieldsExpanded] = useState(false)
+
+  function estimatePages() {
+    if (!pdfFile) return 1
+    const ext = pdfFile.name.split('.').pop().toLowerCase()
+    if (['jpg', 'jpeg', 'png', 'tiff'].includes(ext)) return 1
+    return Math.max(1, Math.round(pdfFile.size / 150000))
+  }
+
+  function estimatedTime() {
+    // ~10s/page for GLM-OCR + ~30s fixed overhead for LLM agent chain
+    const secs = 30 + estimatePages() * 10
+    if (secs < 60) return `~${secs}s`
+    return `~${Math.ceil(secs / 60)} min`
+  }
 
   // ── Load role-aware subtypes on mount ─────────────────────────────────────
   useEffect(() => {
@@ -197,6 +213,7 @@ export default function Upload() {
       form.append('doc_subtype',     docSubtype)
       form.append('extra_keys',      JSON.stringify(resolveKeys()))
       form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat }))
+      if (docNickname.trim()) form.append('doc_nickname', docNickname.trim())
 
       const { id } = await uploadDocument(form)
       toast.success(t('documentUploaded'))
@@ -228,7 +245,9 @@ export default function Upload() {
 
   return (
     <div>
-      <PageHeader title={t('uploadTitle')} subtitle={t('uploadSubtitle')} />
+      <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 24, marginTop: -8 }}>
+        {t('uploadSubtitle')}
+      </p>
 
       {/* ── Step indicator ── */}
       <div className="card mb-4">
@@ -503,10 +522,12 @@ export default function Upload() {
                                     updateCustomField(field.id, { keyName: e.target.value })
                                     setSuggestion(s => { const c = { ...s }; delete c[field.id]; return c })
                                   }}
+                                  onFocus={() => setFocusedFieldId(field.id)}
+                                  onBlur={() => setTimeout(() => setFocusedFieldId(null), 150)}
                                   style={{ marginBottom: 4 }}
                                 />
-                                {/* Suggestions dropdown */}
-                                {sugs.length > 0 && (
+                                {/* Suggestions dropdown — only when this input is focused */}
+                                {sugs.length > 0 && focusedFieldId === field.id && (
                                   <div style={{
                                     position: 'absolute', top: '100%', left: 0, right: 0, zIndex: 50,
                                     background: 'var(--card-bg, #1a1f2e)', border: '1px solid var(--border-color)',
@@ -632,165 +653,101 @@ export default function Upload() {
             <i className="ti ti-rocket text-primary-app" />{t('summaryBeforeLaunch')}
           </div>
           <div className="card-body">
+
+            {/* Job label */}
+            <div className="mb-4">
+              <label style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <i className="ti ti-tag" />
+                Job label
+                <span style={{ fontWeight: 400, fontSize: 11, opacity: 0.6 }}>optional</span>
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                placeholder={`e.g. Client A – June batch`}
+                value={docNickname}
+                onChange={e => setDocNickname(e.target.value)}
+                maxLength={80}
+                style={{ fontSize: 13 }}
+              />
+            </div>
+
+            {/* Summary cards */}
             <div className="row g-3 mb-4">
               <div className="col-md-4">
-                <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-file-text me-1 text-primary-app" />{t('uploadDocument')}</div>
-                  <div style={{ fontSize: 13 }}>{pdfFile?.name}</div>
-                  <div className="text-muted" style={{ fontSize: 12 }}>
+                <div className="p-3 rounded-3 h-100" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
+                    <i className="ti ti-file-text me-1 text-primary-app" />{t('uploadDocument')}
+                  </div>
+                  <div style={{ fontSize: 13, wordBreak: 'break-all' }}>{pdfFile?.name}</div>
+                  <div className="text-muted mt-1" style={{ fontSize: 12 }}>
                     {(pdfFile?.size / 1024 / 1024).toFixed(2)} MB · {subtypes.find(s => s.subtype === docSubtype)?.display_name ?? docSubtype}
                   </div>
+                  <div className="mt-2" style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                    <i className="ti ti-file-description me-1" />
+                    {estimatePages()} page{estimatePages() !== 1 ? 's' : ''} estimated
+                  </div>
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-braces me-1 text-primary-app" />{t('fieldsSection')}</div>
+                <div className="p-3 rounded-3 h-100" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
+                    <i className="ti ti-braces me-1 text-primary-app" />{t('fieldsSection')}
+                  </div>
                   <div style={{ fontSize: 13 }}>{fieldCount()} field{fieldCount() !== 1 ? 's' : ''}</div>
-                  <div className="text-muted" style={{ fontSize: 12 }}>
+                  <div className="text-muted mt-1" style={{ fontSize: 12 }}>
                     {fieldMode === 'template' ? t('defaultTemplate') : fieldMode === 'custom' ? t('customFieldsMode') : jsonFile?.name}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setFieldsExpanded(x => !x)}
+                    style={{ marginTop: 8, background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12, color: 'var(--primary)', display: 'flex', alignItems: 'center', gap: 4 }}
+                  >
+                    <i className={`ti ${fieldsExpanded ? 'ti-chevron-up' : 'ti-chevron-down'}`} style={{ fontSize: 11 }} />
+                    {fieldsExpanded ? 'Hide fields' : 'Preview fields'}
+                  </button>
                 </div>
               </div>
               <div className="col-md-4">
-                <div className="p-3 rounded-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}><i className="ti ti-cpu me-1 text-primary-app" />{t('pipelineSection')}</div>
-                  <div style={{ fontSize: 13 }}>{t('aiAgentsCount')}</div>
-                  <div className="text-muted" style={{ fontSize: 12 }}>{t('pipelineStepsDesc')}</div>
+                <div className="p-3 rounded-3 h-100" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
+                  <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
+                    <i className="ti ti-cpu me-1 text-primary-app" />{t('pipelineSection')}
+                  </div>
+                  <div style={{ fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span>{t('aiAgentsCount')}</span>
+                    <span style={{
+                      fontSize: 11, fontWeight: 700,
+                      background: 'rgba(0,167,111,0.12)', color: 'var(--primary)',
+                      border: '1px solid rgba(0,167,111,0.3)', borderRadius: 6, padding: '2px 8px',
+                    }}>
+                      <i className="ti ti-clock me-1" style={{ fontSize: 10 }} />{estimatedTime()}
+                    </span>
+                  </div>
+                  <div className="text-muted mt-1" style={{ fontSize: 12 }}>{t('pipelineStepsDesc')}</div>
                 </div>
               </div>
             </div>
 
-            {/* OCR Quality toggle */}
-            <div className="mb-4">
-              <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-scan me-1 text-primary-app" />{t('ocrEngine')}
+            {/* Fields preview (expandable) */}
+            {fieldsExpanded && (
+              <div className="mb-4" style={{ border: '1px solid rgba(0,167,111,0.25)', borderRadius: 10, padding: '14px 16px', background: 'rgba(0,167,111,0.04)' }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-secondary)', marginBottom: 10 }}>
+                  <i className="ti ti-list-details me-1" />Fields that will be extracted
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {resolveKeys().map(f => (
+                    <span key={f.keyName} style={{
+                      padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 500,
+                      background: 'rgba(0,167,111,0.1)', color: 'var(--primary)',
+                      border: '1px solid rgba(0,167,111,0.3)',
+                    }}>
+                      {f.keyName}
+                    </span>
+                  ))}
+                </div>
               </div>
-              <div style={{ display: 'flex', gap: 10 }}>
-                {[
-                  {
-                    value: 'high',
-                    label: 'GLM-OCR',
-                    sub: 'GLM-OCR (z.ai cloud) — best for complex scanned documents, tables, low-quality scans',
-                    icon: 'ti-stars',
-                    color: '#7c3aed',
-                    time: '~5-10 s/page',
-                  },
-                  {
-                    value: 'lighton',
-                    label: 'LightOnOCR',
-                    sub: 'LightOnOCR-2-1B — 1B model, state-of-the-art on benchmarks, worth testing',
-                    icon: 'ti-sparkles',
-                    color: '#f59e0b',
-                    time: '~? s/page',
-                  },
-                  {
-                    value: 'fast',
-                    label: 'Fast',
-                    sub: 'Tesseract — good for clean scans, results in seconds',
-                    icon: 'ti-bolt',
-                    color: '#00a76f',
-                    time: '~1-2 s/page',
-                  },
-                ].map(opt => (
-                  <div
-                    key={opt.value}
-                    onClick={() => setOcrQuality(opt.value)}
-                    style={{
-                      flex: 1, padding: '12px 14px', borderRadius: 10, cursor: 'pointer',
-                      border: `2px solid ${ocrQuality === opt.value ? opt.color : 'rgba(255,255,255,0.08)'}`,
-                      background: ocrQuality === opt.value ? `${opt.color}12` : 'rgba(255,255,255,0.02)',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    <div className="d-flex align-items-center gap-2 mb-1">
-                      <i className={`ti ${opt.icon}`} style={{ color: opt.color, fontSize: 16 }} />
-                      <span style={{ fontWeight: 700, fontSize: 13, color: ocrQuality === opt.value ? opt.color : 'var(--text-primary)' }}>
-                        {opt.label}
-                      </span>
-                      <span style={{
-                        marginLeft: 'auto', fontSize: 11, fontWeight: 600,
-                        background: `${opt.color}18`, color: opt.color,
-                        padding: '1px 7px', borderRadius: 10,
-                      }}>
-                        {opt.time}
-                      </span>
-                    </div>
-                    <div style={{ fontSize: 11.5, color: 'rgba(148,163,184,0.6)', lineHeight: 1.4 }}>{opt.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            )}
 
-            {/* Table Output Format toggle */}
-            <div className="mb-4">
-              <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-table me-1 text-primary-app" />{t('tableOutputFormat')}
-              </div>
-              <div style={{ display: 'flex', gap: 10 }}>
-                {[
-                  {
-                    value: 'ascii',
-                    label: 'ASCII Tables',
-                    sub: 'Renders tables as ASCII box art — good for reading, but may misalign columns with complex headers',
-                    icon: 'ti-layout-grid',
-                    color: '#2e86ab',
-                  },
-                  {
-                    value: 'raw',
-                    label: 'Raw Markdown',
-                    sub: 'Keeps tables as pipe-table markdown — exact column structure, recommended for better AI extraction accuracy',
-                    icon: 'ti-file-code',
-                    color: '#7c3aed',
-                  },
-                ].map(opt => (
-                  <div
-                    key={opt.value}
-                    onClick={() => setTableFormat(opt.value)}
-                    style={{
-                      flex: 1, padding: '12px 14px', borderRadius: 10, cursor: 'pointer',
-                      border: `2px solid ${tableFormat === opt.value ? opt.color : 'rgba(255,255,255,0.08)'}`,
-                      background: tableFormat === opt.value ? `${opt.color}12` : 'rgba(255,255,255,0.02)',
-                      transition: 'all 0.15s',
-                    }}
-                  >
-                    <div className="d-flex align-items-center gap-2 mb-1">
-                      <i className={`ti ${opt.icon}`} style={{ color: opt.color, fontSize: 16 }} />
-                      <span style={{ fontWeight: 700, fontSize: 13, color: tableFormat === opt.value ? opt.color : 'var(--text-primary)' }}>
-                        {opt.label}
-                      </span>
-                      {opt.value === 'raw' && (
-                        <span style={{
-                          marginLeft: 'auto', fontSize: 11, fontWeight: 600,
-                          background: '#7c3aed18', color: '#7c3aed',
-                          padding: '1px 7px', borderRadius: 10,
-                        }}>{t('recommended')}</span>
-                      )}
-                    </div>
-                    <div style={{ fontSize: 11.5, color: 'rgba(148,163,184,0.6)', lineHeight: 1.4 }}>{opt.sub}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="alert alert-light border d-flex align-items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }}>
-              <i className="ti ti-info-circle text-primary-app" />
-              <span>{t('pipelineStagesLabel')}</span>
-              {[
-                { icon: 'ti-scan',         label: 'OCR',         color: '#2e86ab' },
-                { icon: 'ti-database',     label: 'Indexation',  color: '#7c3aed' },
-                { icon: 'ti-route',        label: 'Router',      color: '#1d6fa0' },
-                { icon: 'ti-table',        label: 'Table',       color: '#7c3aed' },
-                { icon: 'ti-shield-check', label: 'Validator',   color: '#b45309' },
-                { icon: 'ti-book',         label: 'Definitions', color: '#007a52' },
-              ].map((s, i, arr) => (
-                <span key={s.label} className="d-flex align-items-center gap-1">
-                  <span style={{ background: `${s.color}18`, color: s.color, border: `1px solid ${s.color}44`, borderRadius: 6, padding: '2px 8px', fontWeight: 600, fontSize: 12 }}>
-                    <i className={`ti ${s.icon} me-1`} />{s.label}
-                  </span>
-                  {i < arr.length - 1 && <i className="ti ti-chevron-right" style={{ color: '#adb5bd', fontSize: 12 }} />}
-                </span>
-              ))}
-            </div>
           </div>
         </div>
       )}

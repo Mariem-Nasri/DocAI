@@ -1,0 +1,1099 @@
+[RESUME] Continuing: /home/mariem/deepdoctection_project/data/benchmark_results/full_benchmark_20260607_141118
+[RESUME] Skipping 4 already-completed model×doc pairs.
+
+============================================================
+Document: scanned_Test2  (20p total, testing 20p)
+GT available: yes
+============================================================
+
+  [Tesseract] SKIP (already done)
+
+  [TrOCR] SKIP (already done)
+
+  [DocTR] SKIP (already done)
+
+  [DeepDoctection] SKIP (already done)
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    success | 147.5s total | 7.37s/page | 30878 chars | CER=12.13%  WER=21.4%  TER=78.77%
+
+============================================================
+Document: scanned_exhibit1  (4p total, testing 4p)
+GT available: yes
+============================================================
+
+  [Tesseract]
+    success | 18.1s total | 4.53s/page | 8137 chars | CER=3.64%  WER=20.46%  TER=3.33%
+
+  [TrOCR]
+  [TrOCR] loading model ...
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 206/478 [00:00<00:00, 2056.57it/s]Loading weights:  86%|████████▌ | 412/478 [00:00<00:00, 2017.05it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 2308.56it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.bias   | MISSING | 
+encoder.pooler.dense.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/generation/utils.py:1590: UserWarning: Using the model-agnostic default `max_length` (=21) to control the generation length. We recommend setting `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+    success | 2.2s total | 0.54s/page | 392 chars | CER=95.71%  WER=99.59%  TER=99.92%
+
+  [DocTR]
+  [DocTR] loading model ...
+    success | 26.2s total | 6.55s/page | 8135 chars | CER=4.37%  WER=25.55%  TER=5.68%
+
+  [DeepDoctection]
+[0607 14:50.20 @<frozen importlib._bootstrap>:241]  INF  pikepdf C++ to Python logger bridge initialized
+  [DeepDoctection] loading analyzer ...
+[transformers] `DeformableDetrImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `DeformableDetrImageProcessor` instead.
+[transformers] `DetrImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `DetrImageProcessor` instead.
+[0607 14:50.20 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': False,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 269/598 [00:00<00:00, 2683.27it/s]Loading weights:  90%|████████▉ | 538/598 [00:00<00:00, 2123.73it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2391.06it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 226/367 [00:00<00:00, 2250.75it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2304.39it/s]
+[0607 14:50.22 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0607 14:50.22 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0607 14:50.23 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+[0607 14:50.26 @doctectionpipe.py:118]  INF  Processing benchmark_page_001.png
+[0607 14:50.29 @context.py:156]  INF  ImageLayoutService total: 1.9625 sec.
+[0607 14:50.29 @context.py:156]  INF  AnnotationNmsService total: 0.0038 sec.
+[0607 14:50.29 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:50.29 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:50.29 @context.py:156]  INF  ImageLayoutService total: 0.5858 sec.
+[0607 14:50.30 @context.py:156]  INF  TextExtractionService total: 0.8985 sec.
+[0607 14:50.30 @context.py:156]  INF  MatchingService total: 0.0147 sec.
+[0607 14:50.30 @context.py:156]  INF  TextOrderService total: 0.0521 sec.
+[0607 14:50.31 @doctectionpipe.py:118]  INF  Processing benchmark_page_002.png
+[0607 14:50.33 @context.py:156]  INF  ImageLayoutService total: 1.4525 sec.
+[0607 14:50.33 @context.py:156]  INF  AnnotationNmsService total: 0.0018 sec.
+[0607 14:50.33 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:50.33 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:50.34 @context.py:156]  INF  ImageLayoutService total: 0.614 sec.
+[0607 14:50.35 @context.py:156]  INF  TextExtractionService total: 0.8269 sec.
+[0607 14:50.35 @context.py:156]  INF  MatchingService total: 0.0113 sec.
+[0607 14:50.35 @context.py:156]  INF  TextOrderService total: 0.0411 sec.
+[0607 14:50.36 @doctectionpipe.py:118]  INF  Processing benchmark_page_003.png
+[0607 14:50.38 @context.py:156]  INF  ImageLayoutService total: 1.6131 sec.
+[0607 14:50.38 @context.py:156]  INF  AnnotationNmsService total: 0.0017 sec.
+[0607 14:50.38 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:50.38 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:50.39 @context.py:156]  INF  ImageLayoutService total: 0.6601 sec.
+[0607 14:50.40 @context.py:156]  INF  TextExtractionService total: 0.9974 sec.
+[0607 14:50.40 @context.py:156]  INF  MatchingService total: 0.0145 sec.
+[0607 14:50.40 @context.py:156]  INF  TextOrderService total: 0.0472 sec.
+[0607 14:50.41 @doctectionpipe.py:118]  INF  Processing benchmark_page_004.png
+[0607 14:50.42 @context.py:156]  INF  ImageLayoutService total: 1.4189 sec.
+[0607 14:50.42 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 14:50.42 @context.py:156]  INF  SubImageLayoutService total: 0.0613 sec.
+[0607 14:50.42 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:50.42 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:50.42 @context.py:156]  INF  PubtablesSegmentationService total: 0.0085 sec.
+[0607 14:50.43 @context.py:156]  INF  ImageLayoutService total: 0.3973 sec.
+[0607 14:50.43 @context.py:156]  INF  TextExtractionService total: 0.3736 sec.
+[0607 14:50.43 @context.py:156]  INF  MatchingService total: 0.006 sec.
+[0607 14:50.43 @context.py:156]  INF  TextOrderService total: 0.0175 sec.
+    success | 18.2s total | 4.56s/page | 7394 chars | CER=17.06%  WER=21.2%  TER=22.71%
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    success | 33.0s total | 8.26s/page | 7641 chars | CER=9.17%  WER=8.22%  TER=7.3%
+
+============================================================
+Document: scanned_exhibit4.52  (8p total, testing 8p)
+GT available: yes
+============================================================
+
+  [Tesseract]
+    success | 52.2s total | 6.52s/page | 29001 chars | CER=1.79%  WER=11.3%  TER=2.67%
+
+  [TrOCR]
+  [TrOCR] loading model ...
+[0607 14:52.28 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 14:52.29 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 14:52.29 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+[0607 14:52.29 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+[0607 14:52.29 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.30 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/tokenizer_config.json "HTTP/1.1 200 OK"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 14:52.31 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[0607 14:52.32 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.32 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 14:52.32 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 214/478 [00:00<00:00, 2130.93it/s]Loading weights:  90%|████████▉ | 428/478 [00:00<00:00, 2067.74it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 2300.77it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.bias   | MISSING | 
+encoder.pooler.dense.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[0607 14:52.34 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 14:52.34 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/generation_config.json "HTTP/1.1 200 OK"
+/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/generation/utils.py:1590: UserWarning: Using the model-agnostic default `max_length` (=21) to control the generation length. We recommend setting `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+    success | 3.7s total | 0.46s/page | 747 chars | CER=97.63%  WER=99.81%  TER=99.88%
+
+  [DocTR]
+  [DocTR] loading model ...
+[0607 14:52.42 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/db_resnet50-79bd7d70.pt
+[0607 14:52.43 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/crnn_vgg16_bn-0417f351.pt
+    success | 74.8s total | 9.35s/page | 28880 chars | CER=2.6%  WER=20.82%  TER=5.67%
+
+  [DeepDoctection]
+  [DeepDoctection] loading analyzer ...
+[0607 14:54.04 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': False,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  46%|████▋     | 277/598 [00:00<00:00, 2761.09it/s]Loading weights:  93%|█████████▎| 554/598 [00:00<00:00, 2291.54it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2444.59it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 240/367 [00:00<00:00, 2388.00it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2342.36it/s]
+[0607 14:54.05 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0607 14:54.06 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0607 14:54.07 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+[0607 14:54.11 @doctectionpipe.py:118]  INF  Processing benchmark_page_001.png
+[0607 14:54.14 @context.py:156]  INF  ImageLayoutService total: 2.701 sec.
+[0607 14:54.14 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 14:54.14 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:54.14 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:54.16 @context.py:156]  INF  ImageLayoutService total: 1.328 sec.
+[0607 14:54.18 @context.py:156]  INF  TextExtractionService total: 1.8498 sec.
+[0607 14:54.18 @context.py:156]  INF  MatchingService total: 0.0259 sec.
+[0607 14:54.18 @context.py:156]  INF  TextOrderService total: 0.1138 sec.
+[0607 14:54.20 @doctectionpipe.py:118]  INF  Processing benchmark_page_002.png
+[0607 14:54.23 @context.py:156]  INF  ImageLayoutService total: 3.0503 sec.
+[0607 14:54.23 @context.py:156]  INF  AnnotationNmsService total: 0.0018 sec.
+[0607 14:54.23 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:54.23 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:54.24 @context.py:156]  INF  ImageLayoutService total: 1.0554 sec.
+[0607 14:54.26 @context.py:156]  INF  TextExtractionService total: 1.6026 sec.
+[0607 14:54.26 @context.py:156]  INF  MatchingService total: 0.02 sec.
+[0607 14:54.26 @context.py:156]  INF  TextOrderService total: 0.0811 sec.
+[0607 14:54.28 @doctectionpipe.py:118]  INF  Processing benchmark_page_003.png
+[0607 14:54.31 @context.py:156]  INF  ImageLayoutService total: 2.9771 sec.
+[0607 14:54.31 @context.py:156]  INF  AnnotationNmsService total: 0.0019 sec.
+[0607 14:54.31 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:54.31 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:54.32 @context.py:156]  INF  ImageLayoutService total: 1.0793 sec.
+[0607 14:54.34 @context.py:156]  INF  TextExtractionService total: 1.5653 sec.
+[0607 14:54.34 @context.py:156]  INF  MatchingService total: 0.0233 sec.
+[0607 14:54.34 @context.py:156]  INF  TextOrderService total: 0.0986 sec.
+[0607 14:54.35 @doctectionpipe.py:118]  INF  Processing benchmark_page_004.png
+[0607 14:54.39 @context.py:156]  INF  ImageLayoutService total: 3.0133 sec.
+[0607 14:54.39 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 14:54.39 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:54.39 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:54.40 @context.py:156]  INF  ImageLayoutService total: 0.9135 sec.
+[0607 14:54.41 @context.py:156]  INF  TextExtractionService total: 1.3842 sec.
+[0607 14:54.41 @context.py:156]  INF  MatchingService total: 0.0187 sec.
+[0607 14:54.41 @context.py:156]  INF  TextOrderService total: 0.086 sec.
+[0607 14:54.43 @doctectionpipe.py:118]  INF  Processing benchmark_page_005.png
+[0607 14:54.46 @context.py:156]  INF  ImageLayoutService total: 2.9521 sec.
+[0607 14:54.46 @context.py:156]  INF  AnnotationNmsService total: 0.0024 sec.
+[0607 14:54.46 @context.py:156]  INF  SubImageLayoutService total: 0.0877 sec.
+[0607 14:54.46 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:54.46 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:54.46 @context.py:156]  INF  PubtablesSegmentationService total: 0.0338 sec.
+[0607 14:54.47 @context.py:156]  INF  ImageLayoutService total: 1.0245 sec.
+[0607 14:54.49 @context.py:156]  INF  TextExtractionService total: 1.6638 sec.
+[0607 14:54.49 @context.py:156]  INF  MatchingService total: 0.0203 sec.
+[0607 14:54.49 @context.py:156]  INF  TextOrderService total: 0.104 sec.
+[0607 14:54.51 @doctectionpipe.py:118]  INF  Processing benchmark_page_006.png
+[0607 14:54.54 @context.py:156]  INF  ImageLayoutService total: 3.1326 sec.
+[0607 14:54.54 @context.py:156]  INF  AnnotationNmsService total: 0.0023 sec.
+[0607 14:54.54 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:54.54 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:54.55 @context.py:156]  INF  ImageLayoutService total: 1.2891 sec.
+[0607 14:54.57 @context.py:156]  INF  TextExtractionService total: 1.9082 sec.
+[0607 14:54.57 @context.py:156]  INF  MatchingService total: 0.026 sec.
+[0607 14:54.58 @context.py:156]  INF  TextOrderService total: 0.0908 sec.
+[0607 14:54.59 @doctectionpipe.py:118]  INF  Processing benchmark_page_007.png
+[0607 14:55.02 @context.py:156]  INF  ImageLayoutService total: 2.9845 sec.
+[0607 14:55.02 @context.py:156]  INF  AnnotationNmsService total: 0.0024 sec.
+[0607 14:55.02 @context.py:156]  INF  SubImageLayoutService total: 0.044 sec.
+[0607 14:55.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:55.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:55.02 @context.py:156]  INF  PubtablesSegmentationService total: 0.0055 sec.
+[0607 14:55.03 @context.py:156]  INF  ImageLayoutService total: 0.8196 sec.
+[0607 14:55.04 @context.py:156]  INF  TextExtractionService total: 1.2167 sec.
+[0607 14:55.04 @context.py:156]  INF  MatchingService total: 0.0157 sec.
+[0607 14:55.04 @context.py:156]  INF  TextOrderService total: 0.0617 sec.
+[0607 14:55.05 @doctectionpipe.py:118]  INF  Processing benchmark_page_008.png
+[0607 14:55.08 @context.py:156]  INF  ImageLayoutService total: 2.7765 sec.
+[0607 14:55.08 @context.py:156]  INF  AnnotationNmsService total: 0.0017 sec.
+[0607 14:55.08 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:55.08 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:55.09 @context.py:156]  INF  ImageLayoutService total: 0.3781 sec.
+[0607 14:55.09 @context.py:156]  INF  TextExtractionService total: 0.2566 sec.
+[0607 14:55.09 @context.py:156]  INF  MatchingService total: 0.0034 sec.
+[0607 14:55.09 @context.py:156]  INF  TextOrderService total: 0.0082 sec.
+    success | 59.2s total | 7.4s/page | 27370 chars | CER=8.16%  WER=14.04%  TER=33.26%
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    success | 82.3s total | 10.29s/page | 27466 chars | CER=6.45%  WER=5.17%  TER=5.0%
+
+============================================================
+Document: scanned_exhibit10.1  (9p total, testing 9p)
+GT available: yes
+============================================================
+
+  [Tesseract]
+    success | 52.8s total | 5.86s/page | 23660 chars | CER=2.78%  WER=14.91%  TER=3.78%
+
+  [TrOCR]
+  [TrOCR] loading model ...
+[0607 15:00.34 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 15:00.35 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:00.35 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+[0607 15:00.35 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+[0607 15:00.35 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.36 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/tokenizer_config.json "HTTP/1.1 200 OK"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 15:00.37 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[0607 15:00.38 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.38 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 15:00.38 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 186/478 [00:00<00:00, 1858.65it/s]Loading weights:  83%|████████▎ | 397/478 [00:00<00:00, 2000.04it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 2239.21it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.bias   | MISSING | 
+encoder.pooler.dense.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[0607 15:00.39 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:00.39 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/generation_config.json "HTTP/1.1 200 OK"
+/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/generation/utils.py:1590: UserWarning: Using the model-agnostic default `max_length` (=21) to control the generation length. We recommend setting `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+    success | 3.9s total | 0.44s/page | 852 chars | CER=96.63%  WER=99.67%  TER=100.0%
+
+  [DocTR]
+  [DocTR] loading model ...
+[0607 15:00.48 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/db_resnet50-79bd7d70.pt
+[0607 15:00.50 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/crnn_vgg16_bn-0417f351.pt
+    success | 70.5s total | 7.84s/page | 23596 chars | CER=3.31%  WER=20.04%  TER=5.47%
+
+  [DeepDoctection]
+  [DeepDoctection] loading analyzer ...
+[0607 15:02.08 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': False,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 269/598 [00:00<00:00, 2682.26it/s]Loading weights:  90%|████████▉ | 538/598 [00:00<00:00, 2268.62it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2412.70it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  62%|██████▏   | 226/367 [00:00<00:00, 2255.28it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2297.81it/s]
+[0607 15:02.09 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0607 15:02.10 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0607 15:02.11 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+[0607 15:02.16 @doctectionpipe.py:118]  INF  Processing benchmark_page_001.png
+[0607 15:02.19 @context.py:156]  INF  ImageLayoutService total: 2.8583 sec.
+[0607 15:02.19 @context.py:156]  INF  AnnotationNmsService total: 0.0018 sec.
+[0607 15:02.19 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.19 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.20 @context.py:156]  INF  ImageLayoutService total: 0.8032 sec.
+[0607 15:02.21 @context.py:156]  INF  TextExtractionService total: 1.0569 sec.
+[0607 15:02.21 @context.py:156]  INF  MatchingService total: 0.0155 sec.
+[0607 15:02.21 @context.py:156]  INF  TextOrderService total: 0.0556 sec.
+[0607 15:02.22 @doctectionpipe.py:118]  INF  Processing benchmark_page_002.png
+[0607 15:02.26 @context.py:156]  INF  ImageLayoutService total: 2.8839 sec.
+[0607 15:02.26 @context.py:156]  INF  AnnotationNmsService total: 0.0019 sec.
+[0607 15:02.26 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.26 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.26 @context.py:156]  INF  ImageLayoutService total: 0.8075 sec.
+[0607 15:02.28 @context.py:156]  INF  TextExtractionService total: 1.1656 sec.
+[0607 15:02.28 @context.py:156]  INF  MatchingService total: 0.0136 sec.
+[0607 15:02.28 @context.py:156]  INF  TextOrderService total: 0.0417 sec.
+[0607 15:02.30 @doctectionpipe.py:118]  INF  Processing benchmark_page_003.png
+[0607 15:02.33 @context.py:156]  INF  ImageLayoutService total: 3.0599 sec.
+[0607 15:02.33 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:02.33 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.33 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.34 @context.py:156]  INF  ImageLayoutService total: 1.079 sec.
+[0607 15:02.36 @context.py:156]  INF  TextExtractionService total: 1.6027 sec.
+[0607 15:02.36 @context.py:156]  INF  MatchingService total: 0.02 sec.
+[0607 15:02.36 @context.py:156]  INF  TextOrderService total: 0.0521 sec.
+[0607 15:02.38 @doctectionpipe.py:118]  INF  Processing benchmark_page_004.png
+[0607 15:02.41 @context.py:156]  INF  ImageLayoutService total: 2.8584 sec.
+[0607 15:02.41 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 15:02.41 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.41 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.42 @context.py:156]  INF  ImageLayoutService total: 0.9242 sec.
+[0607 15:02.43 @context.py:156]  INF  TextExtractionService total: 1.3694 sec.
+[0607 15:02.43 @context.py:156]  INF  MatchingService total: 0.0171 sec.
+[0607 15:02.43 @context.py:156]  INF  TextOrderService total: 0.0477 sec.
+[0607 15:02.45 @doctectionpipe.py:118]  INF  Processing benchmark_page_005.png
+[0607 15:02.48 @context.py:156]  INF  ImageLayoutService total: 2.8569 sec.
+[0607 15:02.48 @context.py:156]  INF  AnnotationNmsService total: 0.0012 sec.
+[0607 15:02.48 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.48 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.49 @context.py:156]  INF  ImageLayoutService total: 0.8436 sec.
+[0607 15:02.50 @context.py:156]  INF  TextExtractionService total: 1.2484 sec.
+[0607 15:02.50 @context.py:156]  INF  MatchingService total: 0.016 sec.
+[0607 15:02.50 @context.py:156]  INF  TextOrderService total: 0.0435 sec.
+[0607 15:02.52 @doctectionpipe.py:118]  INF  Processing benchmark_page_006.png
+[0607 15:02.55 @context.py:156]  INF  ImageLayoutService total: 2.8535 sec.
+[0607 15:02.55 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:02.55 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:02.55 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:02.56 @context.py:156]  INF  ImageLayoutService total: 0.8065 sec.
+[0607 15:02.57 @context.py:156]  INF  TextExtractionService total: 1.1436 sec.
+[0607 15:02.57 @context.py:156]  INF  MatchingService total: 0.0144 sec.
+[0607 15:02.57 @context.py:156]  INF  TextOrderService total: 0.0418 sec.
+[0607 15:02.59 @doctectionpipe.py:118]  INF  Processing benchmark_page_007.png
+[0607 15:03.02 @context.py:156]  INF  ImageLayoutService total: 2.931 sec.
+[0607 15:03.02 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 15:03.02 @context.py:156]  INF  SubImageLayoutService total: 0.0806 sec.
+[0607 15:03.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:03.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:03.02 @context.py:156]  INF  PubtablesSegmentationService total: 0.0129 sec.
+[0607 15:03.03 @context.py:156]  INF  ImageLayoutService total: 0.6622 sec.
+[0607 15:03.04 @context.py:156]  INF  TextExtractionService total: 0.8797 sec.
+[0607 15:03.04 @context.py:156]  INF  MatchingService total: 0.0122 sec.
+[0607 15:03.04 @context.py:156]  INF  TextOrderService total: 0.0365 sec.
+[0607 15:03.05 @doctectionpipe.py:118]  INF  Processing benchmark_page_008.png
+[0607 15:03.08 @context.py:156]  INF  ImageLayoutService total: 2.7624 sec.
+[0607 15:03.08 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:03.08 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:03.08 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:03.08 @context.py:156]  INF  ImageLayoutService total: 0.5345 sec.
+[0607 15:03.09 @context.py:156]  INF  TextExtractionService total: 0.5989 sec.
+[0607 15:03.09 @context.py:156]  INF  MatchingService total: 0.0075 sec.
+[0607 15:03.09 @context.py:156]  INF  TextOrderService total: 0.0201 sec.
+[0607 15:03.10 @doctectionpipe.py:118]  INF  Processing benchmark_page_009.png
+[0607 15:03.12 @context.py:156]  INF  ImageLayoutService total: 2.6452 sec.
+[0607 15:03.12 @context.py:156]  INF  AnnotationNmsService total: 0.0019 sec.
+[0607 15:03.12 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:03.12 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:03.13 @context.py:156]  INF  ImageLayoutService total: 0.4028 sec.
+[0607 15:03.13 @context.py:156]  INF  TextExtractionService total: 0.1839 sec.
+[0607 15:03.13 @context.py:156]  INF  MatchingService total: 0.0026 sec.
+[0607 15:03.13 @context.py:156]  INF  TextOrderService total: 0.0066 sec.
+    success | 58.8s total | 6.53s/page | 22218 chars | CER=7.85%  WER=11.95%  TER=51.46%
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    success | 102.3s total | 11.37s/page | 22591 chars | CER=6.47%  WER=6.94%  TER=6.75%
+
+============================================================
+Document: scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03  (97p total, testing 20p)
+GT available: yes
+============================================================
+
+  [Tesseract]
+    success | 118.9s total | 5.95s/page | 55670 chars | CER=4.07%  WER=17.85%  TER=38.91%
+
+  [TrOCR]
+  [TrOCR] loading model ...
+[0607 15:25.21 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 15:25.21 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:25.21 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+[0607 15:25.22 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+[0607 15:25.22 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+[0607 15:25.22 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:25.22 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.22 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/preprocessor_config.json "HTTP/1.1 200 OK"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.23 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/tokenizer_config.json "HTTP/1.1 200 OK"
+[0607 15:25.24 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[0607 15:25.24 @_client.py:1025]  INF  HTTP Request: GET https://huggingface.co/api/models/microsoft/trocr-base-printed/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[0607 15:25.24 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.24 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/config.json "HTTP/1.1 200 OK"
+[0607 15:25.25 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 186/478 [00:00<00:00, 1857.60it/s]Loading weights:  78%|███████▊  | 372/478 [00:00<00:00, 1852.81it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 1861.00it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.bias   | MISSING | 
+encoder.pooler.dense.weight | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[0607 15:25.26 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/trocr-base-printed/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+[0607 15:25.26 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/trocr-base-printed/93450be3f1ed40a930690d951ef3932687cc1892/generation_config.json "HTTP/1.1 200 OK"
+/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/generation/utils.py:1590: UserWarning: Using the model-agnostic default `max_length` (=21) to control the generation length. We recommend setting `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+    success | 7.7s total | 0.38s/page | 1781 chars | CER=97.19%  WER=99.77%  TER=99.8%
+
+  [DocTR]
+  [DocTR] loading model ...
+[0607 15:25.51 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/db_resnet50-79bd7d70.pt
+[0607 15:25.52 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/crnn_vgg16_bn-0417f351.pt
+    success | 176.4s total | 8.82s/page | 55510 chars | CER=4.22%  WER=20.02%  TER=55.78%
+
+  [DeepDoctection]
+  [DeepDoctection] loading analyzer ...
+[0607 15:44.57 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': False,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 264/598 [00:00<00:00, 2628.52it/s]Loading weights:  88%|████████▊ | 527/598 [00:00<00:00, 2167.92it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2322.76it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 231/367 [00:00<00:00, 2308.77it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2384.44it/s]
+[0607 15:44.58 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0607 15:44.59 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0607 15:44.59 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+[0607 15:45.07 @doctectionpipe.py:118]  INF  Processing benchmark_page_001.png
+[0607 15:45.10 @context.py:156]  INF  ImageLayoutService total: 2.1652 sec.
+[0607 15:45.10 @context.py:156]  INF  AnnotationNmsService total: 0.0025 sec.
+[0607 15:45.10 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:45.10 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:45.10 @context.py:156]  INF  ImageLayoutService total: 0.5829 sec.
+[0607 15:45.10 @context.py:156]  INF  TextExtractionService total: 0.183 sec.
+[0607 15:45.10 @context.py:156]  INF  MatchingService total: 0.0033 sec.
+[0607 15:45.10 @context.py:156]  INF  TextOrderService total: 0.0102 sec.
+[0607 15:45.12 @doctectionpipe.py:118]  INF  Processing benchmark_page_002.png
+[0607 15:45.15 @context.py:156]  INF  ImageLayoutService total: 2.5518 sec.
+[0607 15:45.15 @context.py:156]  INF  AnnotationNmsService total: 0.002 sec.
+[0607 15:45.15 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:45.15 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:45.15 @context.py:156]  INF  ImageLayoutService total: 0.7684 sec.
+[0607 15:45.16 @context.py:156]  INF  TextExtractionService total: 0.8918 sec.
+[0607 15:45.16 @context.py:156]  INF  MatchingService total: 0.0115 sec.
+[0607 15:45.16 @context.py:156]  INF  TextOrderService total: 0.0311 sec.
+[0607 15:45.18 @doctectionpipe.py:118]  INF  Processing benchmark_page_003.png
+[0607 15:45.21 @context.py:156]  INF  ImageLayoutService total: 2.6415 sec.
+[0607 15:45.21 @context.py:156]  INF  AnnotationNmsService total: 0.0018 sec.
+[0607 15:45.21 @context.py:156]  INF  SubImageLayoutService total: 0.1436 sec.
+[0607 15:45.21 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.21 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.21 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.21 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.21 @context.py:156]  INF  PubtablesSegmentationService total: 0.037 sec.
+[0607 15:45.22 @context.py:156]  INF  ImageLayoutService total: 0.6748 sec.
+[0607 15:45.22 @context.py:156]  INF  TextExtractionService total: 0.7778 sec.
+[0607 15:45.22 @context.py:156]  INF  MatchingService total: 0.0107 sec.
+[0607 15:45.22 @context.py:156]  INF  TextOrderService total: 0.0422 sec.
+[0607 15:45.23 @doctectionpipe.py:118]  INF  Processing benchmark_page_004.png
+[0607 15:45.26 @context.py:156]  INF  ImageLayoutService total: 2.4159 sec.
+[0607 15:45.26 @context.py:156]  INF  AnnotationNmsService total: 0.0006 sec.
+[0607 15:45.26 @context.py:156]  INF  SubImageLayoutService total: 0.0573 sec.
+[0607 15:45.26 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.26 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 15:45.26 @context.py:156]  INF  PubtablesSegmentationService total: 0.0353 sec.
+[0607 15:45.26 @context.py:156]  INF  ImageLayoutService total: 0.4172 sec.
+[0607 15:45.26 @context.py:156]  INF  TextExtractionService total: 0.073 sec.
+[0607 15:45.26 @context.py:156]  INF  MatchingService total: 0.0017 sec.
+[0607 15:45.26 @context.py:156]  INF  TextOrderService total: 0.0033 sec.
+[0607 15:45.28 @doctectionpipe.py:118]  INF  Processing benchmark_page_005.png
+[0607 15:45.31 @context.py:156]  INF  ImageLayoutService total: 2.5376 sec.
+[0607 15:45.31 @context.py:156]  INF  AnnotationNmsService total: 0.0013 sec.
+[0607 15:45.31 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:45.31 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:45.32 @context.py:156]  INF  ImageLayoutService total: 0.9192 sec.
+[0607 15:45.33 @context.py:156]  INF  TextExtractionService total: 1.2427 sec.
+[0607 15:45.33 @context.py:156]  INF  MatchingService total: 0.0165 sec.
+[0607 15:45.33 @context.py:156]  INF  TextOrderService total: 0.0358 sec.
+[0607 15:45.34 @doctectionpipe.py:118]  INF  Processing benchmark_page_006.png
+[0607 15:45.38 @context.py:156]  INF  ImageLayoutService total: 2.5959 sec.
+[0607 15:45.38 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 15:45.38 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:45.38 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:45.38 @context.py:156]  INF  ImageLayoutService total: 0.8909 sec.
+[0607 15:45.40 @context.py:156]  INF  TextExtractionService total: 1.2528 sec.
+[0607 15:45.40 @context.py:156]  INF  MatchingService total: 0.0196 sec.
+[0607 15:45.40 @context.py:156]  INF  TextOrderService total: 0.0359 sec.
+[0607 15:45.41 @doctectionpipe.py:118]  INF  Processing benchmark_page_007.png
+[0607 15:45.44 @context.py:156]  INF  ImageLayoutService total: 2.5128 sec.
+[0607 15:45.44 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:45.44 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:45.44 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:45.45 @context.py:156]  INF  ImageLayoutService total: 0.9019 sec.
+[0607 15:45.46 @context.py:156]  INF  TextExtractionService total: 1.2321 sec.
+[0607 15:45.46 @context.py:156]  INF  MatchingService total: 0.0146 sec.
+[0607 15:45.46 @context.py:156]  INF  TextOrderService total: 0.0282 sec.
+[0607 15:45.48 @doctectionpipe.py:118]  INF  Processing benchmark_page_008.png
+[0607 15:45.51 @context.py:156]  INF  ImageLayoutService total: 2.5608 sec.
+[0607 15:45.51 @context.py:156]  INF  AnnotationNmsService total: 0.0013 sec.
+[0607 15:45.51 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:45.51 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:45.52 @context.py:156]  INF  ImageLayoutService total: 0.914 sec.
+[0607 15:45.53 @context.py:156]  INF  TextExtractionService total: 1.3091 sec.
+[0607 15:45.53 @context.py:156]  INF  MatchingService total: 0.016 sec.
+[0607 15:45.53 @context.py:156]  INF  TextOrderService total: 0.0309 sec.
+[0607 15:45.55 @doctectionpipe.py:118]  INF  Processing benchmark_page_009.png
+[0607 15:45.58 @context.py:156]  INF  ImageLayoutService total: 2.5496 sec.
+[0607 15:45.58 @context.py:156]  INF  AnnotationNmsService total: 0.0012 sec.
+[0607 15:45.58 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:45.58 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:45.59 @context.py:156]  INF  ImageLayoutService total: 1.1635 sec.
+[0607 15:46.00 @context.py:156]  INF  TextExtractionService total: 1.2584 sec.
+[0607 15:46.00 @context.py:156]  INF  MatchingService total: 0.0225 sec.
+[0607 15:46.00 @context.py:156]  INF  TextOrderService total: 0.0429 sec.
+[0607 15:46.02 @doctectionpipe.py:118]  INF  Processing benchmark_page_010.png
+[0607 15:46.05 @context.py:156]  INF  ImageLayoutService total: 2.5904 sec.
+[0607 15:46.05 @context.py:156]  INF  AnnotationNmsService total: 0.0012 sec.
+[0607 15:46.05 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:46.05 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.05 @context.py:156]  INF  ImageLayoutService total: 0.7583 sec.
+[0607 15:46.07 @context.py:156]  INF  TextExtractionService total: 1.1345 sec.
+[0607 15:46.07 @context.py:156]  INF  MatchingService total: 0.0142 sec.
+[0607 15:46.07 @context.py:156]  INF  TextOrderService total: 0.0271 sec.
+[0607 15:46.08 @doctectionpipe.py:118]  INF  Processing benchmark_page_011.png
+[0607 15:46.11 @context.py:156]  INF  ImageLayoutService total: 2.4828 sec.
+[0607 15:46.11 @context.py:156]  INF  AnnotationNmsService total: 0.0009 sec.
+[0607 15:46.11 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.11 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.12 @context.py:156]  INF  ImageLayoutService total: 0.8789 sec.
+[0607 15:46.13 @context.py:156]  INF  TextExtractionService total: 1.2789 sec.
+[0607 15:46.13 @context.py:156]  INF  MatchingService total: 0.0155 sec.
+[0607 15:46.13 @context.py:156]  INF  TextOrderService total: 0.0308 sec.
+[0607 15:46.15 @doctectionpipe.py:118]  INF  Processing benchmark_page_012.png
+[0607 15:46.18 @context.py:156]  INF  ImageLayoutService total: 2.5131 sec.
+[0607 15:46.18 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 15:46.18 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.18 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.18 @context.py:156]  INF  ImageLayoutService total: 0.9114 sec.
+[0607 15:46.20 @context.py:156]  INF  TextExtractionService total: 1.2633 sec.
+[0607 15:46.20 @context.py:156]  INF  MatchingService total: 0.0164 sec.
+[0607 15:46.20 @context.py:156]  INF  TextOrderService total: 0.0306 sec.
+[0607 15:46.21 @doctectionpipe.py:118]  INF  Processing benchmark_page_013.png
+[0607 15:46.24 @context.py:156]  INF  ImageLayoutService total: 2.5429 sec.
+[0607 15:46.24 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:46.24 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 15:46.24 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.25 @context.py:156]  INF  ImageLayoutService total: 0.7209 sec.
+[0607 15:46.26 @context.py:156]  INF  TextExtractionService total: 1.056 sec.
+[0607 15:46.26 @context.py:156]  INF  MatchingService total: 0.0133 sec.
+[0607 15:46.26 @context.py:156]  INF  TextOrderService total: 0.0296 sec.
+[0607 15:46.27 @doctectionpipe.py:118]  INF  Processing benchmark_page_014.png
+[0607 15:46.30 @context.py:156]  INF  ImageLayoutService total: 2.5686 sec.
+[0607 15:46.30 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:46.30 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.30 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.31 @context.py:156]  INF  ImageLayoutService total: 0.8798 sec.
+[0607 15:46.32 @context.py:156]  INF  TextExtractionService total: 1.1674 sec.
+[0607 15:46.32 @context.py:156]  INF  MatchingService total: 0.014 sec.
+[0607 15:46.32 @context.py:156]  INF  TextOrderService total: 0.0298 sec.
+[0607 15:46.34 @doctectionpipe.py:118]  INF  Processing benchmark_page_015.png
+[0607 15:46.37 @context.py:156]  INF  ImageLayoutService total: 2.4477 sec.
+[0607 15:46.37 @context.py:156]  INF  AnnotationNmsService total: 0.0012 sec.
+[0607 15:46.37 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.37 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:46.37 @context.py:156]  INF  ImageLayoutService total: 0.8971 sec.
+[0607 15:46.39 @context.py:156]  INF  TextExtractionService total: 1.2656 sec.
+[0607 15:46.39 @context.py:156]  INF  MatchingService total: 0.0172 sec.
+[0607 15:46.39 @context.py:156]  INF  TextOrderService total: 0.0383 sec.
+[0607 15:46.40 @doctectionpipe.py:118]  INF  Processing benchmark_page_016.png
+[0607 15:46.43 @context.py:156]  INF  ImageLayoutService total: 2.4373 sec.
+[0607 15:46.43 @context.py:156]  INF  AnnotationNmsService total: 0.0012 sec.
+[0607 15:46.43 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.43 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:46.44 @context.py:156]  INF  ImageLayoutService total: 0.8832 sec.
+[0607 15:46.45 @context.py:156]  INF  TextExtractionService total: 1.2503 sec.
+[0607 15:46.45 @context.py:156]  INF  MatchingService total: 0.0152 sec.
+[0607 15:46.45 @context.py:156]  INF  TextOrderService total: 0.0336 sec.
+[0607 15:46.47 @doctectionpipe.py:118]  INF  Processing benchmark_page_017.png
+[0607 15:46.50 @context.py:156]  INF  ImageLayoutService total: 2.5139 sec.
+[0607 15:46.50 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 15:46.50 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.50 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:46.50 @context.py:156]  INF  ImageLayoutService total: 0.7719 sec.
+[0607 15:46.52 @context.py:156]  INF  TextExtractionService total: 1.1481 sec.
+[0607 15:46.52 @context.py:156]  INF  MatchingService total: 0.0139 sec.
+[0607 15:46.52 @context.py:156]  INF  TextOrderService total: 0.032 sec.
+[0607 15:46.53 @doctectionpipe.py:118]  INF  Processing benchmark_page_018.png
+[0607 15:46.56 @context.py:156]  INF  ImageLayoutService total: 2.4533 sec.
+[0607 15:46.56 @context.py:156]  INF  AnnotationNmsService total: 0.0014 sec.
+[0607 15:46.56 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:46.56 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 15:46.57 @context.py:156]  INF  ImageLayoutService total: 0.825 sec.
+[0607 15:46.58 @context.py:156]  INF  TextExtractionService total: 1.1896 sec.
+[0607 15:46.58 @context.py:156]  INF  MatchingService total: 0.0151 sec.
+[0607 15:46.58 @context.py:156]  INF  TextOrderService total: 0.0361 sec.
+[0607 15:47.00 @doctectionpipe.py:118]  INF  Processing benchmark_page_019.png
+[0607 15:47.02 @context.py:156]  INF  ImageLayoutService total: 2.5284 sec.
+[0607 15:47.02 @context.py:156]  INF  AnnotationNmsService total: 0.0014 sec.
+[0607 15:47.02 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:47.02 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:47.03 @context.py:156]  INF  ImageLayoutService total: 1.0836 sec.
+[0607 15:47.05 @context.py:156]  INF  TextExtractionService total: 1.1064 sec.
+[0607 15:47.05 @context.py:156]  INF  MatchingService total: 0.0139 sec.
+[0607 15:47.05 @context.py:156]  INF  TextOrderService total: 0.0325 sec.
+[0607 15:47.06 @doctectionpipe.py:118]  INF  Processing benchmark_page_020.png
+[0607 15:47.09 @context.py:156]  INF  ImageLayoutService total: 2.4691 sec.
+[0607 15:47.09 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 15:47.09 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 15:47.09 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 15:47.10 @context.py:156]  INF  ImageLayoutService total: 0.8675 sec.
+[0607 15:47.11 @context.py:156]  INF  TextExtractionService total: 1.1816 sec.
+[0607 15:47.11 @context.py:156]  INF  MatchingService total: 0.0145 sec.
+[0607 15:47.11 @context.py:156]  INF  TextOrderService total: 0.0313 sec.
+    success | 124.7s total | 6.24s/page | 54376 chars | CER=5.12%  WER=7.86%  TER=81.34%
+
+  [GLM-OCR (API)]
+  [GLM-OCR] rendering pages ...
+    success | 169.9s total | 8.5s/page | 56220 chars | CER=2.38%  WER=4.47%  TER=68.27%
+
+========================================================================
+SUMMARY
+========================================================================
+Model                    s/page     CER%     WER%     TER%     OK
+------------------------------------------------------------------------
+Tesseract                  5.68      7.4     21.0    22.97 5/ 5
+TrOCR                      0.41     96.5    99.68    99.87 5/ 5
+DocTR                      7.73     7.82    26.21    27.47 5/ 5
+DeepDoctection             5.69    16.12    20.53    55.27 5/ 5
+GLM-OCR (API)              8.77     7.32     9.24    33.22 5/ 5
+
+
+Results saved to: /home/mariem/deepdoctection_project/data/benchmark_results/full_benchmark_20260607_141118/

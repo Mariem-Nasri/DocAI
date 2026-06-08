@@ -1,0 +1,49 @@
+03/02/2026 10:51
+
+sec.gov/Archives/edgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm
+
+EX-4.52 3 a18-5396_1ex4d52.htm EX-4.52
+
+Exhibit 4.52
+
+# LOAN AGREEMENT
+
+This Loan Agreement (this “Agreement”) is entered into by and among the following parties on November 20, 2017:
+
+(1) NetEase Youdao Information Technology (Beijing) Co., Ltd. (“Lender”), a Wholly foreign owned enterprise registered in Beijing, People’s Republic of China (“PRC”) with its address at 1/F, Tower C, Building No. 7, West Zone Zhongguancun Software Park (Phase II) No. 10 Xibeiwang East Road, Haidian District; and
+
+(2) Feng Zhou (ID Number: 320223197710060211, “Borrower”), a PRC citizen with his address at No. 15, Guang Hua Li, Chaoyang District, Beijing.
+
+Lender and Borrower are hereinafter jointly referred to as the “Parties” and individually, as a “Party”.
+
+## Whereas:
+
+(A) Borrower intends to make an investment of RMB 1,446,350 Yuan (the “Capital Contribution Amount”) in the registered capital of Beijing NetEase Youdao Computer System Co., Ltd., a limited liability company registered in Beijing, PRC with its address at 2/F, Tower A, Building No. 7, West Zone Zhongguancun Software Park (Phase II) No. 10 Xibeiwang East Road, Haidian District (the “Domestic Company”), in return for which Borrower will acquire 28.927% (the “Target Equity”) of the equity interest in the Domestic Company.
+
+(B) Lender agrees to provide to Borrower a loan in an amount equal to the Capital Contribution Amount in accordance with this Agreement in order for Borrower to have sufficient funds to make such capital contribution in return for the Target Equity, and Lender may in its absolute discretion provide to Borrower additional loans from time to time in accordance with this Agreement in amounts as agreed to by Lender and Borrower.
+
+(C) The Parties desire to enter into this Agreement to clarify and confirm the rights and obligations of Lender and Borrower.
+
+Therefore, the Parties enter into this Agreement as follows upon friendly negotiation:
+
+## 1. Loan
+
+### 1.1.
+
+On and subject to the terms and conditions hereof, Lender provides Borrower with a loan in an aggregate amount of RMB 1,446,350 Yuan on the date hereof (the “Loan”, which term shall be deemed to include Additional Loans (as defined in the following sentence), if any). Lender and Borrower further agree that Lender may in its absolute discretion provide to Borrower one or more additional loans (“Additional Loan”) from time to time in such amounts as agreed to by Lender and Borrower, provided that, for each such Additional Loan, Lender and Borrower shall execute a Supplemental Agreement to this Agreement substantially in the form attached hereto as Exhibit A. Both Parties agree and confirm that the Loan shall be interest-free, except as provided in Article 1.5 below. The Borrower agrees to use the Loan to pay for the Capital Contribution Amount to acquire the Target Equity and, unless with the prior written consent of the Lender, will not use the Loan for any other purpose.
+
+---
+
+### 1.2.
+
+The term of this Agreement (“Term”) shall be ten (10) years from the date of this Agreement. Unless otherwise indicated by the Lender at any time prior to its expiration, the Term will be automatically extended for another ten (10) years, and so forth thereafter. Subject to Article 1.3, Borrower shall repay all amounts outstanding in respect of the Loan (including any penalty or interest thereon) according to Article 1.4 at the expiry or termination of the Term.
+
+### 1.3.
+
+Borrower shall not, without Lender’s prior written consent, which may be granted at Lender’s sole and absolute discretion on a case by case basis, make any prepayment of the Loan prior to the expiration of the Term, except that in the event that any one or more of the following circumstances occur, the entire amount of the Loan shall become immediately due and payable at the Lender’s option, without requiring any notice period on the part of the Lender, in accordance with Article 1.4:
+
+(a) Borrower becomes deceased, bankrupt, mentally incapacitated or is otherwise lacking in or has limitations in civil capacity;
+
+https://www.sec.gov/Archives/edgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm
+
+1/8

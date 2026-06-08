@@ -15,6 +15,7 @@ import ConfidenceBadge                      from '../components/common/Confidenc
 import StatusBadge                          from '../components/common/StatusBadge'
 import FormatBadge                          from '../components/common/FormatBadge'
 import PipelineStats                        from '../components/results/PipelineStats'
+import DocViewer                            from '../components/results/DocViewer'
 import api from '../services/api'
 import {
   getDocumentResults,
@@ -45,13 +46,14 @@ export default function Results() {
   const [activeTab,     setActiveTab]     = useState('results')
   const [search,        setSearch]        = useState('')
   const [confFilter,    setConfFilter]    = useState('')
-  const [showPdf,       setShowPdf]       = useState(true)
+  const [showPdf,       setShowPdf]       = useState(false)
   const [editedFields,  setEditedFields]  = useState({})   // { idx: value }
   const [editingIdx,    setEditingIdx]    = useState(null)  // which row is in edit mode
   const [saving,        setSaving]        = useState(false)
   const [dirty,         setDirty]         = useState(false)
   const [exporting,     setExporting]     = useState(false)
   const [pdfBlobUrl,    setPdfBlobUrl]    = useState(null)
+  const [activeHighlight, setActiveHighlight] = useState(null) // { page, bbox, value }
 
   const CONFIDENCE_FILTERS = [
     { value: '',       label: t('allConfidenceLevels') },
@@ -227,18 +229,41 @@ export default function Results() {
                 </strong>
               </span>
             )}
+            {data?.ocr_cost > 0 && (
+              <span style={{
+                fontSize: 12, color: 'var(--text-secondary)',
+                display: 'inline-flex', alignItems: 'center', gap: 4,
+              }}>
+                <i className="ti ti-receipt-2" style={{ fontSize: 13 }} />
+                OCR&nbsp;
+                <strong style={{ color: 'var(--primary)' }}>
+                  ${data.ocr_cost.toFixed(4)}
+                </strong>
+                <span style={{ opacity: 0.6 }}>({(data.ocr_tokens ?? 0).toLocaleString()} tok)</span>
+              </span>
+            )}
           </div>
         </div>
 
         <div className="d-flex gap-2 flex-wrap align-items-center">
-          {/* PDF toggle */}
+          {/* Document viewer toggle */}
           <button
             className={`btn btn-sm ${showPdf ? 'btn-primary' : 'btn-outline-secondary'}`}
             onClick={() => setShowPdf(p => !p)}
-            title="Toggle PDF viewer"
+            title={showPdf ? 'Hide document viewer' : 'Show document viewer'}
           >
-            <i className="ti ti-file-type-pdf me-1" />PDF
+            <i className={`ti ${showPdf ? 'ti-layout-sidebar-left-collapse' : 'ti-layout-sidebar-left-expand'} me-1`} />
+            {showPdf ? 'Hide viewer' : 'Show viewer'}
           </button>
+          {activeHighlight && (
+            <button
+              className="btn btn-sm btn-outline-warning"
+              onClick={() => setActiveHighlight(null)}
+              title="Clear highlight"
+            >
+              <i className="ti ti-highlight-off me-1" />Clear
+            </button>
+          )}
 
           {/* Save */}
           {dirty && (
@@ -303,39 +328,35 @@ export default function Results() {
             overflow: 'hidden', background: '#1a1a2e',
             height: 'calc(100vh - 280px)', position: 'sticky', top: 80,
           }}>
+            {/* Viewer header */}
             <div style={{
               padding: '10px 14px', borderBottom: '1px solid var(--border-color)',
               display: 'flex', alignItems: 'center', gap: 8,
-              fontSize: 13, fontWeight: 600,
+              fontSize: 13, fontWeight: 600, flexShrink: 0,
             }}>
               <i className={`ti ${docMimeType.startsWith('image/') ? 'ti-photo' : 'ti-file-type-pdf text-danger'}`} />
-              {data?.name}
+              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{data?.name}</span>
               {pdfBlobUrl && (
                 <a
                   href={pdfBlobUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn btn-sm btn-outline-secondary ms-auto"
-                  style={{ fontSize: 11, padding: '2px 8px' }}
+                  style={{ fontSize: 11, padding: '2px 8px', flexShrink: 0 }}
                 >
                   <i className="ti ti-external-link me-1" />{t('open')}
                 </a>
               )}
             </div>
+
+            {/* Document viewer */}
             {pdfBlobUrl ? (
-              docMimeType.startsWith('image/') ? (
-                <img
-                  src={pdfBlobUrl}
-                  alt={data?.name}
-                  style={{ width: '100%', height: 'calc(100% - 44px)', objectFit: 'contain', display: 'block' }}
-                />
-              ) : (
-                <iframe
-                  src={pdfBlobUrl}
-                  title="Document"
-                  style={{ width: '100%', height: 'calc(100% - 44px)', border: 'none' }}
-                />
-              )
+              <DocViewer
+                blobUrl={pdfBlobUrl}
+                mimeType={docMimeType}
+                highlight={activeHighlight}
+                height="calc(100% - 44px)"
+              />
             ) : (
               <div className="d-flex align-items-center justify-content-center h-100" style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
                 <div className="spinner-border spinner-border-sm me-2" />{t('loadingPdf')}
@@ -432,11 +453,23 @@ export default function Results() {
                         realIdx={realIdx}
                         isTable={isTable}
                         isEditing={isEditing}
+                        isHighlighted={activeHighlight?._idx === realIdx}
                         onStartEdit={() => startEdit(realIdx)}
                         onCancelEdit={cancelEdit}
                         onCommitEdit={val => commitEdit(realIdx, val)}
                         onCellEdit={(rowIdx, colKey, val) => updateTableCell(realIdx, rowIdx, colKey, val)}
                         editedValue={editedFields[realIdx]}
+                        onLocate={() => {
+                          if (!showPdf) setShowPdf(true)
+                          const hl = field.highlight
+                          const page = Number(field.page) || 1
+                          if (hl) {
+                            setActiveHighlight({ ...hl, value: String(field.value ?? ''), _idx: realIdx })
+                          } else {
+                            // Use PDF.js text layer search — works even without bbox
+                            setActiveHighlight({ page, value: String(field.value ?? ''), _idx: realIdx })
+                          }
+                        }}
                       />
                     )
                   })}
@@ -500,7 +533,7 @@ export default function Results() {
 
 
 // ── Field Card ────────────────────────────────────────────────────────────────
-function FieldCard({ field, realIdx, isTable, isEditing, onStartEdit, onCancelEdit, onCommitEdit, onCellEdit, editedValue }) {
+function FieldCard({ field, realIdx, isTable, isEditing, isHighlighted, onStartEdit, onCancelEdit, onCommitEdit, onCellEdit, editedValue, onLocate }) {
   const [localVal, setLocalVal] = useState(editedValue ?? field.value ?? '')
 
   useEffect(() => {
@@ -511,7 +544,14 @@ function FieldCard({ field, realIdx, isTable, isEditing, onStartEdit, onCancelEd
   const scoreColor = score >= 0.8 ? '#00a76f' : score >= 0.5 ? '#f59e0b' : '#ef4444'
 
   return (
-    <div className="card" style={{ borderLeft: `3px solid ${scoreColor}` }}>
+    <div
+      className="card"
+      style={{
+        borderLeft: `3px solid ${isHighlighted ? '#f59e0b' : scoreColor}`,
+        boxShadow: isHighlighted ? '0 0 0 2px rgba(245,158,11,0.3)' : undefined,
+        transition: 'box-shadow 0.2s',
+      }}
+    >
       <div className="card-body py-3 px-4">
 
         {/* ── Header row ── */}
@@ -525,8 +565,19 @@ function FieldCard({ field, realIdx, isTable, isEditing, onStartEdit, onCancelEd
               </span>
             )}
           </div>
-          <div className="d-flex align-items-center gap-3">
+          <div className="d-flex align-items-center gap-2">
             <ConfidenceBadge score={field.score ?? 0} />
+            {/* Locate in document — show whenever there's a non-null value to search for */}
+            {field.value != null && onLocate && (
+              <button
+                className={`btn btn-sm ${isHighlighted ? 'btn-warning' : 'btn-outline-secondary'}`}
+                style={{ padding: '2px 8px', fontSize: 12 }}
+                onClick={onLocate}
+                title={isHighlighted ? 'Highlighted in viewer' : 'Locate in document'}
+              >
+                <i className={`ti ${isHighlighted ? 'ti-map-pin-filled' : 'ti-map-pin'}`} />
+              </button>
+            )}
             {!isTable && !isEditing && (
               <button
                 className="btn btn-sm btn-outline-secondary"
@@ -566,7 +617,7 @@ function FieldCard({ field, realIdx, isTable, isEditing, onStartEdit, onCancelEd
         ) : (
           <div
             style={{
-              fontFamily: 'Courier New, monospace', fontSize: 13,
+              fontSize: 13,
               color: field.value != null ? 'var(--text-primary)' : '#6b7280',
               fontStyle: field.value != null ? 'normal' : 'italic',
               padding: '6px 10px',
@@ -667,7 +718,7 @@ function EditableCell({ value, onChange }) {
     return (
       <input
         className="form-control form-control-sm"
-        style={{ fontFamily: 'Courier New, monospace', fontSize: 12, minWidth: 80 }}
+        style={{ fontSize: 12, minWidth: 80 }}
         value={local}
         autoFocus
         onChange={e => setLocal(e.target.value)}
@@ -687,7 +738,6 @@ function EditableCell({ value, onChange }) {
         cursor: 'text', display: 'block',
         padding: '2px 6px', borderRadius: 4,
         border: '1px solid transparent',
-        fontFamily: 'Courier New, monospace',
         transition: 'border-color 0.15s',
         minHeight: 22,
       }}

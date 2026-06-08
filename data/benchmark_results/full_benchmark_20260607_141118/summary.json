@@ -1,0 +1,60 @@
+{
+  "generated": "2026-06-07T16:23:22.264182",
+  "models": [
+    {
+      "model": "Tesseract",
+      "docs_tested": 5,
+      "docs_success": 5,
+      "avg_s_page": 5.68,
+      "avg_CER_%": 7.4,
+      "avg_WER_%": 21.0,
+      "avg_TER_%": 22.97,
+      "total_chars": 146055,
+      "TEDS": "N/A"
+    },
+    {
+      "model": "TrOCR",
+      "docs_tested": 5,
+      "docs_success": 5,
+      "avg_s_page": 0.41,
+      "avg_CER_%": 96.5,
+      "avg_WER_%": 99.68,
+      "avg_TER_%": 99.87,
+      "total_chars": 5546,
+      "TEDS": "N/A"
+    },
+    {
+      "model": "DocTR",
+      "docs_tested": 5,
+      "docs_success": 5,
+      "avg_s_page": 7.73,
+      "avg_CER_%": 7.82,
+      "avg_WER_%": 26.21,
+      "avg_TER_%": 27.47,
+      "total_chars": 145374,
+      "TEDS": "N/A"
+    },
+    {
+      "model": "DeepDoctection",
+      "docs_tested": 5,
+      "docs_success": 5,
+      "avg_s_page": 5.69,
+      "avg_CER_%": 16.12,
+      "avg_WER_%": 20.53,
+      "avg_TER_%": 55.27,
+      "total_chars": 131162,
+      "TEDS": "N/A"
+    },
+    {
+      "model": "GLM-OCR (API)",
+      "docs_tested": 5,
+      "docs_success": 5,
+      "avg_s_page": 8.77,
+      "avg_CER_%": 7.32,
+      "avg_WER_%": 9.24,
+      "avg_TER_%": 33.22,
+      "total_chars": 144796,
+      "TEDS": "N/A"
+    }
+  ]
+}

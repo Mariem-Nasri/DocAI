@@ -1,0 +1,371 @@
+Output: /home/mariem/deepdoctection_project/data/benchmark_results/full_benchmark_20260607_141118
+
+============================================================
+Document: scanned_Test2  (20p total, testing 20p)
+GT available: yes
+============================================================
+
+  [Tesseract]
+    success | 104.3s total | 5.21s/page | 29587 chars | CER=24.74%  WER=40.5%  TER=66.15%
+
+  [TrOCR]
+  [TrOCR] loading model ...
+Loading weights:   0%|          | 0/478 [00:00<?, ?it/s]Loading weights:  40%|███▉      | 189/478 [00:00<00:00, 1889.28it/s]Loading weights:  79%|███████▉  | 378/478 [00:00<00:00, 1885.93it/s]Loading weights: 100%|██████████| 478/478 [00:00<00:00, 1930.23it/s]
+[transformers] [1mVisionEncoderDecoderModel LOAD REPORT[0m from: microsoft/trocr-base-printed
+Key                         | Status  | 
+----------------------------+---------+-
+encoder.pooler.dense.weight | MISSING | 
+encoder.pooler.dense.bias   | MISSING | 
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/transformers/generation/utils.py:1590: UserWarning: Using the model-agnostic default `max_length` (=21) to control the generation length. We recommend setting `max_new_tokens` to control the maximum length of the generation.
+  warnings.warn(
+    success | 7.3s total | 0.36s/page | 1774 chars | CER=95.36%  WER=99.55%  TER=99.76%
+
+  [DocTR]
+  [DocTR] loading model ...
+    success | 123.5s total | 6.17s/page | 29253 chars | CER=24.6%  WER=44.63%  TER=64.74%
+
+  [DeepDoctection]
+[0607 14:25.55 @<frozen importlib._bootstrap>:241]  INF  pikepdf C++ to Python logger bridge initialized
+  [DeepDoctection] loading analyzer ...
+[transformers] `DeformableDetrImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `DeformableDetrImageProcessor` instead.
+[transformers] `DetrImageProcessorFast` is deprecated. The `Fast` suffix for image processors has been removed; use `DetrImageProcessor` instead.
+[0607 14:25.56 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': False,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  39%|███▉      | 233/598 [00:00<00:00, 2329.35it/s]Loading weights:  78%|███████▊  | 466/598 [00:00<00:00, 2086.80it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2084.79it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 196/367 [00:00<00:00, 1955.99it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 1984.35it/s]
+[0607 14:25.57 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0607 14:25.58 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0607 14:25.59 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+[0607 14:26.07 @doctectionpipe.py:118]  INF  Processing benchmark_page_001.png
+[0607 14:26.10 @context.py:156]  INF  ImageLayoutService total: 1.8275 sec.
+[0607 14:26.10 @context.py:156]  INF  AnnotationNmsService total: 0.0054 sec.
+[0607 14:26.10 @context.py:156]  INF  SubImageLayoutService total: 0.0665 sec.
+[0607 14:26.10 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.10 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.10 @context.py:156]  INF  PubtablesSegmentationService total: 0.0186 sec.
+[0607 14:26.10 @context.py:156]  INF  ImageLayoutService total: 0.4503 sec.
+[0607 14:26.10 @context.py:156]  INF  TextExtractionService total: 0.1017 sec.
+[0607 14:26.10 @context.py:156]  INF  MatchingService total: 0.0019 sec.
+[0607 14:26.10 @context.py:156]  INF  TextOrderService total: 0.0051 sec.
+[0607 14:26.11 @doctectionpipe.py:118]  INF  Processing benchmark_page_002.png
+[0607 14:26.13 @context.py:156]  INF  ImageLayoutService total: 1.5854 sec.
+[0607 14:26.13 @context.py:156]  INF  AnnotationNmsService total: 0.0013 sec.
+[0607 14:26.13 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.13 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.14 @context.py:156]  INF  ImageLayoutService total: 0.6868 sec.
+[0607 14:26.15 @context.py:156]  INF  TextExtractionService total: 0.999 sec.
+[0607 14:26.15 @context.py:156]  INF  MatchingService total: 0.0136 sec.
+[0607 14:26.15 @context.py:156]  INF  TextOrderService total: 0.0433 sec.
+[0607 14:26.16 @doctectionpipe.py:118]  INF  Processing benchmark_page_003.png
+[0607 14:26.18 @context.py:156]  INF  ImageLayoutService total: 1.4818 sec.
+[0607 14:26.18 @context.py:156]  INF  AnnotationNmsService total: 0.0023 sec.
+[0607 14:26.18 @context.py:156]  INF  SubImageLayoutService total: 0.1687 sec.
+[0607 14:26.18 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.18 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.18 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.18 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.18 @context.py:156]  INF  PubtablesSegmentationService total: 0.0244 sec.
+[0607 14:26.19 @context.py:156]  INF  ImageLayoutService total: 0.5662 sec.
+[0607 14:26.19 @context.py:156]  INF  TextExtractionService total: 0.563 sec.
+[0607 14:26.19 @context.py:156]  INF  MatchingService total: 0.0086 sec.
+[0607 14:26.20 @context.py:156]  INF  TextOrderService total: 0.0467 sec.
+[0607 14:26.21 @doctectionpipe.py:118]  INF  Processing benchmark_page_004.png
+[0607 14:26.23 @context.py:156]  INF  ImageLayoutService total: 2.4283 sec.
+[0607 14:26.23 @context.py:156]  INF  AnnotationNmsService total: 0.0039 sec.
+[0607 14:26.23 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.23 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.24 @context.py:156]  INF  ImageLayoutService total: 0.5264 sec.
+[0607 14:26.24 @context.py:156]  INF  TextExtractionService total: 0.2304 sec.
+[0607 14:26.24 @context.py:156]  INF  MatchingService total: 0.0037 sec.
+[0607 14:26.24 @context.py:156]  INF  TextOrderService total: 0.0114 sec.
+[0607 14:26.25 @doctectionpipe.py:118]  INF  Processing benchmark_page_005.png
+[0607 14:26.27 @context.py:156]  INF  ImageLayoutService total: 1.5353 sec.
+[0607 14:26.27 @context.py:156]  INF  AnnotationNmsService total: 0.0023 sec.
+[0607 14:26.27 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.27 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.28 @context.py:156]  INF  ImageLayoutService total: 0.5594 sec.
+[0607 14:26.28 @context.py:156]  INF  TextExtractionService total: 0.6144 sec.
+[0607 14:26.28 @context.py:156]  INF  MatchingService total: 0.013 sec.
+[0607 14:26.28 @context.py:156]  INF  TextOrderService total: 0.0468 sec.
+[0607 14:26.30 @doctectionpipe.py:118]  INF  Processing benchmark_page_006.png
+[0607 14:26.31 @context.py:156]  INF  ImageLayoutService total: 1.4432 sec.
+[0607 14:26.31 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 14:26.31 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.31 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.32 @context.py:156]  INF  ImageLayoutService total: 0.498 sec.
+[0607 14:26.32 @context.py:156]  INF  TextExtractionService total: 0.5525 sec.
+[0607 14:26.32 @context.py:156]  INF  MatchingService total: 0.0084 sec.
+[0607 14:26.32 @context.py:156]  INF  TextOrderService total: 0.0226 sec.
+[0607 14:26.34 @doctectionpipe.py:118]  INF  Processing benchmark_page_007.png
+[0607 14:26.35 @context.py:156]  INF  ImageLayoutService total: 1.4773 sec.
+[0607 14:26.35 @context.py:156]  INF  AnnotationNmsService total: 0.002 sec.
+[0607 14:26.35 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.35 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.36 @context.py:156]  INF  ImageLayoutService total: 0.6293 sec.
+[0607 14:26.37 @context.py:156]  INF  TextExtractionService total: 0.8671 sec.
+[0607 14:26.37 @context.py:156]  INF  MatchingService total: 0.015 sec.
+[0607 14:26.37 @context.py:156]  INF  TextOrderService total: 0.0413 sec.
+[0607 14:26.38 @doctectionpipe.py:118]  INF  Processing benchmark_page_008.png
+[0607 14:26.40 @context.py:156]  INF  ImageLayoutService total: 1.4677 sec.
+[0607 14:26.40 @context.py:156]  INF  AnnotationNmsService total: 0.0017 sec.
+[0607 14:26.40 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:26.40 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:26.41 @context.py:156]  INF  ImageLayoutService total: 0.6983 sec.
+[0607 14:26.42 @context.py:156]  INF  TextExtractionService total: 0.9934 sec.
+[0607 14:26.42 @context.py:156]  INF  MatchingService total: 0.0312 sec.
+[0607 14:26.42 @context.py:156]  INF  TextOrderService total: 0.064 sec.
+[0607 14:26.43 @doctectionpipe.py:118]  INF  Processing benchmark_page_009.png
+[0607 14:26.45 @context.py:156]  INF  ImageLayoutService total: 1.6032 sec.
+[0607 14:26.45 @context.py:156]  INF  AnnotationNmsService total: 0.0017 sec.
+[0607 14:26.45 @context.py:156]  INF  SubImageLayoutService total: 0.1497 sec.
+[0607 14:26.45 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.45 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.45 @context.py:156]  INF  PubtablesSegmentationService total: 0.0076 sec.
+[0607 14:26.46 @context.py:156]  INF  ImageLayoutService total: 0.6804 sec.
+[0607 14:26.46 @context.py:156]  INF  TextExtractionService total: 0.7867 sec.
+[0607 14:26.46 @context.py:156]  INF  MatchingService total: 0.0101 sec.
+[0607 14:26.47 @context.py:156]  INF  TextOrderService total: 0.031 sec.
+[0607 14:26.48 @doctectionpipe.py:118]  INF  Processing benchmark_page_010.png
+[0607 14:26.50 @context.py:156]  INF  ImageLayoutService total: 1.4745 sec.
+[0607 14:26.50 @context.py:156]  INF  AnnotationNmsService total: 0.0014 sec.
+[0607 14:26.50 @context.py:156]  INF  SubImageLayoutService total: 0.1786 sec.
+[0607 14:26.50 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.50 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.50 @context.py:156]  INF  PubtablesSegmentationService total: 0.0121 sec.
+[0607 14:26.50 @context.py:156]  INF  ImageLayoutService total: 0.5153 sec.
+[0607 14:26.51 @context.py:156]  INF  TextExtractionService total: 0.4956 sec.
+[0607 14:26.51 @context.py:156]  INF  MatchingService total: 0.0066 sec.
+[0607 14:26.51 @context.py:156]  INF  TextOrderService total: 0.0172 sec.
+[0607 14:26.52 @doctectionpipe.py:118]  INF  Processing benchmark_page_011.png
+[0607 14:26.54 @context.py:156]  INF  ImageLayoutService total: 1.4733 sec.
+[0607 14:26.54 @context.py:156]  INF  AnnotationNmsService total: 0.0001 sec.
+[0607 14:26.54 @context.py:156]  INF  SubImageLayoutService total: 0.1731 sec.
+[0607 14:26.54 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.54 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.54 @context.py:156]  INF  PubtablesSegmentationService total: 0.02 sec.
+[0607 14:26.54 @context.py:156]  INF  ImageLayoutService total: 0.5551 sec.
+[0607 14:26.55 @context.py:156]  INF  TextExtractionService total: 0.5273 sec.
+[0607 14:26.55 @context.py:156]  INF  MatchingService total: 0.0066 sec.
+[0607 14:26.55 @context.py:156]  INF  TextOrderService total: 0.018 sec.
+[0607 14:26.56 @doctectionpipe.py:118]  INF  Processing benchmark_page_012.png
+[0607 14:26.58 @context.py:156]  INF  ImageLayoutService total: 1.4821 sec.
+[0607 14:26.58 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 14:26.58 @context.py:156]  INF  SubImageLayoutService total: 0.1695 sec.
+[0607 14:26.58 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.58 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:26.58 @context.py:156]  INF  PubtablesSegmentationService total: 0.0223 sec.
+[0607 14:26.58 @context.py:156]  INF  ImageLayoutService total: 0.5307 sec.
+[0607 14:26.59 @context.py:156]  INF  TextExtractionService total: 0.5665 sec.
+[0607 14:26.59 @context.py:156]  INF  MatchingService total: 0.0163 sec.
+[0607 14:26.59 @context.py:156]  INF  TextOrderService total: 0.0229 sec.
+[0607 14:27.00 @doctectionpipe.py:118]  INF  Processing benchmark_page_013.png
+[0607 14:27.02 @context.py:156]  INF  ImageLayoutService total: 1.5497 sec.
+[0607 14:27.02 @context.py:156]  INF  AnnotationNmsService total: 0.0001 sec.
+[0607 14:27.02 @context.py:156]  INF  SubImageLayoutService total: 0.1666 sec.
+[0607 14:27.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.02 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.02 @context.py:156]  INF  PubtablesSegmentationService total: 0.0168 sec.
+[0607 14:27.03 @context.py:156]  INF  ImageLayoutService total: 0.4756 sec.
+[0607 14:27.03 @context.py:156]  INF  TextExtractionService total: 0.4012 sec.
+[0607 14:27.03 @context.py:156]  INF  MatchingService total: 0.0056 sec.
+[0607 14:27.03 @context.py:156]  INF  TextOrderService total: 0.0135 sec.
+[0607 14:27.04 @doctectionpipe.py:118]  INF  Processing benchmark_page_014.png
+[0607 14:27.06 @context.py:156]  INF  ImageLayoutService total: 1.4646 sec.
+[0607 14:27.06 @context.py:156]  INF  AnnotationNmsService total: 0.0011 sec.
+[0607 14:27.06 @context.py:156]  INF  SubImageLayoutService total: 0.1665 sec.
+[0607 14:27.06 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.06 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.06 @context.py:156]  INF  PubtablesSegmentationService total: 0.0102 sec.
+[0607 14:27.07 @context.py:156]  INF  ImageLayoutService total: 0.4836 sec.
+[0607 14:27.07 @context.py:156]  INF  TextExtractionService total: 0.441 sec.
+[0607 14:27.07 @context.py:156]  INF  MatchingService total: 0.0057 sec.
+[0607 14:27.07 @context.py:156]  INF  TextOrderService total: 0.0133 sec.
+[0607 14:27.08 @doctectionpipe.py:118]  INF  Processing benchmark_page_015.png
+[0607 14:27.10 @context.py:156]  INF  ImageLayoutService total: 1.4463 sec.
+[0607 14:27.10 @context.py:156]  INF  AnnotationNmsService total: 0.0008 sec.
+[0607 14:27.10 @context.py:156]  INF  SubImageLayoutService total: 0.1676 sec.
+[0607 14:27.10 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.10 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.10 @context.py:156]  INF  PubtablesSegmentationService total: 0.0149 sec.
+[0607 14:27.11 @context.py:156]  INF  ImageLayoutService total: 0.5466 sec.
+[0607 14:27.11 @context.py:156]  INF  TextExtractionService total: 0.4758 sec.
+[0607 14:27.11 @context.py:156]  INF  MatchingService total: 0.0061 sec.
+[0607 14:27.11 @context.py:156]  INF  TextOrderService total: 0.021 sec.
+[0607 14:27.13 @doctectionpipe.py:118]  INF  Processing benchmark_page_016.png
+[0607 14:27.14 @context.py:156]  INF  ImageLayoutService total: 1.558 sec.
+[0607 14:27.14 @context.py:156]  INF  AnnotationNmsService total: 0.0021 sec.
+[0607 14:27.15 @context.py:156]  INF  SubImageLayoutService total: 0.1334 sec.
+[0607 14:27.15 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.15 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.15 @context.py:156]  INF  PubtablesSegmentationService total: 0.0137 sec.
+[0607 14:27.16 @context.py:156]  INF  ImageLayoutService total: 0.8669 sec.
+[0607 14:27.16 @context.py:156]  INF  TextExtractionService total: 0.9871 sec.
+[0607 14:27.17 @context.py:156]  INF  MatchingService total: 0.0152 sec.
+[0607 14:27.17 @context.py:156]  INF  TextOrderService total: 0.0461 sec.
+[0607 14:27.17 @doctectionpipe.py:118]  INF  Processing benchmark_page_017.png
+[0607 14:27.19 @context.py:156]  INF  ImageLayoutService total: 1.4374 sec.
+[0607 14:27.19 @context.py:156]  INF  AnnotationNmsService total: 0.0014 sec.
+[0607 14:27.19 @context.py:156]  INF  SubImageLayoutService total: 0.1006 sec.
+[0607 14:27.19 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.19 @maputils.py:119]  WRN  MappingContextManager error (BoundingBoxError): coordinates must be between 0 and 1. Will filter bounding box
+[0607 14:27.19 @context.py:156]  INF  PubtablesSegmentationService total: 0.0135 sec.
+[0607 14:27.20 @context.py:156]  INF  ImageLayoutService total: 0.4694 sec.
+[0607 14:27.20 @context.py:156]  INF  TextExtractionService total: 0.2235 sec.
+[0607 14:27.20 @context.py:156]  INF  MatchingService total: 0.003 sec.
+[0607 14:27.20 @context.py:156]  INF  TextOrderService total: 0.0081 sec.
+[0607 14:27.21 @doctectionpipe.py:118]  INF  Processing benchmark_page_018.png
+[0607 14:27.23 @context.py:156]  INF  ImageLayoutService total: 1.4529 sec.
+[0607 14:27.23 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 14:27.23 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:27.23 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:27.23 @context.py:156]  INF  ImageLayoutService total: 0.635 sec.
+[0607 14:27.24 @context.py:156]  INF  TextExtractionService total: 0.7866 sec.
+[0607 14:27.24 @context.py:156]  INF  MatchingService total: 0.0116 sec.
+[0607 14:27.24 @context.py:156]  INF  TextOrderService total: 0.0347 sec.
+[0607 14:27.26 @doctectionpipe.py:118]  INF  Processing benchmark_page_019.png
+[0607 14:27.27 @context.py:156]  INF  ImageLayoutService total: 1.4669 sec.
+[0607 14:27.27 @context.py:156]  INF  AnnotationNmsService total: 0.0015 sec.
+[0607 14:27.27 @context.py:156]  INF  SubImageLayoutService total: 0.0001 sec.
+[0607 14:27.27 @context.py:156]  INF  PubtablesSegmentationService total: 0.0001 sec.
+[0607 14:27.28 @context.py:156]  INF  ImageLayoutService total: 1.0298 sec.
+[0607 14:27.29 @context.py:156]  INF  TextExtractionService total: 0.9423 sec.
+[0607 14:27.29 @context.py:156]  INF  MatchingService total: 0.0194 sec.
+[0607 14:27.29 @context.py:156]  INF  TextOrderService total: 0.0762 sec.
+[0607 14:27.30 @doctectionpipe.py:118]  INF  Processing benchmark_page_020.png
+[0607 14:27.32 @context.py:156]  INF  ImageLayoutService total: 1.4056 sec.
+[0607 14:27.32 @context.py:156]  INF  AnnotationNmsService total: 0.0019 sec.
+[0607 14:27.32 @context.py:156]  INF  SubImageLayoutService total: 0.0 sec.
+[0607 14:27.32 @context.py:156]  INF  PubtablesSegmentationService total: 0.0 sec.
+[0607 14:27.32 @context.py:156]  INF  ImageLayoutService total: 0.4847 sec.
+[0607 14:27.33 @context.py:156]  INF  TextExtractionService total: 0.2695 sec.
+[0607 14:27.33 @context.py:156]  INF  MatchingService total: 0.0052 sec.
+[0607 14:27.33 @context.py:156]  INF  TextOrderService total: 0.0101 sec.
+    success | 85.9s total | 4.3s/page | 19804 chars | CER=42.41%  WER=47.59%  TER=87.58%
+Traceback (most recent call last):
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 430, in <module>
+    run_benchmark(out_dir)
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 345, in run_benchmark
+    UNLOADERS[model_name]()
+  File "/home/mariem/deepdoctection_project/ocr/run_full_benchmark.py", line 235, in unload_deepdoctection
+    torch.cuda.empty_cache()
+  File "/home/mariem/deepdoctection_project/.venv/lib/python3.10/site-packages/torch/cuda/memory.py", line 280, in empty_cache
+    torch._C._cuda_emptyCache()
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

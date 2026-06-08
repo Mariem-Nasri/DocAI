@@ -1,0 +1,31 @@
+<table>
+  <tr>
+    <td></td>
+    <td>DLR#8.7: 245 quality, updated, saved priority datasets published free of charge with essential metadata in an open and reusable format on the platform data-gov-ma (or linked to a sectoral data platform, from a baseline of 145 datasets.</td>
+    <td>DLR#8.7: 8,582,000 From a baseline of 145 datasets, for each five (5) new datasets, 429,100 available for withdrawal, up to 8,582,000.</td>
+  </tr>
+  <tr>
+    <td>(9) Front-end Fee to be paid pursuant to Section 2.03 of this Agreement in accordance with Section 2.05(b) of the General Conditions</td>
+    <td>column to be left blank</td>
+    <td>965,500</td>
+  </tr>
+  <tr>
+    <td>TOTAL AMOUNT</td>
+    <td></td>
+    <td>386,200,000</td>
+  </tr>
+</table>
+
+B. Withdrawal Conditions; Withdrawal Period
+
+1. Notwithstanding the provisions of Part A of this Section, no withdrawal shall be made:
+
+   (a) on the basis of DLRs achieved prior to the Signature Date; or
+
+   (b) for any DLR under Categories (1) to (8), until and unless the Borrower has furnished evidence satisfactory to the Bank that said DLR has been achieved.
+
+2. Notwithstanding the provisions of Part B.1(b) of this Section, the Borrower may withdraw an amount not to exceed EUR96,550,000 as an advance; provided, however, that if the DLRs in the opinion of the Bank, are not achieved by the Closing Date, the Borrower shall refund such advance the Bank promptly upon notice thereof by the Bank. Except as otherwise agreed with the Borrower, the Bank shall cancel the amount so refunded. Any further withdrawals requested as an advance under any Category shall be permitted only on such terms and conditions as the Bank shall specify by notice to the Borrower.
+
+3. Notwithstanding the provisions of Part B.1(b) of this Section, if any of the DLRs under Category (1),(2),(3),(4),(5),(6), (7) or (8) has not been achieved, the Bank may, by notice to the Borrower: (a) reallocate all or a portion of the proceeds of the Loan then allocated to said DLR to any other DLR; and/or (b) cancel all or a portion of the proceeds of the Loan then allocated to said DLR.
+
+4. The Closing Date is December 31, 2025.

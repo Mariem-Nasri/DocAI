@@ -55,16 +55,42 @@ TABLE EXTRACTION RESULT:
 SURROUNDING PARAGRAPH TEXT (clauses near the table):
 {surrounding_text}
 
-INSTRUCTIONS:
-1. Start with the table value — it is the numeric/factual anchor.
-2. Search the paragraph text for clauses that:
-   - Define WHEN this value applies (conditions)
-   - State what HAPPENS if this threshold is exceeded (consequence)
-   - Carve out EXCEPTIONS ("provided that", "unless", "except")
-   - Set the MEASUREMENT BASIS (tested quarterly, on last day of fiscal year, etc.)
-3. Combine table value + paragraph context into a complete rule statement.
-4. If no qualifying paragraph text found, the rule_context should restate the table value cleanly.
-5. Do NOT invent conditions or values not present in the text.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THINKING PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before producing output, reason through the following internally:
+
+1. ANCHOR — accept the table value as the numeric/factual ground truth.
+   If it is null or low-confidence, note this and weight the paragraph text higher.
+
+2. SCAN CONDITIONS — search the paragraph text for trigger phrases:
+   - "if", "when", "provided that", "so long as", "at any time that"
+   - These define WHEN the table value applies.
+
+3. SCAN CONSEQUENCES — search for outcome phrases:
+   - "shall constitute an Event of Default", "shall be increased by",
+     "shall not be permitted", "shall repay"
+   - These define WHAT HAPPENS when the threshold is breached.
+
+4. SCAN EXCEPTIONS — search for carve-out phrases:
+   - "unless", "except", "other than", "notwithstanding"
+   - These define situations where the rule does NOT apply.
+
+5. SCAN MEASUREMENT — search for testing/frequency phrases:
+   - "tested quarterly", "as of the last day of", "on each Reporting Date"
+   - These define HOW and WHEN compliance is measured.
+
+6. COMPOSE — combine anchor value + conditions + consequences + exceptions
+   into a single coherent rule statement. If no clauses are found,
+   restate the table value cleanly.
+
+7. VERIFY — confirm that no invented conditions or values appear in your output.
+
+Do NOT expose this reasoning in your output.
+Only the final structured JSON should appear.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Return ONLY JSON, no explanation:
 {{

@@ -69,7 +69,7 @@ def _extract_candidate_snippets(ocr_text: str, key_name: str,
         sentences = re.split(r'(?<=[.!?])\s+|\n{2,}', text)
         for sent in sentences:
             sent = sent.strip()
-            if len(sent) < 20 or len(sent) > 600:
+            if len(sent) < 20 or len(sent) > 1200:
                 continue
             if not key_pattern.search(sent):
                 continue
@@ -147,6 +147,34 @@ RULES:
 3. Prefer the snippet closest to a formal definition, but accept any operational description.
 4. If multiple snippets are relevant, use the most complete and direct one.
 5. If NO snippet meaningfully answers "What is {key_name}?", return empty string — do NOT hallucinate.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THINKING PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before producing output, reason through the following internally:
+
+1. RANK the snippets — identify which one is the most authoritative answer
+   to "What is {key_name}?":
+   - Snippets from a definitions section outrank body clause references.
+   - Snippets with "means", "shall mean", "is defined as" outrank operational ones.
+   - Snippets with a higher word overlap with the key name are more relevant.
+
+2. CHECK COMPLETENESS — does the top snippet fully express the definition,
+   or is it a partial fragment? If partial, check if a neighbouring snippet
+   completes it.
+
+3. VERIFY VERBATIM — confirm you are copying the exact wording from the snippet,
+   not paraphrasing. Only strip leading clause numbers (e.g. "3.02.").
+
+4. REJECT HALLUCINATION — if none of the snippets meaningfully answer
+   "What is {key_name}?", return an empty string. Never compose a definition
+   from background knowledge.
+
+Do NOT expose this reasoning in your output.
+Only output the final JSON.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Return ONLY JSON:
 {{

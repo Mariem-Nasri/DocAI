@@ -17,9 +17,104 @@ Uses qwen2.5:7b (Ollama) or llama-3.3-70b-versatile (Groq).
 Called when Document Map routes a key to a "table" type section.
 """
 
+import re
 from pathlib import Path
 
 _PROMPTS_DIR = Path(__file__).parent / "prompts"
+
+
+# ── HTML table parsing (zero-loss extraction when OCR outputs HTML) ───────────
+
+def _parse_html_tables(text: str) -> list[dict]:
+    """
+    Extract all HTML tables from OCR text using BeautifulSoup.
+    Returns a list of {title, headers, rows} dicts, one per <table> found.
+    Preserves every cell including empty-header label columns and aggregate rows.
+    """
+    try:
+        from bs4 import BeautifulSoup
+    except ImportError:
+        return []
+
+    tables = []
+    table_pattern = re.compile(r'<table\b[^>]*>.*?</table>', re.DOTALL | re.IGNORECASE)
+    heading_pattern = re.compile(r'^#{1,3}\s*(.+?)\s*$', re.MULTILINE)
+
+    for m in table_pattern.finditer(text):
+        html = m.group(0)
+        # Look back up to 300 chars for the nearest preceding heading
+        preceding = text[max(0, m.start() - 300):m.start()]
+        heading_matches = list(heading_pattern.finditer(preceding))
+        raw_title = heading_matches[-1].group(1).strip() if heading_matches else ""
+
+        soup = BeautifulSoup(html, "lxml")
+        trs = soup.find_all("tr")
+        if not trs:
+            continue
+
+        # First <tr> = headers
+        header_cells = trs[0].find_all(["th", "td"])
+        headers = [c.get_text(separator=" ", strip=True) for c in header_cells]
+
+        # Remaining rows = data
+        rows = []
+        for tr in trs[1:]:
+            cells = tr.find_all(["th", "td"])
+            if not cells:
+                continue
+            row = {}
+            for i, cell in enumerate(cells):
+                key = headers[i] if i < len(headers) else f"col_{i}"
+                row[key] = cell.get_text(separator=" ", strip=True)
+            rows.append(row)
+
+        if rows:
+            tables.append({
+                "title":   raw_title,
+                "headers": headers,
+                "rows":    rows,
+            })
+
+    return tables
+
+
+def _select_table_by_key(tables: list[dict], key_name: str, key_desc: str) -> dict | None:
+    """
+    Pick the best matching table for key_name without an LLM call.
+    Priority: exact title match > title contains key > word overlap > largest table.
+    """
+    if not tables:
+        return None
+    if len(tables) == 1:
+        return tables[0]
+
+    key_lower = key_name.lower().strip()
+
+    # Priority 1: exact title match (case-insensitive)
+    for t in tables:
+        if t["title"].lower().strip() == key_lower:
+            return t
+
+    # Priority 2: title contains key name or key name contains title
+    for t in tables:
+        title_lower = t["title"].lower().strip()
+        if title_lower and (title_lower in key_lower or key_lower in title_lower):
+            return t
+
+    # Priority 3: word overlap between key name/description and table title + headers
+    query_words = set(re.split(r'\W+', (key_name + " " + key_desc).lower()))
+    query_words.discard("")
+
+    best, best_score = None, -1
+    for t in tables:
+        candidate_text = (t["title"] + " " + " ".join(t["headers"])).lower()
+        candidate_words = set(re.split(r'\W+', candidate_text))
+        score = len(query_words & candidate_words)
+        # Tie-break: prefer larger tables
+        if score > best_score or (score == best_score and len(t["rows"]) > len(best["rows"] if best else [])):
+            best, best_score = t, score
+
+    return best
 
 def _build_prompt(key_name: str, key_desc: str, page_texts: str) -> str:
     return f"""
@@ -129,10 +224,20 @@ Every extracted row must:
 Discard:
 - decorative separators
 - repeated headers
-- page footers
 - noise artifacts
 
-8. CONFIDENCE SCORING
+8a. ROW LABEL COLUMN
+If the first column contains text descriptors but has no explicit header:
+- Treat it as a label column with an empty string "" as its header
+- Map each cell in that column to the "" key — never drop it or shift it into
+  an adjacent column
+
+8b. AGGREGATE ROWS
+Any row whose values are aggregations of the other rows (sums, totals, subtotals)
+is a data row and must be kept, not discarded as a footer.
+If such a row has a label in the first column, preserve it using the "" header rule above.
+
+8b. CONFIDENCE SCORING
 HIGH:
 - table structure is clear
 - headers are reliable
@@ -147,7 +252,12 @@ LOW:
 - major ambiguity exists
 - matching table uncertain
 
-9. THINKING PROCESS
+9. DEDUPLICATION
+If two rows carry the same underlying numeric values with only formatting differences
+(currency symbols, spacing, punctuation), keep only one — the one with the most
+complete label and formatting.
+
+10. THINKING PROCESS
 Before output:
 - identify candidate tables
 - reconstruct structure internally
@@ -211,6 +321,22 @@ def run(key_name: str, key_desc: str, page_texts: str, client) -> dict:
 
     if not page_texts.strip():
         return empty
+
+    # ── HTML-first path: parse directly when OCR outputs HTML tables ──────────
+    html_tables = _parse_html_tables(page_texts)
+    if html_tables:
+        chosen = _select_table_by_key(html_tables, key_name, key_desc)
+        if chosen and chosen["rows"]:
+            print(f"  [Tables] HTML parse → table='{chosen['title']}'  "
+                  f"rows={len(chosen['rows'])}  conf=high")
+            return {
+                "table_title": chosen["title"] or key_name,
+                "headers":     chosen["headers"],
+                "rows":        chosen["rows"],
+                "page":        None,
+                "confidence":  "high",
+                "reasoning":   "Parsed directly from HTML table in OCR output",
+            }
 
     prompt = _build_prompt(key_name, key_desc, page_texts)
 

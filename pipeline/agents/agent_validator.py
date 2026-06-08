@@ -160,18 +160,43 @@ DEFINITION FROM DOCUMENT:
 DOCUMENT TEXT (relevant pages):
 {page_text}
 
-INSTRUCTIONS:
-1. Check if the value appears in the document text above.
-2. If the value is wrong or null: search the document text for the correct value.
-3. If found: return the corrected, normalized value.
-4. If genuinely not in the document: return null for value.
-5. Normalize the value to the expected format.
-6. Score 0.0–1.0:
-   1.0 = found verbatim, correct format
-   0.8 = found with minor normalization
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THINKING PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before producing output, reason through the following internally:
+
+1. LOCATE the extracted value in the document text.
+   - Does it appear verbatim? If yes, the extraction is likely correct.
+   - Does it appear in a different form (different units, spacing, abbreviation)?
+
+2. DIAGNOSE the format issue.
+   - What specifically is wrong with the current value?
+   - Is it a formatting problem (missing %, wrong separator) or a wrong value?
+
+3. SEARCH for the correct value if the extracted one is wrong or null.
+   - Look for the key name and synonyms in the document text.
+   - Look near the definition text for numeric or date values.
+   - Prefer values that appear in tables or numbered clauses over prose.
+
+4. NORMALIZE the found value to the expected format:
+   - percentage → add % if missing, strip extra text
+   - ratio      → rewrite as "X.XX to 1.00"
+   - date       → rewrite as YYYY-MM-DD
+   - currency   → include currency code + amount
+   - number     → strip non-numeric characters except . and ,
+
+5. SCORE your confidence honestly:
+   1.0 = found verbatim in document, correct format
+   0.8 = found with minor normalization applied
    0.6 = inferred from context, high confidence
-   0.4 = best guess, low confidence
-   0.0 = not found in document
+   0.4 = best guess, uncertain
+   0.0 = genuinely absent from the document
+
+Do NOT expose this reasoning in your output.
+Only output the final JSON.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Return ONLY JSON:
 {{
@@ -240,7 +265,7 @@ def run(key_name: str,
 
     if check["valid"] and confidence >= 0.7:
         # Good format + decent confidence → accept without LLM
-        score = min(1.0, confidence + 0.05)
+        score = confidence
         print(f"  {GREEN}[Validator] Accepted:{RESET} format valid, conf={confidence:.2f} → score={score:.2f}")
         return {
             "value":        check["normalized"],

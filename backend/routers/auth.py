@@ -109,4 +109,58 @@ async def login(form_data: OAuth2PasswordRequestForm = Depends()):
 
 @router.get("/me")
 async def get_me(token: str = Depends(oauth2_scheme)):
-    return get_current_user(token)
+    user = get_current_user(token)
+    full = db.get_user(user["email"]) or {}
+    return {
+        **user,
+        "notify_doc_complete": full.get("notify_doc_complete", True),
+        "notify_doc_error":    full.get("notify_doc_error", True),
+    }
+
+
+class ProfileUpdate(BaseModel):
+    name:                str | None = None
+    current_password:    str | None = None
+    new_password:        str | None = None
+    notify_doc_complete: bool | None = None
+    notify_doc_error:    bool | None = None
+
+
+@router.put("/profile")
+async def update_profile(body: ProfileUpdate, token: str = Depends(oauth2_scheme)):
+    me = get_current_user(token)
+    user = db.get_user(me["email"])
+
+    updates = {}
+
+    if body.name is not None:
+        name = body.name.strip()
+        if not name:
+            raise HTTPException(status_code=400, detail="Name cannot be empty")
+        updates["name"] = name
+
+    if body.new_password is not None:
+        if not body.current_password:
+            raise HTTPException(status_code=400, detail="Current password required to set a new one")
+        if not pwd_context.verify(body.current_password, user["hashed_password"]):
+            raise HTTPException(status_code=400, detail="Current password is incorrect")
+        if len(body.new_password) < 6:
+            raise HTTPException(status_code=400, detail="New password must be at least 6 characters")
+        updates["hashed_password"] = pwd_context.hash(body.new_password)
+
+    if body.notify_doc_complete is not None:
+        updates["notify_doc_complete"] = body.notify_doc_complete
+    if body.notify_doc_error is not None:
+        updates["notify_doc_error"] = body.notify_doc_error
+
+    if updates:
+        db.update_user_profile(me["email"], updates)
+
+    updated = db.get_user(me["email"])
+    return {
+        "email": updated["email"],
+        "name":  updated["name"],
+        "role":  updated["role"],
+        "notify_doc_complete": updated.get("notify_doc_complete", True),
+        "notify_doc_error":    updated.get("notify_doc_error", True),
+    }

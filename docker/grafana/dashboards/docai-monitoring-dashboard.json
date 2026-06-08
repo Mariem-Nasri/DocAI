@@ -216,27 +216,135 @@
       "type": "logs"
     },
     {
+      "id": 30,
+      "type": "row",
+      "title": "Host Overview",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 1
+      },
+      "collapsed": false
+    },
+    {
+      "id": 31,
+      "type": "timeseries",
+      "title": "Host CPU Usage (%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "expr": "(1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[1m]))) * 100",
+          "legendFormat": "CPU %",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "type": "timeseries",
+      "title": "Host Memory Usage",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 25,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
+      "targets": [
+        {
+          "expr": "node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes",
+          "legendFormat": "Used",
+          "refId": "A"
+        },
+        {
+          "expr": "node_memory_MemAvailable_bytes",
+          "legendFormat": "Available",
+          "refId": "B"
+        }
+      ]
+    },
+    {
       "id": 10,
       "type": "row",
       "title": "Container CPU",
-      "gridPos": { "x": 0, "y": 24, "w": 24, "h": 1 },
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
       "id": 11,
       "type": "timeseries",
-      "title": "CPU Usage per Container (%)",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 25, "w": 24, "h": 8 },
+      "title": "CPU Usage per Container (% of all host CPUs)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 24,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "percent" },
+        "defaults": {
+          "unit": "percent",
+          "min": 0
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
       "targets": [
         {
-          "expr": "sum(rate(container_cpu_usage_seconds_total{image!=\"\", name=~\"$container\"}[1m])) by (name) * 100",
-          "legendFormat": "{{name}}",
+          "expr": "sum(rate(container_cpu_usage_seconds_total{id=~\"/docker/.+\", cname!=\"\"}[1m])) by (cname) / scalar(count(node_cpu_seconds_total{mode=\"idle\"})) * 100",
+          "legendFormat": "{{cname}}",
           "refId": "A"
         }
       ]
@@ -245,24 +353,44 @@
       "id": 12,
       "type": "row",
       "title": "Container Memory",
-      "gridPos": { "x": 0, "y": 33, "w": 24, "h": 1 },
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
       "id": 13,
       "type": "timeseries",
       "title": "RAM Usage per Container",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 34, "w": 12, "h": 8 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 12,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "bytes" },
+        "defaults": {
+          "unit": "bytes"
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
       "targets": [
         {
-          "expr": "container_memory_working_set_bytes{image!=\"\", name=~\"$container\"}",
-          "legendFormat": "{{name}}",
+          "expr": "container_memory_working_set_bytes{id=~\"/docker/.+\", cname!=\"\"}",
+          "legendFormat": "{{cname}}",
           "refId": "A"
         }
       ]
@@ -271,174 +399,501 @@
       "id": 14,
       "type": "timeseries",
       "title": "RAM % of Limit per Container",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 12, "y": 34, "w": 12, "h": 8 },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 43,
+        "w": 12,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "percent", "max": 100 },
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
       "targets": [
         {
-          "expr": "container_memory_working_set_bytes{image!=\"\", name=~\"$container\", container_spec_memory_limit_bytes!=0} / container_spec_memory_limit_bytes{image!=\"\", name=~\"$container\", container_spec_memory_limit_bytes!=0} * 100",
-          "legendFormat": "{{name}}",
+          "expr": "container_memory_working_set_bytes{id=~\"/docker/.+\", cname!=\"\"} / on(cname) (container_spec_memory_limit_bytes{cname!=\"\"} != 0) * 100",
+          "legendFormat": "{{cname}}",
           "refId": "A"
         }
       ]
     },
     {
-      "id": 15,
+      "id": 40,
       "type": "row",
-      "title": "Container Network & Disk",
-      "gridPos": { "x": 0, "y": 42, "w": 24, "h": 1 },
+      "title": "External API Latency (GLM-OCR + Groq)",
+      "gridPos": {
+        "x": 0,
+        "y": 68,
+        "w": 24,
+        "h": 1
+      },
       "collapsed": false
     },
     {
-      "id": 16,
+      "id": 41,
       "type": "timeseries",
-      "title": "Network RX per Container",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 43, "w": 12, "h": 8 },
+      "title": "OCR API Call Duration P95 (GLM \u2014 z.ai)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 69,
+        "w": 12,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "Bps" },
+        "defaults": {
+          "unit": "s"
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
-      "targets": [
-        {
-          "expr": "sum(rate(container_network_receive_bytes_total{image!=\"\", name=~\"$container\"}[1m])) by (name)",
-          "legendFormat": "{{name}}",
-          "refId": "A"
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
         }
-      ]
-    },
-    {
-      "id": 17,
-      "type": "timeseries",
-      "title": "Network TX per Container",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 12, "y": 43, "w": 12, "h": 8 },
-      "fieldConfig": {
-        "defaults": { "unit": "Bps" },
-        "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
       "targets": [
         {
-          "expr": "sum(rate(container_network_transmit_bytes_total{image!=\"\", name=~\"$container\"}[1m])) by (name)",
-          "legendFormat": "{{name}}",
-          "refId": "A"
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "type": "timeseries",
-      "title": "Disk Read/Write per Container",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 51, "w": 24, "h": 8 },
-      "fieldConfig": {
-        "defaults": { "unit": "Bps" },
-        "overrides": []
-      },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
-      "targets": [
-        {
-          "expr": "sum(rate(container_fs_reads_bytes_total{image!=\"\", name=~\"$container\"}[1m])) by (name)",
-          "legendFormat": "{{name}} read",
+          "expr": "histogram_quantile(0.95, sum(rate(docai_ocr_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "P95",
           "refId": "A"
         },
         {
-          "expr": "sum(rate(container_fs_writes_bytes_total{image!=\"\", name=~\"$container\"}[1m])) by (name)",
-          "legendFormat": "{{name}} write",
+          "expr": "histogram_quantile(0.50, sum(rate(docai_ocr_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "P50",
           "refId": "B"
         }
       ]
     },
     {
-      "id": 19,
-      "type": "row",
-      "title": "GPU (NVIDIA)",
-      "gridPos": { "x": 0, "y": 59, "w": 24, "h": 1 },
-      "collapsed": false
-    },
-    {
-      "id": 20,
+      "id": 42,
       "type": "timeseries",
-      "title": "GPU Utilization (%)",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 60, "w": 12, "h": 8 },
+      "title": "Full Pipeline Duration P95 (incl. Groq LLM calls)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 69,
+        "w": 12,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "percent", "max": 100 },
+        "defaults": {
+          "unit": "s"
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
-      "targets": [
-        {
-          "expr": "DCGM_FI_DEV_GPU_UTIL",
-          "legendFormat": "GPU {{gpu}}",
-          "refId": "A"
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
         }
-      ]
-    },
-    {
-      "id": 21,
-      "type": "timeseries",
-      "title": "GPU Memory Used / Free",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 12, "y": 60, "w": 12, "h": 8 },
-      "fieldConfig": {
-        "defaults": { "unit": "bytes" },
-        "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_FB_USED * 1048576",
-          "legendFormat": "GPU {{gpu}} used",
+          "expr": "histogram_quantile(0.95, sum(rate(docai_pipeline_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "P95",
           "refId": "A"
         },
         {
-          "expr": "DCGM_FI_DEV_FB_FREE * 1048576",
-          "legendFormat": "GPU {{gpu}} free",
+          "expr": "histogram_quantile(0.50, sum(rate(docai_pipeline_duration_seconds_bucket[5m])) by (le))",
+          "legendFormat": "P50",
           "refId": "B"
         }
       ]
     },
     {
-      "id": 22,
+      "id": 43,
       "type": "timeseries",
-      "title": "GPU Temperature (°C)",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 0, "y": 68, "w": 12, "h": 8 },
+      "title": "Pipeline Step Duration P95",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 77,
+        "w": 24,
+        "h": 8
+      },
       "fieldConfig": {
-        "defaults": { "unit": "celsius" },
+        "defaults": {
+          "unit": "s"
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom"
+        }
+      },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_GPU_TEMP",
-          "legendFormat": "GPU {{gpu}} temp",
+          "expr": "histogram_quantile(0.95, sum(rate(docai_pipeline_step_duration_seconds_bucket[5m])) by (le, step))",
+          "legendFormat": "{{step}}",
           "refId": "A"
         }
       ]
     },
     {
-      "id": 23,
-      "type": "timeseries",
-      "title": "GPU Power Usage (W)",
-      "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "gridPos": { "x": 12, "y": 68, "w": 12, "h": 8 },
+      "id": 50,
+      "type": "row",
+      "title": "GLM-OCR Cost & Usage",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 86,
+        "w": 24,
+        "h": 1
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "panels": []
+    },
+    {
+      "id": 51,
+      "type": "stat",
+      "title": "Total GLM-OCR Spend",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 87,
+        "w": 6,
+        "h": 5
+      },
       "fieldConfig": {
-        "defaults": { "unit": "watt" },
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 4,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.5
+              },
+              {
+                "color": "red",
+                "value": 2.0
+              }
+            ]
+          }
+        },
         "overrides": []
       },
-      "options": { "legend": { "displayMode": "table", "placement": "bottom" } },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
       "targets": [
         {
-          "expr": "DCGM_FI_DEV_POWER_USAGE",
-          "legendFormat": "GPU {{gpu}} power",
+          "expr": "docai_glm_cost_usd_total",
+          "legendFormat": "Total spend",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "type": "stat",
+      "title": "Total GLM-OCR Tokens",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 87,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "expr": "docai_glm_tokens_total",
+          "legendFormat": "Tokens",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "type": "stat",
+      "title": "GLM-OCR Spend Rate (last 1h)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 87,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 6,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.01
+              },
+              {
+                "color": "red",
+                "value": 0.1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "expr": "increase(docai_glm_cost_usd_total[1h])",
+          "legendFormat": "$/hr",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "type": "stat",
+      "title": "Avg Cost per Document",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 87,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 5,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.001
+              },
+              {
+                "color": "red",
+                "value": 0.01
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "expr": "docai_glm_cost_usd_total / clamp_min(docai_documents_processed_total, 1)",
+          "legendFormat": "$/doc",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "type": "timeseries",
+      "title": "Cumulative GLM-OCR Spend (USD)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 92,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "fillOpacity": 15,
+            "gradientMode": "opacity",
+            "lineWidth": 2
+          },
+          "color": {
+            "fixedColor": "#4a72a8",
+            "mode": "fixed"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "docai_glm_cost_usd_total",
+          "legendFormat": "Cumulative spend",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "type": "timeseries",
+      "title": "GLM-OCR Tokens Consumed (rate/min)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 92,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 60,
+            "lineWidth": 0
+          },
+          "color": {
+            "fixedColor": "#7eb3e8",
+            "mode": "fixed"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "expr": "rate(docai_glm_tokens_total[5m]) * 60",
+          "legendFormat": "Tokens/min",
           "refId": "A"
         }
       ]
@@ -456,9 +911,12 @@
       {
         "name": "container",
         "type": "query",
-        "label": "Container",
-        "datasource": { "type": "prometheus", "uid": "prometheus" },
-        "query": "label_values(container_cpu_usage_seconds_total{image!=\"\", name!=\"\"}, name)",
+        "label": "Container (short ID)",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "query": "label_values(container_cpu_usage_seconds_total{id=~\"/docker/.+\"}, id)",
         "multi": true,
         "includeAll": true,
         "current": {}
@@ -473,5 +931,5 @@
   "timezone": "browser",
   "title": "DocAI Monitoring",
   "uid": "docai-monitoring",
-  "version": 1
+  "version": 4
 }

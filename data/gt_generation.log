@@ -1,0 +1,97 @@
+[lighton-gt] Loading model ...
+[lighton] Loading lightonai/LightOnOCR-2-1B  (torch.bfloat16 on cuda) …
+[transformers] You are using a model of type `mistral3` to instantiate a model of type `lighton_ocr`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+Loading weights:   0%|          | 0/532 [00:00<?, ?it/s]Loading weights:   0%|          | 1/532 [00:00<02:03,  4.31it/s]Loading weights:   7%|▋         | 38/532 [00:00<00:03, 141.59it/s]Loading weights:  15%|█▍        | 78/532 [00:00<00:01, 230.18it/s]Loading weights:  21%|██▏       | 114/532 [00:00<00:01, 263.73it/s]Loading weights:  29%|██▉       | 156/532 [00:00<00:01, 311.74it/s]Loading weights:  36%|███▌      | 192/532 [00:00<00:01, 324.63it/s]Loading weights:  44%|████▍     | 234/532 [00:00<00:00, 353.45it/s]Loading weights:  51%|█████     | 272/532 [00:00<00:00, 359.36it/s]Loading weights:  58%|█████▊    | 310/532 [00:01<00:00, 362.26it/s]Loading weights:  65%|██████▌   | 348/532 [00:01<00:00, 352.49it/s]Loading weights:  72%|███████▏  | 384/532 [00:01<00:00, 329.99it/s]Loading weights:  79%|███████▊  | 418/532 [00:01<00:00, 323.85it/s]Loading weights:  85%|████████▍ | 451/532 [00:01<00:00, 323.54it/s]Loading weights:  91%|█████████ | 484/532 [00:01<00:00, 320.81it/s]Loading weights:  97%|█████████▋| 517/532 [00:01<00:00, 307.43it/s]Loading weights: 100%|██████████| 532/532 [00:01<00:00, 298.88it/s]
+[lighton] Model ready in 9.2s  (device=cuda)
+[lighton-gt] Model ready.
+
+
+============================================================
+Processing: scanned_Test2
+============================================================
+  20 pages in doc, processing 20
+  page 1/20: running LightOn ... done in 7.0s  (243 chars)
+  page 2/20: running LightOn ... done in 23.4s  (2246 chars)
+  page 3/20: running LightOn ... done in 17.3s  (1349 chars)
+  page 4/20: running LightOn ... done in 10.1s  (561 chars)
+  page 5/20: running LightOn ... done in 13.5s  (1614 chars)
+  page 6/20: running LightOn ... done in 12.5s  (1469 chars)
+  page 7/20: running LightOn ... done in 18.4s  (2140 chars)
+  page 8/20: running LightOn ... done in 23.2s  (2254 chars)
+  page 9/20: running LightOn ... done in 22.6s  (2029 chars)
+  page 10/20: running LightOn ... done in 26.4s  (1870 chars)
+  page 11/20: running LightOn ... done in 27.9s  (2071 chars)
+  page 12/20: running LightOn ... done in 33.3s  (2002 chars)
+  page 13/20: running LightOn ... done in 24.0s  (1693 chars)
+  page 14/20: running LightOn ... done in 22.1s  (1705 chars)
+  page 15/20: running LightOn ... done in 21.7s  (1653 chars)
+  page 16/20: running LightOn ... done in 23.6s  (2158 chars)
+  page 17/20: running LightOn ... done in 13.8s  (735 chars)
+  page 18/20: running LightOn ... done in 18.8s  (1899 chars)
+  page 19/20: running LightOn ... done in 20.6s  (2214 chars)
+  page 20/20: running LightOn ... done in 8.7s  (564 chars)
+  -> GT saved: /home/mariem/deepdoctection_project/data/gt/scanned_Test2/  (389.0s total, 19.5s/page avg)
+
+============================================================
+Processing: scanned_exhibit1
+============================================================
+  4 pages in doc, processing 4
+  page 1/4: running LightOn ... done in 26.9s  (2181 chars)
+  page 2/4: running LightOn ... done in 23.8s  (2140 chars)
+  page 3/4: running LightOn ... done in 23.6s  (2619 chars)
+  page 4/4: running LightOn ... done in 13.8s  (1053 chars)
+  -> GT saved: /home/mariem/deepdoctection_project/data/gt/scanned_exhibit1/  (88.1s total, 22.0s/page avg)
+
+============================================================
+Processing: scanned_exhibit4.52
+============================================================
+  8 pages in doc, processing 8
+  page 1/8: running LightOn ... done in 39.9s  (4243 chars)
+  page 2/8: running LightOn ... done in 35.1s  (4186 chars)
+  page 3/8: running LightOn ... done in 33.9s  (4181 chars)
+  page 4/8: running LightOn ... done in 29.5s  (3623 chars)
+  page 5/8: running LightOn ... done in 32.8s  (3784 chars)
+  page 6/8: running LightOn ... done in 34.3s  (4622 chars)
+  page 7/8: running LightOn ... done in 28.8s  (3218 chars)
+  page 8/8: running LightOn ... done in 11.7s  (728 chars)
+  -> GT saved: /home/mariem/deepdoctection_project/data/gt/scanned_exhibit4.52/  (245.9s total, 30.7s/page avg)
+
+============================================================
+Processing: scanned_exhibit10.1
+============================================================
+  9 pages in doc, processing 9
+  page 1/9: running LightOn ... done in 27.2s  (2546 chars)
+  page 2/9: running LightOn ... done in 24.7s  (2847 chars)
+  page 3/9: running LightOn ... done in 33.9s  (4167 chars)
+  page 4/9: running LightOn ... done in 28.0s  (3499 chars)
+  page 5/9: running LightOn ... done in 26.2s  (3174 chars)
+  page 6/9: running LightOn ... done in 24.1s  (2894 chars)
+  page 7/9: running LightOn ... done in 23.1s  (2169 chars)
+  page 8/9: running LightOn ... done in 17.4s  (1545 chars)
+  page 9/9: running LightOn ... done in 9.4s  (474 chars)
+  -> GT saved: /home/mariem/deepdoctection_project/data/gt/scanned_exhibit10.1/  (214.1s total, 23.8s/page avg)
+
+============================================================
+Processing: scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03
+============================================================
+  97 pages in doc, processing 20
+  page 1/20: running LightOn ... done in 12.1s  (457 chars)
+  page 2/20: running LightOn ... done in 22.1s  (2323 chars)
+  page 3/20: running LightOn ... done in 40.3s  (2669 chars)
+  page 4/20: running LightOn ... done in 19.5s  (710 chars)
+  page 5/20: running LightOn ... done in 36.7s  (2928 chars)
+  page 6/20: running LightOn ... done in 35.9s  (3296 chars)
+  page 7/20: running LightOn ... done in 37.2s  (3275 chars)
+  page 8/20: running LightOn ... done in 32.0s  (3279 chars)
+  page 9/20: running LightOn ... done in 33.9s  (3142 chars)
+  page 10/20: running LightOn ... done in 30.7s  (3197 chars)
+  page 11/20: running LightOn ... done in 37.0s  (3422 chars)
+  page 12/20: running LightOn ... done in 34.9s  (3243 chars)
+  page 13/20: running LightOn ... done in 34.7s  (2760 chars)
+  page 14/20: running LightOn ... done in 39.5s  (2888 chars)
+  page 15/20: running LightOn ... done in 35.5s  (3156 chars)
+  page 16/20: running LightOn ... done in 38.7s  (3061 chars)
+  page 17/20: running LightOn ... done in 41.1s  (2995 chars)
+  page 18/20: running LightOn ... done in 44.4s  (2892 chars)
+  page 19/20: running LightOn ... done in 35.7s  (2821 chars)
+  page 20/20: running LightOn ...

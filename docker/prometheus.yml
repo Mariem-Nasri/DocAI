@@ -16,6 +16,51 @@ scrape_configs:
     static_configs:
       - targets: ["cadvisor:8080"]
     metrics_path: /metrics
+    metric_relabel_configs:
+      - source_labels: [id]
+        regex: '/docker/f74e18852e45.*'
+        target_label: cname
+        replacement: 'backend'
+      - source_labels: [id]
+        regex: '/docker/4e2268d5fb8e.*'
+        target_label: cname
+        replacement: 'frontend'
+      - source_labels: [id]
+        regex: '/docker/44e06b5c86a1.*'
+        target_label: cname
+        replacement: 'nginx'
+      - source_labels: [id]
+        regex: '/docker/97fa64ff4b01.*'
+        target_label: cname
+        replacement: 'db'
+      - source_labels: [id]
+        regex: '/docker/dedd55fba6d9.*'
+        target_label: cname
+        replacement: 'keycloak'
+      - source_labels: [id]
+        regex: '/docker/1429d38e2698.*'
+        target_label: cname
+        replacement: 'loki'
+      - source_labels: [id]
+        regex: '/docker/d2180b924a94.*'
+        target_label: cname
+        replacement: 'promtail'
+      - source_labels: [id]
+        regex: '/docker/540a272a6e93.*'
+        target_label: cname
+        replacement: 'prometheus'
+      - source_labels: [id]
+        regex: '/docker/2c5c4e9c36bf.*'
+        target_label: cname
+        replacement: 'grafana'
+      - source_labels: [id]
+        regex: '/docker/44d473db508b.*'
+        target_label: cname
+        replacement: 'node-exporter'
+      - source_labels: [id]
+        regex: '/docker/c09c0ba2a126.*'
+        target_label: cname
+        replacement: 'cadvisor'
 
   # dcgm job disabled — dcgm-exporter requires NVIDIA GPU and is commented out in docker-compose.yml
   # - job_name: "dcgm"

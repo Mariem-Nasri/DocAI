@@ -1,0 +1,15 @@
+“Second Amendment” shall mean that certain Second Amendment to Credit Agreement, dated as of November 2, 2015, between the Borrower, the Administrative Agent and the Lenders party thereto.
+
+“Second Amendment Effective Date” shall mean the Effective Date as defined in the Second Amendment.
+
+“UCP” shall mean, with respect to any commercial or standby Letter of Credit, the Uniform Customs and Practice for Documentary Credits (2007 Revision), International Chamber of Commerce Publication No. 600 (or such later version thereof as may be in effect at the time of issuance).
+
+(b) Clause (m) of the definition of “Permitted Liens” is hereby amended and restated in its entirety to read as follows:
+
+(m) Liens which arise in the ordinary course of business under operating agreements (including preferential purchase rights, consents to assignment and other restraints on alienation), joint operating agreements, joint venture agreements, oil and gas partnership agreements, oil and gas leases, farm-out agreements, farm-in agreements, division orders, contracts for the sale, transportation or exchange of oil and natural gas, unitization and pooling declarations and agreements, area of mutual interest agreements, overriding royalty and royalty agreements, reversionary interests, marketing agreements, processing agreements, net profits agreements, development agreements, gas balancing or deferred production agreements, injection, repressuring and recycling agreements, salt water or other disposal agreements, seismic or other geophysical permits or agreements, and other agreements that are usual and customary in the oil and gas business and are for claims which are not delinquent or that are being contested in good faith and by appropriate proceedings for which appropriate reserves have been established to the extent required by and in accordance with GAAP; and to the extent the same constitute Liens, Liens on Oil and Gas Properties that arise pursuant to usual and customary dedications of Hydrocarbon production from specified Oil and Gas Properties in favor of a joint venture providing midstream services in connection with the obligation to deliver such Hydrocarbons, if and when produced, for transportation or processing by such joint venture, in each case so long as such Liens do not secure any monetary obligation; provided that any such Lien referred to in this clause does not in the aggregate have a Material Adverse Effect;
+
+(c) The following defined terms are hereby deleted in their entirety: “Existing Financial Covenants”, “Interim Covenant Period” and “Regular Covenant Period”.
+
+2.2 Amendment to Section 2.14(e). Section 2.14(e) of the Credit Agreement is hereby amended by adding the following sentence at the end thereof:
+
+11

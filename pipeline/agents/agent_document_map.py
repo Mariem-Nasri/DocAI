@@ -99,7 +99,7 @@ def _split_pages(ocr_text: str) -> dict[int, str]:
     return pages
 
 
-def _build_page_summaries(pages: dict[int, str], max_chars: int = 350) -> str:
+def _build_page_summaries(pages: dict[int, str], max_chars: int = 600) -> str:
     """
     Build a compact summary of each page for the LLM.
     For pages with ## headings (invoices, structured docs), emits one line per
@@ -303,6 +303,18 @@ def build_document_map(ocr_text: str, client) -> dict:
     table_pages    = _detect_table_pages(pages)
     page_summaries = _build_page_summaries(pages)
 
+    # Groq rejects payloads > ~500 KB. For large documents we sample every
+    # N-th page so the structural map still covers the whole document.
+    MAX_SUMMARY_CHARS = 35_000
+    if len(page_summaries) > MAX_SUMMARY_CHARS:
+        # Rebuild with a smaller per-section snippet to fit within limit
+        sample_step = max(1, total_pages // 60)   # keep at most ~60 representative pages
+        sampled_pages = {k: v for k, v in pages.items() if k % sample_step == 0 or k in table_pages}
+        page_summaries = _build_page_summaries(sampled_pages, max_chars=150)
+        if len(page_summaries) > MAX_SUMMARY_CHARS:
+            page_summaries = page_summaries[:MAX_SUMMARY_CHARS] + "\n[... summary truncated for length ...]"
+        print(f"  [DocMap] Large doc ({total_pages} pages) — sampled {len(sampled_pages)} pages for map")
+
     print(f"  [DocMap] {total_pages} pages found, {len(table_pages)} contain tables")
 
     prompt = DOC_MAP_PROMPT.format(page_summaries=page_summaries)
@@ -434,11 +446,12 @@ def find_section_for_key(key_name: str, key_desc: str,
             best_section = section
 
     if best_section is None or best_score == 0:
-        # Return fallback covering all pages
-        all_pages = list(doc_map.get("_page_index", {}).keys())
+        # No section matched — cover the whole document so the dynamic window
+        # extractor can find the key wherever it actually lives.
+        all_pages = sorted(doc_map.get("_page_index", {}).keys())
         return {
             "topic":    "Full Document",
-            "pages":    all_pages[:6],   # limit to first 6 pages
+            "pages":    all_pages,
             "type":     "paragraph",
             "keywords": [],
         }

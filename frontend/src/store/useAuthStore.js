@@ -21,6 +21,13 @@ const useAuthStore = create((set) => ({
     set({ token, user })
   },
 
+  // Patch user fields (name, notify prefs, etc.) without re-login
+  updateUser: (patch) => set(state => {
+    const updated = { ...state.user, ...patch }
+    localStorage.setItem(USER_KEY, JSON.stringify(updated))
+    return { user: updated }
+  }),
+
   // Clear auth on logout
   logout: () => {
     localStorage.removeItem(TOKEN_KEY)

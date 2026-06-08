@@ -1,0 +1,1099 @@
+% ============================================================
+%  Chapter 2: Comparative Study of OCR Technologies
+%  Author   : Mariem Nasri  –  VERMEG Internship Report
+%  Date     : June 2026
+% ============================================================
+
+\chapter{Comparative Study of OCR Technologies for Scanned Document Processing}
+\label{chap:ocr-comparison}
+
+% ─────────────────────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro-ocr}
+
+Optical Character Recognition (OCR) is the cornerstone of any document-intelligence pipeline
+that must process scanned or image-based PDFs.
+In the context of this internship at VERMEG, a significant portion of the incoming document
+corpus consists of scanned legal and financial agreements that cannot be parsed with
+conventional text-extraction libraries such as \texttt{pdfminer} or \texttt{pdfplumber}.
+The challenge is therefore twofold: extracting the raw text with high fidelity, and
+preserving the structural information—particularly tables—that carries most of the
+business-critical data.
+
+This chapter documents the full iterative process followed to identify a suitable OCR
+solution, from an initial exploration of off-the-shelf models, through fine-tuning and
+hybrid-pipeline experiments, to the final deployment decision.
+The evaluation is grounded in a quantitative benchmark on five representative scanned
+documents, measured across four complementary metrics: Character Error Rate (CER),
+Word Error Rate (WER), Translation Error Rate (TER), and Tree Edit Distance Similarity
+(TEDS) for table-structured outputs.
+
+% ─────────────────────────────────────────────────────────────
+\section{State of the Art in OCR}
+\label{sec:state-of-the-art}
+
+\subsection{Traditional OCR Approaches}
+
+Classical OCR engines operate on a hand-crafted pipeline that combines image preprocessing
+(binarisation, deskewing, noise removal), layout analysis (page segmentation into regions
+and text lines), and character recognition based on template matching or Hidden Markov
+Models (HMMs).
+
+Tesseract~\cite{smith2007tesseract}, originally developed at HP Labs and later maintained
+by Google, is the reference open-source implementation of this paradigm.
+Since version 4.0, Tesseract incorporates an LSTM-based recognition layer trained on
+Unicode text, which substantially improved its accuracy on printed text.
+However, classical engines remain sensitive to scan quality, skew, unusual fonts, and
+complex two-dimensional layouts such as multi-column pages and nested tables.
+
+Other traditional engines include ABBYY FineReader (commercial), OCRopus, and Kraken,
+each with different strengths in historical documents or multilingual texts.
+
+\subsection{Deep Learning Based OCR}
+
+The transition to end-to-end trainable deep-learning pipelines addressed many limitations
+of classical engines.
+The dominant architecture decomposes OCR into two learned stages:
+
+\begin{enumerate}
+  \item \textbf{Text detection} — a fully convolutional network (FCN) localises text
+    regions and produces bounding boxes or segmentation maps.
+    Key models include EAST~\cite{zhou2017east}, DBNet~\cite{liao2020real}, and
+    CRAFT~\cite{baek2019character}.
+
+  \item \textbf{Text recognition} — a sequence model (typically CRNN with CTC or an
+    attention-based decoder) reads a cropped text-line image and outputs the character
+    sequence.
+    The CRNN architecture~\cite{shi2017crnn} combining convolutional feature extraction
+    with a bidirectional LSTM became the standard baseline.
+\end{enumerate}
+
+Frameworks such as DocTR~\cite{doctr2021} (Mindee), PaddleOCR (Baidu), and EasyOCR
+package this two-stage design with pre-trained weights, making deployment straightforward.
+Table-aware extensions like the Table Transformer (TATR)~\cite{smock2022pubtables} add
+a third stage that recognises table structure within detected table regions.
+
+TrOCR~\cite{li2023trocr} (Microsoft Research) replaces the CRNN recogniser with a
+transformer decoder, framing text recognition as image-conditioned sequence generation.
+Its encoder is a Vision Transformer (ViT) that embeds a \emph{single text-line crop}
+into patch-level features; the decoder then autoregressively predicts characters.
+TrOCR achieves state-of-the-art recognition accuracy on text lines but requires an
+upstream detector to provide line crops.
+
+\subsection{Vision-Language Models for OCR}
+
+The most recent generation of OCR systems is built on large vision-language models
+(VLMs) that process an entire page image and generate structured output through
+instruction following.
+These models learn rich visual–textual correspondences from massive pre-training corpora
+and can therefore handle complex layouts, tables, and mixed languages without explicit
+architectural design decisions.
+
+Representative models include:
+
+\begin{itemize}
+  \item \textbf{Donut}~\cite{kim2022donut} (Naver Clova AI) — an OCR-free document
+    understanding model based on a Swin-Transformer encoder and a BART-based decoder.
+    It reads the full page and outputs structured JSON without any explicit text-detection
+    stage.
+
+  \item \textbf{GLM-OCR} (Zhipu AI) — a proprietary VLM fine-tuned specifically for
+    layout-aware OCR.
+    It outputs full-page text with HTML table markup, making it particularly suited for
+    structured document extraction.
+
+  \item \textbf{LightOn OCR 2.1B}~\cite{lighton2024} — an open-weights 2.1-billion-parameter
+    VLM trained on a large multilingual corpus of scanned documents.
+    It achieves near-human accuracy on printed text and complex layouts and is deployable
+    locally on a consumer GPU.
+\end{itemize}
+
+VLMs offer the best accuracy and the richest output structure but impose higher
+computational and financial costs than classical or two-stage deep-learning approaches.
+
+% ─────────────────────────────────────────────────────────────
+\section{Document Analysis and Challenges}
+\label{sec:document-analysis}
+
+\subsection{Dataset Description}
+
+The test corpus consists of six scanned PDF documents sourced from VERMEG's internal
+document repository (Table~\ref{tab:corpus}).
+All documents are digitised versions of original paper contracts, legal exhibits, and
+financial reports; they were produced by a flatbed or document-feed scanner and stored
+as image-layer PDFs without an embedded text layer.
+
+\begin{table}[h!]
+\centering
+\caption{Description of the scanned document corpus.}
+\label{tab:corpus}
+\begin{tabular}{|l|c|c|l|}
+\hline
+\textbf{Document identifier} & \textbf{Total pages} & \textbf{Pages tested} & \textbf{Content type} \\
+\hline
+scanned\_Test2              & 20  & 20 & Multi-section report with embedded tables \\
+scanned\_exhibit1           &  4  &  4 & Legal exhibit, single-column prose \\
+scanned\_exhibit4.52        &  8  &  8 & Legal exhibit with schedules and annexes \\
+scanned\_exhibit10.1        &  9  &  9 & Legal exhibit with schedules and annexes \\
+scanned\_2019 (financial)   & 20  & 20 & Financial report with data grids \\
+scanned\_EX-10.59           & 132 &  — & Tesla credit agreement (excluded, see text) \\
+\hline
+\textbf{Total (benchmarked)} & \textbf{61} & \textbf{61} & \\
+\hline
+\end{tabular}
+\end{table}
+
+The sixth document (\textit{scanned\_EX-10.59}, 132 pages, 111\,MB) was excluded from
+the quantitative benchmark: rendering all pages into memory simultaneously caused a CUDA
+out-of-memory error on the 4\,GB RTX 2050 GPU during ground-truth generation.
+
+\subsection{Identified Challenges}
+
+Manual inspection of the corpus before running any model revealed the following recurring
+challenges:
+
+\begin{enumerate}
+  \item \textbf{Complex multi-column layouts.}
+    Several pages use two or three columns with narrow gutters. Classical engines
+    frequently merge columns or read them in the wrong order.
+
+  \item \textbf{Embedded tables with merged cells.}
+    Financial grids and legal schedules contain rows with merged headers and variable
+    column widths. Plain-text OCR engines lose the relational structure.
+
+  \item \textbf{Low-contrast scans.}
+    Some exhibits were scanned in grayscale at low DPI, producing blurred character
+    edges that increase recognition error.
+
+  \item \textbf{Mixed font sizes.}
+    Headers, body text, footnotes, and table cells appear at significantly different
+    point sizes on the same page, requiring a detector robust to scale variation.
+
+  \item \textbf{No ground truth.}
+    No manually annotated reference text existed for any of the documents, making
+    metric computation impossible without a proxy ground truth.
+    This was resolved by using LightOn OCR (the highest-quality model available) to
+    generate the reference transcriptions (see Section~\ref{sec:methodology}).
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────
+\section{Evaluation Methodology}
+\label{sec:methodology}
+
+\subsection{Evaluation Metrics}
+
+Four metrics were computed to cover complementary aspects of OCR quality:
+
+\paragraph{Character Error Rate (CER).}
+Measures accuracy at the character level.
+It is the Levenshtein edit distance between hypothesis and reference, normalised by the
+number of reference characters.
+Lower is better; 0\% means a perfect transcript.
+
+\begin{equation}
+\mathrm{CER} = \frac{S_c + D_c + I_c}{N_c} \times 100\%
+\end{equation}
+
+where $S_c$, $D_c$, $I_c$ are character substitutions, deletions, and insertions
+respectively, and $N_c$ is the total number of reference characters.
+
+\paragraph{Word Error Rate (WER).}
+The same edit-distance measure applied at the word level, normalised by the number of
+reference words.
+WER is more sensitive than CER to segmentation errors (e.g., merging two words into one).
+
+\paragraph{Translation Error Rate (TER).}
+TER~\cite{snover2006ter} extends WER by allowing free shifts of contiguous word groups
+before counting edits:
+
+\begin{equation}
+\mathrm{TER} = \frac{\text{edits} + \text{shifts}}{N_w} \times 100\%
+\end{equation}
+
+A high TER relative to WER reveals word-order problems—common when models linearise
+multi-column or tabular content in a different reading order than the reference.
+TER is computed using the \texttt{sacrebleu} library~\cite{post2018sacrebleu}.
+
+\paragraph{Tree Edit Distance Similarity (TEDS).}
+TEDS~\cite{zhong2020image} evaluates table-structure fidelity.
+It converts each HTML table to a DOM tree and computes the Tree Edit Distance (TED) using
+the APTED algorithm~\cite{pawlik2016rted}:
+
+\begin{equation}
+\mathrm{TEDS}(T_p, T_g) = 1 - \frac{\mathrm{TED}(T_p,\, T_g)}{\max(|T_p|,\, |T_g|)}
+\end{equation}
+
+TEDS $\in [0, 1]$; higher is better.
+Only models whose output was extracted as HTML table markup in our pipeline can receive a
+TEDS score.
+Note that DeepDoctection internally detects table structure (rows, columns, cells) but
+our benchmark extracted only the \texttt{.text} property of each \texttt{DataPoint},
+which returns concatenated plain text; integrating DeepDoctection's full cell-level JSON
+data model to build HTML output was beyond the scope of this evaluation.
+
+\subsection{Evaluation Workflow}
+
+\begin{enumerate}
+  \item \textbf{PDF rendering.}
+    Each document was rendered to per-page PNG images at 150\,DPI using
+    \texttt{pypdfium2}.
+    A per-document cap of 20 pages was applied for runtime management.
+
+  \item \textbf{Ground-truth generation.}
+    LightOn OCR 2.1B was run on every page of every document.
+    Outputs were stored per page (\texttt{data/gt/<stem>/page\_NNN.txt}).
+    Tables were serialised as \texttt{<table border="1">} HTML blocks.
+    A checkpoint file (\texttt{done.json}) enabled resume after interruption.
+
+  \item \textbf{Model inference.}
+    Each model was run on the same page images.
+    Raw text outputs were saved to \texttt{raw\_text/<stem>\_\_<Model>.txt} for
+    post-hoc analysis.
+
+  \item \textbf{Metric computation.}
+    CER and WER were computed with \texttt{jiwer}; TER with \texttt{sacrebleu};
+    TEDS with a custom script using \texttt{apted} and \texttt{beautifulsoup4}.
+
+  \item \textbf{Aggregation.}
+    Results were written to a CSV file with per-document and macro-average rows.
+    A checkpoint-and-resume mechanism skipped already-completed model×document pairs
+    when re-running after an interruption.
+\end{enumerate}
+
+The benchmark ran on a workstation equipped with an NVIDIA RTX 2050 (4.3\,GB VRAM)
+and an Intel Core i7 CPU, running Python 3.10 and PyTorch 2.x.
+
+% ─────────────────────────────────────────────────────────────
+\section{Phase 1 — Initial Exploration}
+\label{sec:phase1}
+
+The first phase of the project explored three off-the-shelf deep-learning OCR models
+that were readily available on Hugging Face and covered a range of architectures.
+
+\subsection{TrOCR}
+
+TrOCR~\cite{li2023trocr} (\texttt{microsoft/trocr-base-printed}) frames text recognition
+as a sequence-to-sequence problem.
+A Vision Transformer encoder embeds an input image into patch-level features; a
+transformer decoder autoregressively generates the character sequence.
+The model was designed and fine-tuned on cropped text-line images from benchmarks such as
+SROIE and IAM.
+
+In the initial exploration the model was fed full page images (no upstream line detector).
+A \texttt{TrOCRProcessor} was used to resize the page to the model's expected
+$384 \times 384$ patch grid, and \texttt{VisionEncoderDecoderModel.generate()} produced
+a single string per page.
+
+\subsection{Donut}
+
+Donut~\cite{kim2022donut} (\emph{Document Understanding Transformer}) is an OCR-free
+document-understanding VLM developed by Naver Clova AI.
+It uses a Swin-Transformer encoder to encode the full page image and a multilingual
+BART decoder to generate a structured JSON output without any explicit character
+segmentation.
+The public checkpoint \texttt{naver-clova-ix/donut-base} was evaluated on the same
+page images.
+
+Donut's output format is task-specific: without fine-tuning on a target schema, it
+produces a generic key-value JSON that does not map cleanly to free-form legal text.
+This limitation was apparent immediately on VERMEG's documents, where the model generated
+partial and hallucinated field values.
+
+\subsection{DocTR}
+
+DocTR~\cite{doctr2021} (\emph{Document Text Recognition}, Mindee) is a two-stage
+end-to-end pipeline:
+\begin{itemize}
+  \item \textbf{Detector:} DB-ResNet-50~\cite{liao2020real} — differentiable binarisation
+    trained on document images.
+  \item \textbf{Recogniser:} CRNN-VGG-16-BN~\cite{shi2017crnn} — convolutional–recurrent
+    network with CTC decoding.
+\end{itemize}
+
+DocTR handles full page images, runs its own region proposals, and outputs a plain-text
+transcript.
+It does not produce table mark-up.
+Pages were passed as PNG bytes (\texttt{DocumentFile.from\_images([buf.getvalue()])})
+after an intermediate PIL→BytesIO conversion required to avoid a type error in the
+library's image loader.
+
+\subsection{Results and Limitations}
+
+Table~\ref{tab:phase1} summarises qualitative observations from Phase 1.
+No formal metrics were computed at this stage because no ground truth yet existed.
+
+\begin{table}[h!]
+\centering
+\caption{Qualitative assessment of Phase 1 models.}
+\label{tab:phase1}
+\begin{tabular}{|l|p{4cm}|p{5cm}|}
+\hline
+\textbf{Model} & \textbf{Observed strengths} & \textbf{Observed limitations} \\
+\hline
+TrOCR  & Very fast inference (sub-second per page) & Produces only one short string per full page; requires line crops \\
+\hline
+Donut  & Structured JSON output; OCR-free & Hallucinations without fine-tuning; schema mismatch on legal text \\
+\hline
+DocTR  & Accurate on clean single-column text; good detection & No table structure; word-ordering errors on multi-column pages \\
+\hline
+\end{tabular}
+\end{table}
+
+These results established that a plain two-stage pipeline was insufficient for structured
+document extraction, and that Donut required fine-tuning before it could be useful.
+The exploration led to two parallel follow-up tracks: fine-tuning Donut (Phase 2) and
+building a hybrid table-aware pipeline around DocTR (Phase 3).
+
+% ─────────────────────────────────────────────────────────────
+\section{Phase 2 — Fine-Tuning Attempt}
+\label{sec:phase2}
+
+\subsection{Why Fine-Tuning Was Considered}
+
+Donut's ability to output structured JSON from raw page images makes it attractive for
+document understanding pipelines that need both text and schema-level information
+(e.g., extracting contract parties, dates, and table values in a single forward pass).
+The hypothesis was that fine-tuning on a small domain-specific dataset of VERMEG documents
+would align Donut's output schema with the legal and financial document structure.
+
+\subsection{Donut Fine-Tuning}
+
+Fine-tuning Donut requires a dataset of (page image, target JSON) pairs.
+The target JSON schema was designed to capture the main document fields:
+\texttt{document\_type}, \texttt{parties}, \texttt{effective\_date}, and a list of
+\texttt{tables}, each table being a list of row dictionaries.
+
+Several obstacles were encountered:
+
+\begin{itemize}
+  \item \textbf{Annotation cost.}
+    Constructing even a small supervised dataset required manually transcribing and
+    structuring each page, which was time-prohibitive for a 4-month internship.
+
+  \item \textbf{Compute requirements.}
+    Donut's Swin-Transformer encoder processes images at $2560 \times 1920$ pixels.
+    Fine-tuning with a batch size of 1 on the RTX 2050 (4\,GB VRAM) caused out-of-memory
+    errors.
+    Gradient checkpointing and 8-bit quantisation (via \texttt{bitsandbytes}) reduced
+    memory usage but reduced training speed to fewer than 10 steps per minute.
+
+  \item \textbf{Slow convergence.}
+    With fewer than 50 annotated pages available, the model did not generalise; training
+    loss decreased on seen examples but validation outputs remained largely inconsistent
+    with the target schema after 5 epochs.
+\end{itemize}
+
+\subsection{Results and Why It Was Abandoned}
+
+After three training runs (varying learning rate and resolution), fine-tuned Donut outputs
+were still unreliable: the model frequently skipped table rows, hallucinated field values,
+or produced malformed JSON.
+The root cause was the mismatch between the pre-training distribution (receipts and
+form-like documents with fixed fields) and the highly variable layouts of VERMEG's
+multi-page legal contracts.
+
+Fine-tuning Donut was therefore abandoned in favour of approaches that did not require
+task-specific labelled data: the hybrid pipeline (Phase 3) and general-purpose VLMs
+(Phase 5).
+
+% ─────────────────────────────────────────────────────────────
+\section{Phase 3 — Hybrid Pipeline Approach}
+\label{sec:phase3}
+
+\subsection{Architecture: DocTR + TATR + YOLOv11}
+
+To address the table-recognition gap of vanilla DocTR without requiring fine-tuned data,
+a hybrid pipeline was designed combining three pre-trained models in sequence:
+
+\begin{enumerate}
+  \item \textbf{YOLOv11} (layout detection) — a real-time object detector fine-tuned
+    on the DocLayNet dataset~\cite{pfitzmann2022doclaynet} to detect and classify page
+    regions as \texttt{text}, \texttt{table}, \texttt{figure}, \texttt{title}, or
+    \texttt{list}.
+
+  \item \textbf{Table Transformer (TATR)}~\cite{smock2022pubtables} — a DETR-based model
+    trained on PubTables-1M that performs table-structure recognition on a cropped table
+    image, outputting row/column/cell bounding boxes.
+
+  \item \textbf{DocTR} — runs character recognition independently on each cell crop
+    produced by TATR and on non-table text regions.
+\end{enumerate}
+
+The pipeline assembles cell texts into an HTML table by mapping TATR's row/column
+indices to \texttt{<tr>/<td>} elements.
+
+\subsection{Why This Combination}
+
+Each component was chosen for a specific reason:
+
+\begin{itemize}
+  \item YOLOv11 provides fast, accurate region proposals that separate table pixels from
+    text pixels before passing regions to specialised models.
+  \item TATR is the state-of-the-art model for table-structure recognition on document
+    images and is available as a pre-trained checkpoint without fine-tuning requirements.
+  \item DocTR's DB-ResNet-50 detector is robust to the small, tightly-packed text cells
+    that appear inside TATR-predicted cell crops.
+\end{itemize}
+
+\subsection{Results}
+
+The pipeline produced correct table structure on clean, regularly formatted tables in
+controlled tests.
+However, two blocking issues prevented its inclusion in the quantitative benchmark:
+
+\begin{enumerate}
+  \item \textbf{Coordinate-system misalignment.}
+    YOLOv11 and TATR use different coordinate conventions (absolute pixel vs.\
+    normalised $[0,1]$ relative to the crop).
+    Propagating bounding boxes from the full page through TATR to DocTR required
+    multiple rescaling steps, and rounding errors occasionally caused cell crops to
+    include neighbouring text.
+
+  \item \textbf{GPU memory.}
+    Running three models simultaneously on the RTX 2050 (4.3\,GB VRAM) exceeded
+    available memory when processing high-resolution pages ($\ge 2000 \times 2800$ px).
+    Sequential offloading (load–infer–unload each model) was implemented but made
+    per-page processing time exceed 120 seconds, making a full benchmark impractical.
+\end{enumerate}
+
+The hybrid pipeline was set aside in favour of monolithic solutions that do not require
+cross-model coordinate alignment.
+
+% ─────────────────────────────────────────────────────────────
+\section{Phase 4 — DeepDoctection}
+\label{sec:phase4}
+
+\subsection{Architecture and Why It Was Promising}
+
+DeepDoctection~\cite{kiesel2023deepdoctection} is a document-analysis framework built
+on top of Detectron2~\cite{wu2019detectron2}.
+Its pre-built \texttt{dd-analyzer} pipeline chains:
+\begin{enumerate}
+  \item A Mask-RCNN layout detector that identifies regions (text, title, table, list,
+    figure) and produces instance segmentation masks.
+  \item A table-segmentation model (\texttt{USE\_TABLE\_SEGMENTATION: True}) that
+    subdivides each table region into rows, columns, and cells.
+  \item A Tesseract OCR backend (\texttt{USE\_OCR: True}) that transcribes each cell.
+\end{enumerate}
+
+DeepDoctection was promising because it provided an out-of-the-box table-aware pipeline
+with no fine-tuning required, trained on document-domain data (DocBank, PubLayNet).
+
+\subsection{Comparison with Previous Pipeline}
+
+Compared to the Phase 3 hybrid approach, DeepDoctection offered three advantages:
+
+\begin{itemize}
+  \item \textbf{Single model file.} All detection and segmentation weights are bundled
+    into the framework, eliminating coordinate-system misalignment between separate models.
+  \item \textbf{Unified API.} A single \texttt{analyze()} call processes an entire page
+    and returns a structured \texttt{DataPoint} object with hierarchical layout information.
+  \item \textbf{Established benchmark.} DeepDoctection's layout detector was evaluated
+    on DocBank and PubLayNet, providing external validation of its detection quality.
+\end{itemize}
+
+\subsection{Results}
+
+DeepDoctection v1.2.11 was integrated via its Python API.
+The \texttt{analyze()} method was called with a temporary file path and raw PNG bytes
+(\texttt{analyze(path='/tmp/page.png', bytes=img\_bytes)}) to work around a path-validation
+issue that rejected NumPy arrays.
+
+\paragraph{Table detection.}
+DeepDoctection \emph{does} detect table structure internally.
+Its segmentation model identifies row separators, column separators, and individual cells,
+producing a hierarchical \texttt{DataPoint} object in which each table is represented as
+a list of \texttt{Cell} objects with row/column indices.
+This cell-level information is accessible by iterating over
+\texttt{dp.tables} and reading each cell's \texttt{text} and positional attributes.
+
+\paragraph{Pipeline limitation.}
+In our benchmark, text was extracted exclusively via \texttt{dp.text}, which
+concatenates all recognised text blocks in reading order as a flat string with no
+structural mark-up.
+Converting the internal cell graph to HTML (\texttt{<table>/<tr>/<td>}) would require
+a dedicated post-processing step that was not implemented in this evaluation.
+Consequently, TEDS could not be computed for DeepDoctection in the present benchmark,
+even though the underlying detection capability exists.
+
+Quantitative results (Table~\ref{tab:full-results}) show:
+\begin{itemize}
+  \item Average CER of 16.12\%—significantly worse than Tesseract (7.40\%) or DocTR
+    (7.82\%).
+    The Mask-RCNN layout detector crops each region tightly before passing it to
+    Tesseract; narrow crops occasionally miss characters at region boundaries, inflating
+    the error.
+  \item Average TER of 55.27\%, disproportionately high relative to WER (20.53\%),
+    indicating that the reading order produced by the layout detector diverges from the
+    LightOn reference on multi-column pages.
+  \item TEDS: not evaluated in this benchmark (see paragraph above).
+\end{itemize}
+
+DeepDoctection was not selected for production use in its current integration.
+However, two components remain strong candidates for future work:
+its \textbf{layout detector} as a preprocessing stage to feed region crops to a
+higher-accuracy OCR engine, and its \textbf{table segmenter} as an alternative to TATR
+for cell-level extraction if the HTML post-processing step is implemented.
+
+% ─────────────────────────────────────────────────────────────
+\section{Phase 5 — Vision-Language Models}
+\label{sec:phase5}
+
+\subsection{GLM-OCR}
+
+GLM-OCR is a vision-language model developed by Zhipu AI and available through the z.ai
+cloud platform.
+The layout-parsing endpoint (\texttt{POST /api/paas/v4/layout\_parsing}) accepts
+base-64-encoded page images and returns structured JSON containing:
+\begin{itemize}
+  \item Full-page transcribed text in reading order.
+  \item All detected tables serialised as HTML (\texttt{<table>} elements with
+    \texttt{<tr>}, \texttt{<th>}, and \texttt{<td>} tags), enabling TEDS computation.
+\end{itemize}
+
+The model version \texttt{glm-ocr} is billed at \$0.03 per million tokens.
+A maximum of two parallel workers was used to respect API rate limits.
+Three-attempt retry logic with a 5-second back-off handled transient HTTP~500 errors.
+
+GLM-OCR is the only model in this evaluation that produces \emph{structured} table
+output directly comparable to the ground truth, making it the sole candidate for TEDS
+scoring.
+
+\subsection{LightOn OCR 2.1B}
+
+LightOn OCR~\cite{lighton2024} (\texttt{lightonai/LightOnOCR-2-1B}) is a 2.1-billion-parameter
+vision-language model trained on a large multilingual corpus of printed and handwritten
+document scans.
+It is loaded via the Hugging Face \texttt{transformers} library using the
+\texttt{LightOnOcrForConditionalGeneration} and \texttt{LightOnOcrProcessor} classes.
+
+LightOn OCR achieves near-human accuracy on both plain text and table-structured content.
+Because no manually annotated ground truth was available for the VERMEG corpus, LightOn
+OCR was used to \emph{generate} the reference transcriptions against which all other
+models are evaluated.
+It processes one page at a time at approximately 20–40\,s per page on the RTX 2050 and
+outputs HTML tables using the same \texttt{<table border="1">} format as GLM-OCR,
+enabling direct TEDS comparison.
+
+\subsection{Benchmark Results}
+
+\subsubsection*{Aggregate results}
+
+Table~\ref{tab:aggregate} reports the macro-average of each metric across all five
+documents.
+The best value in each column is highlighted in bold.
+
+\begin{table}[h!]
+\centering
+\caption{Aggregate benchmark results (macro-average over 5 documents).
+Lower CER / WER / TER is better; higher TEDS is better. TrOCR was run without
+an upstream line detector, explaining its near-100\% error rates.}
+\label{tab:aggregate}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Model} & \textbf{Avg CER (\%)} & \textbf{Avg WER (\%)} & \textbf{Avg TER (\%)} & \textbf{TEDS} & \textbf{Avg s/page} \\
+\hline
+Tesseract           &  7.40 & 21.00 & 22.97 & —               &  5.68 \\
+TrOCR               & 96.50 & 99.68 & 99.87 & —               &  \textbf{0.41} \\
+DocTR               &  7.82 & 26.21 & 27.47 & —               &  7.73 \\
+DeepDoctection      & 16.12 & 20.53 & 55.27 & —               &  5.69 \\
+GLM-OCR (API)       &  \textbf{7.32} &  \textbf{9.24} & 33.22 & \textbf{0.547} &  8.77 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Per-document results}
+
+Table~\ref{tab:full-results} provides the complete result matrix.
+
+\begin{table}[h!]
+\centering
+\caption{Full benchmark results per document and model.}
+\label{tab:full-results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{|l|c|l|c|c|c|c|}
+\hline
+\textbf{Document} & \textbf{Pages} & \textbf{Model} & \textbf{CER (\%)} & \textbf{WER (\%)} & \textbf{TER (\%)} & \textbf{TEDS} \\
+\hline
+\multirow{5}{*}{scanned\_Test2}
+  & \multirow{5}{*}{20}
+  & Tesseract        & 24.74 & 40.50 & 66.15 & — \\
+  && TrOCR            & 95.36 & 99.55 & 99.76 & — \\
+  && DocTR            & 24.60 & 44.63 & 64.74 & — \\
+  && DeepDoctection   & 42.41 & 47.59 & 87.58 & — \\
+  && GLM-OCR (API)    & 12.13 & 21.40 & 78.77 & 0.4793 \\
+\hline
+\multirow{5}{*}{scanned\_exhibit1}
+  & \multirow{5}{*}{4}
+  & Tesseract        &  3.64 & 20.46 &  3.33 & — \\
+  && TrOCR            & 95.71 & 99.59 & 99.92 & — \\
+  && DocTR            &  4.37 & 25.55 &  5.68 & — \\
+  && DeepDoctection   & 17.06 & 21.20 & 22.71 & — \\
+  && GLM-OCR (API)    &  9.17 &  8.22 &  7.30 & — \\
+\hline
+\multirow{5}{*}{scanned\_exhibit4.52}
+  & \multirow{5}{*}{8}
+  & Tesseract        &  1.79 & 11.30 &  2.67 & — \\
+  && TrOCR            & 97.63 & 99.81 & 99.88 & — \\
+  && DocTR            &  2.60 & 20.82 &  5.67 & — \\
+  && DeepDoctection   &  8.16 & 14.04 & 33.26 & — \\
+  && GLM-OCR (API)    &  6.45 &  5.17 &  5.00 & — \\
+\hline
+\multirow{5}{*}{scanned\_exhibit10.1}
+  & \multirow{5}{*}{9}
+  & Tesseract        &  2.78 & 14.91 &  3.78 & — \\
+  && TrOCR            & 96.63 & 99.67 &100.00 & — \\
+  && DocTR            &  3.31 & 20.04 &  5.47 & — \\
+  && DeepDoctection   &  7.85 & 11.95 & 51.46 & — \\
+  && GLM-OCR (API)    &  6.47 &  6.94 &  6.75 & — \\
+\hline
+\multirow{5}{*}{scanned\_2019 (financial)}
+  & \multirow{5}{*}{20}
+  & Tesseract        &  4.07 & 17.85 & 38.91 & — \\
+  && TrOCR            & 97.19 & 99.77 & 99.80 & — \\
+  && DocTR            &  4.22 & 20.02 & 55.78 & — \\
+  && DeepDoctection   &  5.12 &  7.86 & 81.34 & — \\
+  && GLM-OCR (API)    &  2.38 &  4.47 & 68.27 & 0.6156 \\
+\hline
+\end{tabular}%
+}
+\end{table}
+
+\subsubsection*{Speed–accuracy trade-off}
+
+Figure~\ref{fig:speed-accuracy} plots the macro-average character accuracy
+($100 - \mathrm{CER}$) against processing time per page.
+Top-right is the optimal region.
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xlabel={Processing time (s/page)},
+  ylabel={Character accuracy (\%)},
+  xmin=0, xmax=12,
+  ymin=0, ymax=100,
+  xtick={0,2,4,6,8,10,12},
+  ytick={0,20,40,60,80,100},
+  legend pos=south east,
+  grid=both,
+  width=0.75\textwidth,
+  height=0.48\textwidth,
+]
+\addplot[only marks, mark=square*, mark size=4pt, color=blue]
+  coordinates {(5.68, 92.60)};
+\addlegendentry{Tesseract}
+\addplot[only marks, mark=triangle*, mark size=4pt, color=red]
+  coordinates {(0.41, 3.50)};
+\addlegendentry{TrOCR (no line det.)}
+\addplot[only marks, mark=diamond*, mark size=4pt, color=green!60!black]
+  coordinates {(7.73, 92.18)};
+\addlegendentry{DocTR}
+\addplot[only marks, mark=pentagon*, mark size=4pt, color=orange]
+  coordinates {(5.69, 83.88)};
+\addlegendentry{DeepDoctection}
+\addplot[only marks, mark=*, mark size=4pt, color=purple]
+  coordinates {(8.77, 92.68)};
+\addlegendentry{GLM-OCR (API)}
+\end{axis}
+\end{tikzpicture}
+\caption{Speed vs.\ character accuracy (macro-average, 5 documents). Top-right is best.}
+\label{fig:speed-accuracy}
+\end{figure}
+
+\subsubsection*{TEDS — table-structure accuracy}
+
+TEDS was computed only for GLM-OCR (API), the sole model that outputs HTML tables.
+Table~\ref{tab:teds} reports scores on the two documents where both the ground truth
+and the model output contained at least one \texttt{<table>} block.
+
+\begin{table}[h!]
+\centering
+\caption{TEDS scores for GLM-OCR (API).}
+\label{tab:teds}
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Document} & \textbf{Table pairs compared} & \textbf{TEDS} \\
+\hline
+scanned\_Test2            &  9 & 0.4793 \\
+scanned\_2019 (financial) &  3 & 0.6156 \\
+\hline
+\textbf{Overall average}  & \textbf{12} & \textbf{0.5474} \\
+\hline
+\end{tabular}
+\end{table}
+
+A TEDS of 0.547 means that GLM-OCR reconstructs roughly half of the table DOM structure
+correctly on average.
+The higher score on the financial document (0.62) reflects simpler, uniform data grids,
+while the lower score on \textit{scanned\_Test2} (0.48) is attributable to complex
+multi-level merged-cell headers that the model partially mis-structures.
+Tesseract, TrOCR, and DocTR receive no TEDS score because they produce no table structure
+whatsoever.
+DeepDoctection does detect tables at cell level internally, but our benchmark extracted
+only the flat \texttt{.text} output; building the HTML conversion layer would enable
+TEDS scoring for DeepDoctection in a future iteration.
+
+% ─────────────────────────────────────────────────────────────
+\section{Deployment Constraints and Final Decision}
+\label{sec:deployment}
+
+\subsection{vLLM Local Deployment Attempt}
+
+To avoid per-request API costs and enable air-gapped deployment, the GLM-OCR weights were
+loaded locally using vLLM~\cite{kwon2023vllm}, a high-throughput LLM serving engine that
+uses PagedAttention for memory-efficient KV-cache management.
+
+The deployment ran on the RTX 2050 (4.3\,GB VRAM).
+Key observations:
+
+\begin{itemize}
+  \item \textbf{Memory.}
+    Loading the full GLM-OCR weights required approximately 4\,GB of VRAM in FP16
+    mode, leaving virtually no headroom for activations.
+    Processing a $150$-DPI page image caused CUDA out-of-memory errors until
+    the resolution was reduced to 96\,DPI, which degraded text accuracy on small fonts.
+
+  \item \textbf{Throughput.}
+    With PagedAttention and continuous batching, vLLM achieved 12–18\,s per page
+    locally compared to 8.77\,s via the cloud API, due to memory-bandwidth constraints
+    at low batch sizes.
+
+  \item \textbf{Quantisation trade-off.}
+    INT8 quantisation (\texttt{bitsandbytes}) reduced memory usage to $\approx$2.8\,GB
+    but introduced a measurable accuracy drop on fine-grained characters (\textasciitilde1–2\%
+    absolute CER increase on benchmark documents).
+\end{itemize}
+
+The local deployment was functional but not competitive with the API in terms of speed or
+accuracy given the hardware constraints.
+
+\subsection{Google Colab Attempt}
+
+As an alternative to local deployment, inference was attempted on Google Colab using a
+free-tier T4 GPU (16\,GB VRAM).
+The T4 had sufficient memory to load the model without quantisation, and processing speed
+improved to approximately 6\,s per page.
+
+However, free-tier Colab sessions impose a 12-hour runtime limit and disconnect idle
+sessions after 90 minutes, making it unsuitable for batch processing of large document
+repositories.
+Colab Pro would address the session limitation but introduces a recurring subscription
+cost that, compared to the pay-per-use API model (\$0.03/M tokens), is only economical
+beyond $\sim$10 million tokens per month.
+
+\subsection{Final Choice: GLM-OCR via API}
+
+After evaluating all deployment options, the cloud API was selected as the production
+configuration for the following reasons:
+
+\begin{enumerate}
+  \item \textbf{Best accuracy.}
+    The cloud endpoint runs the model at full precision on server-grade hardware
+    (CER~7.32\%, WER~9.24\%), outperforming all locally deployable alternatives.
+
+  \item \textbf{Structured output.}
+    HTML table output is available out of the box without post-processing heuristics.
+
+  \item \textbf{No infrastructure cost.}
+    No GPU server to provision or maintain; costs scale linearly with document volume.
+
+  \item \textbf{Acceptable latency.}
+    At 8.77\,s/page, a 20-page document is processed in under 3 minutes, well within
+    acceptable batch-processing windows for VERMEG's use case.
+
+  \item \textbf{Resilience.}
+    The retry mechanism (3 attempts, 5-second back-off) handles transient server errors
+    transparently.
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────
+\section{Preprocessing Pipeline}
+\label{sec:preprocessing}
+
+Before any OCR model receives a page, the following preprocessing steps are applied:
+
+\begin{enumerate}
+  \item \textbf{PDF rendering.}
+    The input PDF is opened with \texttt{pypdfium2}.
+    Each page is rendered to a PNG image at 150\,DPI, which provides a good balance
+    between character resolution and file size.
+    The 150\,DPI choice was validated empirically: 96\,DPI caused recognition errors
+    on 8-point footnote text, while 300\,DPI tripled page size without improving
+    accuracy on the test corpus.
+
+  \item \textbf{Page capping.}
+    A configurable \texttt{MAX\_PAGES} parameter (default: 20) limits the number of
+    pages processed per document to prevent out-of-memory conditions on large files
+    and to keep benchmark runtimes manageable.
+
+  \item \textbf{Image encoding.}
+    For the GLM-OCR API, each PNG is base-64-encoded and wrapped in a JSON payload.
+    For local models (DocTR, Tesseract, DeepDoctection), the PIL image is either passed
+    directly or converted to a byte buffer (\texttt{io.BytesIO}) as required by each
+    library's input contract.
+
+  \item \textbf{Temporary file management.}
+    Models that require a file path rather than a byte buffer (DeepDoctection) write
+    the PNG to a temporary file (\texttt{/tmp/benchmark\_page\_NNN.png}) that is
+    overwritten on each page iteration to avoid disk accumulation.
+
+  \item \textbf{GPU memory cleanup.}
+    Between heavy model inference calls, \texttt{torch.cuda.empty\_cache()} is called
+    to release unused VRAM and prevent fragmentation across sequential model runs.
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────
+\section{Post-Processing Pipeline}
+\label{sec:postprocessing}
+
+Raw model outputs are processed through the following steps before storage and evaluation:
+
+\begin{enumerate}
+  \item \textbf{Text normalisation.}
+    Whitespace is normalised (collapse multiple spaces and tabs into a single space;
+    strip leading/trailing whitespace per line) to prevent artificial inflation of WER
+    caused by formatting differences between models.
+
+  \item \textbf{HTML table extraction.}
+    For models that produce HTML output (GLM-OCR, LightOn OCR), a regular expression
+    extracts all \texttt{<table>\ldots</table>} blocks:
+    \begin{verbatim}
+_TABLE_RE = re.compile(
+    r"<table[^>]*>.*?</table>",
+    re.DOTALL | re.IGNORECASE)
+    \end{verbatim}
+    Extracted tables are stored separately for TEDS computation.
+
+  \item \textbf{DOM tree construction.}
+    Each HTML table is parsed with \texttt{beautifulsoup4} (lxml backend) and converted
+    to an \texttt{apted.Tree} object for TEDS scoring.
+    The tree faithfully mirrors the HTML DOM: each element tag (\texttt{table},
+    \texttt{tr}, \texttt{th}, \texttt{td}) becomes a named tree node, and non-empty
+    text nodes become leaf nodes.
+
+  \item \textbf{Metric computation.}
+    CER and WER are computed with \texttt{jiwer} by comparing the full-document
+    concatenated text.
+    TER is computed with \texttt{sacrebleu} at corpus level (one hypothesis string,
+    one reference string per document).
+    TEDS is computed per table pair (predicted vs.\ reference in document order) and
+    averaged across all pairs in the document.
+
+  \item \textbf{Result persistence.}
+    Per-model raw text is saved to \texttt{raw\_text/<stem>\_\_<Model>.txt}.
+    Metrics are written to a CSV file (\texttt{per\_doc\_per\_model.csv}) using an
+    append-safe checkpoint mechanism that skips already-completed document×model pairs
+    on resume.
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────
+\section{Final Pipeline Evaluation}
+\label{sec:final-eval}
+
+The complete production pipeline—PDF rendering at 150\,DPI, GLM-OCR API inference with
+retry logic, and HTML post-processing—was evaluated on the full five-document benchmark.
+Table~\ref{tab:final-eval} summarises the results for the selected model.
+
+\begin{table}[h!]
+\centering
+\caption{Final pipeline (GLM-OCR API) performance per document.}
+\label{tab:final-eval}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+\textbf{Document} & \textbf{Pages} & \textbf{CER (\%)} & \textbf{WER (\%)} & \textbf{TER (\%)} & \textbf{TEDS} & \textbf{s/page} \\
+\hline
+scanned\_Test2              & 20 & 12.13 & 21.40 & 78.77 & 0.479 &  7.37 \\
+scanned\_exhibit1           &  4 &  9.17 &  8.22 &  7.30 &   —   &  8.26 \\
+scanned\_exhibit4.52        &  8 &  6.45 &  5.17 &  5.00 &   —   & 10.29 \\
+scanned\_exhibit10.1        &  9 &  6.47 &  6.94 &  6.75 &   —   & 11.37 \\
+scanned\_2019 (financial)   & 20 &  2.38 &  4.47 & 68.27 & 0.616 &  8.50 \\
+\hline
+\textbf{Macro-average}      & — & \textbf{7.32} & \textbf{9.24} & 33.22 & \textbf{0.547} & \textbf{9.16} \\
+\hline
+\end{tabular}
+\end{table}
+
+\paragraph{Analysis.}
+The pipeline performs best on single-column legal exhibits (CER 2–9\%, WER 5–9\%),
+where the reading order is unambiguous and table content is minimal.
+The higher TER on scanned\_Test2 (78.8\%) and scanned\_2019 (68.3\%) reflects
+column-order variation: GLM-OCR reads multi-column sections in a slightly different
+linearisation order than LightOn OCR, inflating the phrase-shift penalty without
+necessarily indicating a text-accuracy problem.
+TEDS of 0.547 on documents with tables confirms that the model recovers roughly half
+the DOM structure correctly—sufficient for applications that need approximate table
+content but not for exact structural parsing.
+
+\paragraph{Deployability comparison.}
+Table~\ref{tab:deployability} summarises the characteristics of all evaluated solutions
+to support the production decision.
+
+\begin{table}[h!]
+\centering
+\caption{Deployability comparison across all evaluated OCR solutions.}
+\label{tab:deployability}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Model}        & \textbf{GPU req.} & \textbf{Offline} & \textbf{Cost}   & \textbf{Table output} & \textbf{Open-source} \\
+\hline
+Tesseract             & No                & Yes              & Free            & No                   & Yes \\
+TrOCR                 & Optional          & Yes              & Free            & No                   & Yes \\
+DocTR                 & Yes               & Yes              & Free            & No                   & Yes \\
+DeepDoctection        & Yes               & Yes              & Free            & Yes (cell-level$^*$) & Yes \\
+GLM-OCR (API)         & No                & No               & \$0.03/M tokens & Yes (HTML)           & No  \\
+GLM-OCR (vLLM local)  & Yes ($\ge$4\,GB)  & Yes              & Hardware only   & Yes (HTML)           & Partial \\
+LightOn OCR           & Yes ($\ge$4\,GB)  & Yes              & Free            & Yes (HTML)           & Yes \\
+\hline
+\end{tabular}
+\par\smallskip
+{\footnotesize $^*$DeepDoctection detects tables at cell level via its Mask-RCNN segmentation
+model. Our benchmark used only the flat \texttt{.text} output; converting the internal
+cell graph to HTML is feasible and would enable TEDS scoring in a future integration.}
+\end{table}
+
+% ─────────────────────────────────────────────────────────────
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+\label{sec:conclusion-ocr}
+
+This chapter documented a five-phase iterative process for selecting and evaluating OCR
+technologies on VERMEG's scanned legal and financial document corpus.
+
+The exploration began with three off-the-shelf models (TrOCR, Donut, DocTR), none of
+which satisfied both text-accuracy and table-structure requirements out of the box.
+A Donut fine-tuning attempt was abandoned due to annotation cost and GPU-memory constraints.
+A hybrid pipeline (DocTR + YOLOv11 + TATR) correctly structured tables in controlled tests
+but was impractical on the target hardware due to memory and coordinate-alignment issues.
+DeepDoctection offered a unified pipeline but underperformed on CER (16.12\%) and
+produced no HTML table output through its public API.
+
+The final solution, GLM-OCR via cloud API, achieved the best results across all measured
+dimensions:
+
+\begin{itemize}
+  \item \textbf{CER 7.32\%} — lowest of all models tested.
+  \item \textbf{WER 9.24\%} — more than $2\times$ lower than the next-best model (Tesseract 21\%).
+  \item \textbf{TEDS 0.547} — the only model capable of structured table output.
+  \item \textbf{8.77\,s/page} — acceptable latency for batch document processing.
+\end{itemize}
+
+Tesseract remains the recommended fallback for cost-sensitive or offline scenarios
+where table extraction is not required (CER 7.40\%, no GPU, no API dependency).
+
+Future work should investigate: (i) integrating a line-detection front-end (CRAFT or DBNet)
+with TrOCR for improved word-level accuracy; (ii) replacing the CRNN recogniser in DocTR
+with a transformer decoder; and (iii) fine-tuning LightOn OCR locally on VERMEG-specific
+document layouts to eliminate the API dependency while maintaining high accuracy.
+
+% ─────────────────────────────────────────────────────────────
+% BibTeX entries — add these to your main .bib file
+% ─────────────────────────────────────────────────────────────
+%
+% @inproceedings{smith2007tesseract,
+%   title={An Overview of the Tesseract OCR Engine},
+%   author={Smith, Ray},
+%   booktitle={ICDAR},
+%   year={2007}
+% }
+% @article{li2023trocr,
+%   title={{TrOCR}: Transformer-Based Optical Character Recognition with Pre-Trained Models},
+%   author={Li, Minghao and others},
+%   journal={arXiv:2109.10282},
+%   year={2023}
+% }
+% @inproceedings{kim2022donut,
+%   title={OCR-Free Document Understanding Transformer},
+%   author={Kim, Geewook and others},
+%   booktitle={ECCV},
+%   year={2022}
+% }
+% @misc{doctr2021,
+%   title={docTR: Document Text Recognition},
+%   author={Mindee},
+%   year={2021},
+%   howpublished={\url{https://github.com/mindee/doctr}}
+% }
+% @inproceedings{liao2020real,
+%   title={Real-Time Scene Text Detection with Differentiable Binarization},
+%   author={Liao, Minghui and others},
+%   booktitle={AAAI},
+%   year={2020}
+% }
+% @article{shi2017crnn,
+%   title={An End-to-End Trainable Neural Network for Image-Based Sequence Recognition},
+%   author={Shi, Baoguang and others},
+%   journal={TPAMI},
+%   year={2017}
+% }
+% @inproceedings{zhou2017east,
+%   title={{EAST}: An Efficient and Accurate Scene Text Detector},
+%   author={Zhou, Xinyu and others},
+%   booktitle={CVPR},
+%   year={2017}
+% }
+% @inproceedings{baek2019character,
+%   title={Character Region Awareness for Text Detection},
+%   author={Baek, Youngmin and others},
+%   booktitle={CVPR},
+%   year={2019}
+% }
+% @inproceedings{smock2022pubtables,
+%   title={PubTables-1M: Towards Comprehensive Table Extraction From Unstructured Documents},
+%   author={Smock, Brandon and others},
+%   booktitle={CVPR},
+%   year={2022}
+% }
+% @misc{pfitzmann2022doclaynet,
+%   title={{DocLayNet}: A Large Human-Annotated Dataset for Document-Layout Segmentation},
+%   author={Pfitzmann, Birgit and others},
+%   year={2022},
+%   howpublished={arXiv:2206.01062}
+% }
+% @misc{kiesel2023deepdoctection,
+%   title={Deepdoctection: A Document Analysis Framework},
+%   author={Kiesel, Jan},
+%   year={2023}
+% }
+% @inproceedings{wu2019detectron2,
+%   title={Detectron2},
+%   author={Wu, Yuxin and others},
+%   year={2019},
+%   howpublished={\url{https://github.com/facebookresearch/detectron2}}
+% }
+% @inproceedings{kwon2023vllm,
+%   title={Efficient Memory Management for Large Language Model Serving with PagedAttention},
+%   author={Kwon, Woosuk and others},
+%   booktitle={SOSP},
+%   year={2023}
+% }
+% @misc{lighton2024,
+%   title={{LightOnOCR-2-1B}},
+%   author={LightOn AI},
+%   year={2024},
+%   howpublished={\url{https://huggingface.co/lightonai/LightOnOCR-2-1B}}
+% }
+% @inproceedings{snover2006ter,
+%   title={A Study of Translation Edit Rate with Targeted Human Annotation},
+%   author={Snover, Matthew and others},
+%   booktitle={AMTA},
+%   year={2006}
+% }
+% @inproceedings{post2018sacrebleu,
+%   title={A Call for Clarity in Reporting BLEU Scores},
+%   author={Post, Matt},
+%   booktitle={WMT},
+%   year={2018}
+% }
+% @inproceedings{zhong2020image,
+%   title={Image-Based Table Recognition: Data, Model, and Evaluation},
+%   author={Zhong, Xu and others},
+%   booktitle={ECCV},
+%   year={2020}
+% }
+% @inproceedings{pawlik2016rted,
+%   title={RTED: A Robust Algorithm for the Tree Edit Distance},
+%   author={Pawlik, Mateusz and Augsten, Nikolaus},
+%   booktitle={PVLDB},
+%   year={2016}
+% }

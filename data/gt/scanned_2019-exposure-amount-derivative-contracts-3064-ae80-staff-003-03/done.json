@@ -1,0 +1,91 @@
+{
+  "stem": "scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03",
+  "pdf": "/home/mariem/deepdoctection_project/data/output/scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03.pdf",
+  "pages_in_doc": 97,
+  "pages_processed": 20,
+  "total_chars": 55622,
+  "total_seconds": 690.9,
+  "avg_seconds_per_page": 34.5,
+  "pages": [
+    {
+      "page": 1,
+      "chars": 457
+    },
+    {
+      "page": 2,
+      "chars": 2323
+    },
+    {
+      "page": 3,
+      "chars": 2669
+    },
+    {
+      "page": 4,
+      "chars": 710
+    },
+    {
+      "page": 5,
+      "chars": 2928
+    },
+    {
+      "page": 6,
+      "chars": 3296
+    },
+    {
+      "page": 7,
+      "chars": 3275
+    },
+    {
+      "page": 8,
+      "chars": 3279
+    },
+    {
+      "page": 9,
+      "chars": 3142
+    },
+    {
+      "page": 10,
+      "chars": 3197
+    },
+    {
+      "page": 11,
+      "chars": 3422
+    },
+    {
+      "page": 12,
+      "chars": 3243
+    },
+    {
+      "page": 13,
+      "chars": 2760
+    },
+    {
+      "page": 14,
+      "chars": 2888
+    },
+    {
+      "page": 15,
+      "chars": 3156
+    },
+    {
+      "page": 16,
+      "chars": 3061
+    },
+    {
+      "page": 17,
+      "chars": 2995
+    },
+    {
+      "page": 18,
+      "chars": 2892
+    },
+    {
+      "page": 19,
+      "chars": 2821
+    },
+    {
+      "page": 20,
+      "chars": 3108
+    }
+  ]
+}

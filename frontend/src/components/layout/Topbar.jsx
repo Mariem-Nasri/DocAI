@@ -126,10 +126,6 @@ export default function Topbar({ onMenuToggle }) {
 
       {/* ── Right: actions ── */}
       <div className="topbar-right">
-        <Link to="/upload" className="btn btn-primary btn-sm d-none d-md-flex align-items-center gap-1" title={t('uploadDocument')}>
-          <i className="ti ti-plus" style={{ fontSize: 16 }} />
-          {t('new')}
-        </Link>
 
         <button
           className="btn-icon-topbar"

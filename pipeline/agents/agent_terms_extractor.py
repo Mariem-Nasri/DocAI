@@ -31,7 +31,10 @@ def _extract_relevant_windows(text: str, key_name: str,
     context window around each hit. Handles keys appearing anywhere in the
     document — no blind prefix/tail truncation.
     """
-    key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 4]
+    # Include words >= 2 chars so short but meaningful terms (Fee, Cap, IRR,
+    # LTV, NPV) are not silently dropped.
+    STOPWORDS = {"the", "and", "for", "with", "from", "that", "this", "of", "in", "to", "a", "an"}
+    key_words = [w for w in re.split(r'\W+', key_name) if len(w) >= 2 and w.lower() not in STOPWORDS]
     if not key_words:
         return text[:max_chars]
 
@@ -97,11 +100,34 @@ FIELD DESCRIPTION: "{key_desc}"
 DOCUMENT TEXT:
 {page_text}
 
-INSTRUCTIONS:
-- Find the value for "{key_name}" in the document text above.
-- Use the exact wording from the document. Do not invent or infer.
-- The value may appear directly, or be labeled with "hereinafter referred to as" language.
-- If the field is genuinely not present in the text, set value to null.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+THINKING PROCESS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Before producing output, reason through the following internally:
+
+1. LOCATE — scan the document text for every occurrence of the field name
+   or its synonyms. Note the page and surrounding sentence.
+
+2. CLASSIFY — determine how the value is expressed:
+   - Is it a direct assignment ("X is Y", "X shall be Y", "X means Y")?
+   - Is it embedded in a clause with conditions ("provided that", "unless")?
+   - Is it referenced by cross-reference ("as defined in Section X")?
+
+3. DISAMBIGUATE — if multiple occurrences exist, pick the most authoritative one:
+   - Prefer the definitions section over body clauses.
+   - Prefer the more specific instance over a general reference.
+
+4. VERIFY — confirm the extracted value matches the expected type described
+   in the field description. If it does not, look for an alternative passage.
+
+5. DECIDE — if genuinely absent from the text, set value to null.
+   Never invent or infer a value not present in the document.
+
+Do NOT expose this reasoning in your output.
+Only output final concise reasoning in the "reasoning" field.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 Return ONLY valid JSON, nothing else:
 {{

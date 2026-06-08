@@ -53,17 +53,6 @@ function RoleBadge({ role }) {
   )
 }
 
-function SourceBadge({ source, t }) {
-  return (
-    <span style={{
-      display: 'inline-block', padding: '1px 8px', borderRadius: 20,
-      fontSize: 11, fontWeight: 500,
-      background: source === 'hardcoded' ? '#1e40af22' : '#16503022',
-      color: source === 'hardcoded' ? '#93c5fd' : '#6ee7b7',
-      border: `1px solid ${source === 'hardcoded' ? '#3b82f644' : '#34d39944'}`,
-    }}>{source === 'hardcoded' ? t('builtIn') : t('registeredLabel')}</span>
-  )
-}
 
 function ConfirmModal({ message, onConfirm, onCancel, t }) {
   return (
@@ -264,35 +253,27 @@ export default function AdminDashboard() {
   const chartLabels = Object.keys(byType)
   const chartValues = Object.values(byType)
 
-  const donutOptions = {
-    chart: { type: 'donut', fontFamily: 'Inter, sans-serif', background: 'transparent' },
-    labels: chartLabels,
-    colors: ['#00a76f', '#58a6ff', '#f5a623', '#a78bfa', '#f87171'],
-    legend: { position: 'bottom', fontSize: '12px', labels: { colors: '#94a3b8' } },
-    plotOptions: { pie: { donut: { size: '68%', labels: { show: true, total: { show: true, label: t('total'), fontSize: '13px', fontWeight: 600, color: '#e2e8f0' } } } } },
-    dataLabels: { enabled: false },
-    stroke: { width: 0 },
-    tooltip: { theme: 'dark' },
-  }
+  const roleLabels = Object.keys(stats?.by_role || { admin: 0, banking: 0, insurance: 0, compliance: 0 })
+  const roleValues = Object.values(stats?.by_role || { admin: 0, banking: 0, insurance: 0, compliance: 0 })
+  const roleColors = roleLabels.map(r => ROLE_COLORS[r] || '#94a3b8')
 
-  const barOptions = {
+  const roleBarOptions = {
     chart: { type: 'bar', fontFamily: 'Inter, sans-serif', background: 'transparent', toolbar: { show: false } },
-    plotOptions: { bar: { borderRadius: 6, horizontal: false, columnWidth: '50%' } },
-    colors: ['#00a76f'],
-    xaxis: { categories: chartLabels, labels: { style: { colors: '#94a3b8', fontSize: '12px' } } },
-    yaxis: { labels: { style: { colors: '#94a3b8' } } },
+    plotOptions: { bar: { borderRadius: 6, horizontal: true, barHeight: '55%' } },
+    colors: roleColors,
+    xaxis: { categories: roleLabels, labels: { style: { colors: '#94a3b8', fontSize: '13px' } } },
+    yaxis: { labels: { style: { colors: '#94a3b8', fontSize: '13px' } } },
     grid: { borderColor: 'rgba(255,255,255,0.06)' },
-    dataLabels: { enabled: false },
+    dataLabels: { enabled: true, style: { colors: ['#fff'], fontSize: '12px' } },
     tooltip: { theme: 'dark' },
+    fill: { colors: roleColors },
   }
 
   const tabs = [
     { key: 'overview',   label: t('tabOverview'),   icon: 'ti-layout-dashboard' },
     { key: 'approvals',  label: t('tabApprovals'),  icon: 'ti-user-check', badge: stats?.pending_users },
     { key: 'users',      label: t('users'),         icon: 'ti-users' },
-    { key: 'documents',  label: t('documents'),     icon: 'ti-files' },
     { key: 'activity',   label: t('tabActivity'),   icon: 'ti-history' },
-    { key: 'system',     label: t('tabSystem'),     icon: 'ti-settings' },
   ]
 
   const totalPages = Math.ceil(totalDocs / PAGE_SIZE)
@@ -347,27 +328,101 @@ export default function AdminDashboard() {
       {/* TAB: Overview */}
       {activeTab === 'overview' && (
         <div>
-          <div className="kpi-grid" style={{ marginBottom: 28 }}>
-            <KPICard icon="ti-users"       label={t('totalUsers')}      value={stats?.total_users}      variant="primary" />
-            <KPICard icon="ti-user-clock"  label={t('pendingApproval')} value={stats?.pending_users}    variant="warning" badge={stats?.pending_users} />
-            <KPICard icon="ti-files"       label={t('totalDocuments')}  value={stats?.total_documents}  variant="success" />
-            <KPICard icon="ti-chart-bar"   label={t('successRate')}     value={stats ? `${stats.success_rate}%` : '—'} variant="info" />
-            <KPICard icon="ti-loader"      label={t('processing')}      value={stats?.processing_count} variant="secondary" />
-            <KPICard icon="ti-star"        label={t('avgConfidence')}   value={stats ? `${(stats.avg_confidence * 100).toFixed(1)}%` : '—'} variant="primary" />
+          {/* ── Rate cards ── */}
+          <div className="row g-4 mb-4">
+            {[
+              { icon: 'ti-circle-check', label: 'Success Rate',  value: `${stats?.success_rate ?? 0}%`,  color: '#4a9a74', bg: 'rgba(74,154,116,0.10)' },
+              { icon: 'ti-alert-circle', label: 'Error Rate',    value: `${stats?.error_rate ?? 0}%`,    color: '#c05555', bg: 'rgba(192,85,85,0.10)'  },
+              { icon: 'ti-scan',         label: 'OCR Failures',  value: `${stats?.ocr_fail_rate ?? 0}%`, color: '#c88c3c', bg: 'rgba(200,140,60,0.10)' },
+              { icon: 'ti-robot',        label: 'Agent Failures',value: `${stats?.agent_fail_rate ?? 0}%`,color: '#7b7fd4', bg: 'rgba(123,127,212,0.10)'},
+            ].map(card => (
+              <div key={card.label} className="col-6 col-xl-3">
+                <div style={{
+                  background: 'var(--bg-card)', border: '1px solid var(--border-color)',
+                  borderRadius: 'var(--card-radius)', padding: '22px 20px',
+                  display: 'flex', flexDirection: 'column', gap: 10,
+                }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 10, background: card.bg, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <i className={`ti ${card.icon}`} style={{ color: card.color, fontSize: 20 }} />
+                  </div>
+                  <div style={{ fontSize: 28, fontWeight: 700, color: card.color, lineHeight: 1 }}>{card.value}</div>
+                  <div style={{ fontSize: 13, color: 'var(--text-secondary)', fontWeight: 500 }}>{card.label}</div>
+                </div>
+              </div>
+            ))}
           </div>
 
-          {chartLabels.length > 0 && (
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
-              <div className="card-box" style={{ padding: 24 }}>
-                <h6 style={{ color: 'var(--text-secondary)', marginBottom: 16, fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{t('docsByType')}</h6>
-                <ReactApexChart type="donut" series={chartValues} options={donutOptions} height={260} />
+          {/* ── GLM Cost card ── */}
+          <div style={{
+            background: 'var(--bg-card)', border: '1px solid var(--border-color)',
+            borderRadius: 'var(--card-radius)', padding: '18px 22px', marginBottom: 16,
+            display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16,
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(74,114,168,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <i className="ti ti-receipt-2" style={{ color: 'var(--primary)', fontSize: 20 }} />
               </div>
-              <div className="card-box" style={{ padding: 24 }}>
-                <h6 style={{ color: 'var(--text-secondary)', marginBottom: 16, fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{t('volumeByType')}</h6>
-                <ReactApexChart type="bar" series={[{ name: t('documents'), data: chartValues }]} options={barOptions} height={260} />
+              <div>
+                <div style={{ fontWeight: 700, fontSize: 22, color: 'var(--text-primary)', lineHeight: 1 }}>
+                  ${(stats?.total_ocr_cost ?? 0).toFixed(4)}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 3 }}>Total GLM-OCR spend</div>
               </div>
             </div>
-          )}
+            <div style={{ display: 'flex', gap: 28 }}>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--text-primary)' }}>
+                  {(stats?.total_ocr_tokens ?? 0).toLocaleString()}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Total tokens</div>
+              </div>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--text-primary)' }}>
+                  ${(stats?.avg_ocr_cost ?? 0).toFixed(4)}
+                </div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Avg cost / doc</div>
+              </div>
+              <div style={{ textAlign: 'center' }}>
+                <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--text-primary)' }}>$0.03</div>
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Per 1M tokens</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ── Failure breakdown bar ── */}
+          <div style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: 'var(--card-radius)', padding: 24 }}>
+            <h6 style={{ color: 'var(--text-secondary)', marginBottom: 20, fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>
+              Failure Breakdown
+            </h6>
+            {(stats?.error_count ?? 0) === 0 ? (
+              <div style={{ textAlign: 'center', padding: '24px 0', color: 'var(--text-secondary)', fontSize: 13 }}>
+                <i className="ti ti-circle-check" style={{ fontSize: 28, color: '#4a9a74', display: 'block', marginBottom: 8 }} />
+                No failures recorded
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+                {[
+                  { label: 'OCR failures',   count: stats?.ocr_fail_count ?? 0,   rate: stats?.ocr_fail_rate ?? 0,   color: '#c88c3c' },
+                  { label: 'Agent failures', count: stats?.agent_fail_count ?? 0, rate: stats?.agent_fail_rate ?? 0, color: '#7b7fd4' },
+                ].map(row => (
+                  <div key={row.label}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                      <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{row.label}</span>
+                      <span style={{ fontSize: 13, color: row.color, fontWeight: 700 }}>
+                        {row.count} doc{row.count !== 1 ? 's' : ''} &nbsp;·&nbsp; {row.rate}%
+                      </span>
+                    </div>
+                    <div style={{ height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+                      <div style={{ width: `${row.rate}%`, height: '100%', borderRadius: 4, background: row.color, transition: 'width 0.5s ease' }} />
+                    </div>
+                  </div>
+                ))}
+                <div style={{ marginTop: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
+                  Total errors: <strong style={{ color: 'var(--text-primary)' }}>{stats?.error_count}</strong> out of {stats?.total_documents} documents
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -449,7 +504,7 @@ export default function AdminDashboard() {
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
                   <thead>
                     <tr style={{ background: 'rgba(255,255,255,0.02)' }}>
-                      {[t('user'), t('emailAddress'), t('role'), t('type'), t('docs'), t('created'), t('actions')].map(h => (
+                      {[t('user'), t('emailAddress'), t('role'), t('docs'), t('created'), t('actions')].map(h => (
                         <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase' }}>{h}</th>
                       ))}
                     </tr>
@@ -467,7 +522,7 @@ export default function AdminDashboard() {
                         </td>
                         <td style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontSize: 13 }}>{u.email}</td>
                         <td style={{ padding: '12px 16px' }}>
-                          {roleEditing === u.email && u.source !== 'hardcoded' ? (
+                          {roleEditing === u.email ? (
                             <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                               <select value={roleValue} onChange={e => setRoleValue(e.target.value)}
                                 style={{ background: '#1e293b', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, color: '#e2e8f0', padding: '4px 8px', fontSize: 13 }}>
@@ -479,27 +534,20 @@ export default function AdminDashboard() {
                           ) : (
                             <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
                               <RoleBadge role={u.role} />
-                              {u.source !== 'hardcoded' && (
-                                <button onClick={() => { setRoleEditing(u.email); setRoleValue(u.role) }}
-                                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', padding: 0 }} title="Edit role">
-                                  <i className="ti ti-edit" style={{ fontSize: 14 }} />
-                                </button>
-                              )}
+                              <button onClick={() => { setRoleEditing(u.email); setRoleValue(u.role) }}
+                                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-secondary)', padding: 0 }} title="Edit role">
+                                <i className="ti ti-edit" style={{ fontSize: 14 }} />
+                              </button>
                             </div>
                           )}
                         </td>
-                        <td style={{ padding: '12px 16px' }}><SourceBadge source={u.source} t={t} /></td>
                         <td style={{ padding: '12px 16px', color: 'var(--text-primary)', fontWeight: 600 }}>{u.doc_count ?? 0}</td>
                         <td style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontSize: 13 }}>{formatDate(u.created_at) || '—'}</td>
                         <td style={{ padding: '12px 16px' }}>
-                          {u.source !== 'hardcoded' ? (
-                            <button className="btn btn-danger btn-sm" style={{ padding: '4px 12px', fontSize: 12 }}
-                              onClick={() => setConfirm({ type: 'user', id: u.email, action: 'deleteUser', label: u.name })}>
-                              <i className="ti ti-trash" /> {t('delete')}
-                            </button>
-                          ) : (
-                            <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>—</span>
-                          )}
+                          <button className="btn btn-danger btn-sm" style={{ padding: '4px 12px', fontSize: 12 }}
+                            onClick={() => setConfirm({ type: 'user', id: u.email, action: 'deleteUser', label: u.name })}>
+                            <i className="ti ti-trash" /> {t('delete')}
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -512,102 +560,6 @@ export default function AdminDashboard() {
       )}
 
       {/* TAB: Documents */}
-      {activeTab === 'documents' && (
-        <div>
-          <div style={{ display: 'flex', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
-            <input type="text" placeholder={t('searchDocuments')} value={docSearch}
-              onChange={e => { setDocSearch(e.target.value); setDocPage(0) }}
-              onKeyDown={e => e.key === 'Enter' && loadDocs()}
-              style={{ flex: 1, minWidth: 200, background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#e2e8f0', padding: '8px 14px', fontSize: 14 }}
-            />
-            <select value={docStatus} onChange={e => { setDocStatus(e.target.value); setDocPage(0) }}
-              style={{ background: '#1e293b', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#e2e8f0', padding: '8px 14px', fontSize: 14 }}>
-              <option value="">{t('allStatuses')}</option>
-              <option value="pending">{t('pending')}</option>
-              <option value="processing">{t('processing')}</option>
-              <option value="completed">{t('completed')}</option>
-              <option value="error">{t('error')}</option>
-            </select>
-            <button className="btn btn-primary btn-sm" onClick={loadDocs} style={{ padding: '8px 16px' }}>
-              <i className="ti ti-search" /> {t('search')}
-            </button>
-          </div>
-
-          <div className="card-box" style={{ padding: 0, overflow: 'hidden' }}>
-            <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>{t('allDocuments')}</span>
-              <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{totalDocs} {t('total')}</span>
-            </div>
-            {loading ? (
-              <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-secondary)' }}>{t('loading')}</div>
-            ) : (
-              <>
-                <div style={{ overflowX: 'auto' }}>
-                  <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-                    <thead>
-                      <tr style={{ background: 'rgba(255,255,255,0.02)' }}>
-                        {[t('documentName'), t('type'), t('user'), t('status'), t('created'), t('actions')].map(h => (
-                          <th key={h} style={{ padding: '12px 16px', textAlign: 'left', fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase' }}>{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {docs.length === 0 ? (
-                        <tr><td colSpan={6} style={{ padding: 32, textAlign: 'center', color: 'var(--text-secondary)' }}>{t('noDocuments')}</td></tr>
-                      ) : docs.map((d, i) => (
-                        <tr key={d.id} style={{ borderTop: i > 0 ? '1px solid var(--border-color)' : 'none' }}>
-                          <td style={{ padding: '12px 16px', color: 'var(--text-primary)', maxWidth: 200 }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <i className="ti ti-file-text" style={{ color: '#58a6ff', flexShrink: 0 }} />
-                              <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{d.name}</span>
-                            </div>
-                          </td>
-                          <td style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontSize: 13 }}>{d.doc_subtype || d.document_type}</td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{d.user_email || '—'}</div>
-                            {d.user_role && <RoleBadge role={d.user_role} />}
-                          </td>
-                          <td style={{ padding: '12px 16px' }}><StatusBadge status={d.status} /></td>
-                          <td style={{ padding: '12px 16px', color: 'var(--text-secondary)', fontSize: 13 }}>{formatDate(d.created_at)}</td>
-                          <td style={{ padding: '12px 16px' }}>
-                            <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-                              {d.status === 'completed' && (
-                                <Link to={`/documents/${d.id}/results`} style={{ color: '#58a6ff', fontSize: 13, textDecoration: 'none' }} title={t('view')}>
-                                  <i className="ti ti-eye" />
-                                </Link>
-                              )}
-                              <button className="btn btn-danger btn-sm" style={{ padding: '4px 10px', fontSize: 12 }}
-                                onClick={() => setConfirm({ type: 'doc', id: d.id, action: 'deleteDoc', label: d.name })}>
-                                <i className="ti ti-trash" />
-                              </button>
-                            </div>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-
-                {totalPages > 1 && (
-                  <div style={{ padding: '14px 20px', borderTop: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
-                      {t('page')} {docPage + 1} {t('of')} {totalPages}
-                    </span>
-                    <div style={{ display: 'flex', gap: 8 }}>
-                      <button className="btn btn-secondary btn-sm" disabled={docPage === 0} onClick={() => setDocPage(p => p - 1)} style={{ padding: '5px 14px', fontSize: 13 }}>
-                        ← {t('prev')}
-                      </button>
-                      <button className="btn btn-secondary btn-sm" disabled={docPage >= totalPages - 1} onClick={() => setDocPage(p => p + 1)} style={{ padding: '5px 14px', fontSize: 13 }}>
-                        {t('next')} →
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      )}
 
       {/* TAB: Activity */}
       {activeTab === 'activity' && (
@@ -652,124 +604,6 @@ export default function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB: System */}
-      {activeTab === 'system' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div className="card-box" style={{ padding: 24 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <div>
-                <h6 style={{ color: 'var(--text-primary)', margin: 0, fontWeight: 700, fontSize: 15 }}>
-                  <i className="ti ti-mail" style={{ marginRight: 8, color: '#58a6ff' }} />
-                  {t('emailNotifications')}
-                </h6>
-                <p style={{ color: 'var(--text-secondary)', fontSize: 13, margin: '4px 0 0' }}>{t('configureSmtp')}</p>
-              </div>
-              <span style={{
-                padding: '4px 12px', borderRadius: 20, fontSize: 12, fontWeight: 600,
-                background: emailCfg?.configured ? '#00a76f22' : '#f5a62322',
-                color: emailCfg?.configured ? '#00a76f' : '#f5a623',
-                border: `1px solid ${emailCfg?.configured ? '#00a76f44' : '#f5a62344'}`,
-              }}>
-                {emailCfg?.configured ? t('configured') : t('notConfigured')}
-              </span>
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-              {[
-                { label: 'Gmail / SMTP address', key: 'smtp_user', type: 'email', placeholder: 'yourname@gmail.com', full: true },
-                { label: 'App Password', key: 'smtp_password', type: 'password', placeholder: 'Gmail App Password (16 chars)', full: true },
-                { label: 'Admin Email (receives approvals)', key: 'admin_email', type: 'email', placeholder: 'admin@vermeg.com', full: true },
-                { label: 'App URL (used in email links)', key: 'app_url', type: 'text', placeholder: 'http://localhost:3000', full: true },
-                { label: 'SMTP Host', key: 'smtp_host', type: 'text', placeholder: 'smtp.gmail.com' },
-                { label: 'SMTP Port', key: 'smtp_port', type: 'text', placeholder: '587' },
-              ].map(f => (
-                <div key={f.key} style={{ gridColumn: f.full ? 'span 2' : 'span 1' }}>
-                  <label style={{ display: 'block', fontSize: 13, color: 'var(--text-secondary)', marginBottom: 6 }}>{f.label}</label>
-                  <input
-                    type={f.type} placeholder={f.placeholder}
-                    value={emailForm[f.key]}
-                    onChange={e => setEmailForm(fm => ({ ...fm, [f.key]: e.target.value }))}
-                    style={{ width: '100%', background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, color: '#e2e8f0', padding: '9px 14px', fontSize: 14, boxSizing: 'border-box' }}
-                  />
-                </div>
-              ))}
-            </div>
-
-            <div style={{ background: 'rgba(88,166,255,0.06)', border: '1px solid rgba(88,166,255,0.15)', borderRadius: 8, padding: '10px 14px', marginBottom: 20, fontSize: 13, color: '#93c5fd' }}>
-              <i className="ti ti-info-circle" style={{ marginRight: 6 }} />
-              For Gmail: enable 2-Step Verification then generate an <strong>App Password</strong> at <em>myaccount.google.com/apppasswords</em>.
-            </div>
-
-            <div style={{ display: 'flex', gap: 10 }}>
-              <button className="btn btn-success btn-sm" style={{ padding: '9px 20px' }} disabled={emailSaving}
-                onClick={async () => {
-                  setEmailSaving(true)
-                  try {
-                    await saveEmailSettings(emailForm)
-                    showFlash(t('emailSettingsSaved'))
-                    const cfg = await getEmailSettings()
-                    setEmailCfg(cfg)
-                  } catch (e) { showFlash(e?.response?.data?.detail || t('error'), true) }
-                  finally { setEmailSaving(false) }
-                }}>
-                <i className="ti ti-device-floppy" /> {emailSaving ? t('saving') : t('saveSettings')}
-              </button>
-              <button className="btn btn-secondary btn-sm" style={{ padding: '9px 20px' }}
-                onClick={async () => {
-                  try { const res = await testEmail(); showFlash(res.message) }
-                  catch (e) { showFlash(e?.response?.data?.detail || t('error'), true) }
-                }}>
-                <i className="ti ti-send" /> {t('sendTestEmail')}
-              </button>
-            </div>
-          </div>
-
-          <div className="card-box" style={{ padding: 24 }}>
-            <h6 style={{ color: 'var(--text-secondary)', marginBottom: 16, fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{t('builtInAccounts')}</h6>
-            <p style={{ color: 'var(--text-secondary)', fontSize: 13, marginBottom: 16 }}>{t('builtInDesc')}</p>
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-              <thead>
-                <tr style={{ background: 'rgba(255,255,255,0.02)' }}>
-                  {[t('emailAddress'), t('role'), t('password')].map(h => (
-                    <th key={h} style={{ padding: '10px 14px', textAlign: 'left', fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600, textTransform: 'uppercase' }}>{h}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  { email: 'admin@vermeg.com',     role: 'admin',      pwd: 'admin2025' },
-                  { email: 'mariem@vermeg.com',     role: 'banking',    pwd: 'vermeg2025' },
-                  { email: 'insurance@vermeg.com',  role: 'insurance',  pwd: 'insurance2025' },
-                  { email: 'compliance@vermeg.com', role: 'compliance', pwd: 'compliance2025' },
-                ].map((acc, i) => (
-                  <tr key={acc.email} style={{ borderTop: i > 0 ? '1px solid var(--border-color)' : 'none' }}>
-                    <td style={{ padding: '10px 14px', color: 'var(--text-primary)', fontSize: 13 }}>{acc.email}</td>
-                    <td style={{ padding: '10px 14px' }}><RoleBadge role={acc.role} /></td>
-                    <td style={{ padding: '10px 14px', color: 'var(--text-secondary)', fontSize: 13, fontFamily: 'monospace' }}>{acc.pwd}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="card-box" style={{ padding: 24 }}>
-            <h6 style={{ color: 'var(--text-secondary)', marginBottom: 16, fontWeight: 600, fontSize: 12, textTransform: 'uppercase', letterSpacing: 1 }}>{t('rolePermissions')}</h6>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 12 }}>
-              {[
-                { role: 'admin',      docs: 'All document types + admin panel' },
-                { role: 'banking',    docs: 'ISDA, Loan Agreement, Credit Agreement' },
-                { role: 'insurance',  docs: 'Insurance Policy, Invoice, Settlement' },
-                { role: 'compliance', docs: 'Compliance Report, Risk Assessment, Audit' },
-              ].map(item => (
-                <div key={item.role} style={{ padding: 16, borderRadius: 10, background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)' }}>
-                  <RoleBadge role={item.role} />
-                  <p style={{ margin: '10px 0 0', color: 'var(--text-secondary)', fontSize: 13, lineHeight: 1.5 }}>{item.docs}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ── Modals ── */}
       {confirm && (
@@ -790,3 +624,5 @@ export default function AdminDashboard() {
     </div>
   )
 }
+
+

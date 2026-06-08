@@ -19,6 +19,7 @@ import ConfidenceBadge         from '../components/common/ConfidenceBadge'
 import { getStats, getDocuments } from '../services/documents'
 import { formatDate }          from '../utils/formatters'
 import useAuthStore            from '../store/useAuthStore'
+import useThemeStore           from '../store/useThemeStore'
 import { useTranslation }      from '../hooks/useTranslation'
 import { usePageTitle }        from '../hooks/usePageTitle'
 import PipelineFlowVisual      from '../components/visuals/PipelineFlowVisual'
@@ -37,14 +38,16 @@ function KPICard({ icon, label, value, variant = 'primary' }) {
 }
 
 // ── Donut chart options ───────────────────────────────────────────────────────
-function buildChartOptions(labels) {
+function buildChartOptions(labels, isDark) {
+  const textColor    = isDark ? '#94a3b8' : '#475569'
+  const centerColor  = isDark ? '#cbd5e1' : '#1e293b'
   return {
     chart:   { type: 'donut', fontFamily: 'Inter, sans-serif', background: 'transparent' },
     labels,
-    colors:  ['#00a76f', '#58a6ff', '#f5a623', '#94a3b8'],
+    colors:  ['#4a90d9', '#7eb3e8', '#d4a055', '#94a3b8'],
     legend:  {
       position: 'bottom', fontSize: '13px',
-      labels: { colors: '#94a3b8' },
+      labels: { colors: textColor },
     },
     plotOptions: {
       pie: {
@@ -57,9 +60,9 @@ function buildChartOptions(labels) {
               label: 'Total',
               fontSize: '14px',
               fontWeight: 600,
-              color: '#e2e8f0',
+              color: centerColor,
             },
-            value: { color: '#e2e8f0', fontSize: '22px', fontWeight: 700 },
+            value: { color: centerColor, fontSize: '22px', fontWeight: 700 },
           },
         },
       },
@@ -67,7 +70,7 @@ function buildChartOptions(labels) {
     dataLabels: { enabled: false },
     stroke: { width: 0 },
     tooltip: {
-      theme: 'dark',
+      theme: isDark ? 'dark' : 'light',
       style: { fontSize: '13px' },
     },
   }
@@ -77,7 +80,9 @@ function buildChartOptions(labels) {
 export default function Dashboard() {
   const { t } = useTranslation()
   usePageTitle(t('dashboard'))
-  const { user }  = useAuthStore()
+  const { user }    = useAuthStore()
+  const { theme }   = useThemeStore()
+  const isDark      = theme === 'dark'
   const [stats,   setStats]   = useState(null)
   const [docs,    setDocs]    = useState([])
   const [loading, setLoading] = useState(true)
@@ -177,7 +182,7 @@ export default function Dashboard() {
               <ReactApexChart
                 type="donut"
                 series={typeSeries}
-                options={buildChartOptions(typeLabels)}
+                options={buildChartOptions(typeLabels, isDark)}
                 height={280}
                 width="100%"
               />

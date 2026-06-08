@@ -1,0 +1,423 @@
+==============================
+PAGE 1
+==============================
+EX-10.1 2 crc-exhibit10193015.htm EXHIBIT 10.1
+
+EXHIBIT 10.1
+
+---
+
+SECOND AMENDMENT
+
+TO
+
+CREDIT AGREEMENT
+
+DATED AS OF NOVEMBER 2, 2015
+
+AMONG
+
+CALIFORNIA RESOURCES CORPORATION,  
+AS THE BORROWER,
+
+JPMORGAN CHASE BANK, N.A.,  
+AS ADMINISTRATIVE AGENT, SWINGLINE LENDER  
+AND A LETTER OF CREDIT ISSUER,
+
+BANK OF AMERICA, N.A.,  
+AS SYNDICATION AGENT, SWINGLINE LENDER  
+AND A LETTER OF CREDIT ISSUER,
+
+AND
+
+THE LENDERS  
+PARTY HERETO
+
+---
+
+Active.18106573.29
+
+==============================
+PAGE 2
+==============================
+# SECOND AMENDMENT TO CREDIT AGREEMENT
+
+This Second Amendment to the Credit Agreement (this “Amendment”) dated as of November 2, 2015, is among California Resources Corporation, a Delaware corporation (the “Borrower”), each of the undersigned guarantors (the “Guarantors”), each Lender (as defined below) party hereto, and JPMorgan Chase Bank, N.A., as administrative agent for the Lenders (in such capacity, together with its successors and assigns, the “Administrative Agent”).
+
+## RECITALS
+
+A. The Borrower, the Administrative Agent and the banks and other financial institutions from time to time party thereto (together with their respective successors and assigns in such capacity, each a “Lender”) have entered into that certain Credit Agreement dated as of September 24, 2014 (as amended by the First Amendment to Credit Agreement dated as of February 25, 2015 and as further amended, restated, modified or supplemented from time to time, the “Credit Agreement”).
+
+B. The Borrower has requested and the Lenders party hereto have agreed to amend certain provisions of the Credit Agreement on the terms and conditions set forth herein.
+
+C. NOW, THEREFORE, to induce the Administrative Agent and the Lenders to enter into this Amendment and in consideration of the premises and the mutual covenants herein contained, for good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, the parties hereto agree as follows:
+
+### Section 1. Definitions.
+
+Unless otherwise defined in this Amendment, each capitalized term used in this Amendment has the meaning assigned to such term in the Credit Agreement. Unless otherwise indicated, all section references in this Amendment refer to sections of the Credit Agreement.
+
+### Section 2. Amendments to Credit Agreement.
+
+#### 2.1 Amendments to Section 1.1.
+
+(a) The following defined terms are hereby amended and restated in their entirety or added in their entirety, in each case to read as follows:
+
+“Applicable Margin” shall mean:
+
+(a) during an Investment Grade Period and as otherwise provided in clause (b) of this definition below, for any day, with respect to any ABR Loan or LIBOR Loan, as the case may be, the rate per annum set forth in the grid below based upon the Leverage Ratio in effect on such day:
+
+---
+
+Active.18106573.29
+
+1
+
+==============================
+PAGE 3
+==============================
+Table 1
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="5">Leverage Ratio Grid</th>
+    </tr>
+    <tr>
+      <th>Leverage Ratio</th>
+      <th>≥ 3.00x</th>
+      <th>&lt; 3.00x and ≥ 2.00x</th>
+      <th>&lt; 2.00x and ≥ 1.00x</th>
+      <th>&lt; 1.00x</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LIBOR Loans</td>
+      <td>2.25%</td>
+      <td>2.00%</td>
+      <td>1.75%</td>
+      <td>1.50%</td>
+    </tr>
+    <tr>
+      <td>ABR Loans</td>
+      <td>1.25%</td>
+      <td>1.00%</td>
+      <td>0.75%</td>
+      <td>0.50%</td>
+    </tr>
+    <tr>
+      <td>Commitment Fee Rate</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+      <td>0.375%</td>
+      <td>0.30%</td>
+    </tr>
+  </tbody>
+</table>
+
+During an Investment Grade Period, each change in the Commitment Fee Rate or Applicable Margin shall apply during the period commencing on the last day of each fiscal quarter of the Borrower after the date of such change and ending on the last day of the succeeding fiscal quarter of the Borrower after the date of such change (the “Calculation Period”).
+
+During an Investment Grade Period, if any financial statements required to be delivered under Section 10.1 are not delivered within the time periods specified in Section 10.1, then the Applicable Margin and Commitment Fee Rate previously in effect shall continue to apply until such financial statements are delivered; provided that upon delivery of such financial statements, if timely delivery of such financial statements would have led to the application of a higher Applicable Margin or a higher Commitment Fee Rate for any Applicable Period than the Applicable Margin or Commitment Fee Rate, as applicable, actually applied during such time, then the Borrower shall immediately pay to the Administrative Agent the net accrued additional interest and expense (determined after taking into account any corresponding reduction in the Applicable Margin or Commitment Fee Rate in any other period), if any, owing as a result of such increased Applicable Margin or Commitment Fee Rate;
+
+and
+
+(b) during a Borrowing Base Trigger Period, for any day, with respect to any ABR Loan or LIBOR Loan, as the case may be, the rate per annum set forth in the grid below based upon the Borrowing Base Utilization in effect on such day:
+
+Table 2
+
+<table>
+  <thead>
+    <tr>
+      <th colspan="5">Borrowing Base Utilization Grid</th>
+    </tr>
+    <tr>
+      <th>Borrowing Base Utilization Percentage</th>
+      <th>≥ 90%</th>
+      <th>&lt; 90%</th>
+      <th>&lt; 75%</th>
+      <th>&lt; 50%</th>
+      <th>&lt; 25%</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- No data rows provided for Table 2 -->
+  </tbody>
+</table>
+
+==============================
+PAGE 4
+==============================
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LIBOR Loans</td>
+      <td>2.75%</td>
+      <td>2.50%</td>
+      <td>2.25%</td>
+      <td>2.00%</td>
+      <td>1.75%</td>
+    </tr>
+    <tr>
+      <td>ABR Loans</td>
+      <td>1.75%</td>
+      <td>1.50%</td>
+      <td>1.25%</td>
+      <td>1.00%</td>
+      <td>.75%</td>
+    </tr>
+    <tr>
+      <td>Commitment Fee Rate</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+      <td>0.50%</td>
+    </tr>
+  </tbody>
+</table>
+
+Active.18106573.29
+
+2
+
+==============================
+PAGE 5
+==============================
+provided that (i) if for any day during a Borrowing Base Trigger Period, with respect to any ABR Loan or LIBOR Loan, as the case may be, the rate per annum set forth in the grid of Table 2 is lower than the rate per annum set forth in the grid of Table 1, the rate per annum set forth in the grid of Table 1 shall apply and (ii) if for any day during a Borrowing Base Trigger Period, the Leverage Ratio for the applicable Calculation Period is equal to or lower than 3.00 to 1:00, then the rate per annum set forth in the grid of Table 1 shall apply with respect to any ABR Loan or LIBOR Loan, as the case may be.
+
+During a Borrowing Base Trigger Period, each change in the Commitment Fee Rate or Applicable Margin shall apply during the period commencing on the effective date of such change and ending on the date immediately preceding the effective date of the next such change; provided, however, that if the Borrower fails to deliver a Reserve Report pursuant to Section 10.13, and until such Reserve Report is delivered, then the “Applicable Margin” means the rate per annum set forth on Table 2 when the Borrowing Base Utilization Percentage is at its highest level.
+
+“Borrowing Base Properties” shall mean the Oil and Gas Properties of the Credit Parties included in the most recently delivered Reserve Report delivered pursuant to Section 10.13; provided that for the avoidance of doubt, Midstream Assets and Power Assets shall not constitute Borrowing Base Properties.
+
+“Borrowing Base Trigger Event” shall mean (a) the public announcement by Moody’s or S&P that the Borrower’s Credit Rating is either Ba1 or lower from (or is unrated by) Moody’s or BB+ or lower from (or is unrated by) S&P or (b) the Borrower or one of its Restricted Subsidiaries creates, assumes or suffers to exist an Enumerated Lien.
+
+“Borrowing Base Trigger Period” shall mean (a) the first Business Day following a Borrowing Base Trigger Event until the first Business Day on which (i) the Borrower’s Credit Rating is Baa3 with a stable or better outlook, or higher, from Moody’s and is BBB- with a stable or better outlook, or higher, from S&P and (ii) all Enumerated Liens are released; or (b) the period commencing with the date on which the Borrower elects under Section 14.18 to have the Facility governed by a Borrowing Base and ending on any date on which the Borrower has elected to cease to have the Facility governed by a Borrowing Base, provided, that on such date, no Borrowing Base Trigger Event is in effect.
+
+“Borrowing Base Utilization Percentage” means, as of any day, the fraction expressed as a percentage, the numerator of which is the Total Exposure, and the denominator of which is the Borrowing Base in effect on such day.
+
+“Collateral Requirements” shall mean, during a Borrowing Base Trigger Period, the collateral requirements set forth in Section 10.10 and in any other Security Document including without limitation:
+
+==============================
+PAGE 6
+==============================
+(a) a pledge by the Credit Parties of (i) 100% of the stock of each Restricted Subsidiary that is a Domestic Subsidiary directly owned thereby and (ii) 66-2/3% of the stock of each Restricted Subsidiary that is a Foreign Subsidiary directly owned thereby; and
+
+(b) with respect to substantially all other assets of the Credit Parties other than Excluded Property, first priority, perfected liens and security interests on such assets of the Credit Parties; provided that, (i) with respect to the Borrower’s Oil and Gas Properties (other than Excluded Property), the Credit Parties shall be required to deliver and maintain an Acceptable Security Interest on not less than 80% (but shall not be required to deliver and maintain an Acceptable Security Interest on more than 80%) of the PV-9 of the Proved Reserves evaluated in the Reserve Report most recently delivered to the Administrative Agent and (ii) with respect to all other assets other than Excluded Property, the Credit Parties shall not be required to take any action to perfect a lien on any such assets securing the Facilities unless such perfection may be accomplished by (A) the filing of a UCC-1 financing statement in the obligor’s jurisdiction of formation, (B) delivery of certificates representing any pledged equity consisting of certificated securities, in each case, with appropriate endorsements or transfer powers, (C) granting the Administrative Agent control (within the meaning of the Uniform Commercial Code) over any pledged equity consisting of uncertificated securities or (D) granting the Administrative Agent control (within the meaning of the Uniform Commercial Code) over any Deposit Accounts (other than Excluded Deposit Accounts) by entering into a deposit account control agreement with the Administrative Agent and the account bank for such Deposit Account; provided further that such assets may be subject to Liens permitted under Section 11.2; and provided further that no intention to subordinate the first priority Lien of the Administrative Agent and the Secured Parties pursuant to the Security Documents is to be hereby implied or expressed by the permitted existence of such Permitted Liens.
+
+“Consolidated EBITDAX” shall mean, for any period, for the Borrower and its Restricted Subsidiaries on a consolidated basis, an amount equal to Consolidated Net Income for such period plus (a) the following to the extent deducted in calculating such Consolidated Net Income: (i) Consolidated Interest Charges for such period, (ii) an amount equal to the provision for federal, state, and local income and franchise taxes payable or to become payable by the Borrower and its Restricted Subsidiaries for such period, (iii) depletion, depreciation, amortization and exploration expense for such period (including all drilling, completion, geological and geophysical costs), (iv) losses from asset Dispositions (excluding Hydrocarbons Disposed of in the ordinary course of business), (v) all other non-cash items reducing such Consolidated Net Income for such period, and (vi) extraordinary or non-recurring losses for such period, and minus (b) the following to the extent included in calculating such Consolidated Net Income: (i) federal, state and local income tax credits of the Borrower and its Restricted
+
+==============================
+PAGE 7
+==============================
+Subsidiaries for such period (ii) gains from asset Dispositions (excluding Hydrocarbons Disposed of in the ordinary course of business), (iii) all other non-cash items increasing Consolidated Net Income for such period, and (iv) extraordinary or non-recurring gains for such period; provided that, with respect to the determination of the Borrower’s compliance with the Financial Performance Covenants set forth in Section 11.11 for any period, Consolidated EBITDAX shall be adjusted to give effect, on a pro forma basis, to any Qualified Acquisition or Qualified Disposition made during such period, as if such acquisition or Disposition had occurred on the first day of such period.
+
+“Consolidated First Lien Secured Debt” shall mean, as of any date of determination, the sum of (a) the Total Exposure of all Lenders on such date, plus (b) without duplication of any amounts included in clause (a), the aggregate principal amount of Consolidated Total Debt of the Borrower and its Restricted Subsidiaries on such date that is secured by a first priority Lien on any asset or Property of the Borrower or any Restricted Subsidiary, minus (c) the aggregate amount of unrestricted cash and Permitted Investments (other than clauses (b) and (i) thereof) included in the cash and cash equivalents accounts listed on the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at such date, not to exceed $50,000,000 (it being understood that such amount shall exclude in any event any cash or cash equivalents identified on such balance sheet as “restricted” (it being further understood that (i) cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed “restricted”, and (ii) cash or cash equivalents restricted in favor of the Administrative Agent or any Lender (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed not “restricted”)).
+
+“Consolidated Interest Charges” shall mean, for any period, for the Borrower and its Restricted Subsidiaries on a consolidated basis, the sum of (a) all interest, premium payments, debt discount, fees, charges and related expenses of the Borrower and its Restricted Subsidiaries for such period in connection with borrowed money (including capitalized interest for such period) or in connection with the deferred purchase price of assets, in each case to the extent treated as interest in accordance with GAAP and (b) the portion of rent expense of the Borrower and its Restricted Subsidiaries with respect to such period under capital leases that is treated as interest in accordance with GAAP; provided, that Consolidated Interest Charges shall not include non-cash interest and amortization of original issue discount on the Permitted Second Lien Indebtedness; provided, further, that Consolidated Interest Charges shall include payment in kind interest.
+
+“Consolidated Total Debt” shall mean, as of any date of determination, (a) all Indebtedness of the types described in clauses (a) and (b) (other than intercompany Indebtedness owing to the Borrower or any Restricted Subsidiary), clause (d) (but, in the case of clause (d), only to the extent of any unreimbursed drawings
+
+==============================
+PAGE 8
+==============================
+under any letter of credit that has not been cash collateralized) and clauses (e) through (i) (but, in the case of clause (i) only to the extent of Guarantee Obligations with respect to Indebtedness otherwise included in this definition) of the definition thereof, in each case actually owing by the Borrower and the Restricted Subsidiaries on such date and to the extent appearing on the balance sheet of the Borrower determined on a consolidated basis in accordance with GAAP minus (b) the aggregate amount of unrestricted cash and Permitted Investments (other than clauses (b) and (i) thereof) included in the cash and cash equivalents accounts listed on the consolidated balance sheet of the Borrower and the Restricted Subsidiaries at such date, not to exceed $50,000,000 (it being understood that such amount shall exclude in any event any cash or cash equivalents identified on such balance sheet as “restricted” (it being understood that (i) cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed “restricted”, and (ii) cash or cash equivalents restricted in favor of the Administrative Agent or any Lender (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed not “restricted”)).
+
+“Enumerated Liens” shall mean, at any time of determination, any Lien that is incurred under Section 11.2(e) (but only with respect to Liens permitted by Section 11.2(f)) or Sections 11.2(f), (g), (h), (w), (y), or (z); provided that if at such time such Lien could otherwise be incurred under Section 11.2, such Lien shall not be deemed to be an Enumerated Lien at such time.
+
+“Excluded Deposit Account” shall mean Deposit Accounts the balance of which consists exclusively of (a) withheld income taxes and federal, state or local employment taxes required to be paid to the Internal Revenue Service or state or local government agencies with respect to employees of the Borrower or any Subsidiary, (b) amounts required to be paid over to an employee benefit plan pursuant to DOL Reg. Sec. 2510.3 102 on behalf of or for the benefit of employees of the Borrower or any Subsidiary and (c) amounts set aside for payroll and the payment of accrued employee benefits, medical, dental and employee benefits claims to employees of the Borrower or any Subsidiary.
+
+“Excluded Property” shall mean (a) all Excluded Stock, (b) any property to the extent the grant or maintenance of a Lien on such property (i) is prohibited by applicable law, (ii) could reasonably be expected to result in material adverse tax consequences to the Borrower or any Subsidiary of the Borrower, (iii) requires a consent not obtained of any Governmental Authority pursuant to applicable law or (iv) is prohibited by, or constitutes a breach or default under or results in the termination of or requires any consent not obtained under, any contract, license, agreement, instrument or other document evidencing or giving rise to such property, except to the extent that such term in such contract, license, agreement, instrument or other document or similar agreement providing for such prohibition, breach, default or termination or requiring such consent is ineffective under
+
+==============================
+PAGE 9
+==============================
+applicable law (including without limitation, pursuant to Section 9-406, 9-407, 9-408 or 9-409 of the New York UCC), (c) motor vehicles and other assets subject to certificates of title, (d) trust accounts, payroll accounts, zero balance accounts and escrow accounts, in each case for so long as they remain such type of account, (e) all real property not constituting Borrowing Base Properties, (f) all Midstream Assets and Power Assets and (g) any property as to which the Administrative Agent and the Borrowers agree in writing that the costs of obtaining a security interest in, or Lien on, such property, or perfection thereof, are excessive in relation to the value to the Secured Parties of the security interest afforded thereby.
+
+“First Lien Senior Secured Leverage Ratio” shall mean as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated First Lien Secured Debt as of such date to (b) Consolidated EBITDAX for the Test Period ending on such date (after giving *pro forma* effect to any transactions contemplated in such period as set forth in the definition of “Consolidated EBITDAX”).
+
+“First Scheduled Redetermination Date” shall mean January 15, 2016.
+
+“Interest Expense Ratio” shall mean, as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated EBITDAX for the Test Period ending on such date (after giving *pro forma* effect to any transactions completed in such period as set forth the definition of “Consolidated EBITDAX”) to (b) Consolidated Interest Charges for the Test Period ending on such date.
+
+“ISP” shall mean, with respect to any standby Letter of Credit, the “International Standby Practices 1998” published by the Institute of International Banking Law & Practice (or such later version thereof as may be in effect at the time of issuance).
+
+“Leverage Ratio” shall mean, as of the last day of each fiscal quarter of the Borrower, the ratio of (a) Consolidated Total Debt as of such date to (b) Consolidated EBITDAX for the Test Period ending on such date (after giving *pro forma* effect to any transactions completed in such period as set forth in the definition of “Consolidated EBITDAX”).
+
+“Liquidity” shall mean, as of any date of determination, the positive difference, if any, between (a) the sum of (i) the Available Revolving Commitment and (ii) the aggregate amount of unrestricted cash and cash equivalents of the Borrower and its Restricted Subsidiaries as set forth on the most recent consolidated balance sheet of the Borrower and its Restricted Subsidiaries (it being understood that (1) cash or cash equivalents subject to a control agreement in favor of any Person other than the Administrative Agent or any Lender shall be deemed “restricted” (except calculating the Consolidated Cash Balance for purposes of Section 5.2(d), in which case such cash or cash equivalents shall be deemed not “restricted”) and (2) cash or cash equivalents upon which a Lien in favor of the Administrative Agent or any Lender has been granted (excluding cash that is Cash Collateralizing outstanding L/C Obligations under Section 3.8) shall be deemed
+
+==============================
+PAGE 10
+==============================
+not “restricted”) (the amount in this clause (ii), the “Consolidated Cash Balance”) and (b) the amount, if any, of the Borrowing Base Deficiency existing on such date of determination.
+
+“Midstream Assets” shall mean all tangible and intangible property used in (a) gathering, compressing, treating, processing and transporting Hydrocarbons, water or steam; (b) fractionating and transporting Hydrocarbons, water or steam; and (c) marketing Hydrocarbons, water or steam; including, without limitation, gathering lines and gathering systems, pipelines and pipeline systems, storage facilities, liquid extraction plants, plant compressors, pumps, pumping units, field gathering systems, gas processing plants, and any other gathering, transportation, compression, storage, processing, treating, dehydration, fractionation, generation, disposal or other similar assets related to the handling of Hydrocarbons, water or steam, and together with surface leases, rights-of-way, easements and servitudes related to each of the foregoing.
+
+“Net Cash Proceeds” shall mean (a) with respect to any Disposition, the cash proceeds (including cash proceeds subsequently received (as and when received) in respect of noncash consideration initially received), net of (i) selling expenses (including reasonable broker’s fees or commissions, legal, accounting and investment banking fees and expenses, title insurance premiums, survey costs, transfer and similar taxes and the Borrower’s good faith estimate of income taxes paid or payable in connection with such sale), (ii) amounts provided as a reserve, in accordance with GAAP, against any liabilities under any indemnification obligations or purchase price adjustment associated with such Disposition (provided that, to the extent and at the time any such amounts are released from such reserve, such amounts shall constitute Net Cash Proceeds), (iii) amounts paid in respect of the termination of Hedge Agreements in respect of notional volumes or amounts corresponding to the property subject of such Disposition or any Indebtedness being repaid under clause (iv) and (iv) the principal amount, premium or penalty, if any, interest and other amounts on any Indebtedness permitted hereunder that is secured by a Lien permitted hereunder (other than any Lien pursuant to a Security Document) on the asset disposed of in such Disposition and required to be repaid with such proceeds (other than any such Indebtedness assumed by the purchaser of such asset); and (b) with respect to any issuance or incurrence of Indebtedness, the cash proceeds thereof, net of all taxes and attorneys’ fees, accountants’ fees, underwriters’ or placement agents’ fees, listing fees, commissions and brokerage, consultant and other customary fees and charges actually incurred in connection with such issuance.
+
+“Permitted Refinancing Indebtedness” shall mean, with respect to any Indebtedness (the “Refinanced Indebtedness”), any Indebtedness issued or incurred in exchange for, or the net proceeds of which are used to modify, extend, refinance, renew, replace or refund (collectively to “Refinance” or a “Refinancing” or “Refinanced”), such Refinanced Indebtedness (or previous
+
+==============================
+PAGE 11
+==============================
+refinancing thereof constituting Permitted Refinancing Indebtedness); provided that (A) the principal amount (or accreted value, if applicable) of any such Permitted Refinancing Indebtedness does not exceed the principal amount (or accreted value, if applicable) of the Refinanced Indebtedness outstanding immediately prior to such Refinancing except by an amount equal to the unpaid accrued interest and premium thereon plus other amounts paid and fees and expenses incurred in connection with such Refinancing plus an amount equal to any existing commitment unutilized and letters of credit undrawn thereunder, (B) if the Indebtedness being Refinanced is Indebtedness permitted by Section 11.1(h) or 11.1(i), the direct and contingent obligors with respect to such Permitted Refinancing Indebtedness are not changed (except that a Credit Party may be added as an additional obligor), (C) other than with respect to a Refinancing in respect of Indebtedness permitted pursuant to Section 11.1(g), such Permitted Refinancing Indebtedness shall have a final maturity date equal to or later than the final maturity date of, and has a Weighted Average Life to Maturity equal to or greater than the Weighted Average Life to Maturity of, the Refinanced Indebtedness (calculated at the time such Permitted Refinancing Indebtedness is incurred), (D) if the Indebtedness being Refinanced is Indebtedness permitted by Section 11.1(h) or 11.1(i), terms and conditions of any such Permitted Refinancing Indebtedness, taken as a whole, are not materially less favorable to the Lenders than the terms and conditions of the Refinanced Indebtedness being Refinanced (including, if applicable, as to collateral priority and subordination, but excluding as to interest rates, fees, floors, funding discounts and redemption or prepayment premiums); provided that a certificate of an Authorized Officer of the Borrower delivered to the Administrative Agent at least five Business Days prior to the incurrence or issuance of such Indebtedness, together with a reasonably detailed description of the material terms and conditions of such Indebtedness or drafts of the documentation relating thereto, stating that the Borrower has determined in good faith that such terms and conditions satisfy the foregoing requirement shall be conclusive evidence that such terms and conditions satisfy the foregoing requirement and (E) if the Indebtedness being Refinanced is Indebtedness permitted by Section 11.1(z), the terms and conditions of such Permitted Refinancing Indebtedness meet the requirements of clauses (i), (ii), (iii) and (iv) of the definition of “Permitted Second Lien Indebtedness” if such Permitted Refinancing Indebtedness is secured by any Property of the Borrower or its Restricted Subsidiaries.
+
+“Permitted Second Lien Indebtedness” shall mean Indebtedness of the Borrower and its Subsidiaries that is secured by a second priority Lien on any asset or Property of the Borrower or any Restricted Subsidiary; provided, that such Indebtedness (i) is subject to an intercreditor agreement in the form of Exhibit J, (ii) has a maturity date that is not earlier than 91 days after the Maturity Date (determined at the time of issuance or incurrence), (iii) is issued at market terms, as certified by an Authorized Officer of the Borrower in good faith and (iv) may not be mandatorily prepaid prior the repayment of the Term Loans (except
+
+==============================
+PAGE 12
+==============================
+regularly scheduled amortization payments not to exceed 1% annually of the original principal amount of such Indebtedness); provided, further, that the terms and documentation of such Indebtedness shall be (A) reasonably satisfactory to the Administrative Agent or (B) either (x) not materially more restrictive, taken as a whole, to the Borrower and its Restricted Subsidiaries, than the Credit Documents (or if materially more restrictive, the Lenders receive the benefit of the more restrictive terms which, for the avoidance of doubt, may be provided to the Lenders without consent) or (y) if more restrictive, then such more restrictive terms are only applicable after the Maturity Date, in each case, as certified by an Authorized Officer of the Borrower in good faith.
+
+“Power Assets” shall mean all tangible and intangible property used in connection with the ownership and operation of electric power and cogeneration facilities, including, without limitation, related transmission lines and gas lines.
+
+“PV-9” shall mean, with respect to any Proved Reserves expected to be produced from any Borrowing Base Properties, the net present value, discounted at 9% per annum, of the future net revenues expected to accrue to the Credit Parties’ collective interests in such reserves during the remaining expected economic lives of such reserves, calculated using the Bank Price Deck (provided to the Borrower by the Administrative Agent pursuant to Section 2.14(j)) and, solely with respect to Section 2.14(k), the Strip Price. The PV-9 attributable to Proved Non-Producing Reserves and Proved Undeveloped Reserves (in the aggregate) shall not exceed 35% of aggregate PV-9. The PV-9 shall be adjusted to give effect to the Hedge Agreements (or term physical sales contracts) permitted by this Agreement as in effect on the date of such determination.
+
+“Reserve Report” shall mean any report, in form and substance reasonably satisfactory to the Administrative Agent, setting forth, as of each December 31st (or another date in the event of certain Interim Redeterminations or establishing the Borrowing Base after a Borrowing Base Trigger Event) the Proved Reserves and the Proved Developed Reserves attributable to the Borrowing Base Properties of the Borrower and the Credit Parties, together with a projection of the rate of production and future net income, taxes, operating expenses and Capital Expenditures with respect thereto as of such date, based upon the most recent Bank Price Deck provided to the Borrower by the Administrative Agent pursuant to Section 2.14(j) and, solely with respect to Section 2.14(k), the Strip Price; provided that in connection with any Interim Redeterminations of the Borrowing Base pursuant to the last sentence of Section 2.14(b), (i.e., as a result of the Borrower having acquired Oil and Gas Properties with Proved Reserves that are to be Borrowing Base Properties having a PV-9 (calculated at the time of acquisition) in excess of 10% of the Borrowing Base in effect immediately prior to such acquisition), the Borrower shall be required, for purposes of updating the Reserve Report, to set forth only such additional Proved Reserves and related information as are the subject of such acquisition.
+
+==============================
+PAGE 13
+==============================
+“Second Amendment” shall mean that certain Second Amendment to Credit Agreement, dated as of November 2, 2015, between the Borrower, the Administrative Agent and the Lenders party thereto.
+
+“Second Amendment Effective Date” shall mean the Effective Date as defined in the Second Amendment.
+
+“UCP” shall mean, with respect to any commercial or standby Letter of Credit, the Uniform Customs and Practice for Documentary Credits (2007 Revision), International Chamber of Commerce Publication No. 600 (or such later version thereof as may be in effect at the time of issuance).
+
+(b) Clause (m) of the definition of “Permitted Liens” is hereby amended and restated in its entirety to read as follows:
+
+(m) Liens which arise in the ordinary course of business under operating agreements (including preferential purchase rights, consents to assignment and other restraints on alienation), joint operating agreements, joint venture agreements, oil and gas partnership agreements, oil and gas leases, farm-out agreements, farm-in agreements, division orders, contracts for the sale, transportation or exchange of oil and natural gas, unitization and pooling declarations and agreements, area of mutual interest agreements, overriding royalty and royalty agreements, reversionary interests, marketing agreements, processing agreements, net profits agreements, development agreements, gas balancing or deferred production agreements, injection, repressuring and recycling agreements, salt water or other disposal agreements, seismic or other geophysical permits or agreements, and other agreements that are usual and customary in the oil and gas business and are for claims which are not delinquent or that are being contested in good faith and by appropriate proceedings for which appropriate reserves have been established to the extent required by and in accordance with GAAP; and to the extent the same constitute Liens, Liens on Oil and Gas Properties that arise pursuant to usual and customary dedications of Hydrocarbon production from specified Oil and Gas Properties in favor of a joint venture providing midstream services in connection with the obligation to deliver such Hydrocarbons, if and when produced, for transportation or processing by such joint venture, in each case so long as such Liens do not secure any monetary obligation; provided that any such Lien referred to in this clause does not in the aggregate have a Material Adverse Effect;
+
+(c) The following defined terms are hereby deleted in their entirety: “Existing Financial Covenants”, “Interim Covenant Period” and “Regular Covenant Period”.
+
+2.2 Amendment to Section 2.14(e). Section 2.14(e) of the Credit Agreement is hereby amended by adding the following sentence at the end thereof:
+
+11
+
+==============================
+PAGE 14
+==============================
+For the avoidance of doubt, no adjustment shall be made to the Borrowing Base in connection with a Disposition of Oil and Gas Properties that are not Borrowing Base Properties (including, for the avoidance of doubt, Midstream Assets and Power Assets).
+
+2.3 **Amendment to Section 2.14(f).** The first parenthetical in Section 2.14(f) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+> (other than (i) Indebtedness constituting Permitted Refinancing Indebtedness up to the original principal amount of the refinanced Indebtedness and (ii) Permitted Second Lien Indebtedness incurred to refinance the Term Loans or the Senior Notes, up to the original principal amount of the refinanced Term Loans or Senior Notes, as applicable).
+
+2.4 **Amendment to Section 2.14(k).** Section 2.14(k) of the Credit Agreement is hereby amended and restated in its entirety to read as follows:
+
+> (k) **Revolving Facility Termination.** If (i) the Revolving Facility has terminated, (ii) a Borrowing Base Trigger Period is continuing, and (iii) JPMorgan Chase Bank, N.A. is no longer the Administrative Agent hereunder, the Borrowing Base will be equal to the amount of (1) 65% of the PV-9 of the Proved Developed Producing Reserves described in the most recent Reserve Report delivered to the Administrative Agent, based on the Strip Price, plus (2) 35% of the PV-9 of Proved Non-Producing Reserves described in such Reserve Report, based on the Strip Price, plus (3) 25% of the PV-9 of Proved Undeveloped Reserves described in such Reserve Report, based on the Strip Price, plus or minus (4) 65% of the PV-9 of the future receipts expected to be paid to or by the Borrower and its restricted subsidiaries under commodity Hedge Agreements or term physical sales contracts (other than basis differential commodity swap agreements), netted against the Strip Price, plus or minus (5) 65% of the PV-9 of the future receipts expected to be paid to or by the Borrower and its Restricted Subsidiaries under basis differential commodity Hedge Agreements, in each case for the Borrower and its Restricted Subsidiaries.
+
+2.5 **Amendment to Section 3.3(c).** Section 3.3(c) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+> (c) In the event that the Letter of Credit Issuer makes any payment under any Letter of Credit issued by it and the Borrower shall not have repaid such amount in full to the respective Letter of Credit Issuer pursuant to Section 3.4(a), or if any reimbursement payment is required to be refunded to the Borrower, the Letter of Credit Issuer shall promptly notify the Administrative Agent and each L/C Participant of such failure, and each such L/C Participant shall promptly and unconditionally pay to the Administrative Agent for the account of the Letter of Credit Issuer, the amount of such L/C Participant’s Revolving Commitment
+
+==============================
+PAGE 15
+==============================
+Percentage of such unreimbursed payment in Dollars and in immediately available funds; provided, however, that the foregoing shall not be construed to excuse the Letter of Credit Issuer for any liability to the Borrower arising from any wrongful payment made by the Letter of Credit Issuer under any such Letter of Credit as a result of acts or omissions constituting willful misconduct or gross negligence on the part of the Letter of Credit Issuer (as determined in a final and non-appealable judgment by a court of competent jurisdiction). Each L/C Participant shall make available to the Administrative Agent for the account of the Letter of Credit Issuer such L/C Participant’s Revolving Commitment Percentage of the amount of such payment no later than 1:00 p.m. (New York City time) on the first Business Day after the date notified by the Letter of Credit Issuer in immediately available funds. If and to the extent such L/C Participant shall not have so made its Revolving Commitment Percentage of the amount of such payment available to the Administrative Agent for the account of the Letter of Credit Issuer, such L/C Participant agrees to pay to the Administrative Agent for the account of the Letter of Credit Issuer, forthwith on demand, such amount, together with interest thereon for each day from such date until the date such amount is paid to the Administrative Agent for the account of the Letter of Credit Issuer at a rate per annum equal to the Overnight Rate from time to time then in effect, plus any administrative, processing or similar fees customarily charged by the Letter of Credit Issuer in connection with the foregoing. The failure of any L/C Participant to make available to the Administrative Agent for the account of the Letter of Credit Issuer its Revolving Commitment Percentage of any payment under any Letter of Credit shall not relieve any other L/C Participant of its obligation hereunder to make available to the Administrative Agent for the account of the Letter of Credit Issuer its Revolving Commitment Percentage of any payment under such Letter of Credit on the date required, as specified above, but no L/C Participant shall be responsible for the failure of any other L/C Participant to make available to the Administrative Agent such other L/C Participant’s Revolving Commitment Percentage of any such payment
+
+2.6 Amendment to Section 3.3(e). The paragraph appearing immediately after Section 3.3(e) of the Credit Agreement is hereby amended and restated in its entirety to read as follows:
+
+provided, however, that the foregoing shall not be construed to excuse the Letter of Credit Issuer for any liability to the Borrower arising from any wrongful payment made by the Letter of Credit Issuer under a Letter of Credit as a result of acts or omissions constituting willful misconduct or gross negligence on the part of the Letter of Credit Issuer (as determined in a final and non-appealable judgment by a court of competent jurisdiction).
+
+2.7 Amendment to Section 3.4(b). Section 3.4(b) of the Credit Agreement is hereby amended and restated in its entirety to read as follows:
+
+Active.18106573.29
+
+13
+
+==============================
+PAGE 16
+==============================
+(b) The obligations of the Borrower under this Section 3.4 to reimburse the Letter of Credit Issuer with respect to Unpaid Drawings (including, in each case, interest thereon) shall be absolute and unconditional under any and all circumstances and irrespective of any set-off, counterclaim or defense to payment that the Borrower or any other Person may have or have had against the Letter of Credit Issuer, the Administrative Agent or any Lender (including in its capacity as an L/C Participant), including any defense based upon the failure of any drawing under a Letter of Credit (each a “Drawing”) to conform to the terms of the Letter of Credit or any non-application or misapplication by the beneficiary of the proceeds of such Drawing; provided that the foregoing shall not be construed to excuse the Letter of Credit Issuer for any liability to the Borrower for wrongful payment made by the Letter of Credit Issuer under the Letter of Credit issued by it as a result of acts or omissions constituting willful misconduct or gross negligence on the part of the Letter of Credit Issuer (as determined in a final and non-appealable judgment by a court of competent jurisdiction).
+
+2.8 Amendment to Section 3.9. Section 3.9 of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+3.9 Applicability of ISP and UCP. Unless otherwise expressly agreed by the Letter of Credit Issuer and the Borrower when a Letter of Credit is issued, (a) the rules of the ISP shall apply to each standby Letter of Credit and (b) the rules of the UCP, as most recently published by the International Chamber of Commerce at the time of issuance, shall apply to each commercial Letter of Credit and, on an exception basis to a standby Letter of Credit, as may be required by local law or statute.
+
+2.9 Amendment to Section 5.2. Section 5.2 of the Credit Agreement is hereby amended by (a) deleting Subsection 5.2(d) in its entirety and adding the following as new Subsection 5.2(d); (b) adding the following new Subsection 5.2(e) after the current Subsection 5.2(d) and (c) renumbering the current Subsections 5.2(e) (together with the paragraph appearing immediately thereafter) and 5.2(f) as, respectively, Subsections 5.2(f) and 5.2(g):
+
+(d) Application of Excess Cash. If, as of any date of determination, the Consolidated Cash Balance exceeds $250,000,000, the Borrower shall on the next Business Day prepay (i) any then-outstanding Swingline Loans and (ii) after all Swingline Loans have been paid in full, any then-outstanding Revolving Loans, in an aggregate principal amount equal to the lesser of (A) such excess and (B) the sum of the then-outstanding Swingline Loans plus Revolving Loans.
+
+(e) Repayment of Loans Following Disposition of Non-Borrowing Base Properties. If the Borrower or any one of the other Credit Parties Disposes of Oil and Gas Properties or Disposes of any Stock or Stock Equivalents in any Restricted Subsidiary owning Oil and Gas Properties, and such Disposition does not involve Borrowing Base Properties, the Borrower
+
+14
+
+==============================
+PAGE 17
+==============================
+shall, on the next Business Day, prepay the Term Loans in an aggregate principal amount equal to the lesser of (A) 50% of the Net Cash Proceeds obtained from such Disposition and (B) the sum of the then-outstanding Term Loans.
+
+2.10 **Amendment to Section 5.4(i).** Section 5.4(i) of the Credit Agreement is hereby amended by adding the following sentence at the end thereof:
+
+> For purposes of determining withholding Taxes imposed under FATCA, from and after the effective date of the Second Amendment, the Borrower and the Administrative Agent shall treat (and the Lenders hereby authorize the Administrative Agent to treat) the Loans as not qualifying as a “grandfathered obligation” within the meaning of Treasury Regulation Section 1.1471-2(b)(2)(i).
+
+2.11 **Amendment to Section 10.10(d).** The last sentence of Section 10.10(d) is hereby amended in its entirety to read as follows:
+
+> Notwithstanding the foregoing, Borrower will not be required to take any action to perfect a Lien on any of its or the Subsidiaries’ personal property unless perfection may be accomplished by (A) the filing of a Uniform Commercial Code financing statement in Borrower’s or a Subsidiary’s respective jurisdiction of formation or in the case of as-extracted collateral and goods that are or are to become fixtures or collateral in connection with a Mortgage, the filing of a financing statement filed as a fixture filing or as a financing statement covering such property in the county in which such collateral or fixtures are located, (B) delivery of certificates representing pledged Stock or Stock Equivalents consisting of certificated securities together with appropriate endorsements or transfer powers, (C) granting the Administrative Agent “control” (within the meaning of the relevant Uniform Commercial Code) over any pledged Stock or Stock Equivalents consisting of uncertificated securities and (D) granting the Administrative Agent “control” (within the meaning of the relevant Uniform Commercial Code) over any Deposit Accounts (other than Excluded Deposit Accounts) by entering into a deposit account control agreement with the Administrative Agent and the account bank for such Deposit Account.
+
+2.12 **Amendment to Section 10.13(b).** Section 10.13(b) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+> (b) Upon a Borrowing Base Trigger Event or in the event of an Interim Redetermination, the Borrower shall furnish to the Administrative Agent a Reserve Report prepared by one or more Approved Petroleum Engineers or by or under the supervision of the chief engineer of the Borrower or by the Borrower. For any Interim Redetermination pursuant to Section 2.14(b) or any determination of the Borrowing Base upon a Borrowing Base Trigger Event pursuant to Section 2.14(l), the Borrower shall provide such Reserve Report as soon as possible, but in any event (i) no later than ninety (90) days following the receipt of such a request occurring on or prior
+
+15
+
+==============================
+PAGE 18
+==============================
+to December 31, 2015 and (ii) no later than sixty (60) days following the receipt of such a request occurring after December 31, 2015, in each case with an “as of” date as of the most recent month ending prior to the request; provided that the Reserve Report delivered in connection with the Borrowing Base Trigger Event occurring immediately prior to the Second Amendment shall have an “as of” date of October 1, 2015.
+
+2.13 Amendments to Section 11.1. Section 11.1 of the Credit Agreement is hereby amended by adding the word “and” to the end of subclause (y), deleting the period at the end of subclause (y), amending and restating subclause (x) as set forth below and adding the following as subclause (z):
+
+(x) during a Borrowing Base Trigger Period, other Indebtedness so long as (i) the aggregate principal amount of such Indebtedness at the time of the incurrence thereof and after giving pro forma effect thereto and the use of proceeds thereof, does not exceed the greater of $200,000,000 and 1.50% of Consolidated Total Assets (measured, in each case, as of the date such Indebtedness is incurred based upon the financial statements most recently available prior to such date) and (ii) after giving pro forma effect thereto, the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11;
+
+(z) Permitted Second Lien Indebtedness and any Permitted Refinancing Indebtedness issued or incurred to refinance such Indebtedness not to exceed, at any time, $2,250,000,000; provided that as of the time of the issuance or incurrence thereof and after giving pro forma effect thereto and to the use of proceeds thereof, (i) no Event of Default has occurred and is continuing, (ii) the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11 and (iii) the proceeds thereof are issued or incurred to prepay, repurchase, redeem or defease (A) the Term Loans simultaneously with the issuance or incurrence of such Indebtedness or (B) the Senior Notes or Permitted Additional Debt, so long as, with respect to this clause (B), (I) Liquidity is equal to $750,000,000 or greater and (II) the aggregate increase in the Consolidated Interest Charges resulting from transactions consummated pursuant to this clause (B) from the Second Amendment Effective Date to the date of such issuance or incurrence does not exceed $34,000,000.
+
+2.14 Amendment to Section 11.2.
+
+(a) Section 11.2 of the Credit Agreement is hereby amended by adding the words “during a Borrowing Base Trigger Period,” (i) to clause (e) thereof immediately before the first instance of the phrase “(f)” and (ii) at the beginning of clause (h) thereof.
+
+(b) Section 11.2 of the Credit Agreement is hereby amended by deleting the existing subclause (y) and adding the following as new subclause (y) and subclause (z):
+
+16
+
+Active.18106573.29
+
+==============================
+PAGE 19
+==============================
+(y) during a Borrowing Base Trigger Period, Liens securing Indebtedness issued or incurred under Section 11.1(z); provided that such Liens are subordinated to the Liens securing the Obligations pursuant to an intercreditor agreement in the form of Exhibit J; and
+
+(z) during a Borrowing Base Trigger Period, additional Liens on property not constituting Borrowing Base Properties, so long as (i) the aggregate principal amount of the obligations secured thereby at the time of the incurrence thereof and after giving pro forma effect thereto and the use of proceeds thereof, does not exceed the greater of $200,000,000 and 1.50% of Consolidated Total Assets (measured, in each case, as of the date such Lien or the obligations secured is incurred based upon the financial statements most recently available prior to such date) and (ii) after giving pro forma effect thereto the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11 (measured based on the financial statements most recently delivered prior to such date).
+
+2.15 Amendment to Section 11.6(h). Section 11.6(h) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+(h) during any Borrowing Base Trigger Period, if, after giving pro forma effect thereto, (i) no Event of Default shall have occurred and be continuing, and (ii) Available Revolving Commitment is not less than 10% of the then effective Revolving Loan Limit (on a pro forma basis after giving effect to such Restricted Payment), the Borrower may make, declare and pay additional Restricted Payments in an aggregate amount not to exceed $20,000,000 per calendar year, in cash or otherwise to the holders of its Stock and Stock Equivalents; provided, that, in the case of any Restricted Payment in the form of assets other than cash, no such Restricted Payment shall be made if a Borrowing Base Deficiency would result from an adjustment to the Borrowing Base resulting from such Restricted Payment (unless the Borrower shall have cash on hand sufficient to eliminate any such potential Borrowing Base Deficiency);
+
+2.16 Amendment to Section 11.7(a). Section 11.7(a) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+(a) The Borrower will not, and will not permit any Restricted Subsidiary to, optionally prepay, repurchase or redeem or otherwise defease the Senior Notes, any Permitted Second Lien Indebtedness or any Permitted Additional Debt (it being understood that payments of regularly scheduled cash interest in respect of, and payment of principal on the scheduled maturity date of, the Senior Notes, Permitted Second Lien Indebtedness (only to the extent permitted under the definition thereof) or Permitted Additional Debt shall be permitted); provided, that:
+
+17
+
+Active.18106573.29
+
+==============================
+PAGE 20
+==============================
+(i) the Borrower or any Subsidiary may optionally prepay, repurchase, redeem or defease the Senior Notes or any Permitted Additional Debt in an amount not to exceed the sum of (a) $150,000,000, plus (b) the amount equal to 50% of the Net Cash Proceeds obtained from any Disposition pursuant to Section 11.4(a)(xiii); so long as (A) the principal amount of such Senior Notes or Permitted Additional Debt is prepaid, repurchased, redeemed or defeased at a discount of 30% or greater (calculated for each prepayment, repurchase, redemption or defeasance on a weighted average basis giving effect (in addition to the discount in such prepayment, repurchase, redemption or defeasance) to any prior discount in prepayments, repurchases, redemptions or defeasances that have occurred from the first day of the calendar quarter in which such prepayment, repurchase, redemption or defeasance is consummated to the date such prepayment, repurchase, redemption or defeasance is consummated) and (B) after giving pro forma effect to such prepayment, repurchase, redemption or defeasance, (1) Liquidity is equal to $750,000,000 or greater, (2) no Event of Default has occurred and is continuing and (3) after giving pro forma effect to such prepayment, repurchase, redemption or defeasance, the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11;
+
+(ii) the Borrower or any Subsidiary may (A) optionally prepay, repurchase, redeem or defease the Senior Notes or any Permitted Additional Debt with the Net Cash Proceeds of Permitted Second Lien Indebtedness in an amount not to exceed the positive difference (if any) between (1) the aggregate amount of Net Cash Proceeds of Permitted Second Lien Indebtedness issued at any time after the Second Amendment Effective Date to the date of such prepayment, repurchase, redemption or defeasance and (2) the aggregate amount of the Net Cash Proceeds used to prepay, repurchase, redeem or defease such Senior Notes or Permitted Additional Debt pursuant to this Section 11.7(a)(ii) during such period, (B) exchange the Senior Notes or any Permitted Additional Debt for Permitted Second Lien Indebtedness issued in connection with such exchange or (C) exchange the Senior Notes or any Permitted Additional Debt for Permitted Second Lien Indebtedness issued in connection with such exchange and Net Cash Proceeds of Permitted Second Lien Indebtedness (in the case of such Net Cash Proceeds not to exceed the amount specified in clause (A) above); provided that, in each case after giving pro forma effect to such prepayment, repurchase, redemption, defeasance or exchange (1) Liquidity is equal to $750,000,000 or greater, (2) no Event of Default has occurred and is continuing, (3) the aggregate increase in the Consolidated Interest Charges resulting from transactions consummated pursuant to this Section 11.7(a)(ii) (including such prepayment, repurchase, redemption, defeasance or exchange) from the Second Amendment Effective Date to the date of such prepayment, repurchase, redemption, defeasance or
+
+Active.18106573.29
+
+18

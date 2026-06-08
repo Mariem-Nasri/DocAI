@@ -32,14 +32,18 @@ from email_service import notify_user_doc_complete, notify_user_doc_error
 from prometheus_client import Counter, Gauge, Histogram
 
 
+import re as _re
+
 docs_processed  = Counter("docai_documents_processed_total", "Documents processed", ["status"])
 pipeline_errors = Counter("docai_document_errors_total", "Document processing errors", ["stage"])
 ocr_duration    = Histogram("docai_ocr_duration_seconds", "OCR processing time in seconds")
 pipeline_duration = Histogram("docai_pipeline_duration_seconds", "Full pipeline duration")
 pipeline_step_duration = Histogram("docai_pipeline_step_duration_seconds", "Duration of each pipeline step", ["step"])
 docs_in_progress = Gauge("docai_documents_in_progress", "Documents currently processing")
-ocr_cache_hits = Counter("docai_ocr_cache_hits_total", "OCR cache hits")
+ocr_cache_hits   = Counter("docai_ocr_cache_hits_total", "OCR cache hits")
 ocr_cache_misses = Counter("docai_ocr_cache_misses_total", "OCR cache misses")
+glm_tokens_total = Counter("docai_glm_tokens_total", "Total GLM-OCR tokens consumed")
+glm_cost_total   = Counter("docai_glm_cost_usd_total", "Total GLM-OCR spend in USD")
 
 # ── Project paths ─────────────────────────────────────────────────────────────
 PROJ_ROOT      = Path(__file__).parent.parent
@@ -57,6 +61,140 @@ MAX_PARALLEL_KEYS  = 3     # parallel LLM calls — keep below Groq free-tier TP
 WORKER_START_DELAY = 1.0   # stagger launches to spread token consumption over time
 
 _pipeline_fns = None
+
+
+# ── Bbox annotation helpers ────────────────────────────────────────────────────
+
+def _parse_page_num(found_in) -> int | None:
+    """Return the first integer page number from a found_in value."""
+    for item in ([found_in] if isinstance(found_in, str) else (found_in or [])):
+        m = _re.search(r'\d+', str(item))
+        if m:
+            return int(m.group())
+    return None
+
+
+def _merge_bboxes(bboxes: list[list]) -> list:
+    """Merge multiple [x1,y1,x2,y2] boxes into one bounding box."""
+    x1 = min(b[0] for b in bboxes)
+    y1 = min(b[1] for b in bboxes)
+    x2 = max(b[2] for b in bboxes)
+    y2 = max(b[3] for b in bboxes)
+    return [x1, y1, x2, y2]
+
+
+def _find_word_bbox(value: str, regions: list[dict]) -> list | None:
+    """Search word-level doctr regions for the value and return a merged bbox.
+
+    Splits the value into significant tokens, finds each token in the word list,
+    and merges the bboxes of all matched words into one rectangle.
+    """
+    if not value or not regions:
+        return None
+    needle = str(value).lower().strip()
+    # Tokens: alphanumeric runs of length >= 3
+    tokens = [t for t in _re.split(r'[^a-z0-9]+', needle) if len(t) >= 3]
+    if not tokens:
+        return None
+
+    word_regions = [r for r in regions if r.get("type") == "word" and r.get("bbox")]
+    if not word_regions:
+        return None
+
+    matched: list[list] = []
+    for token in tokens[:6]:  # first 6 significant tokens is enough
+        for r in word_regions:
+            if token in r["content"].lower():
+                matched.append(r["bbox"])
+                break  # one match per token
+
+    if not matched:
+        return None
+    return _merge_bboxes(matched)
+
+
+def _match_region_index(value: str, regions: list[dict]) -> int | None:
+    """Return the index of the first block-level region containing value, or None."""
+    if not value or not regions:
+        return None
+    needle = str(value).lower().strip()
+    words  = [w for w in needle.split() if len(w) >= 4]
+    block_regions = [(i, r) for i, r in enumerate(regions) if r.get("type") != "word"]
+    for snippet in filter(None, [needle, needle[:30], needle[:15]]):
+        for i, region in block_regions:
+            if snippet in region.get("content", "").lower():
+                return i
+    for word in words:
+        for i, region in block_regions:
+            if word in region.get("content", "").lower():
+                return i
+    return None
+
+
+def _annotate_with_bboxes(results: list[dict], pdf_path: str) -> None:
+    """Add 'highlight' field to each result dict using the regions sidecar file.
+
+    When z.ai returns exact bbox coordinates they are used directly.
+    For scanned documents where z.ai provides no bbox, an approximate
+    horizontal band is derived from the block's reading-order position.
+    The 'approximate' flag lets the frontend render it with a different style.
+    """
+    regions_file = OCR_OUTPUT_DIR / f"{Path(pdf_path).stem}.glm.regions.json"
+    if not regions_file.exists():
+        return
+    try:
+        regions_data: dict[str, list] = json.loads(regions_file.read_text(encoding="utf-8"))
+    except Exception:
+        return
+
+    for result in results:
+        # 'page' field is the authoritative page number; fall back to parsing found_in
+        page = result.get("page") or _parse_page_num(result.get("found_in"))
+        if not page:
+            continue
+        page_regions = regions_data.get(str(page), [])
+        if not page_regions:
+            continue
+        value = result.get("value")
+        if isinstance(value, list):
+            try:
+                value = list(value[0].values())[0]
+            except Exception:
+                value = None
+
+        page_int  = int(page)
+        str_value = str(value or "")
+
+        # 1. Try word-level doctr bbox (precise, only available for newly processed docs)
+        word_bbox = _find_word_bbox(str_value, page_regions)
+        if word_bbox:
+            result["highlight"] = {"page": page_int, "bbox": word_bbox}
+            continue
+
+        # 2. Fall back to block-level match + content-weighted position estimate
+        idx = _match_region_index(str_value, page_regions)
+        if idx is None:
+            continue
+
+        region = page_regions[idx]
+        if region.get("bbox"):
+            result["highlight"] = {"page": page_int, "bbox": region["bbox"]}
+        else:
+            block_regions = [r for r in page_regions if r.get("type") != "word"]
+            n_blocks  = max(len(block_regions), 1)
+            block_idx = next((i for i, r in enumerate(block_regions) if r is region), 0)
+            # Uniform spacing avoids the huge-table compression problem where a single
+            # long table block dominates character counts and squashes all earlier blocks
+            # into a tiny band at the top of the page.
+            cum_top = block_idx / n_blocks
+            cum_bot = (block_idx + 1) / n_blocks
+            y_c = (cum_top + cum_bot) / 2
+            pad = max(0.025, 0.4 / n_blocks)
+            result["highlight"] = {
+                "page": page_int,
+                "bbox": [0.03, max(0.0, y_c - pad), 0.97, min(1.0, y_c + pad)],
+                "approximate": True,
+            }
 
 
 # ── PDF hash cache ────────────────────────────────────────────────────────────
@@ -78,8 +216,8 @@ def _ocr_cached_path(pdf_path: str) -> Path:
     return OCR_OUTPUT_DIR / f"{stem}_{hsh}_{_PIPELINE_VERSION_GLM}_full_report.txt"
 
 
-def _run_glm(pdf_path: str, out_path: Path) -> str:
-    """Call the GLM-OCR cloud API via glm_ocr.run_ocr(), write result to out_path."""
+def _run_glm(pdf_path: str, out_path: Path) -> tuple[str, int, float]:
+    """Call the GLM-OCR cloud API. Returns (text, tokens, cost_usd)."""
     import sys as _sys
     ocr_root = str(PROJ_ROOT / "ocr")
     if ocr_root not in _sys.path:
@@ -88,7 +226,18 @@ def _run_glm(pdf_path: str, out_path: Path) -> str:
 
     text = _glm_run_ocr(pdf_path, output_dir=str(out_path.parent))
     out_path.write_text(text, encoding="utf-8")
-    return text
+
+    # Read cost metadata written by run_ocr as a sidecar file.
+    meta_file = out_path.parent / (Path(pdf_path).stem + ".glm.meta.json")
+    tokens, cost_usd = 0, 0.0
+    try:
+        meta = json.loads(meta_file.read_text(encoding="utf-8"))
+        tokens   = meta.get("tokens", 0)
+        cost_usd = meta.get("cost_usd", 0.0)
+    except Exception:
+        pass
+
+    return text, tokens, cost_usd
 
 
 # ── Pipeline helpers ──────────────────────────────────────────────────────────
@@ -115,6 +264,7 @@ def run_full_pipeline(
     role:         str  = "banking",
 ):
     docs_in_progress.inc()
+    _failed_phase = "ocr"  # tracks which phase caused the error
     try:
         _pipeline_start = time.time()
 
@@ -130,12 +280,23 @@ def run_full_pipeline(
 
         ocr_out = _ocr_cached_path(pdf_path)
 
+        ocr_tokens, ocr_cost = 0, 0.0
         if not ocr_out.exists():
             ocr_cache_misses.inc()
             with ocr_duration.time():
-                _run_glm(pdf_path, ocr_out)
+                _, ocr_tokens, ocr_cost = _run_glm(pdf_path, ocr_out)
+            glm_tokens_total.inc(ocr_tokens)
+            glm_cost_total.inc(ocr_cost)
         else:
             ocr_cache_hits.inc()
+            # Read cost from existing sidecar if available
+            meta_file = ocr_out.parent / (Path(pdf_path).stem + ".glm.meta.json")
+            try:
+                meta = json.loads(meta_file.read_text(encoding="utf-8"))
+                ocr_tokens = meta.get("tokens", 0)
+                ocr_cost   = meta.get("cost_usd", 0.0)
+            except Exception:
+                pass
 
         if not ocr_out.exists():
             raise RuntimeError(f"OCR output not found: {ocr_out}")
@@ -146,7 +307,9 @@ def run_full_pipeline(
         update_document(doc_id, {
             "ocr_path": str(ocr_out), "total_pages": total_pages,
             "pipeline_step": "ocr_done", "progress": 20,
+            "ocr_tokens": ocr_tokens, "ocr_cost": ocr_cost,
         })
+        _failed_phase = "agents"  # past OCR — any further error is an agent failure
 
         # ══════════════════════════════════════════════════════════════════
         # STEP 2 — LLM Clients
@@ -230,6 +393,10 @@ def run_full_pipeline(
 
         results = [results_map[i] for i in range(n_keys)]
 
+        # Annotate each result with bbox coordinates from the regions sidecar
+        # so the frontend can draw highlight rectangles on the document viewer.
+        _annotate_with_bboxes(results, pdf_path)
+
         # ══════════════════════════════════════════════════════════════════
         # STEP 5 — Save results
         # ══════════════════════════════════════════════════════════════════
@@ -243,6 +410,7 @@ def run_full_pipeline(
             entry["agent_used"]   = entry.get("found_in") or "llm"
             entry["llm_calls"]    = debug.get("llm_calls", 0)
             entry["section"]      = entry.get("section", "")
+            # highlight field is already set by _annotate_with_bboxes (or absent)
             clean.append(entry)
         with pipeline_step_duration.labels(step="save_results").time():
             results_file.write_text(json.dumps(clean, indent=2, ensure_ascii=False))
@@ -287,7 +455,7 @@ def run_full_pipeline(
 
         update_document(doc_id, {
             "status":        "error",
-            "pipeline_step": "error",
+            "pipeline_step": f"error_{_failed_phase}",
             "error_msg":     f"{exc}\n\n{traceback.format_exc()}",
         })
 

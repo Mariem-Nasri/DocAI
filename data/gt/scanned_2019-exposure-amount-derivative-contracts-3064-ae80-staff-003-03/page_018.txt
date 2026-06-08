@@ -1,0 +1,17 @@
+to December 31, 2015 and (ii) no later than sixty (60) days following the receipt of such a request occurring after December 31, 2015, in each case with an “as of” date as of the most recent month ending prior to the request; provided that the Reserve Report delivered in connection with the Borrowing Base Trigger Event occurring immediately prior to the Second Amendment shall have an “as of” date of October 1, 2015.
+
+2.13 Amendments to Section 11.1. Section 11.1 of the Credit Agreement is hereby amended by adding the word “and” to the end of subclause (y), deleting the period at the end of subclause (y), amending and restating subclause (x) as set forth below and adding the following as subclause (z):
+
+(x) during a Borrowing Base Trigger Period, other Indebtedness so long as (i) the aggregate principal amount of such Indebtedness at the time of the incurrence thereof and after giving pro forma effect thereto and the use of proceeds thereof, does not exceed the greater of $200,000,000 and 1.50% of Consolidated Total Assets (measured, in each case, as of the date such Indebtedness is incurred based upon the financial statements most recently available prior to such date) and (ii) after giving pro forma effect thereto, the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11;
+
+(z) Permitted Second Lien Indebtedness and any Permitted Refinancing Indebtedness issued or incurred to refinance such Indebtedness not to exceed, at any time, $2,250,000,000; provided that as of the time of the issuance or incurrence thereof and after giving pro forma effect thereto and to the use of proceeds thereof, (i) no Event of Default has occurred and is continuing, (ii) the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11 and (iii) the proceeds thereof are issued or incurred to prepay, repurchase, redeem or defease (A) the Term Loans simultaneously with the issuance or incurrence of such Indebtedness or (B) the Senior Notes or Permitted Additional Debt, so long as, with respect to this clause (B), (I) Liquidity is equal to $750,000,000 or greater and (II) the aggregate increase in the Consolidated Interest Charges resulting from transactions consummated pursuant to this clause (B) from the Second Amendment Effective Date to the date of such issuance or incurrence does not exceed $34,000,000.
+
+2.14 Amendment to Section 11.2.
+
+(a) Section 11.2 of the Credit Agreement is hereby amended by adding the words “during a Borrowing Base Trigger Period,” (i) to clause (e) thereof immediately before the first instance of the phrase “(f)” and (ii) at the beginning of clause (h) thereof.
+
+(b) Section 11.2 of the Credit Agreement is hereby amended by deleting the existing subclause (y) and adding the following as new subclause (y) and subclause (z):
+
+16
+
+Active.18106573.29

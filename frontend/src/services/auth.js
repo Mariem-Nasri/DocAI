@@ -39,3 +39,11 @@ export async function getMe() {
   const { data } = await api.get('/auth/me')
   return data
 }
+
+/**
+ * Update profile — PUT /auth/profile
+ */
+export async function updateProfile(updates) {
+  const { data } = await api.put('/auth/profile', updates)
+  return data
+}

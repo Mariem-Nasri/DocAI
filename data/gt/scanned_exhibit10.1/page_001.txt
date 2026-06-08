@@ -1,0 +1,41 @@
+03/02/2026 10:50
+
+EX-10.1 2 alad_ex10z1.htm LOAN AGREEMENT
+
+LOAN AGREEMENT
+
+EXHIBIT 10.1
+
+# LOAN AGREEMENT
+
+THIS LOAN AGREEMENT, made this 23rd day of October, 2015 by and between Aladdin International, Inc., a Nevada corporation (the “Borrower” or “Borrower”), and Billion Reward Development Limited, a British Virgin Islands company (the “Lender,” each of Lender and Borrower, a “Party,” collectively, the “Parties”).
+
+## RECITALS
+
+WHEREAS, as of the date hereof, the Lender owns 3,638,748 shares of common stock, par value $0.001 per share (“Common Stock”) of the Borrower, representing 80% of the total outstanding shares of the Borrower;
+
+WHEREAS, the Borrower is in the process of negotiating with a number of investors (“Investors”) for a private placement of its Common Stock and desires to issue and sell a number of shares of Common Stock at the purchase price of $0.0227 per share or other purchase price as mutually agreed by the Borrower and Investors (the “Purchase Price”) for up to $2,000,000 pursuant to an exemption from registration under Regulation S under the Securities Act of 1933, as amended (the “1933 Act”) on or before February 28, 2016 (the “Offering”);
+
+WHEREAS, the Lender intends to purchase from the Borrower a number of shares of Common Stock in the Offering;
+
+WHEREAS, the Lender desires to advance to the Borrower $200,000 as a loan;
+
+NOW, THEREFORE, in consideration of these premises and other good and valuable consideration, the parties hereto agree as follows:
+
+## ARTICLE I
+
+### THE LOAN
+
+**1.1 Loan.** The Lender hereby agrees to make a loan to the Borrower of Two Hundred Thousand Dollars (USD$200,000) (the “Loan”) and the Borrower agrees to repay the Loan on or before April 30, 2016 (the “Maturity Date”).
+
+**1.2 Interest.** This Loan shall be interest free and shall not accrue any interest. Upon the occurrence of an Event of Default (as defined below), the Loan shall bear interest at the lesser of (i) the compounded rate of five (5%) percent per year until such Event of Default is cured or (ii) the maximum permitted under applicable law.
+
+**1.3 Loan Repayment.** All amounts owed under the Loan including all interest accrued thereon, shall be due and payable, if not earlier paid, on first to occur of (a) an Event of Default, or (b) the Maturity Date. Any overdue principal and overdue interest together with any interest thereon, shall be due and payable upon demand. For purposes of this Loan,
+
+1
+
+---
+
+https://www.sec.gov/Archives/edgar/data/921560/000155335015001362/alad_ex10z1.htm
+
+1/9

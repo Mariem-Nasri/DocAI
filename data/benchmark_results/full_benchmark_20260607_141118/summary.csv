@@ -1,0 +1,6 @@
+document,pages,model,status,total_s,avg_s_page,chars,CER_%,WER_%,TER_%,TEDS,error
+,,Tesseract,,,5.68,,,,,N/A,
+,,TrOCR,,,0.41,,,,,N/A,
+,,DocTR,,,7.73,,,,,N/A,
+,,DeepDoctection,,,5.69,,,,,N/A,
+,,GLM-OCR (API),,,8.77,,,,,N/A,

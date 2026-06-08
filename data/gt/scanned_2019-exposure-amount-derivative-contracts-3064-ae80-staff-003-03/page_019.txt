@@ -1,0 +1,15 @@
+(y) during a Borrowing Base Trigger Period, Liens securing Indebtedness issued or incurred under Section 11.1(z); provided that such Liens are subordinated to the Liens securing the Obligations pursuant to an intercreditor agreement in the form of Exhibit J; and
+
+(z) during a Borrowing Base Trigger Period, additional Liens on property not constituting Borrowing Base Properties, so long as (i) the aggregate principal amount of the obligations secured thereby at the time of the incurrence thereof and after giving pro forma effect thereto and the use of proceeds thereof, does not exceed the greater of $200,000,000 and 1.50% of Consolidated Total Assets (measured, in each case, as of the date such Lien or the obligations secured is incurred based upon the financial statements most recently available prior to such date) and (ii) after giving pro forma effect thereto the Borrower is in pro forma compliance with the Financial Performance Covenants set forth in Section 11.11 (measured based on the financial statements most recently delivered prior to such date).
+
+2.15 Amendment to Section 11.6(h). Section 11.6(h) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+(h) during any Borrowing Base Trigger Period, if, after giving pro forma effect thereto, (i) no Event of Default shall have occurred and be continuing, and (ii) Available Revolving Commitment is not less than 10% of the then effective Revolving Loan Limit (on a pro forma basis after giving effect to such Restricted Payment), the Borrower may make, declare and pay additional Restricted Payments in an aggregate amount not to exceed $20,000,000 per calendar year, in cash or otherwise to the holders of its Stock and Stock Equivalents; provided, that, in the case of any Restricted Payment in the form of assets other than cash, no such Restricted Payment shall be made if a Borrowing Base Deficiency would result from an adjustment to the Borrowing Base resulting from such Restricted Payment (unless the Borrower shall have cash on hand sufficient to eliminate any such potential Borrowing Base Deficiency);
+
+2.16 Amendment to Section 11.7(a). Section 11.7(a) of the Credit Agreement is hereby amended in its entirety to read as follows:
+
+(a) The Borrower will not, and will not permit any Restricted Subsidiary to, optionally prepay, repurchase or redeem or otherwise defease the Senior Notes, any Permitted Second Lien Indebtedness or any Permitted Additional Debt (it being understood that payments of regularly scheduled cash interest in respect of, and payment of principal on the scheduled maturity date of, the Senior Notes, Permitted Second Lien Indebtedness (only to the extent permitted under the definition thereof) or Permitted Additional Debt shall be permitted); provided, that:
+
+17
+
+Active.18106573.29

@@ -1,0 +1,27 @@
+{
+  "stem": "scanned_exhibit1",
+  "pdf": "/home/mariem/deepdoctection_project/data/output/scanned_exhibit1.pdf",
+  "pages_in_doc": 4,
+  "pages_processed": 4,
+  "total_chars": 7993,
+  "total_seconds": 88.1,
+  "avg_seconds_per_page": 22.0,
+  "pages": [
+    {
+      "page": 1,
+      "chars": 2181
+    },
+    {
+      "page": 2,
+      "chars": 2140
+    },
+    {
+      "page": 3,
+      "chars": 2619
+    },
+    {
+      "page": 4,
+      "chars": 1053
+    }
+  ]
+}

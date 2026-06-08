@@ -36,9 +36,11 @@ import requests
 #
 # Intervals are tuned to the Groq free-tier TPM limits:
 #   llama-3.3-70b-versatile : 6,000  TPM  → ~1 large call/min fits; 12 s gap = 5 RPM
+#   gemma2-9b-it            : 15,000 TPM  → comfortable at 15 RPM (4 s gap)
 #   llama-3.1-8b-instant    : 131,072 TPM → comfortable at 24 RPM (2.5 s gap)
 _GROQ_MIN_INTERVAL: dict[str, float] = {
     "llama-3.3-70b-versatile": 12.0,
+    "gemma2-9b-it":             4.0,
     "llama-3.1-8b-instant":     2.5,
 }
 _GROQ_DEFAULT_INTERVAL = 4.0        # fallback for any other model
@@ -87,7 +89,7 @@ GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_AGENT_MODELS = {
     "doc_map":     "llama-3.1-8b-instant",
     "tables":      "llama-3.1-8b-instant",
-    "rules":       "llama-3.3-70b-versatile",
+    "rules":       "gemma2-9b-it",
     "terms":       "llama-3.1-8b-instant",
     "description": "llama-3.1-8b-instant",
     "validator":   "llama-3.1-8b-instant",
@@ -186,6 +188,9 @@ class LLMClient:
                     pass
 
         print(f"  [llm:{self.agent}] {YELLOW}⚠ JSON parse failed — retrying{RESET}")
+        # Respect the model's rate-limit gap before retrying to avoid a 429
+        min_gap = _GROQ_MIN_INTERVAL.get(self.model, _GROQ_DEFAULT_INTERVAL)
+        time.sleep(min_gap)
         strict = (prompt + "\n\nIMPORTANT: Output ONLY raw JSON. "
                   "No markdown, no explanation, no text before/after the JSON object.")
         raw2 = self.chat(strict, max_tokens)
