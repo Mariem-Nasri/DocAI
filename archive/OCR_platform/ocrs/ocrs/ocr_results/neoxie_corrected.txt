@@ -1,3 +1,0 @@
-Converting PDF to images: /home/mariem/deepdoctection_project/OCR_platform/data/input/pdftest.pdf
-Converted 97 pages
-Loading config from: /home/mariem/deepdoctection_project/ocrs/repos/neoxie_pdf2md/config.yaml

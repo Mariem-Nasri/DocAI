@@ -1,7 +1,0 @@
-CREDIT AGREEMENT
-Borrower: California Resources Corporation
-Administrative Agent: JPMorgan Chase Bank, N.A.
-Effective Date: November 2, 2015
-Section 11.11 Financial Performance Covenants
-Leverage Ratio shall not exceed 4.50 to 1.00 during Investment Grade Period
-Leverage Ratio shall not exceed 2.25 to 1.00 during Borrowing Base Trigger Period

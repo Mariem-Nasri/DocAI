@@ -1,2 +1,0 @@
-# Only standard packages — no API key, no cloud service
-requests>=2.31.0

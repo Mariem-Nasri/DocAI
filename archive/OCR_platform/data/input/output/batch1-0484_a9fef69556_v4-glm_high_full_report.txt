@@ -1,4 +1,0 @@
-==============================
-PAGE 1
-==============================
-<table><thead><tr><th>No.</th><th>Description</th><th>Qty</th><th>UM</th><th>Net price</th><th>Net worth</th><th>VAT [%]</th><th>Gross worth</th></tr></thead><tbody><tr><td>1.</td><td>Jordan 10 Retro Fusion Red Size 6Y</td><td>1.00</td><td>each</td><td>60.00</td><td>60.00</td><td>10%</td><td>66.00</td></tr></tbody></table>

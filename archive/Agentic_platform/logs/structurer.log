@@ -1,6 +1,0 @@
-2026-03-03 09:35:16,327 | INFO | JSONStructurer initialized | model: claude-sonnet-4-20250514
-2026-03-03 09:35:16,327 | INFO | Loaded OCR output: sample_ocr_output.txt | 345 characters
-2026-03-03 09:35:16,327 | WARNING | Very short text (345 chars). OCR may have failed or file may be empty.
-2026-03-03 09:38:26,709 | INFO | JSONStructurer initialized | model: claude-sonnet-4-20250514
-2026-03-03 09:38:26,709 | INFO | Loaded OCR output: sample_ocr_output.txt | 345 characters
-2026-03-03 09:38:26,710 | WARNING | Very short text (345 chars). OCR may have failed or file may be empty.
