@@ -15,7 +15,6 @@ A "condition" includes:
 Returns: [{ condition_name, text, type, page }]
 """
 
-import time
 from .page_splitter import split_pages, chunk_pages
 
 
@@ -59,30 +58,33 @@ _TYPE_RANK = {
 }
 
 
-def run(ocr_text: str, client) -> list[dict]:
+def run(ocr_text: str, client, should_stop=None) -> list[dict]:
     """
     Extract all contractual conditions from the full document.
 
     Args:
-        ocr_text : full OCR text with PAGE markers
-        client   : LLMClient instance
+        ocr_text    : full OCR text with PAGE markers
+        client      : LLMClient instance
+        should_stop : optional callable — if it returns True, extraction stops
+                      after the current chunk finishes
 
     Returns:
         list of {condition_name, text, type, page}
     """
     pages  = split_pages(ocr_text)
-    chunks = chunk_pages(pages, chunk_size=4)
+    chunks = chunk_pages(pages, chunk_size=8)
 
     seen: dict[str, dict] = {}
 
     for i, chunk in enumerate(chunks):
-        if i > 0:
-            time.sleep(2)
+        if should_stop and should_stop():
+            print("  [AllTerms] Stop requested — halting after chunk", i)
+            break
         page_nums  = [p for p, _ in chunk]
         text       = "\n\n".join(f"[Page {p}]\n{t}" for p, t in chunk)
         page_range = f"{page_nums[0]}–{page_nums[-1]}" if len(page_nums) > 1 else str(page_nums[0])
 
-        prompt = TERMS_PROMPT.format(page_range=page_range, text=text[:6000])
+        prompt = TERMS_PROMPT.format(page_range=page_range, text=text[:10000])
 
         try:
             result = client.chat_json(prompt, max_tokens=2048)

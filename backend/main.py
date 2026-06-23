@@ -33,7 +33,7 @@ from routers           import auth as auth_router
 from routers           import documents as docs_router
 from routers           import admin as admin_router
 from routers           import notifications as notif_router
-from prometheus_fastapi_instrumentator import Instrumentator
+from prometheus_client import make_asgi_app
 
 # ── App ───────────────────────────────────────────────────────────────────────
 app = FastAPI(
@@ -45,7 +45,7 @@ app = FastAPI(
     openapi_url = "/api/openapi.json",
 )
 
-Instrumentator().instrument(app).expose(app, endpoint="/metrics")
+app.mount("/metrics", make_asgi_app())
 
 
 # ── CORS — allow Vite dev server ──────────────────────────────────────────────
@@ -68,6 +68,8 @@ async def startup():
     init_db()
     import database as _db
     _db.reset_stale_documents()
+    from pipeline_runner import _sync_glm_gauges
+    _sync_glm_gauges()
 
 
 # ── Routers ───────────────────────────────────────────────────────────────────

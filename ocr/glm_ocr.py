@@ -15,12 +15,17 @@ from pathlib import Path
 from typing import NamedTuple
 
 # ── Constants ──────────────────────────────────────────────────────────────────
+# All values can be overridden via environment variables so start1.sh (z.ai)
+# and start2.sh (local vLLM) can use the same code without modification.
 
-_MODEL = "glm-ocr"
-_API_URL = "https://api.z.ai/api/paas/v4/layout_parsing"
-_API_KEY = "04875cfd3d4542ea806c264aaeca6f1f.6T1C0mB3Y6PLof4M"
-_COST_PER_MILLION_TOKENS = 0.03   # USD
-_MAX_WORKERS = 2                  # max parallel API calls
+_MODEL   = os.environ.get("GLM_MODEL",   "glm-ocr")
+_API_URL = os.environ.get("GLM_API_URL", "https://api.z.ai/api/paas/v4/layout_parsing")
+_API_KEY = os.environ.get("GLM_API_KEY", "04875cfd3d4542ea806c264aaeca6f1f.6T1C0mB3Y6PLof4M")
+# GLM_MODE=zai  → z.ai layout_parsing endpoint (structured, bbox-aware)
+# GLM_MODE=vllm → local vLLM OpenAI-compatible endpoint (text-only, no bboxes)
+_GLM_MODE = os.environ.get("GLM_MODE", "zai")
+_COST_PER_MILLION_TOKENS = 0.03   # USD (z.ai); 0 for local vLLM
+_MAX_WORKERS = int(os.environ.get("GLM_MAX_WORKERS", "1"))  # avoid 429
 
 import requests as _requests
 
@@ -257,6 +262,60 @@ def _zai_page(b64_image: str, page_index: int, img_size: tuple[int, int] = (0, 0
     return _PageResult(page_index=page_index, text=text, elapsed=elapsed, tokens=tokens, regions=block_regions)
 
 
+# ── Path 1b — vLLM OpenAI-compatible endpoint (local model, text-only) ────────
+
+def _vllm_page(b64_image: str, page_index: int, img_size: tuple[int, int] = (0, 0)) -> _PageResult:
+    """Send one page to a local vLLM server via OpenAI chat-completions API.
+
+    Limitations vs z.ai:
+    - No structured layout_details → no block-level bboxes from the API
+    - Text quality depends on the local model (glm-4v-9b vs cloud glm-ocr)
+    - Much slower per page (GPU inference vs cloud API)
+    """
+    session  = _get_session()
+    data_uri = f"data:image/jpeg;base64,{b64_image}"
+
+    payload = {
+        "model": _MODEL,
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "image_url", "image_url": {"url": data_uri}},
+                    {"type": "text",
+                     "text": (
+                         "Extract ALL text from this document image exactly as it appears. "
+                         "Preserve layout, tables, headers and bullet points using markdown. "
+                         "Do not summarise — output every word visible in the image."
+                     )},
+                ],
+            }
+        ],
+        "max_tokens": 4096,
+        "temperature": 0,
+    }
+
+    t0 = time.time()
+    resp = session.post(_API_URL, json=payload, timeout=300)
+    elapsed = time.time() - t0
+    resp.raise_for_status()
+    body = resp.json()
+
+    text   = body.get("choices", [{}])[0].get("message", {}).get("content", "")
+    usage  = body.get("usage", {})
+    tokens = (usage.get("prompt_tokens") or 0) + (usage.get("completion_tokens") or 0)
+
+    # vLLM returns no layout_details → no block-level bboxes; doctr still runs
+    return _PageResult(page_index=page_index, text=text, elapsed=elapsed, tokens=tokens, regions=[])
+
+
+def _page_ocr(b64_image: str, page_index: int, img_size: tuple[int, int] = (0, 0)) -> _PageResult:
+    """Dispatch to z.ai or vLLM depending on GLM_MODE env var."""
+    if _GLM_MODE == "vllm":
+        return _vllm_page(b64_image, page_index, img_size)
+    return _zai_page(b64_image, page_index, img_size)
+
+
 # ── Path 2 — doctr bbox extraction (one page) ────────────────────────────────
 
 def _doctr_page(pil_img, page_index: int) -> tuple[int, list[dict]]:
@@ -314,19 +373,27 @@ def run_ocr(
     zai_results:   list[_PageResult]      = [None] * n  # type: ignore[list-item]
     doctr_results: list[tuple[int, list]] = []
 
-    # ── Path 1: z.ai text extraction (parallel, up to _MAX_WORKERS pages at once)
-    # ── Path 2: doctr bbox extraction (parallel, same pool — runs while z.ai waits)
-    # Both paths submit to the same executor so CPU and network are used concurrently.
-    with ThreadPoolExecutor(max_workers=_MAX_WORKERS * 2) as pool:
+    # Pre-warm doctr model on the main thread so it doesn't eat a worker slot
+    # during the concurrent phase (model loading takes ~30 s on first call).
+    print(f"[glm-ocr] Pre-loading doctr model …", flush=True)
+    _get_doctr_model()
+
+    # ── Two dedicated pools so z.ai (network I/O) and doctr (CPU) never compete
+    # for the same worker.  z.ai gets _MAX_WORKERS slots; doctr gets 1 slot.
+    # Both pools run concurrently — futures are submitted before either loop starts.
+    with ThreadPoolExecutor(max_workers=_MAX_WORKERS) as zai_pool, \
+         ThreadPoolExecutor(max_workers=1) as doctr_pool:
+
         zai_futures = {
-            pool.submit(_zai_page, b64, i + 1, page_sizes[i] if i < len(page_sizes) else (0, 0)): i
+            zai_pool.submit(_page_ocr, b64, i + 1, page_sizes[i] if i < len(page_sizes) else (0, 0)): i
             for i, b64 in enumerate(b64_pages)
         }
         doctr_futures = {
-            pool.submit(_doctr_page, pil_images[i], i + 1): i
+            doctr_pool.submit(_doctr_page, pil_images[i], i + 1): i
             for i in range(n)
         }
 
+        # Collect results as they arrive from each pool (both pools are live now).
         for future in as_completed(zai_futures):
             idx    = zai_futures[future]
             result = future.result()
@@ -408,11 +475,7 @@ def run_doctr_only(input_path: str | Path, output_dir: str | Path, dpi: int = 15
     output_dir = Path(output_dir)
     regions_file = output_dir / (input_path.stem + ".glm.regions.json")
 
-    if not regions_file.exists():
-        print(f"[doctr-only] No regions file for {input_path.name}, skipping.", flush=True)
-        return False
-
-    existing: dict = json.loads(regions_file.read_text(encoding="utf-8"))
+    existing: dict = json.loads(regions_file.read_text(encoding="utf-8")) if regions_file.exists() else {}
 
     suffix = input_path.suffix.lower()
     if suffix == ".pdf":
@@ -435,10 +498,11 @@ def run_doctr_only(input_path: str | Path, output_dir: str | Path, dpi: int = 15
             doctr_by_page[page_idx] = words
             print(f"[doctr-only] Page {page_idx}/{n} — {len(words)} words", flush=True)
 
+    all_pages = set(existing.keys()) | {str(p) for p in doctr_by_page}
     updated: dict[str, list] = {}
-    for page_key, entries in existing.items():
+    for page_key in sorted(all_pages, key=lambda k: int(k)):
         page_int = int(page_key)
-        block_entries = [e for e in entries if e.get("type") != "word"]
+        block_entries = [e for e in existing.get(page_key, []) if e.get("type") != "word"]
         word_entries  = doctr_by_page.get(page_int, [])
         updated[page_key] = word_entries + block_entries
 

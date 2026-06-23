@@ -1,0 +1,29 @@
+document,pages,model,group,status,total_s,avg_s_page,chars,CER_%,WER_%,TER_%,TEDS,error
+scanned_Test2,20,Tesseract,no_layout,success,82.92,4.15,29587,21.74,38.34,63.6,N/A,
+scanned_Test2,20,DocTR,no_layout,success,97.58,4.88,29253,21.77,41.51,63.82,N/A,
+scanned_Test2,20,GLM-OCR (API),layout,success,171.73,8.59,30878,8.23,16.68,77.95,0.4793,
+scanned_Test2,20,DeepDoctection,layout,success,129.84,6.49,30553,17.64,28.26,63.48,0.2707,
+scanned_Test2,20,YOLOv11+TATR+DocTR,layout,success,142.1,7.11,321721,910.66,70.6,94.23,0.0296,
+scanned_Test2,20,GOT-OCR 2.0,layout,failed,17.91,0.9,0,-1,-1,-1,N/A,This modeling file requires the following packages that were not found in your environment: verovio. Run `pip install verovio`
+scanned_exhibit1,4,Tesseract,no_layout,success,19.26,4.81,8137,3.22,18.82,3.33,N/A,
+scanned_exhibit1,4,DocTR,no_layout,success,26.14,6.53,8135,4.2,23.48,5.68,N/A,
+scanned_exhibit1,4,GLM-OCR (API),layout,success,37.86,9.46,7641,8.68,4.5,7.3,N/A,
+scanned_exhibit1,4,DeepDoctection,layout,success,37.47,9.37,7626,15.54,18.4,22.06,N/A,
+scanned_exhibit1,4,YOLOv11+TATR+DocTR,layout,success,40.46,10.11,96416,1080.97,82.6,94.57,N/A,
+scanned_exhibit1,4,GOT-OCR 2.0,layout,failed,4.78,1.19,0,-1,-1,-1,N/A,This modeling file requires the following packages that were not found in your environment: verovio. Run `pip install verovio`
+scanned_exhibit4.52,8,Tesseract,no_layout,success,53.7,6.71,29001,1.42,10.49,2.67,N/A,
+scanned_exhibit4.52,8,DocTR,no_layout,success,74.46,9.31,28880,2.53,18.81,5.67,N/A,
+scanned_exhibit4.52,8,GLM-OCR (API),layout,success,115.45,14.43,27466,6.26,2.72,5.0,N/A,
+scanned_exhibit4.52,8,DeepDoctection,layout,success,93.52,11.69,27982,9.27,10.58,10.99,N/A,
+scanned_exhibit4.52,8,YOLOv11+TATR+DocTR,layout,success,106.24,13.28,162526,472.73,73.35,85.28,N/A,
+scanned_exhibit4.52,8,GOT-OCR 2.0,layout,failed,6.39,0.8,0,-1,-1,-1,N/A,This modeling file requires the following packages that were not found in your environment: verovio. Run `pip install verovio`
+scanned_exhibit10.1,9,Tesseract,no_layout,success,51.32,5.7,23660,2.36,12.54,3.78,N/A,
+scanned_exhibit10.1,9,DocTR,no_layout,success,68.45,7.61,23596,3.13,17.92,5.47,N/A,
+scanned_exhibit10.1,9,GLM-OCR (API),layout,success,145.93,16.21,22591,6.06,3.95,6.75,N/A,
+scanned_exhibit10.1,9,DeepDoctection,layout,success,86.22,9.58,22621,6.98,8.56,8.33,N/A,
+scanned_exhibit10.1,9,YOLOv11+TATR+DocTR,layout,success,100.75,11.19,193546,728.3,80.64,90.07,N/A,
+scanned_exhibit10.1,9,GOT-OCR 2.0,layout,failed,5.1,0.57,0,-1,-1,-1,N/A,This modeling file requires the following packages that were not found in your environment: verovio. Run `pip install verovio`
+scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03,97,Tesseract,no_layout,success,544.71,5.62,220352,293.87,291.11,367.17,N/A,
+scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03,97,DocTR,no_layout,success,672.53,6.93,219615,293.83,286.94,365.69,N/A,
+scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03,97,GLM-OCR (API),layout,success,919.79,9.48,221390,292.79,294.23,366.14,0.6156,
+scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03,97,DeepDoctection,layout,failed,5.48,0.06,0,-1,-1,-1,N/A,"When passing a path to a single image, bytes of the image must be passed"

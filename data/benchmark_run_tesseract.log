@@ -1,0 +1,64 @@
+/home/mariem/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[NEW] Output: data/benchmark_results/tesseract_text_only_20260615_174513
+  Models filter: ['Tesseract']
+  Docs filter:   ['scanned_exhibit1', 'scanned_exhibit4.52', 'scanned_exhibit10.1']
+
+[SKIP] scanned_Test2  (not in --only-docs filter)
+
+======================================================================
+Document: scanned_exhibit1  (4 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  group=no_layout
+    page 1/4
+    page 2/4
+    page 3/4
+    page 4/4
+    success | 20.3s total | 5.09s/page | 8137 chars | CER=3.22%  WER=18.82%  TER=3.33%
+
+======================================================================
+Document: scanned_exhibit4.52  (8 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  group=no_layout
+    page 1/8
+    page 2/8
+    page 3/8
+    page 4/8
+    page 5/8
+    page 6/8
+    page 7/8
+    page 8/8
+    success | 60.1s total | 7.51s/page | 29001 chars | CER=1.42%  WER=10.49%  TER=2.67%
+
+======================================================================
+Document: scanned_exhibit10.1  (9 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  group=no_layout
+    page 1/9
+    page 2/9
+    page 3/9
+    page 4/9
+    page 5/9
+    page 6/9
+    page 7/9
+    page 8/9
+    page 9/9
+    success | 60.8s total | 6.76s/page | 23660 chars | CER=2.36%  WER=12.54%  TER=3.78%
+
+[SKIP] scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03  (not in --only-docs filter)
+
+================================================================================
+SUMMARY
+================================================================================
+Model                      Group          s/page     CER%     WER%     TER%     OK
+--------------------------------------------------------------------------------
+Tesseract                  no_layout        6.72     2.33    13.95     3.26 3/ 3
+
+
+Results saved to: data/benchmark_results/tesseract_text_only_20260615_174513/

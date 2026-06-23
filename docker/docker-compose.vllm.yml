@@ -1,0 +1,11 @@
+# docker-compose.vllm.yml — overlay for start2.sh
+# Overrides the backend's GLM env vars to point at a local vLLM server on the host.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.vllm.yml up ...
+services:
+  backend:
+    environment:
+      GLM_MODE:        vllm
+      GLM_API_URL:     http://host.docker.internal:${VLLM_PORT:-8001}/v1/chat/completions
+      GLM_MODEL:       ${VLLM_MODEL:-THUDM/glm-4v-9b}
+      GLM_API_KEY:     EMPTY
+      GLM_MAX_WORKERS: "1"

@@ -249,6 +249,67 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
     return {"status": "processing"}
 
 
+class ReprocessRequest(BaseModel):
+    doc_subtype:  Optional[str]  = None     # falls back to the document's current subtype
+    extra_keys:   Optional[list] = None     # raw key list — used as-is instead of the template, like upload
+    notify_email: bool           = False
+
+
+@router.post("/documents/{doc_id}/reprocess")
+async def reprocess_document(doc_id: str, body: ReprocessRequest = ReprocessRequest(), _user: dict = Depends(_require_auth)):
+    """Re-run extraction on an already-OCR'd document with a different key set.
+
+    Reuses the cached OCR text (pipeline_runner hashes the PDF and skips OCR
+    on a cache hit) — only Phase 1/2/3 (document map + extraction + validation)
+    re-run.
+    """
+    doc = _doc_or_404(doc_id, _user)
+    if doc["status"] == "processing":
+        raise HTTPException(status_code=409, detail="Pipeline déjà en cours")
+
+    role        = doc.get("user_role", "banking")
+    doc_subtype = body.doc_subtype or doc.get("doc_subtype", "loan")
+
+    if body.extra_keys:
+        merged_keys = body.extra_keys
+    else:
+        try:
+            template = load_template(role, doc_subtype)
+        except ValueError as e:
+            raise HTTPException(status_code=403, detail=str(e))
+        except FileNotFoundError as e:
+            raise HTTPException(status_code=500, detail=str(e))
+        merged_keys = template["keys"]
+
+    keys_path = Path(doc["keys_path"])
+    keys_path.write_text(
+        json.dumps({"keys": merged_keys}, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    db.update_document(doc_id, {
+        "status":         "processing",
+        "pipeline_step":  "queued",
+        "progress":       0,
+        "error_msg":      None,
+        "doc_subtype":    doc_subtype,
+        "document_type":  f"{role}/{doc_subtype}",
+        "total_keys":     len(merged_keys),
+        "processed_keys": 0,
+        "notify_email":   body.notify_email,
+    })
+    pipeline_runner.launch(
+        doc_id       = doc_id,
+        pdf_path     = doc["pdf_path"],
+        keys_path    = str(keys_path),
+        backend      = doc.get("backend", "groq"),
+        groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
+        doc_type     = doc_subtype,
+        role         = role,
+    )
+    return {"status": "processing"}
+
+
 # ── List ──────────────────────────────────────────────────────────────────────
 
 @router.get("/documents")
@@ -340,8 +401,13 @@ async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)
         try:
             from pipeline_runner import _annotate_with_bboxes
             _annotate_with_bboxes(fields, doc["pdf_path"])
+            # Persist computed highlights so TATR doesn't re-run on every page load
+            if any(f.get("highlight") for f in fields):
+                Path(results_path).write_text(
+                    json.dumps(fields, indent=2, ensure_ascii=False)
+                )
         except Exception as _ann_err:
-            print(f"[highlight] retroactive annotation failed: {_ann_err}")
+            print(f"[highlight] retroactive annotation failed: {_ann_err}", flush=True)
 
     ocr_text = ""
     if doc.get("ocr_path") and Path(doc["ocr_path"]).exists():
@@ -360,6 +426,7 @@ async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)
         "total_keys":      len(fields),
         "fields":          fields,
         "ocr_text":        ocr_text,
+        "pipeline_stats":  json.loads(doc.get("pipeline_stats") or "{}"),
     }
 
 
@@ -553,17 +620,22 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
     terms_result, rules_result = [], []
     errors = []
 
+    def _should_stop():
+        return cancel_path.exists()
+
     def _run_terms():
         nonlocal terms_result
         try:
-            terms_result = terms_agent.run(ocr_text, clients["all_terms"])
+            terms_result = terms_agent.run(ocr_text, clients["all_terms"],
+                                           should_stop=_should_stop)
         except Exception as e:
             errors.append(f"Terms agent: {e}")
 
     def _run_rules():
         nonlocal rules_result
         try:
-            rules_result = rules_agent.run(ocr_text, clients["all_rules"])
+            rules_result = rules_agent.run(ocr_text, clients["all_rules"],
+                                           should_stop=_should_stop)
         except Exception as e:
             errors.append(f"Rules agent: {e}")
 
@@ -572,25 +644,45 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
 
     def _run_and_cache():
         # Sequential — avoids simultaneous TPM burst on Groq free tier.
-        # all_terms uses 8b-instant (separate pool), all_rules uses 70b-versatile.
+        # Both all_terms and all_rules use llama-3.1-8b-instant.
         _run_terms()
-        _run_rules()
 
-        # Honour a stop request that arrived while LLM threads were running
-        if cancel_path.exists():
+        # Check cancel between the two agents — stops before rules even start
+        if _should_stop():
             cancel_path.unlink(missing_ok=True)
             processing_path.unlink(missing_ok=True)
             return
 
+        _run_rules()
+
+        # Final check in case cancel arrived during the last rules chunk
+        if _should_stop():
+            cancel_path.unlink(missing_ok=True)
+            processing_path.unlink(missing_ok=True)
+            return
+
+        # Normalise field names to match frontend expectations:
+        #   all_terms returns {condition_name, text, type, page}
+        #   frontend expects  {term, definition, type, page}
+        terms_normalised = [
+            {
+                "term":       t.get("condition_name", ""),
+                "definition": t.get("text", ""),
+                "type":       t.get("type", "other"),
+                "page":       t.get("page"),
+            }
+            for t in terms_result
+        ]
+
         result = {
             "doc_id":      doc_id,
             "name":        doc.get("name"),
-            "terms":       terms_result,
+            "terms":       terms_normalised,
             "rules":       rules_result,
             "errors":      errors,
-            "total_terms": len(terms_result),
+            "total_terms": len(terms_normalised),
             "total_rules": len(rules_result),
-            "status":      "error" if errors and not terms_result and not rules_result else "completed",
+            "status":      "error" if errors and not terms_normalised and not rules_result else "completed",
         }
         cache_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         if processing_path.exists():

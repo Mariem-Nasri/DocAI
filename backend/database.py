@@ -8,9 +8,11 @@ Schema:
 """
 
 import os
+from contextlib import contextmanager
 from datetime import datetime
 import psycopg2
 import psycopg2.extras
+from psycopg2 import pool as pg_pool
 
 DATABASE_URL = os.environ.get("DATABASE_URL") or (
     "postgresql://{user}:{password}@{host}:{port}/{name}".format(
@@ -22,10 +24,26 @@ DATABASE_URL = os.environ.get("DATABASE_URL") or (
     )
 )
 
+_pool: pg_pool.ThreadedConnectionPool | None = None
 
+def _get_pool() -> pg_pool.ThreadedConnectionPool:
+    global _pool
+    if _pool is None:
+        _pool = pg_pool.ThreadedConnectionPool(2, 10, DATABASE_URL)
+    return _pool
+
+@contextmanager
 def get_conn():
-    conn = psycopg2.connect(DATABASE_URL)
-    return conn
+    """Yield a pooled connection, commit on success, rollback on error, always return to pool."""
+    conn = _get_pool().getconn()
+    try:
+        yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
+    finally:
+        _get_pool().putconn(conn)
 
 DEFAULT_USERS = [
     {
@@ -133,6 +151,7 @@ def init_db():
                 ("notify_email",  "BOOLEAN DEFAULT FALSE"),
                 ("ocr_tokens",    "INTEGER DEFAULT 0"),
                 ("ocr_cost",      "REAL DEFAULT 0"),
+                ("pipeline_stats","TEXT DEFAULT '{}'"),
             ]:
                 cur.execute(
                     f"ALTER TABLE documents ADD COLUMN IF NOT EXISTS {col} {definition}"
@@ -146,6 +165,9 @@ def init_db():
             )
             cur.execute(
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS notify_doc_error BOOLEAN DEFAULT TRUE"
+            )
+            cur.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS keycloak_id TEXT DEFAULT ''"
             )
         conn.commit()
     bootstrap_default_users()
@@ -237,16 +259,36 @@ def insert_user(user: dict):
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-                INSERT INTO users (email, name, role, hashed_password, created_at, status)
-                VALUES (%(email)s, %(name)s, %(role)s, %(hashed_password)s, %(created_at)s, %(status)s)
-            """, {**user, "status": user.get("status", "approved")})
+                INSERT INTO users (email, name, role, hashed_password, created_at, status, keycloak_id)
+                VALUES (%(email)s, %(name)s, %(role)s, %(hashed_password)s, %(created_at)s, %(status)s, %(keycloak_id)s)
+            """, {
+                **user,
+                "status":      user.get("status", "approved"),
+                "keycloak_id": user.get("keycloak_id", ""),
+            })
+        conn.commit()
+
+
+def update_user_status(email: str, status: str):
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("UPDATE users SET status = %s WHERE email = %s", (status, email))
+        conn.commit()
+
+
+def update_user_keycloak_id(email: str, kc_id: str):
+    with get_conn() as conn:
+        with conn.cursor() as cur:
+            cur.execute("UPDATE users SET keycloak_id = %s WHERE email = %s", (kc_id, email))
         conn.commit()
 
 
 def list_users() -> list:
     with get_conn() as conn:
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
-            cur.execute("SELECT email, name, role, created_at FROM users ORDER BY created_at DESC")
+            cur.execute(
+                "SELECT email, name, role, created_at, status, keycloak_id FROM users ORDER BY created_at DESC"
+            )
             rows = cur.fetchall()
     return [dict(r) for r in rows]
 

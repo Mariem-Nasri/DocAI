@@ -129,6 +129,14 @@ Only output final concise reasoning in the "reasoning" field.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+CONFIDENCE RULES:
+- If value is null because the field is genuinely absent from the text
+  (you scanned for it and confirmed it does not appear), set
+  "found_in": "not_found" and "confidence": "high" — you are highly
+  confident in the negative result.
+- Otherwise, set confidence to "high"/"medium"/"low" based on how certain
+  you are that the extracted value is correct.
+
 Return ONLY valid JSON, nothing else:
 {{
   "value": "<exact extracted value or null>",
@@ -217,6 +225,9 @@ def run(key_name: str, key_desc: str,
             "found_in": "not_found", "confidence": "low",
             "reasoning": "LLM returned non-dict response",
         }
+
+    if result.get("value") is None and result.get("found_in") == "not_found":
+        result["confidence"] = "high"
 
     print(f"  [Terms] value={result.get('value')!r}  "
           f"found_in={result.get('found_in')}  "

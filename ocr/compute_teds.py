@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
 TEDS (Tree Edit Distance Similarity) post-processing.
-Reads raw text outputs saved by run_full_benchmark.py, extracts markdown
-tables, converts them to HTML, and computes TEDS vs the LightOn GT.
+Reads raw text outputs saved by run_full_benchmark.py, extracts HTML
+tables, and computes TEDS vs the LightOn GT.
 
-Only meaningful for models that produce table structure in their output:
-  - GLM-OCR (API)  — outputs markdown with | tables |
-  - DeepDoctection — outputs markdown with | tables |
-  - DocTR           — outputs plain text, no tables → TEDS = N/A
+Only meaningful for models that produce HTML <table> markup in output:
+  - GLM-OCR (API)       — API returns HTML tables directly
+  - DeepDoctection      — USE_TABLE_REFINEMENT=True gives cell structure → converted to HTML
+  - YOLOv11+TATR+DocTR  — hybrid pipeline emits <table> blocks per page
+
+Models excluded from TEDS (no HTML table output):
+  - DocTR / Tesseract — plain text
+  - GOT-OCR 2.0 — plain text (ocr_type="ocr" mode)
 
 Usage:
   python ocr/compute_teds.py --benchmark data/benchmark_results/full_benchmark_20260607_141118
@@ -86,9 +90,8 @@ def _tree_size(node) -> int:
 # Main
 # ─────────────────────────────────────────────────────────────────────────────
 
-# DeepDoctection outputs plain text (no table markup) → TEDS N/A
-# Only GLM-OCR outputs HTML tables that can be compared with GT
-TEDS_MODELS = {"GLM-OCR (API)"}
+# Models that emit HTML <table> markup and can be scored with TEDS
+TEDS_MODELS = {"GLM-OCR (API)", "DeepDoctection", "YOLOv11+TATR+DocTR"}
 GT_DIR = BASE / "data/gt"
 
 

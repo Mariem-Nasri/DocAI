@@ -12,7 +12,7 @@ const STEPS = [
   { label: 'PDF',       icon: 'ti-file-text',    color: '#ffffff', glow: 'rgba(255,255,255,0.5)', bg: 'rgba(255,255,255,0.12)' },
   { label: 'OCR',       icon: 'ti-scan',         color: '#7dd3fc', glow: 'rgba(125,211,252,0.6)', bg: 'rgba(125,211,252,0.12)' },
   { label: 'Router',    icon: 'ti-route',        color: '#86efac', glow: 'rgba(134,239,172,0.6)', bg: 'rgba(134,239,172,0.12)' },
-  { label: 'Table',     icon: 'ti-table',        color: '#d8b4fe', glow: 'rgba(216,180,254,0.6)', bg: 'rgba(216,180,254,0.12)' },
+  { label: 'Table Extraction', icon: 'ti-table', color: '#d8b4fe', glow: 'rgba(216,180,254,0.6)', bg: 'rgba(216,180,254,0.12)' },
   { label: 'Validator', icon: 'ti-shield-check', color: '#fde68a', glow: 'rgba(253,230,138,0.6)', bg: 'rgba(253,230,138,0.12)' },
   { label: 'JSON',      icon: 'ti-braces',       color: '#6ee7b7', glow: 'rgba(110,231,183,0.6)', bg: 'rgba(110,231,183,0.12)' },
 ]

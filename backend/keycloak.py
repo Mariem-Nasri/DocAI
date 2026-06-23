@@ -23,7 +23,7 @@ _JWKS_CACHE = {
     'keys': None,
     'fetched_at': 0,
 }
-_CACHE_TTL_SECONDS = 60 * 60
+_CACHE_TTL_SECONDS = 60 * 60 * 24 * 7  # 7 days
 
 
 def _fetch_jwks():

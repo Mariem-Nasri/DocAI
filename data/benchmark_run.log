@@ -1,0 +1,262 @@
+/home/mariem/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:61: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[APPEND] Output: data/benchmark_results/full_benchmark_20260613_144159
+[APPEND] Loaded 39 existing rows, 23 already succeeded
+
+======================================================================
+Document: scanned_Test2  (20 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  SKIP (already succeeded)
+
+  [DocTR]  SKIP (already succeeded)
+
+  [GLM-OCR (API)]  SKIP (already succeeded)
+
+  [DeepDoctection]  SKIP (already succeeded)
+
+  [YOLOv11+TATR+DocTR]  SKIP (already succeeded)
+
+  [GOT-OCR 2.0]  group=layout
+  [GOT-OCR] loading model ...
+Loading weights:   0%|          | 0/472 [00:00<?, ?it/s]Loading weights:   0%|          | 1/472 [00:00<03:23,  2.31it/s]Loading weights:  13%|█▎        | 63/472 [00:00<00:02, 155.54it/s]Loading weights:  26%|██▋       | 125/472 [00:00<00:01, 275.46it/s]Loading weights:  39%|███▉      | 184/472 [00:00<00:00, 354.34it/s]Loading weights:  50%|████▉     | 235/472 [00:00<00:00, 395.63it/s]Loading weights:  63%|██████▎   | 297/472 [00:00<00:00, 458.79it/s]Loading weights:  82%|████████▏ | 389/472 [00:01<00:00, 589.58it/s]Loading weights: 100%|██████████| 472/472 [00:01<00:00, 412.74it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+    ERROR: The expanded size of the tensor (575) must match the existing size (288) at non-singleton dimension 3.  Target sizes: [1, 16, 288, 575].  Tensor sizes: [1, 1, 1, 288]
+    failed | 25.9s total | 1.3s/page | 0 chars
+
+======================================================================
+Document: scanned_exhibit1  (4 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  SKIP (already succeeded)
+
+  [DocTR]  SKIP (already succeeded)
+
+  [GLM-OCR (API)]  SKIP (already succeeded)
+
+  [DeepDoctection]  SKIP (already succeeded)
+
+  [YOLOv11+TATR+DocTR]  SKIP (already succeeded)
+
+  [GOT-OCR 2.0]  group=layout
+  [GOT-OCR] loading model ...
+Loading weights:   0%|          | 0/472 [00:00<?, ?it/s]Loading weights:   0%|          | 1/472 [00:00<01:14,  6.33it/s]Loading weights:  35%|███▍      | 165/472 [00:00<00:00, 779.93it/s]Loading weights:  84%|████████▎ | 395/472 [00:00<00:00, 1390.08it/s]Loading weights: 100%|██████████| 472/472 [00:00<00:00, 1199.48it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+    ERROR: The expanded size of the tensor (575) must match the existing size (288) at non-singleton dimension 3.  Target sizes: [1, 16, 288, 575].  Tensor sizes: [1, 1, 1, 288]
+    failed | 11.7s total | 2.92s/page | 0 chars
+
+======================================================================
+Document: scanned_exhibit4.52  (8 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  SKIP (already succeeded)
+
+  [DocTR]  SKIP (already succeeded)
+
+  [GLM-OCR (API)]  SKIP (already succeeded)
+
+  [DeepDoctection]  SKIP (already succeeded)
+
+  [YOLOv11+TATR+DocTR]  SKIP (already succeeded)
+
+  [GOT-OCR 2.0]  group=layout
+  [GOT-OCR] loading model ...
+Loading weights:   0%|          | 0/472 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 82/472 [00:00<00:00, 817.63it/s]Loading weights:  62%|██████▎   | 295/472 [00:00<00:00, 1587.97it/s]Loading weights:  96%|█████████▌| 454/472 [00:01<00:00, 330.45it/s] Loading weights: 100%|██████████| 472/472 [00:01<00:00, 412.15it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+    ERROR: The expanded size of the tensor (575) must match the existing size (288) at non-singleton dimension 3.  Target sizes: [1, 16, 288, 575].  Tensor sizes: [1, 1, 1, 288]
+    failed | 12.9s total | 1.61s/page | 0 chars
+
+======================================================================
+Document: scanned_exhibit10.1  (9 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  SKIP (already succeeded)
+
+  [DocTR]  SKIP (already succeeded)
+
+  [GLM-OCR (API)]  SKIP (already succeeded)
+
+  [DeepDoctection]  SKIP (already succeeded)
+
+  [YOLOv11+TATR+DocTR]  SKIP (already succeeded)
+
+  [GOT-OCR 2.0]  group=layout
+  [GOT-OCR] loading model ...
+Loading weights:   0%|          | 0/472 [00:00<?, ?it/s]Loading weights:   0%|          | 1/472 [00:00<01:20,  5.88it/s]Loading weights:  32%|███▏      | 153/472 [00:00<00:00, 697.24it/s]Loading weights:  79%|███████▉  | 373/472 [00:00<00:00, 1289.21it/s]Loading weights: 100%|██████████| 472/472 [00:00<00:00, 1142.61it/s]
+The tied weights mapping and config for this model specifies to tie model.embed_tokens.weight to lm_head.weight, but both are present in the checkpoints, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+    ERROR: The expanded size of the tensor (575) must match the existing size (288) at non-singleton dimension 3.  Target sizes: [1, 16, 288, 575].  Tensor sizes: [1, 1, 1, 288]
+    failed | 27.2s total | 3.02s/page | 0 chars
+
+======================================================================
+Document: scanned_2019-exposure-amount-derivative-contracts-3064-ae80-staff-003-03  (97 pages)
+GT available: yes
+======================================================================
+
+  [Tesseract]  SKIP (already succeeded)
+
+  [DocTR]  SKIP (already succeeded)
+
+  [GLM-OCR (API)]  SKIP (already succeeded)
+
+  [DeepDoctection]  group=layout
+[0614 23:02.53 @<frozen importlib._bootstrap>:241]  INF  pikepdf C++ to Python logger bridge initialized
+  [DeepDoctection] loading analyzer ...
+[0614 23:02.55 @dd.py:119]  INF  Config: 
+ {'CELL': {'FILTER': None,
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'cell/d2_model_1849999_cell_inf_only.pt',
+          'WEIGHTS_TS': 'cell/d2_model_1849999_cell_inf_only.ts'},
+ 'DEVICE': device(type='cuda'),
+ 'ENFORCE_WEIGHTS': {'CELL': True, 'ITEM': True, 'LAYOUT': True},
+ 'ITEM': {'FILTER': ['table'],
+          'PAD': {'BOTTOM': 60, 'LEFT': 60, 'RIGHT': 60, 'TOP': 60},
+          'PADDING': False,
+          'WEIGHTS': 'deepdoctection/tatr_tab_struct_v2/model.safetensors',
+          'WEIGHTS_TS': 'item/d2_model_1639999_item_inf_only.ts'},
+ 'LANGUAGE': None,
+ 'LAYOUT': {'FILTER': None,
+            'PAD': {'BOTTOM': 0, 'LEFT': 0, 'RIGHT': 0, 'TOP': 0},
+            'PADDING': False,
+            'WEIGHTS': 'Aryn/deformable-detr-DocLayNet/model.safetensors',
+            'WEIGHTS_TS': 'layout/d2_model_0829999_layout_inf_only.ts'},
+ 'LAYOUT_LINK': {'CHILD_CATEGORIES': [<LayoutLabel.CAPTION>],
+                 'PARENTAL_CATEGORIES': [<LayoutLabel.FIGURE>, <LayoutLabel.TABLE>]},
+ 'LAYOUT_NMS_PAIRS': {'COMBINATIONS': [[<LayoutLabel.TABLE>, <LayoutLabel.TITLE>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.LIST>],
+                                       [<LayoutLabel.TABLE>, <LayoutLabel.FIGURE>],
+                                       [<LayoutLabel.TITLE>, <LayoutLabel.TEXT>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.KEY_VALUE_AREA>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.TEXT>, <LayoutLabel.CAPTION>],
+                                       [<LayoutLabel.KEY_VALUE_AREA>, <LayoutLabel.LIST_ITEM>],
+                                       [<LayoutLabel.FIGURE>, <LayoutLabel.CAPTION>]],
+                      'PRIORITY': [<LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TABLE>, <LayoutLabel.TABLE>, <LayoutLabel.TABLE>,
+                                   <LayoutLabel.TEXT>, <LayoutLabel.TEXT>, None,
+                                   <LayoutLabel.CAPTION>, <LayoutLabel.KEY_VALUE_AREA>,
+                                   <LayoutLabel.FIGURE>],
+                      'THRESHOLDS': [0.001, 0.01, 0.01, 0.001, 0.01, 0.01, 0.05, 0.01, 0.01, 0.01,
+                                     0.01, 0.001]},
+ 'LIB': 'PT',
+ 'LM_LANGUAGE_DETECT_CLASS': {'WEIGHTS': None},
+ 'LM_SEQUENCE_CLASS': {'USE_OTHER_AS_DEFAULT_CATEGORY': False, 'WEIGHTS': None},
+ 'LM_TOKEN_CLASS': {'SEGMENT_POSITIONS': None,
+                    'SLIDING_WINDOW_STRIDE': 0,
+                    'USE_OTHER_AS_DEFAULT_CATEGORY': False,
+                    'WEIGHTS': None},
+ 'OCR': {'CONFIG': {'TESSERACT': 'dd/conf_tesseract.yaml'},
+         'USE_DOCTR': True,
+         'USE_TESSERACT': False,
+         'USE_TEXTRACT': False,
+         'WEIGHTS': {'DOCTR_RECOGNITION': 'doctr/crnn_vgg16_bn/crnn_vgg16_bn-0417f351.pt',
+                     'DOCTR_WORD': 'doctr/db_resnet50/db_resnet50-ac60cadc.pt'}},
+ 'PDF_MINER': {'X_TOLERANCE': 3, 'Y_TOLERANCE': 3},
+ 'ROTATOR': {'MODEL': 'tesseract'},
+ 'SEGMENTATION': {'ASSIGNMENT_RULE': 'ioa',
+                  'CELL_NAMES': [<CellLabel.COLUMN_HEADER>, <CellLabel.BODY>, <LayoutLabel.CELL>],
+                  'FULL_TABLE_TILING': True,
+                  'ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_CELL_NAMES': [<LayoutLabel.CELL>],
+                  'PUBTABLES_ITEM_HEADER_CELL_NAMES': [<CellLabel.COLUMN_HEADER>,
+                                                       <CellLabel.ROW_HEADER>,
+                                                       <CellLabel.PROJECTED_ROW_HEADER>],
+                  'PUBTABLES_ITEM_HEADER_THRESHOLDS': [0.6, 0.0001],
+                  'PUBTABLES_ITEM_NAMES': [<LayoutLabel.ROW>, <LayoutLabel.COLUMN>],
+                  'PUBTABLES_SPANNING_CELL_NAMES': [<CellLabel.SPANNING>],
+                  'PUBTABLES_SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'REMOVE_IOU_THRESHOLD_COLS': 0.2,
+                  'REMOVE_IOU_THRESHOLD_ROWS': 0.2,
+                  'STRETCH_RULE': 'equal',
+                  'SUB_ITEM_NAMES': [<CellKey.ROW_NUMBER>, <CellKey.COLUMN_NUMBER>],
+                  'TABLE_NAME': <LayoutLabel.TABLE>,
+                  'THRESHOLD_COLS': 0.4,
+                  'THRESHOLD_ROWS': 0.4},
+ 'TEXT_CONTAINER': <LayoutLabel.WORD>,
+ 'TEXT_ORDERING': {'BROKEN_LINE_TOLERANCE': 0.003,
+                   'FLOATING_TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                                      <LayoutLabel.LIST>,
+                                                      <LayoutLabel.KEY_VALUE_AREA>),
+                   'HEIGHT_TOLERANCE': 2.0,
+                   'INCLUDE_RESIDUAL_TEXT_CONTAINER': True,
+                   'PARAGRAPH_BREAK': 0.035,
+                   'STARTING_POINT_TOLERANCE': 0.005,
+                   'TEXT_BLOCK_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                             <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                             <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                             <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                             <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                             <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                             <LayoutLabel.CELL>)},
+ 'USE_LAYOUT': True,
+ 'USE_LAYOUT_LINK': False,
+ 'USE_LAYOUT_NMS': True,
+ 'USE_LINE_MATCHER': False,
+ 'USE_LM_LANGUAGE_DETECTION': False,
+ 'USE_LM_SEQUENCE_CLASS': False,
+ 'USE_LM_TOKEN_CLASS': False,
+ 'USE_OCR': True,
+ 'USE_PDF_MINER': False,
+ 'USE_ROTATOR': False,
+ 'USE_TABLE_REFINEMENT': True,
+ 'USE_TABLE_SEGMENTATION': True,
+ 'WORD_MATCHING': {'MAX_PARENT_ONLY': True,
+                   'PARENTAL_CATEGORIES': (<LayoutLabel.TEXT>, <LayoutLabel.TITLE>,
+                                           <LayoutLabel.LIST_ITEM>, <LayoutLabel.LIST>,
+                                           <LayoutLabel.CAPTION>, <LayoutLabel.PAGE_HEADER>,
+                                           <LayoutLabel.PAGE_FOOTER>, <LayoutLabel.PAGE_NUMBER>,
+                                           <LayoutLabel.MARK>, <LayoutLabel.KEY_VALUE_AREA>,
+                                           <LayoutLabel.FIGURE>, <CellLabel.SPANNING>,
+                                           <LayoutLabel.CELL>),
+                   'RULE': 'ioa',
+                   'THRESHOLD': 0.3}}
+Loading weights:   0%|          | 0/598 [00:00<?, ?it/s]Loading weights:  45%|████▍     | 268/598 [00:00<00:00, 2670.55it/s]Loading weights:  90%|████████▉ | 536/598 [00:00<00:00, 2125.24it/s]Loading weights: 100%|██████████| 598/598 [00:00<00:00, 2427.60it/s]
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  46%|████▋     | 170/367 [00:00<00:00, 1692.59it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2411.91it/s]
+[0614 23:02.56 @fs.py:101]  INF  File db_resnet50-ac60cadc.pt exists! Skip download.
+[0614 23:02.57 @fs.py:101]  INF  File crnn_vgg16_bn-0417f351.pt exists! Skip download.
+[0614 23:02.57 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/vgg16_bn_r-d108c19c.pt
+    ERROR: When passing a path to a single image, bytes of the image must be passed
+    failed | 5.5s total | 0.06s/page | 0 chars
+
+  [YOLOv11+TATR+DocTR]  group=layout
+  [Hybrid] Loading YOLOv11 + TATR + DocTR ...
+[0614 23:03.01 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/Armaggheddon/yolo11-document-layout/resolve/main/yolo11n_doc_layout.pt "HTTP/1.1 302 Found"
+[0614 23:03.01 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0614 23:03.01 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0614 23:03.01 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/table-transformer-structure-recognition/f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343/preprocessor_config.json "HTTP/1.1 200 OK"
+The image processor of type `DetrImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. 
+[0614 23:03.01 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+[0614 23:03.02 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+[0614 23:03.02 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/table-transformer-structure-recognition/f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343/preprocessor_config.json "HTTP/1.1 200 OK"
+[0614 23:03.02 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[0614 23:03.02 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/table-transformer-structure-recognition/f4d4bdc85c3fe4b1fa49658882a5d38bbdd0f343/config.json "HTTP/1.1 200 OK"
+[0614 23:03.03 @_client.py:1025]  INF  HTTP Request: HEAD https://huggingface.co/microsoft/table-transformer-structure-recognition/resolve/main/model.safetensors "HTTP/1.1 302 Found"
+Loading weights:   0%|          | 0/367 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 172/367 [00:00<00:00, 1698.79it/s]Loading weights: 100%|██████████| 367/367 [00:00<00:00, 2285.03it/s]
+[1mTableTransformerForObjectDetection LOAD REPORT[0m from: microsoft/table-transformer-structure-recognition
+Key                                                                         | Status     |  | 
+----------------------------------------------------------------------------+------------+--+-
+model.backbone.conv_encoder.model.layer2.0.downsample.1.num_batches_tracked | UNEXPECTED |  | 
+model.backbone.conv_encoder.model.layer4.0.downsample.1.num_batches_tracked | UNEXPECTED |  | 
+model.backbone.conv_encoder.model.layer3.0.downsample.1.num_batches_tracked | UNEXPECTED |  | 
+
+[3mNotes:
+- UNEXPECTED[3m	:can be ignored when loading from different task/architecture; not ok if you expect identical arch.[0m
+[0614 23:03.03 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/db_resnet50-79bd7d70.pt
+[0614 23:03.04 @data.py:87]  INF  Using downloaded & verified file: /home/mariem/.cache/doctr/models/crnn_vgg16_bn-0417f351.pt
+  [Hybrid] Models ready

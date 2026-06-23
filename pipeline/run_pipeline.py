@@ -34,6 +34,7 @@ Usage:
 
 import sys
 import os
+import re
 import json
 import time
 import argparse
@@ -55,9 +56,8 @@ from utils.timer import StepTimer, fmt_time
 from utils.display import section, result_row
 from utils.text_cleaner import clean_ocr_text
 
-import agents.agent_document_map   as doc_map_agent
-import agents.agent_tables         as tables_agent
-import agents.agent_rules_extractor as rules_agent
+import agents.agent_document_map    as doc_map_agent
+import agents.agent_table_extractor as table_extractor
 import agents.agent_terms_extractor as terms_agent
 import agents.agent_description    as description_agent
 import agents.agent_validator      as validator_agent
@@ -363,43 +363,60 @@ def extract_one(key_def: dict,
     try:
         t0 = time.time()
 
+        # If the page text contains an HTML table AND that table is actually relevant
+        # to this key (title/headers share a word with the key name), force the table
+        # path — Qwen sometimes misroutes genuine table sections as paragraph. Gated
+        # on relevance so unrelated keys (e.g. "seller") routed to the same page as a
+        # table don't get hijacked into returning the whole table.
+        _has_html_table = page_text.count("<tr>") >= 2 and page_text.count("<td>") >= 4
+        if _has_html_table and content_type != "table":
+            _candidate_tables = table_extractor._parse_html_tables(page_text)
+            _chosen_table = table_extractor._select_table_by_key(_candidate_tables, key_name, key_desc)
+            if _chosen_table:
+                _key_words = set(re.split(r'\W+', (key_name + " " + (key_desc or "")).lower())) - {""}
+                _title_words  = set(re.split(r'\W+', (_chosen_table.get("title") or "").lower()))
+                _header_words = set(re.split(r'\W+', " ".join(_chosen_table.get("headers") or []).lower()))
+                if _key_words & (_title_words | _header_words):
+                    content_type = "table"
+                    print(f"  [pipeline] HTML table relevant to '{key_name}' — overriding content_type to 'table'")
+
         if content_type == "table":
-            # ── Table path: Tables Agent → Rules Sub-Agent ────────────────────
-            table_result = tables_agent.run(
-                key_name   = key_name,
-                key_desc   = key_desc,
-                page_texts = page_text,
-                client     = clients["tables"],
+            # ── Table path: HTML parse + optional rule interpretation ──────────
+            surrounding = doc_map_agent.get_surrounding_paragraphs(
+                ocr_text, relevant_pages,
+                context_pages=2,
+                table_text=page_text,
+            )
+            table_result = table_extractor.run(
+                key_name         = key_name,
+                key_desc         = key_desc,
+                page_texts       = page_text,
+                surrounding_text = surrounding,
+                client           = clients["rules"],
+                doc_type         = doc_type,
+                section_topic    = section_info.get("topic", ""),
             )
             timing["tables_agent"] = time.time() - t0
-            llm_calls += 1
+            if table_result.get("_rule_llm_called"):
+                llm_calls += 1
 
             rows = table_result.get("rows")
             if rows is not None and len(rows) > 0:
                 found_in = "table"
                 extraction_page = table_result.get("page")
-
-                # Rows extraction — skip rules agent (no single cell to annotate)
                 value_result = {
                     "value":      rows,
                     "confidence": table_result.get("confidence"),
                     "page":       table_result.get("page"),
                 }
-                rule_context = None
+                rule_context = table_result.get("rule_context")
             elif rows is not None:
-                # Table was found but empty → treat as not found
-                print(f"  {YELLOW}⚠ Table agent returned 0 rows → fallback to paragraph{RESET}")
+                print(f"  {YELLOW}⚠ Table extractor returned 0 rows → fallback to paragraph{RESET}")
                 rows = None
 
             if rows is None:
-                # Table agent found nothing → fallback to paragraph
-                # Include adjacent pages (cross-page table headers live there)
-                print(f"  {YELLOW}⚠ Table agent null → fallback to paragraph{RESET}")
-                surrounding = doc_map_agent.get_surrounding_paragraphs(
-                    ocr_text, relevant_pages,
-                    context_pages=2,
-                    table_text=page_text,
-                )
+                print(f"  {YELLOW}⚠ Table extractor null → fallback to paragraph{RESET}")
+
                 fallback_text = (surrounding + "\n\n" + page_text) if surrounding else page_text
                 t_terms = time.time()
                 value_result = terms_agent.run(
@@ -429,11 +446,11 @@ def extract_one(key_def: dict,
             found_in        = value_result.get("found_in", "not_found")
             extraction_page = value_result.get("page")
 
-            # If nothing found in primary pages, search the rest of the document.
-            # Sort remaining pages so we cover the whole doc, not just the front.
+            # If nothing found in primary pages, extend search to nearby pages.
+            # Limit to 4 extra pages — Qwen 7B degrades with too much context.
             if value_result.get("value") is None:
-                all_pages = sorted(doc_map.get("_page_index", {}).keys())
-                broader_pages = [p for p in all_pages if p not in relevant_pages]
+                all_pages = list(doc_map.get("_page_index", {}).keys())
+                broader_pages = [p for p in all_pages if p not in relevant_pages][:4]
                 if broader_pages:
                     print(f"  {YELLOW}⚠ Not found in p.{relevant_pages} → trying p.{broader_pages}{RESET}")
                     broader_text = doc_map_agent.get_page_texts(ocr_text, broader_pages)

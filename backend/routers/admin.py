@@ -23,6 +23,7 @@ from pydantic import BaseModel
 
 import database as db
 from auth import oauth2_scheme, get_current_user, pwd_context
+import keycloak_admin
 
 router = APIRouter()
 
@@ -83,6 +84,15 @@ async def create_user(body: CreateUserRequest, _admin: dict = Depends(_require_a
         raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
     if db.get_user(email):
         raise HTTPException(status_code=409, detail="Email already registered")
+
+    # Create in Keycloak immediately enabled (admin-created users skip approval)
+    kc_id = ""
+    try:
+        kc_id = keycloak_admin.create_keycloak_user(email, body.name.strip(), body.password, body.role)
+        keycloak_admin.enable_keycloak_user(kc_id)
+    except Exception as e:
+        print(f"[create_user] Keycloak user creation failed for {email}: {e}")
+
     db.insert_user({
         "email":           email,
         "name":            body.name.strip(),
@@ -90,6 +100,7 @@ async def create_user(body: CreateUserRequest, _admin: dict = Depends(_require_a
         "hashed_password": pwd_context.hash(body.password),
         "created_at":      datetime.utcnow().isoformat(),
         "status":          "approved",
+        "keycloak_id":     kc_id,
     })
     return {"email": email, "name": body.name.strip(), "role": body.role, "status": "approved"}
 
@@ -116,6 +127,14 @@ async def delete_user(email: str, admin: dict = Depends(_require_admin)):
     user = db.get_user(email)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+
+    kc_id = user.get("keycloak_id") or ""
+    if kc_id:
+        try:
+            keycloak_admin.delete_keycloak_user(kc_id)
+        except Exception as e:
+            print(f"[delete_user] Keycloak deletion failed for {email}: {e}")
+
     db.delete_user(email)
     return {"message": f"User {email} deleted"}
 
@@ -125,6 +144,24 @@ async def approve_user(email: str, _admin: dict = Depends(_require_admin)):
     user = db.get_user(email)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+
+    # Enable in Keycloak so the user can log in via SSO
+    kc_id = user.get("keycloak_id") or ""
+    if kc_id:
+        try:
+            keycloak_admin.enable_keycloak_user(kc_id)
+        except Exception as e:
+            print(f"[approve_user] Keycloak enable failed for {email}: {e}")
+    else:
+        # User was registered before Keycloak sync — look them up and enable
+        try:
+            kc_id = keycloak_admin.get_keycloak_user_id(email) or ""
+            if kc_id:
+                keycloak_admin.enable_keycloak_user(kc_id)
+                db.update_user_keycloak_id(email, kc_id)
+        except Exception as e:
+            print(f"[approve_user] Keycloak lookup/enable failed for {email}: {e}")
+
     db.approve_user(email)
     return {"message": f"User {email} approved"}
 
@@ -134,8 +171,17 @@ async def reject_user(email: str, _admin: dict = Depends(_require_admin)):
     user = db.get_user(email)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
-    db.reject_user(email)
-    return {"message": f"User {email} rejected and removed"}
+
+    # Disable in Keycloak (preserves audit trail — can be re-approved later)
+    kc_id = user.get("keycloak_id") or ""
+    if kc_id:
+        try:
+            keycloak_admin.disable_keycloak_user(kc_id)
+        except Exception as e:
+            print(f"[reject_user] Keycloak disable failed for {email}: {e}")
+
+    db.update_user_status(email, "rejected")
+    return {"message": f"User {email} rejected"}
 
 
 # ── Documents ─────────────────────────────────────────────────────────────────

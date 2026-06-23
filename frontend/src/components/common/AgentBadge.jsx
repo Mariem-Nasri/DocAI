@@ -24,7 +24,7 @@ const AGENT_CONFIG = {
     tooltip: 'Agent 1 — Embedding Router (cosine similarity)',
   },
   agent2_table: {
-    label:   'Table',
+    label:   'Table Extraction',
     icon:    'ti-table',
     bg:      'rgba(139,92,246,0.12)',
     color:   '#7c3aed',

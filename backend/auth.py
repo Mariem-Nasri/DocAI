@@ -102,11 +102,32 @@ def get_current_user(token: str) -> dict:
         email = payload.get("email") or payload.get("preferred_username") or payload.get("sub")
         if not email:
             raise HTTPException(status_code=401, detail="Utilisateur introuvable")
-        return {
-            "email": email,
-            "name": payload.get("name") or payload.get("preferred_username") or email,
-            "role": _extract_keycloak_role(payload),
-        }
+        role = _extract_keycloak_role(payload)
+        name = payload.get("name") or payload.get("preferred_username") or email
+
+        # Auto-sync: if this Keycloak user has never logged into DocAI before,
+        # create their PostgreSQL record so they can use the app immediately.
+        import database as _db
+        existing = _db.get_user(email)
+        if not existing:
+            from datetime import datetime as _dt
+            kc_sub = payload.get("sub", "")
+            _db.insert_user({
+                "email":           email,
+                "name":            name,
+                "role":            role,
+                "hashed_password": "",          # no local password — SSO only
+                "created_at":      _dt.utcnow().isoformat(),
+                "status":          "approved",  # already authenticated by Keycloak
+                "keycloak_id":     kc_sub,
+            })
+        elif existing.get("status") not in ("approved",):
+            raise HTTPException(
+                status_code=403,
+                detail="Your account is not yet approved. Please wait for admin approval.",
+            )
+
+        return {"email": email, "name": name, "role": role}
 
     email: str = payload.get("sub")
     if not email:

@@ -1,0 +1,3 @@
+document,pages,model,status,total_s,avg_s_page,chars,CER_%,WER_%,TER_%,TEDS,error
+scanned_Test2,20,Tesseract,success,91.37,4.57,29587,24.7,40.09,63.6,N/A,
+scanned_Test2,20,TrOCR,success,6.29,0.31,1774,95.34,99.55,99.66,N/A,

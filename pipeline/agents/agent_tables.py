@@ -40,12 +40,19 @@ def _parse_html_tables(text: str) -> list[dict]:
     table_pattern = re.compile(r'<table\b[^>]*>.*?</table>', re.DOTALL | re.IGNORECASE)
     heading_pattern = re.compile(r'^#{1,3}\s*(.+?)\s*$', re.MULTILINE)
 
+    allcaps_pattern = re.compile(r'\b([A-Z][A-Z /&-]{2,})\s*$', re.MULTILINE)
+
     for m in table_pattern.finditer(text):
         html = m.group(0)
         # Look back up to 300 chars for the nearest preceding heading
         preceding = text[max(0, m.start() - 300):m.start()]
         heading_matches = list(heading_pattern.finditer(preceding))
-        raw_title = heading_matches[-1].group(1).strip() if heading_matches else ""
+        if heading_matches:
+            raw_title = heading_matches[-1].group(1).strip()
+        else:
+            # Fall back to the last ALLCAPS label in the preceding text
+            caps_matches = list(allcaps_pattern.finditer(preceding[-150:]))
+            raw_title = caps_matches[-1].group(1).strip() if caps_matches else ""
 
         soup = BeautifulSoup(html, "lxml")
         trs = soup.find_all("tr")
@@ -107,10 +114,13 @@ def _select_table_by_key(tables: list[dict], key_name: str, key_desc: str) -> di
 
     best, best_score = None, -1
     for t in tables:
-        candidate_text = (t["title"] + " " + " ".join(t["headers"])).lower()
-        candidate_words = set(re.split(r'\W+', candidate_text))
-        score = len(query_words & candidate_words)
-        # Tie-break: prefer larger tables
+        title_words = set(re.split(r'\W+', t["title"].lower()))
+        header_words = set(re.split(r'\W+', " ".join(t["headers"]).lower()))
+        # Title match is worth more than header match
+        title_overlap = len(query_words & title_words)
+        header_overlap = len(query_words & header_words)
+        score = title_overlap * 3 + header_overlap
+        # Tie-break: prefer larger tables only when score is equal
         if score > best_score or (score == best_score and len(t["rows"]) > len(best["rows"] if best else [])):
             best, best_score = t, score
 
@@ -152,9 +162,11 @@ DEEP TABLE RECONSTRUCTION RULES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 1. TABLE IDENTIFICATION
-- Find the table whose semantic meaning best matches the key name and description.
-- Do NOT choose based only on string similarity.
-- Prefer structurally complete tables over partial matches.
+- The KEY NAME is the primary identifier for which table to extract.
+- If a table in the document has a title that matches or closely resembles the key name, extract ONLY that table.
+- Do NOT combine multiple tables.
+- Do NOT choose a different table just because it has more rows.
+- If the key name is "summary" or "SUMMARY", extract the SUMMARY table (totals/aggregates), not the items/details table.
 
 2. STRUCTURAL RECONSTRUCTION
 You must mentally reconstruct the original rendered table.
@@ -299,15 +311,32 @@ IMPORTANT:
 """
 
 
-def run(key_name: str, key_desc: str, page_texts: str, client) -> dict:
+def _normalize_label_column(headers: list, rows: list) -> list:
+    """
+    Move orphan label keys (e.g. {"Total": "", ...}) into the "" label column.
+    Happens when the LLM or HTML parser uses the cell text as a key instead of a value.
+    """
+    header_set = set(headers)
+    for row in rows:
+        orphan_keys = [k for k in row if k not in header_set and k != ""]
+        for k in orphan_keys:
+            if not row.get(""):  # "" slot is empty — this orphan is the label
+                row[""] = k
+            del row[k]
+    return rows
+
+
+def run(key_name: str, key_desc: str, page_texts: str, client,
+        section_topic: str = "") -> dict:
     """
     Extract all rows from the relevant ASCII table on the given pages.
 
     Args:
-        key_name   : field to extract (e.g. "Leverage Ratio Grid")
-        key_desc   : description of the field
-        page_texts : concatenated OCR text of relevant pages
-        client     : LLMClient (agent_tables)
+        key_name      : field to extract (e.g. "Leverage Ratio Grid")
+        key_desc      : description of the field
+        page_texts    : concatenated OCR text of relevant pages
+        client        : LLMClient (agent_tables)
+        section_topic : document-map section topic — used as table title hint
 
     Returns:
         {table_title, headers, rows, page, confidence, reasoning}
@@ -322,23 +351,29 @@ def run(key_name: str, key_desc: str, page_texts: str, client) -> dict:
     if not page_texts.strip():
         return empty
 
+    # Build effective key for table selection: prefer section topic when more specific
+    effective_key = section_topic.strip() or key_name
+    effective_desc = key_desc or (key_name if section_topic else "")
+
     # ── HTML-first path: parse directly when OCR outputs HTML tables ──────────
     html_tables = _parse_html_tables(page_texts)
     if html_tables:
-        chosen = _select_table_by_key(html_tables, key_name, key_desc)
+        chosen = _select_table_by_key(html_tables, effective_key, effective_desc)
         if chosen and chosen["rows"]:
+            hdrs = chosen["headers"]
+            rows = _normalize_label_column(hdrs, chosen["rows"])
             print(f"  [Tables] HTML parse → table='{chosen['title']}'  "
-                  f"rows={len(chosen['rows'])}  conf=high")
+                  f"rows={len(rows)}  conf=high")
             return {
                 "table_title": chosen["title"] or key_name,
-                "headers":     chosen["headers"],
-                "rows":        chosen["rows"],
+                "headers":     hdrs,
+                "rows":        rows,
                 "page":        None,
                 "confidence":  "high",
                 "reasoning":   "Parsed directly from HTML table in OCR output",
             }
 
-    prompt = _build_prompt(key_name, key_desc, page_texts)
+    prompt = _build_prompt(effective_key, effective_desc, page_texts)
 
     try:
         result = client.chat_json(prompt, max_tokens=2048)
@@ -350,6 +385,9 @@ def run(key_name: str, key_desc: str, page_texts: str, client) -> dict:
         return {**empty, "reasoning": "LLM returned non-dict"}
 
     rows = result.get("rows", [])
+    headers = result.get("headers", [])
+    if rows and headers:
+        result["rows"] = _normalize_label_column(headers, rows)
     print(f"  [Tables] table='{result.get('table_title')}'  "
           f"rows={len(rows)}  conf={result.get('confidence')}")
     return result

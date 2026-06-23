@@ -1,0 +1,16 @@
+{
+  "generated": "2026-06-15T17:47:41.523748",
+  "models": [
+    {
+      "model": "Tesseract",
+      "group": "no_layout",
+      "docs_tested": 3,
+      "docs_success": 3,
+      "avg_s_page": 6.72,
+      "avg_CER_%": 2.33,
+      "avg_WER_%": 13.95,
+      "avg_TER_%": 3.26,
+      "total_chars": 60798
+    }
+  ]
+}

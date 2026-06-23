@@ -1,0 +1,4 @@
+document,pages,model,group,status,total_s,avg_s_page,chars,CER_%,WER_%,TER_%,TEDS,error
+scanned_Test2,20,Tesseract,no_layout,success,101.32,5.07,29587,21.74,38.34,63.6,N/A,
+scanned_exhibit1,4,Tesseract,no_layout,success,21.85,5.46,8137,3.22,18.82,3.33,N/A,
+scanned_exhibit4.52,8,Tesseract,no_layout,success,55.5,6.94,29001,1.42,10.49,2.67,N/A,

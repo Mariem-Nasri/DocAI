@@ -15,10 +15,12 @@ import ConfidenceBadge                      from '../components/common/Confidenc
 import StatusBadge                          from '../components/common/StatusBadge'
 import FormatBadge                          from '../components/common/FormatBadge'
 import PipelineStats                        from '../components/results/PipelineStats'
+import ReprocessModal                       from '../components/results/ReprocessModal'
 import DocViewer                            from '../components/results/DocViewer'
 import api from '../services/api'
 import {
   getDocumentResults,
+  getDocumentStatus,
   exportResults,
   updateResults,
 } from '../services/documents'
@@ -31,7 +33,7 @@ const PIPELINE_STEPS = [
   { key: 'ocr',       label: 'OCR',        icon: 'ti-scan' },
   { key: 'indexing',  label: 'Indexation', icon: 'ti-database' },
   { key: 'agent1',    label: 'Router',     icon: 'ti-route' },
-  { key: 'agent2',    label: 'Table',      icon: 'ti-table' },
+  { key: 'agent2',    label: 'Table Extraction', icon: 'ti-table' },
   { key: 'agent3',    label: 'Validator',  icon: 'ti-shield-check' },
   { key: 'agent4',    label: 'Definitions',icon: 'ti-book' },
   { key: 'completed', label: 'Completed',  icon: 'ti-check' },
@@ -53,7 +55,9 @@ export default function Results() {
   const [dirty,         setDirty]         = useState(false)
   const [exporting,     setExporting]     = useState(false)
   const [pdfBlobUrl,    setPdfBlobUrl]    = useState(null)
+  const [pdfLoadError,  setPdfLoadError]  = useState(null)
   const [activeHighlight, setActiveHighlight] = useState(null) // { page, bbox, value }
+  const [showReprocess, setShowReprocess] = useState(false)
 
   const CONFIDENCE_FILTERS = [
     { value: '',       label: t('allConfidenceLevels') },
@@ -79,24 +83,53 @@ export default function Results() {
 
   const [docMimeType, setDocMimeType] = useState('application/pdf')
 
-  // Load document as blob so viewer can render with auth
+  // Fetch PDF blob only when the viewer is opened for the first time.
+  // Revoke only on document change (id) or unmount — not on showPdf toggle.
   useEffect(() => {
-    let url = null
+    if (!showPdf || pdfBlobUrl) return
+    let cancelled = false
+    let createdUrl = null
+    setPdfLoadError(null)
     api.get(`/documents/${id}/pdf`, { responseType: 'blob' })
       .then(res => {
+        if (cancelled) return
         setDocMimeType(res.data.type || 'application/pdf')
-        url = URL.createObjectURL(res.data)
-        setPdfBlobUrl(url)
+        createdUrl = URL.createObjectURL(res.data)
+        setPdfBlobUrl(createdUrl)
       })
-      .catch(() => {})
-    return () => { if (url) URL.revokeObjectURL(url) }
+      .catch(err => {
+        if (cancelled) return
+        console.error('[Results] Failed to fetch PDF:', err)
+        setPdfLoadError(err?.response?.data?.detail || err?.message || 'Failed to load document')
+      })
+    return () => { cancelled = true }
+  }, [id, showPdf]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Reset PDF state when the document changes — pdfBlobUrl/docMimeType must not
+  // leak across documents, otherwise the fetch effect above bails out early
+  // (pdfBlobUrl already truthy) and the new document's PDF is never fetched.
+  useEffect(() => {
+    setPdfBlobUrl(prev => {
+      if (prev) URL.revokeObjectURL(prev)
+      return null
+    })
+    setPdfLoadError(null)
   }, [id])
 
+  // While processing: poll the lightweight /status endpoint (no OCR text).
+  // Only fetch full results once when status flips to completed.
   usePolling(async () => {
     if (data?.status === 'completed' || data?.status === 'error') return
-    const fresh = await fetchData()
-    if (fresh?.status === 'completed') toast.success('Extraction complete!')
-  }, data?.status !== 'completed' && data?.status !== 'error' ? 3000 : null)
+    try {
+      const status = await getDocumentStatus(id)
+      if (status.status === 'completed' || status.status === 'error') {
+        await fetchData()
+        if (status.status === 'completed') toast.success('Extraction complete!')
+      } else {
+        setData(prev => prev ? { ...prev, ...status } : prev)
+      }
+    } catch { /* ignore */ }
+  }, data?.status !== 'completed' && data?.status !== 'error' ? 4000 : null)
 
   // ── Edit helpers ─────────────────────────────────────────────────────────
   function startEdit(idx) {
@@ -279,8 +312,27 @@ export default function Results() {
           <button className="btn btn-outline-secondary btn-sm" onClick={() => handleExport('csv')} disabled={exporting || data?.status !== 'completed'}>
             <i className="ti ti-file-type-csv me-1" />CSV
           </button>
+
+          {/* Reprocess with different keys */}
+          <button
+            className="btn btn-outline-primary btn-sm"
+            onClick={() => setShowReprocess(true)}
+            disabled={data?.status !== 'completed'}
+            title="Re-run extraction with a different key set"
+          >
+            <i className="ti ti-refresh me-1" />Reprocess
+          </button>
         </div>
       </div>
+
+      {showReprocess && (
+        <ReprocessModal
+          docId={id}
+          currentSubtype={data?.doc_subtype}
+          onClose={() => setShowReprocess(false)}
+          onLaunched={() => fetchData()}
+        />
+      )}
 
       {/* ── Pipeline Stepper ── */}
       <div className="card mb-3">
@@ -357,6 +409,13 @@ export default function Results() {
                 highlight={activeHighlight}
                 height="calc(100% - 44px)"
               />
+            ) : pdfLoadError ? (
+              <div className="d-flex align-items-center justify-content-center h-100 text-center px-3" style={{ color: '#f87171', fontSize: 13 }}>
+                <div>
+                  <i className="ti ti-alert-triangle d-block mb-2" style={{ fontSize: 24 }} />
+                  {pdfLoadError}
+                </div>
+              </div>
             ) : (
               <div className="d-flex align-items-center justify-content-center h-100" style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
                 <div className="spinner-border spinner-border-sm me-2" />{t('loadingPdf')}
@@ -462,12 +521,17 @@ export default function Results() {
                         onLocate={() => {
                           if (!showPdf) setShowPdf(true)
                           const hl = field.highlight
-                          const page = Number(field.page) || 1
+                          // Use highlight's page first (most accurate), then field.page
+                          const page = hl?.page || Number(field.page) || 1
+                          // Use a short prefix for text search — long values match poorly
+                          const rawValue = isTable
+                            ? (field.table_title || (field.headers && field.headers[0]) || '')
+                            : String(field.value ?? '')
+                          const searchValue = rawValue.slice(0, 60)
                           if (hl) {
-                            setActiveHighlight({ ...hl, value: String(field.value ?? ''), _idx: realIdx })
+                            setActiveHighlight({ ...hl, page, value: searchValue, _idx: realIdx })
                           } else {
-                            // Use PDF.js text layer search — works even without bbox
-                            setActiveHighlight({ page, value: String(field.value ?? ''), _idx: realIdx })
+                            setActiveHighlight({ page, value: searchValue, _idx: realIdx })
                           }
                         }}
                       />
@@ -566,9 +630,9 @@ function FieldCard({ field, realIdx, isTable, isEditing, isHighlighted, onStartE
             )}
           </div>
           <div className="d-flex align-items-center gap-2">
-            <ConfidenceBadge score={field.score ?? 0} />
-            {/* Locate in document — show whenever there's a non-null value to search for */}
-            {field.value != null && onLocate && (
+            <ConfidenceBadge score={field.score ?? 0} value={isTable ? (field.rows?.length ? field.rows : null) : field.value} />
+            {/* Locate in document — show for text fields (value present) and table fields */}
+            {onLocate && (field.value != null || isTable) && (
               <button
                 className={`btn btn-sm ${isHighlighted ? 'btn-warning' : 'btn-outline-secondary'}`}
                 style={{ padding: '2px 8px', fontSize: 12 }}
@@ -594,6 +658,8 @@ function FieldCard({ field, realIdx, isTable, isEditing, isHighlighted, onStartE
         {/* ── Value / edit ── */}
         {isTable ? (
           <TableField field={field} onCellEdit={onCellEdit} />
+        ) : field.found_in === 'table' && field.value ? (
+          <TableTextFallback value={field.value} />
         ) : isEditing ? (
           <div className="d-flex gap-2 align-items-center mt-1">
             <input
@@ -642,6 +708,54 @@ function FieldCard({ field, realIdx, isTable, isEditing, isHighlighted, onStartE
             <i className="ti ti-info-circle me-1" />{field.reason}
           </div>
         )}
+      </div>
+    </div>
+  )
+}
+
+
+// ── Table text fallback — renders semicolon/newline-separated table text as a grid
+function TableTextFallback({ value }) {
+  const raw = String(value)
+  // Split on semicolons or newlines to get individual entries
+  const entries = raw.split(/[;\n]+/).map(s => s.trim()).filter(Boolean)
+
+  // Try to detect "label - value" pattern (e.g. "Beginning April 15 - 3.56%")
+  const parsed = entries.map(entry => {
+    const m = entry.match(/^(.+?)\s*[-–—:]\s*([0-9][^\s]*)(.*)$/)
+    return m ? { label: m[1].trim(), value: (m[2] + m[3]).trim() } : { label: entry, value: '' }
+  })
+
+  const hasValues = parsed.some(r => r.value)
+
+  if (!hasValues) {
+    return (
+      <div style={{ fontSize: 13, padding: '6px 10px', background: 'rgba(255,255,255,0.03)', borderRadius: 6 }}>
+        {raw}
+      </div>
+    )
+  }
+
+  return (
+    <div style={{ overflowX: 'auto', marginTop: 8 }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12.5, background: 'rgba(255,255,255,0.02)', borderRadius: 8, overflow: 'hidden' }}>
+        <thead>
+          <tr style={{ background: 'rgba(0,167,111,0.1)' }}>
+            <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 12, color: 'var(--primary)', borderBottom: '2px solid rgba(0,167,111,0.3)' }}>Period</th>
+            <th style={{ padding: '8px 12px', textAlign: 'left', fontWeight: 700, fontSize: 12, color: 'var(--primary)', borderBottom: '2px solid rgba(0,167,111,0.3)' }}>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {parsed.map((row, i) => (
+            <tr key={i} style={{ borderBottom: '1px solid var(--border-color)' }}>
+              <td style={{ padding: '6px 12px', fontSize: 12 }}>{row.label}</td>
+              <td style={{ padding: '6px 12px', fontSize: 12, fontWeight: 600 }}>{row.value || '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
+        {parsed.length} entries — extracted from table (text mode)
       </div>
     </div>
   )

@@ -155,39 +155,70 @@ function PdfViewer({ blobUrl, highlight, height }) {
   const canvasRef       = useRef(null)
   const overlayRef      = useRef(null)
   const renderTaskRef   = useRef(null)
+  const containerWidthRef = useRef(0)
+  const renderGenRef    = useRef(0)  // monotonic token — guards against overlapping renderPage calls
 
   const [pdfDoc,       setPdfDoc]       = useState(null)
   const [currentPage,  setCurrentPage]  = useState(1)
   const [totalPages,   setTotalPages]   = useState(1)
   const [pageInput,    setPageInput]    = useState('1')
   const [rendering,    setRendering]    = useState(false)
+  const [loadError,    setLoadError]    = useState(null)
 
   // ── Load PDF ────────────────────────────────────────────────────────────────
   useEffect(() => {
     if (!blobUrl) return
     let cancelled = false
-    pdfjsLib.getDocument(blobUrl).promise.then(pdf => {
+    setLoadError(null)
+    pdfjsLib.getDocument({ url: blobUrl }).promise.then(pdf => {
       if (cancelled) return
       setPdfDoc(pdf)
       setTotalPages(pdf.numPages)
       setCurrentPage(1)
       setPageInput('1')
-    }).catch(() => {})
+    }).catch(err => {
+      if (!cancelled) {
+        console.error('[DocViewer] PDF load error:', err)
+        setLoadError(err?.message || 'Failed to load PDF')
+      }
+    })
     return () => { cancelled = true }
   }, [blobUrl])
 
+  // ── Track container width via ResizeObserver ─────────────────────────────────
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new ResizeObserver(entries => {
+      const w = entries[0]?.contentRect?.width
+      if (w && w > 0 && Math.abs(w - containerWidthRef.current) > 2) {
+        containerWidthRef.current = w
+        // Re-render when the container is first measured or resizes significantly
+        if (pdfDoc) renderPage(pdfDoc, currentPage, highlight)
+      }
+    })
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [pdfDoc, currentPage, highlight]) // eslint-disable-line react-hooks/exhaustive-deps
+
   // ── Jump to highlighted page ─────────────────────────────────────────────────
   useEffect(() => {
-    if (highlight?.page && highlight.page !== currentPage) {
+    if (highlight?.page && totalPages > 1) {
       const p = Math.max(1, Math.min(highlight.page, totalPages))
-      setCurrentPage(p)
-      setPageInput(String(p))
+      if (p !== currentPage) {
+        setCurrentPage(p)
+        setPageInput(String(p))
+      }
     }
-  }, [highlight?.page])  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [highlight?.page, totalPages])  // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Render page + draw highlight ─────────────────────────────────────────────
   const renderPage = useCallback(async (pdf, pageNum, hl) => {
     if (!pdf || !canvasRef.current) return
+
+    // Claim this render as the latest — any earlier in-flight call will see
+    // its token go stale and bail out instead of racing on the shared canvas.
+    const myGen = ++renderGenRef.current
     setRendering(true)
 
     // Cancel any in-flight render task
@@ -197,14 +228,24 @@ function PdfViewer({ blobUrl, highlight, height }) {
     }
 
     try {
-      const page     = await pdf.getPage(pageNum)
-      const container= containerRef.current
-      const cw       = container ? container.clientWidth : 600
-      const viewport = page.getViewport({ scale: cw / page.getViewport({ scale: 1 }).width })
+      const page = await pdf.getPage(pageNum)
+      if (myGen !== renderGenRef.current) return  // superseded while awaiting
+
+      // Use tracked width (set by ResizeObserver) falling back to live clientWidth,
+      // with a minimum of 300 so scale never becomes 0.
+      const cw  = Math.max(containerWidthRef.current || containerRef.current?.clientWidth || 0, 300)
+      const dpr = window.devicePixelRatio || 1
+      const baseViewport = page.getViewport({ scale: 1 })
+      const cssScale  = cw / baseViewport.width
+      // Render at physical pixels so the image is sharp on high-DPI screens
+      const viewport  = page.getViewport({ scale: cssScale * dpr })
 
       const canvas = canvasRef.current
       canvas.width  = viewport.width
       canvas.height = viewport.height
+      // Keep the CSS display size at logical pixels so layout is unaffected
+      canvas.style.width  = `${viewport.width  / dpr}px`
+      canvas.style.height = `${viewport.height / dpr}px`
       const ctx = canvas.getContext('2d')
       ctx.clearRect(0, 0, canvas.width, canvas.height)
 
@@ -212,27 +253,54 @@ function PdfViewer({ blobUrl, highlight, height }) {
       if (overlay) {
         overlay.width  = viewport.width
         overlay.height = viewport.height
+        overlay.style.width  = `${viewport.width  / dpr}px`
+        overlay.style.height = `${viewport.height / dpr}px`
         overlay.getContext('2d').clearRect(0, 0, overlay.width, overlay.height)
       }
 
       const task = page.render({ canvasContext: ctx, viewport })
       renderTaskRef.current = task
       await task.promise
+      if (myGen !== renderGenRef.current) return  // superseded while rendering
       renderTaskRef.current = null
 
       // Draw highlight
       if (hl && overlay) {
         const octx = overlay.getContext('2d')
         let drawn  = false
+        let highlightY = null  // track y position for scroll-to
 
-        // 1) Try PDF text layer search (works for digital PDFs with embedded text)
-        if (hl.value && !hl.approximate) {
+        // 1) Per-word bboxes from backend (most accurate — prefer over text search)
+        if (!drawn && hl.bboxes?.length) {
+          hl.bboxes.forEach(([x1, y1, x2, y2]) => {
+            drawRect(octx,
+              x1 * viewport.width, y1 * viewport.height,
+              (x2 - x1) * viewport.width, (y2 - y1) * viewport.height,
+              false)
+          })
+          highlightY = hl.bboxes[0][1] * viewport.height / dpr
+          drawn = true
+        }
+
+        // 2) Single bbox from backend (exact or approximate)
+        if (!drawn && hl.bbox?.length === 4) {
+          const [x1, y1, x2, y2] = hl.bbox
+          drawRect(octx,
+            x1 * viewport.width, y1 * viewport.height,
+            (x2 - x1) * viewport.width, (y2 - y1) * viewport.height,
+            !!hl.approximate)
+          highlightY = y1 * viewport.height / dpr
+          drawn = true
+        }
+
+        // 3) Text layer search — fallback when backend provided no bbox at all
+        if (!drawn && hl.value) {
           try {
             const textContent = await page.getTextContent()
-            console.log(`[DocViewer] page ${pageNum} text items: ${textContent.items.length}`)
             const rect = findTextRect(textContent, String(hl.value), viewport)
             if (rect) {
               drawRect(octx, rect.x, rect.y, rect.w, rect.h, false)
+              highlightY = rect.y / dpr
               drawn = true
             }
           } catch (e) {
@@ -240,24 +308,16 @@ function PdfViewer({ blobUrl, highlight, height }) {
           }
         }
 
-        // 2) Use bbox (exact or approximate band from reading-order estimation)
-        if (!drawn && hl.bbox && hl.bbox.length === 4) {
-          const [x1, y1, x2, y2] = hl.bbox
-          const approximate = !!hl.approximate
-          drawRect(
-            octx,
-            x1 * viewport.width,
-            y1 * viewport.height,
-            (x2 - x1) * viewport.width,
-            (y2 - y1) * viewport.height,
-            approximate,
-          )
-          drawn = true
-          console.log(`[DocViewer] drew ${approximate ? 'approximate' : 'exact'} bbox:`, hl.bbox)
+        if (!drawn) {
+          console.warn('[DocViewer] no bbox and no text layer match — nothing to draw')
         }
 
-        if (!drawn) {
-          console.warn('[DocViewer] no text layer and no bbox — nothing to draw')
+        // Scroll the container so the highlighted area is visible
+        if (highlightY != null && containerRef.current) {
+          const container = containerRef.current
+          const margin = 60
+          const targetScroll = Math.max(0, highlightY - margin)
+          container.scrollTo({ top: targetScroll, behavior: 'smooth' })
         }
       }
     } catch (err) {
@@ -344,18 +404,25 @@ function PdfViewer({ blobUrl, highlight, height }) {
 
       {/* Canvas area */}
       <div ref={containerRef} style={{ flex: 1, overflow: 'auto', position: 'relative', background: '#111' }}>
-        <div style={{ position: 'relative', display: 'inline-block', minWidth: '100%' }}>
-          <canvas ref={canvasRef} style={{ display: 'block' }} />
-          <canvas
-            ref={overlayRef}
-            style={{
-              position: 'absolute', top: 0, left: 0,
-              pointerEvents: 'none',
-              display: 'block',
-              zIndex: 2,
-            }}
-          />
-        </div>
+        {loadError ? (
+          <div style={{ padding: 20, color: '#f87171', fontSize: 13 }}>
+            <i className="ti ti-alert-triangle me-2" />
+            {loadError}
+          </div>
+        ) : (
+          <div style={{ position: 'relative', display: 'inline-block', minWidth: '100%' }}>
+            <canvas ref={canvasRef} style={{ display: 'block' }} />
+            <canvas
+              ref={overlayRef}
+              style={{
+                position: 'absolute', top: 0, left: 0,
+                pointerEvents: 'none',
+                display: 'block',
+                zIndex: 2,
+              }}
+            />
+          </div>
+        )}
       </div>
     </div>
   )
@@ -371,21 +438,33 @@ function ImageViewer({ blobUrl, highlight, height, mimeType }) {
   const drawOverlay = useCallback(() => {
     const img     = imgRef.current
     const overlay = overlayRef.current
-    if (!img || !overlay || !highlight?.bbox) return
+
+    if (!img || !overlay) return
+    const hasBboxes = highlight?.bboxes?.length
+    const hasBbox   = highlight?.bbox?.length === 4
+
+    if (!hasBboxes && !hasBbox) return
 
     overlay.width  = img.naturalWidth
     overlay.height = img.naturalHeight
+
     const ctx = overlay.getContext('2d')
     ctx.clearRect(0, 0, overlay.width, overlay.height)
 
-    const [x1, y1, x2, y2] = highlight.bbox
-    drawRect(
-      ctx,
-      x1 * overlay.width,
-      y1 * overlay.height,
-      (x2 - x1) * overlay.width,
-      (y2 - y1) * overlay.height,
-    )
+    if (hasBboxes) {
+      highlight.bboxes.forEach(([x1, y1, x2, y2]) => {
+        drawRect(ctx,
+          x1 * overlay.width, y1 * overlay.height,
+          (x2 - x1) * overlay.width, (y2 - y1) * overlay.height,
+          false)
+      })
+    } else {
+      const [x1, y1, x2, y2] = highlight.bbox
+      drawRect(ctx,
+        x1 * overlay.width, y1 * overlay.height,
+        (x2 - x1) * overlay.width, (y2 - y1) * overlay.height,
+        !!highlight.approximate)
+    }
   }, [highlight])
 
   useEffect(() => {
@@ -396,7 +475,7 @@ function ImageViewer({ blobUrl, highlight, height, mimeType }) {
     setImgLoaded(false)
   }, [blobUrl])
 
-  const showHighlight = highlight?.bbox && highlight.bbox.length === 4
+  const showHighlight = highlight?.bboxes?.length || (highlight?.bbox?.length === 4)
 
   return (
     <div style={{ height, overflow: 'auto', background: '#111', display: 'flex', alignItems: 'flex-start', justifyContent: 'center' }}>

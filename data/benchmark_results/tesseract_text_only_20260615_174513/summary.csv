@@ -1,0 +1,2 @@
+model,group,docs_tested,docs_success,avg_s_page,avg_CER_%,avg_WER_%,avg_TER_%,total_chars
+Tesseract,no_layout,3,3,6.72,2.33,13.95,3.26,60798

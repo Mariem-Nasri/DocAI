@@ -191,7 +191,9 @@ Before producing output, reason through the following internally:
    0.8 = found with minor normalization applied
    0.6 = inferred from context, high confidence
    0.4 = best guess, uncertain
-   0.0 = genuinely absent from the document
+   0.9 = value is null because you searched thoroughly and the field is
+         genuinely absent — this is a confident NEGATIVE result, score it
+         high (do not use 0.0 here)
 
 Do NOT expose this reasoning in your output.
 Only output the final JSON.
@@ -303,7 +305,7 @@ def run(key_name: str,
             print(f"  {RED}[Validator] Null rescue LLM error: {e}{RESET}")
             return {"value": None, "score": 0.0, "reason": "Value not found in document text.", "format_valid": False}
         if not isinstance(result, dict) or result.get("value") in (None, "null", "None", "N/A", ""):
-            return {"value": None, "score": 0.0, "reason": "Value not found in document text.", "format_valid": False}
+            return {"value": None, "score": 0.9, "reason": "Confirmed absent — searched document text, field not present.", "format_valid": False}
         rescued_val = result.get("value")
         rescued_score = float(result.get("score", 0.5))
         print(f"  {GREEN}[Validator] Null rescue found:{RESET} {rescued_val!r}  score={rescued_score}")

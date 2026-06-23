@@ -1,0 +1,109 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+\begin{document}
+\begin{tikzpicture}[
+    >={Stealth[length=3mm]},
+    every node/.style={font=\sffamily\small},
+    actor/.style={font=\sffamily\bfseries\small},
+    lifeline/.style={draw, dashed, gray},
+    step/.style={font=\sffamily\footnotesize},
+    note/.style={font=\sffamily\scriptsize, text=gray}
+]
+
+% ── Column x-positions ─────────────────────────────────────────
+\def\xBrowser{0}
+\def\xKeycloak{5.5}
+\def\xBackend{11}
+\def\xDB{15.5}
+
+% ── Total height of the lifelines ───────────────────────────────
+\def\yEnd{-34}
+
+% ── Top labels ─────────────────────────────────────────────────
+\node[actor] (browser) at (\xBrowser, 0) {BROWSER (React)};
+\node[actor] (keycloak) at (\xKeycloak, 0) {KEYCLOAK};
+\node[actor] (backend) at (\xBackend, 0) {BACKEND (FastAPI)};
+\node[actor] (db) at (\xDB, 0) {POSTGRES};
+
+% ── Lifelines ──────────────────────────────────────────────────
+\draw[lifeline] (\xBrowser,0) -- (\xBrowser,\yEnd);
+\draw[lifeline] (\xKeycloak,0) -- (\xKeycloak,\yEnd);
+\draw[lifeline] (\xBackend,0) -- (\xBackend,\yEnd);
+\draw[lifeline] (\xDB,0) -- (\xDB,\yEnd);
+
+% ── 1. Click sign in (local action — self-loop on Browser lifeline) ─
+\draw[->] (\xBrowser,-0.6) to[out=200,in=160,looseness=8] (\xBrowser,-1.6);
+\node[step, anchor=north west] at (\xBrowser+0.5, -0.6)
+  {\shortstack[l]{
+    1. Click "Sign In" (local — no network call) \\
+    generatePKCE(): verifier (secret) $\to$ challenge=SHA256(verifier) \\
+    store verifier + state in sessionStorage}};
+
+% ── 2. Redirect to Keycloak auth endpoint ──────────────────────
+\draw[->, very thick] (\xBrowser,-3.4) -- (\xKeycloak,-3.4)
+  node[midway, above, step] {2. GET /auth?code\_challenge=...\&redirect\_uri=...};
+
+\node[step, anchor=north west] at (\xKeycloak+0.3,-4.2)
+  {\shortstack[l]{
+    3. Keycloak shows ITS OWN login page. \\
+    User types email + password HERE \\
+    (never touches frontend/backend). \\
+    Keycloak verifies credentials itself.}};
+
+% ── 4. Redirect back with code ─────────────────────────────────
+\draw[->] (\xKeycloak,-7.4) -- (\xBrowser,-7.4)
+  node[midway, above, step] {4. redirect: /auth/callback?code=XYZ\&state=...};
+\node[note, anchor=north west] at (\xBrowser+0.3,-8.0)
+  {(code = short-lived, single-use, NOT a usable token yet)};
+
+% ── 5/6. Exchange code for tokens ───────────────────────────────
+\draw[->, very thick] (\xBrowser,-9.6) -- (\xKeycloak,-9.6)
+  node[midway, above, step] {5. POST /token \quad code=XYZ, code\_verifier=...};
+\node[step, anchor=north west] at (\xKeycloak+0.3,-10.4)
+  {\shortstack[l]{
+    6. checks: code valid \& unused? verifier hashes to challenge? \\
+    $\Rightarrow$ issues tokens, SIGNED with Keycloak's PRIVATE KEY}};
+
+% ── 7. Tokens returned ──────────────────────────────────────────
+\draw[->, very thick] (\xKeycloak,-12.6) -- (\xBrowser,-12.6)
+  node[midway, above, step] {7. \{access\_token, id\_token, refresh\_token\}};
+\node[step, anchor=north west] at (\xBrowser+0.3,-13.4)
+  {\shortstack[l]{
+    decode access\_token locally (read only, NOT trust) \\
+    store access\_token in memory; id\_token in localStorage}};
+
+\node[step, anchor=north west] at (\xBrowser+0.3,-15.0) {8. navigate('/dashboard')};
+
+% divider
+\draw[gray] (\xBrowser-0.5,-16.2) -- (\xDB+0.5,-16.2);
+\node[note] at (\xBackend,-15.9) {Every API call after this point};
+
+% ── 9. API call with bearer token ───────────────────────────────
+\draw[->, very thick] (\xBrowser,-17.4) -- (\xBackend,-17.4)
+  node[midway, above, step] {9. GET /api/documents \quad Authorization: Bearer access\_token};
+
+\node[step, anchor=north west] at (\xBackend+0.3,-18.4)
+  {\shortstack[l]{
+    10. get\_current\_user(token): \\
+    fetch Keycloak PUBLIC keys (JWKS), cached 7d \\
+    verify signature using kid; check iss matches realm \\
+    $\Rightarrow$ valid $\to$ trust payload (email, role)}};
+
+% JWKS fetch (only occasionally / on cache miss)
+\draw[->, dashed] (\xBackend,-23.0) to[bend left=15]
+  node[midway, above, step] {(occasional, cache miss) GET /certs} (\xKeycloak,-23.0);
+
+% ── 11. DB lookup ────────────────────────────────────────────────
+\draw[->] (\xBackend,-24.6) -- (\xDB,-24.6)
+  node[midway, above, step] {11. SELECT/INSERT user WHERE email=...};
+\draw[->] (\xDB,-25.6) -- (\xBackend,-25.6)
+  node[midway, below, step] {row (create if first login, status=approved)};
+
+% ── 12. Response ─────────────────────────────────────────────────
+\draw[->, very thick] (\xBackend,-27.4) -- (\xBrowser,-27.4)
+  node[midway, above, step] {12. response data, scoped to user's role};
+
+\end{tikzpicture}
+\end{document}

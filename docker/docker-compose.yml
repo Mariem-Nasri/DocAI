@@ -27,6 +27,7 @@ services:
     build:
       context: ..
       dockerfile: backend/Dockerfile
+    command: uvicorn main:app --reload --host 0.0.0.0 --port 8000
     ports:
       - "8000:8000"
     volumes:
@@ -35,6 +36,8 @@ services:
       - ../ocr:/ocr
       - ../data/ocr_cache:/data/ocr_cache
       - ../backend/uploads:/app/uploads
+      - doctr_models:/root/.cache/doctr
+      - /mnt/c/Users/marie/.cache/huggingface:/root/.cache/huggingface
     env_file:
       - ../backend/.env
     extra_hosts:
@@ -45,6 +48,9 @@ services:
       DB_NAME:      docai
       DB_USER:      admin
       DB_PASSWORD:  ${POSTGRES_PASSWORD}
+      OLLAMA_HOST:  http://host.docker.internal:11434
+      KEYCLOAK_URL: http://keycloak:8080
+      KEYCLOAK_EXTERNAL_URL: http://localhost:8080
     depends_on:
       db:
         condition: service_healthy
@@ -196,13 +202,29 @@ services:
         limits:
           memory: 128m
 
+  # ── Docker name exporter (maps container IDs → names for Grafana) ────────
+  docker-name-exporter:
+    image: python:3.11-alpine
+    command: sh -c "apk add --no-cache docker-cli && python /app/docker-name-exporter.py"
+    volumes:
+      - ./docker-name-exporter.py:/app/docker-name-exporter.py:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    ports:
+      - "9417:9417"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 64m
+
   # ── cAdvisor (per-container CPU / RAM / network / disk) ───────────────────
   cadvisor:
     image: gcr.io/cadvisor/cadvisor:latest
     ports:
       - "8082:8080"
     command:
-      - "--store_container_labels=true"
+      - "--store_container_labels=false"
+      - "--whitelisted_container_labels=com.docker.compose.service"
       - "--housekeeping_interval=10s"
       - "--allow_dynamic_housekeeping=true"
     volumes:
@@ -250,4 +272,5 @@ volumes:
   pgdata:
   prometheus_data:
   grafana_data:
+  doctr_models:
 

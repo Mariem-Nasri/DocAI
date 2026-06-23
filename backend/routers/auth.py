@@ -23,6 +23,7 @@ from auth import (
 import database as db
 from email_service import notify_admin_new_user, ADMIN_EMAIL
 from template_registry import ROLE_TEMPLATES
+import keycloak_admin
 
 router = APIRouter()
 
@@ -38,7 +39,7 @@ class RegisterRequest(BaseModel):
 
 @router.post("/register", status_code=201)
 async def register(body: RegisterRequest):
-    """Create a new user account."""
+    """Create a new user account in both Keycloak (disabled) and PostgreSQL (pending)."""
     email = body.email.strip().lower()
 
     if body.role not in ALLOWED_ROLES:
@@ -49,10 +50,27 @@ async def register(body: RegisterRequest):
     if len(body.password) < 6:
         raise HTTPException(status_code=400, detail="Password must be at least 6 characters")
 
-    # Check uniqueness in DB only
-    if db.get_user(email):
+    existing = db.get_user(email)
+    if existing:
+        if existing.get("status") == "rejected":
+            raise HTTPException(
+                status_code=403,
+                detail="Your registration was previously rejected. Contact an administrator.",
+            )
         raise HTTPException(status_code=409, detail="Email already registered")
 
+    # 1. Create in Keycloak (disabled — won't be able to log in until admin approves)
+    kc_id = ""
+    try:
+        kc_id = keycloak_admin.create_keycloak_user(email, body.name.strip(), body.password, body.role)
+    except Exception as e:
+        print(f"[register] Keycloak user creation failed: {e}")
+        raise HTTPException(
+            status_code=502,
+            detail=f"Could not create account: {e}",
+        )
+
+    # 2. Create in PostgreSQL (pending approval)
     db.insert_user({
         "email":           email,
         "name":            body.name.strip(),
@@ -60,6 +78,7 @@ async def register(body: RegisterRequest):
         "hashed_password": pwd_context.hash(body.password),
         "created_at":      datetime.utcnow().isoformat(),
         "status":          "pending",
+        "keycloak_id":     kc_id,
     })
 
     # Notify admin via email

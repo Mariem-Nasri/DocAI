@@ -2,23 +2,15 @@
  * PipelineStats.jsx
  * ──────────────────────────────────────────────────────────────────────────────
  * Pipeline execution statistics panel.
- * Displays confidence distribution (high/medium/low) and per-agent timing.
- *
- * Data mirrors the global stats computed in run_pipeline.py (lines 453–467):
- *   high_confidence   (score ≥ 0.8)
- *   medium_confidence (0.6 ≤ score < 0.8)
- *   low_confidence    (score < 0.6)
- *   total_llm_calls
- *   avg_llm_per_key
- *   keys_no_llm
- *   timing per agent
+ * Displays confidence distribution (high/medium/low) and per-step timing.
  *
  * Props:
  *   stats: {
  *     total_keys,
  *     high_confidence, medium_confidence, low_confidence,
- *     total_llm_calls, avg_llm_per_key, keys_no_llm,
- *     timing: { ocr, indexing, agent1, agent2, agent3, agent4 }
+ *     total_llm_calls, keys_no_llm,
+ *     ocr_seconds, document_map_seconds, total_seconds,
+ *     keys: [{ keyName, seconds }]   — one entry per extracted field
  *   }
  */
 
@@ -45,17 +37,17 @@ function StatMini({ label, value, color, icon }) {
 }
 
 // ── Timing bar ────────────────────────────────────────────────────────────────
-function TimingBar({ label, icon, color, ms, maxMs }) {
-  const pct = maxMs > 0 ? Math.round((ms / maxMs) * 100) : 0
+function TimingBar({ label, icon, color, seconds, maxSeconds }) {
+  const pct = maxSeconds > 0 ? Math.round(((seconds || 0) / maxSeconds) * 100) : 0
   return (
     <div style={{ marginBottom: 10 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-        <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6 }}>
-          <i className={`ti ${icon}`} style={{ fontSize: 14, color }} />
-          {label}
+        <span style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
+          <i className={`ti ${icon}`} style={{ fontSize: 14, color, flexShrink: 0 }} />
+          <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={label}>{label}</span>
         </span>
-        <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-          {ms != null ? `${ms.toFixed ? ms.toFixed(0) : ms} ms` : '—'}
+        <span style={{ fontSize: 12, color: 'var(--text-secondary)', flexShrink: 0, marginLeft: 8 }}>
+          {seconds != null ? `${seconds.toFixed ? seconds.toFixed(2) : seconds}s` : '—'}
         </span>
       </div>
       <div style={{ height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 3, overflow: 'hidden' }}>
@@ -76,7 +68,10 @@ export default function PipelineStats({ stats }) {
     low_confidence    = 0,
     total_llm_calls   = 0,
     keys_no_llm       = 0,
-    timing            = {},
+    ocr_seconds           = null,
+    document_map_seconds  = null,
+    total_seconds         = null,
+    keys: keyTimings  = [],
   } = stats
 
   // Confidence distribution percentages
@@ -84,18 +79,14 @@ export default function PipelineStats({ stats }) {
   const medPct    = total_keys > 0 ? Math.round((medium_confidence / total_keys) * 100)  : 0
   const lowPct    = total_keys > 0 ? Math.round((low_confidence / total_keys) * 100)     : 0
 
-  // Max timing for scaling bars
-  const timingValues = Object.values(timing).filter(Boolean)
-  const maxMs = timingValues.length > 0 ? Math.max(...timingValues) : 1
-
+  // ── Per-step timing: OCR + document map + one bar per extracted field ───────
   const TIMING_STEPS = [
-    { key: 'ocr',       label: 'OCR (DeepDoctection)', icon: 'ti-scan',         color: '#2e86ab' },
-    { key: 'indexing',  label: 'Indexation embeddings', icon: 'ti-database',    color: '#7c3aed' },
-    { key: 'agent1',    label: 'Agent 1 — Router',      icon: 'ti-route',       color: '#1d6fa0' },
-    { key: 'agent2',    label: 'Agent 2 — Table',        icon: 'ti-table',      color: '#7c3aed' },
-    { key: 'agent3',    label: 'Agent 3 — Validator',    icon: 'ti-shield-check',color: '#b45309' },
-    { key: 'agent4',    label: 'Agent 4 — Definitions',  icon: 'ti-book',       color: '#007a52' },
+    { label: 'OCR',           icon: 'ti-scan', color: '#2e86ab', seconds: ocr_seconds },
+    { label: 'Document map',  icon: 'ti-map',  color: '#7c3aed', seconds: document_map_seconds },
+    ...keyTimings.map(k => ({ label: k.keyName, icon: 'ti-key', color: '#1d6fa0', seconds: k.seconds })),
   ]
+  const timingValues = TIMING_STEPS.map(s => s.seconds).filter(v => v != null)
+  const maxSeconds = timingValues.length > 0 ? Math.max(...timingValues) : 1
 
   return (
     <div>
@@ -166,19 +157,26 @@ export default function PipelineStats({ stats }) {
         {/* ── Per-agent timing ── */}
         <div className="col-md-7">
           <div className="card h-100">
-            <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
-              <i className="ti ti-clock text-primary-app" />
-              Execution time per step
+            <div className="card-header d-flex align-items-center justify-content-between gap-2" style={{ fontSize: 13 }}>
+              <span className="d-flex align-items-center gap-2">
+                <i className="ti ti-clock text-primary-app" />
+                Execution time per step
+              </span>
+              {total_seconds != null && (
+                <span style={{ fontSize: 12, color: 'var(--text-secondary)', fontWeight: 600 }}>
+                  Total: {total_seconds.toFixed ? total_seconds.toFixed(1) : total_seconds}s
+                </span>
+              )}
             </div>
-            <div className="card-body">
-              {TIMING_STEPS.map(step => (
+            <div className="card-body" style={{ maxHeight: 360, overflowY: 'auto' }}>
+              {TIMING_STEPS.map((step, idx) => (
                 <TimingBar
-                  key={step.key}
+                  key={`${step.label}-${idx}`}
                   label={step.label}
                   icon={step.icon}
                   color={step.color}
-                  ms={timing[step.key]}
-                  maxMs={maxMs}
+                  seconds={step.seconds}
+                  maxSeconds={maxSeconds}
                 />
               ))}
               {timingValues.length === 0 && (

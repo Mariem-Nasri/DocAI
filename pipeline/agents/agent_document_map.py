@@ -446,12 +446,12 @@ def find_section_for_key(key_name: str, key_desc: str,
             best_section = section
 
     if best_section is None or best_score == 0:
-        # No section matched — cover the whole document so the dynamic window
-        # extractor can find the key wherever it actually lives.
+        # Return fallback covering first 6 pages — focused context works better
+        # with smaller models (Qwen 7B) than sending the whole document.
         all_pages = sorted(doc_map.get("_page_index", {}).keys())
         return {
             "topic":    "Full Document",
-            "pages":    all_pages,
+            "pages":    all_pages[:6],
             "type":     "paragraph",
             "keywords": [],
         }

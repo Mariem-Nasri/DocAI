@@ -12,7 +12,6 @@ import { register } from '../../services/auth'
 const ROLES = [
   { value: 'banking',    label: 'Banking',    icon: 'ti-building-bank',  color: '#2e86ab' },
   { value: 'insurance',  label: 'Insurance',  icon: 'ti-shield-check',   color: '#00a76f' },
-  { value: 'compliance', label: 'Compliance', icon: 'ti-license',        color: '#b45309' },
 ]
 
 export default function Signup() {
@@ -142,7 +141,6 @@ export default function Signup() {
                 <div style={{ fontSize: 11, color: 'rgba(148,163,184,0.5)', marginTop: 2 }}>
                   {r.value === 'banking'    && 'Loan agreements, ISDA contracts'}
                   {r.value === 'insurance'  && 'Insurance policies, invoices'}
-                  {r.value === 'compliance' && 'Compliance & risk reports'}
                 </div>
               </div>
             </div>
@@ -151,7 +149,7 @@ export default function Signup() {
       </div>
 
       {/* ── Right form panel ── */}
-      <div className="login-right">
+      <div className="login-right" style={{ maxWidth: 560 }}>
         <div className="login-card">
 
           <div className="login-logo-area">
@@ -162,40 +160,41 @@ export default function Signup() {
 
           <form className="login-form" onSubmit={handleSubmit}>
 
-            {/* Full name */}
-            <div className="mb-3">
-              <label className="form-label">
-                <i className="ti ti-user me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                Full name
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="text" name="name" className="form-control"
-                  placeholder="Mariem Nasri"
-                  value={form.name} onChange={handleChange}
-                  onFocus={() => setFocused('name')} onBlur={() => setFocused(null)}
-                  style={inputStyle('name')}
-                />
-                <i className="ti ti-user" style={iconStyle('name')} />
+            {/* Full name + Email */}
+            <div className="mb-3" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <div>
+                <label className="form-label">
+                  <i className="ti ti-user me-1" style={{ fontSize: 12, opacity: 0.7 }} />
+                  Full name
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type="text" name="name" className="form-control"
+                    placeholder="Mariem Nasri"
+                    value={form.name} onChange={handleChange}
+                    onFocus={() => setFocused('name')} onBlur={() => setFocused(null)}
+                    style={inputStyle('name')}
+                  />
+                  <i className="ti ti-user" style={iconStyle('name')} />
+                </div>
               </div>
-            </div>
 
-            {/* Email */}
-            <div className="mb-3">
-              <label className="form-label">
-                <i className="ti ti-mail me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                Email address
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type="email" name="email" className="form-control"
-                  placeholder="you@vermeg.com"
-                  value={form.email} onChange={handleChange}
-                  onFocus={() => setFocused('email')} onBlur={() => setFocused(null)}
-                  autoComplete="email"
-                  style={inputStyle('email')}
-                />
-                <i className="ti ti-mail" style={iconStyle('email')} />
+              <div>
+                <label className="form-label">
+                  <i className="ti ti-mail me-1" style={{ fontSize: 12, opacity: 0.7 }} />
+                  Email address
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type="email" name="email" className="form-control"
+                    placeholder="you@vermeg.com"
+                    value={form.email} onChange={handleChange}
+                    onFocus={() => setFocused('email')} onBlur={() => setFocused(null)}
+                    autoComplete="email"
+                    style={inputStyle('email')}
+                  />
+                  <i className="ti ti-mail" style={iconStyle('email')} />
+                </div>
               </div>
             </div>
 
@@ -227,59 +226,60 @@ export default function Signup() {
               </div>
             </div>
 
-            {/* Password */}
-            <div className="mb-3">
-              <label className="form-label">
-                <i className="ti ti-lock me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                Password
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showPass ? 'text' : 'password'} name="password" className="form-control"
-                  placeholder="Min. 6 characters"
-                  value={form.password} onChange={handleChange}
-                  onFocus={() => setFocused('pass')} onBlur={() => setFocused(null)}
-                  style={{ ...inputStyle('pass'), paddingRight: 46 }}
-                />
-                <i className="ti ti-lock" style={iconStyle('pass')} />
-                <button
-                  type="button" onClick={() => setShowPass(!showPass)}
-                  style={{
-                    position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
-                    background: 'none', border: 'none', cursor: 'pointer',
-                    color: 'rgba(148,163,184,0.5)', fontSize: 17, padding: 0,
-                  }}
-                >
-                  <i className={`ti ${showPass ? 'ti-eye-off' : 'ti-eye'}`} />
-                </button>
-              </div>
-            </div>
-
-            {/* Confirm password */}
-            <div className="mb-4">
-              <label className="form-label">
-                <i className="ti ti-lock-check me-1" style={{ fontSize: 12, opacity: 0.7 }} />
-                Confirm password
-              </label>
-              <div style={{ position: 'relative' }}>
-                <input
-                  type={showPass ? 'text' : 'password'} name="confirmPassword" className="form-control"
-                  placeholder="Repeat password"
-                  value={form.confirmPassword} onChange={handleChange}
-                  onFocus={() => setFocused('confirm')} onBlur={() => setFocused(null)}
-                  style={inputStyle('confirm')}
-                />
-                <i className="ti ti-lock-check" style={iconStyle('confirm')} />
-                {form.confirmPassword && (
-                  <i
-                    className={`ti ${form.password === form.confirmPassword ? 'ti-check' : 'ti-x'}`}
-                    style={{
-                      position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)',
-                      color: form.password === form.confirmPassword ? 'var(--primary)' : '#ef4444',
-                      fontSize: 16,
-                    }}
+            {/* Password + Confirm password */}
+            <div className="mb-4" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+              <div>
+                <label className="form-label">
+                  <i className="ti ti-lock me-1" style={{ fontSize: 12, opacity: 0.7 }} />
+                  Password
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type={showPass ? 'text' : 'password'} name="password" className="form-control"
+                    placeholder="Min. 6 characters"
+                    value={form.password} onChange={handleChange}
+                    onFocus={() => setFocused('pass')} onBlur={() => setFocused(null)}
+                    style={{ ...inputStyle('pass'), paddingRight: 46 }}
                   />
-                )}
+                  <i className="ti ti-lock" style={iconStyle('pass')} />
+                  <button
+                    type="button" onClick={() => setShowPass(!showPass)}
+                    style={{
+                      position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)',
+                      background: 'none', border: 'none', cursor: 'pointer',
+                      color: 'rgba(148,163,184,0.5)', fontSize: 17, padding: 0,
+                    }}
+                  >
+                    <i className={`ti ${showPass ? 'ti-eye-off' : 'ti-eye'}`} />
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label className="form-label">
+                  <i className="ti ti-lock-check me-1" style={{ fontSize: 12, opacity: 0.7 }} />
+                  Confirm password
+                </label>
+                <div style={{ position: 'relative' }}>
+                  <input
+                    type={showPass ? 'text' : 'password'} name="confirmPassword" className="form-control"
+                    placeholder="Repeat password"
+                    value={form.confirmPassword} onChange={handleChange}
+                    onFocus={() => setFocused('confirm')} onBlur={() => setFocused(null)}
+                    style={inputStyle('confirm')}
+                  />
+                  <i className="ti ti-lock-check" style={iconStyle('confirm')} />
+                  {form.confirmPassword && (
+                    <i
+                      className={`ti ${form.password === form.confirmPassword ? 'ti-check' : 'ti-x'}`}
+                      style={{
+                        position: 'absolute', right: 14, top: '50%', transform: 'translateY(-50%)',
+                        color: form.password === form.confirmPassword ? 'var(--primary)' : '#ef4444',
+                        fontSize: 16,
+                      }}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 

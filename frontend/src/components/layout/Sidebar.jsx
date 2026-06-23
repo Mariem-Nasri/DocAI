@@ -11,7 +11,7 @@ import { useTranslation } from '../../hooks/useTranslation'
 import { logoutKeycloak } from '../../services/keycloak'
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export default function Sidebar({ isOpen, onClose }) {
+export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }) {
   const navigate   = useNavigate()
   const { t }      = useTranslation()
   const { user, logout } = useAuthStore()
@@ -62,19 +62,29 @@ export default function Sidebar({ isOpen, onClose }) {
       )}
 
       {/* Sidebar panel */}
-      <div id="miniSidebar" className={isOpen ? 'open' : ''}>
+      <div id="miniSidebar" className={[isOpen ? 'open' : '', collapsed ? 'collapsed' : ''].join(' ').trim()}>
 
         {/* ── Brand Logo ── */}
         <div className="brand-logo">
           <div className="logo-icon">
             <i className="ti ti-brain" />
           </div>
-          <div>
-            <span className="site-logo-text">DocAI</span>
-            <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', marginTop: 1 }}>
-              Platform
+          {!collapsed && (
+            <div>
+              <span className="site-logo-text">DocAI</span>
+              <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.4)', marginTop: 1 }}>
+                Platform
+              </div>
             </div>
-          </div>
+          )}
+          <button
+            className="sidebar-collapse-toggle d-none d-lg-flex"
+            onClick={onToggleCollapse}
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            <i className={`ti ${collapsed ? 'ti-chevron-right' : 'ti-chevron-left'}`} />
+          </button>
         </div>
 
         {/* ── Navigation ── */}
@@ -93,6 +103,7 @@ export default function Sidebar({ isOpen, onClose }) {
                       'nav-link' + (isActive ? ' active' : '')
                     }
                     onClick={() => onClose && onClose()}
+                    title={collapsed ? item.text : undefined}
                   >
                     <span className="nav-icon">
                       <i className={`ti ${item.icon}`} />
@@ -111,7 +122,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
           {/* ── System items ── */}
           <li className="nav-item">
-            <button className="nav-link" onClick={handleLogout}>
+            <button className="nav-link" onClick={handleLogout} title={collapsed ? t('logout') : undefined}>
               <span className="nav-icon">
                 <i className="ti ti-logout" />
               </span>

@@ -343,8 +343,8 @@
       },
       "targets": [
         {
-          "expr": "sum(rate(container_cpu_usage_seconds_total{id=~\"/docker/.+\", cname!=\"\"}[1m])) by (cname) / scalar(count(node_cpu_seconds_total{mode=\"idle\"})) * 100",
-          "legendFormat": "{{cname}}",
+          "expr": "sum(rate(container_cpu_usage_seconds_total[1m]) * on(id) group_left(name) docker_container_info) by (name) / scalar(count(node_cpu_seconds_total{mode=\"idle\"})) * 100",
+          "legendFormat": "{{name}}",
           "refId": "A"
         }
       ]
@@ -389,8 +389,8 @@
       },
       "targets": [
         {
-          "expr": "container_memory_working_set_bytes{id=~\"/docker/.+\", cname!=\"\"}",
-          "legendFormat": "{{cname}}",
+          "expr": "container_memory_working_set_bytes * on(id) group_left(name) docker_container_info",
+          "legendFormat": "{{name}}",
           "refId": "A"
         }
       ]
@@ -425,8 +425,8 @@
       },
       "targets": [
         {
-          "expr": "container_memory_working_set_bytes{id=~\"/docker/.+\", cname!=\"\"} / on(cname) (container_spec_memory_limit_bytes{cname!=\"\"} != 0) * 100",
-          "legendFormat": "{{cname}}",
+          "expr": "(container_memory_working_set_bytes * on(id) group_left(name) docker_container_info) / on(name) group_left() (container_spec_memory_limit_bytes * on(id) group_left(name) docker_container_info != 0) * 100",
+          "legendFormat": "{{name}}",
           "refId": "A"
         }
       ]
@@ -581,15 +581,15 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 0,
+        "x": 4,
         "y": 87,
-        "w": 6,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
         "defaults": {
           "unit": "currencyUSD",
-          "decimals": 4,
+          "decimals": 6,
           "color": {
             "mode": "thresholds"
           },
@@ -602,7 +602,7 @@
               },
               {
                 "color": "yellow",
-                "value": 0.5
+                "value": 0.1
               },
               {
                 "color": "red",
@@ -641,9 +641,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 6,
+        "x": 9,
         "y": 87,
-        "w": 6,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
@@ -693,9 +693,9 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 12,
+        "x": 14,
         "y": 87,
-        "w": 6,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
@@ -714,11 +714,11 @@
               },
               {
                 "color": "yellow",
-                "value": 0.01
+                "value": 0.003
               },
               {
                 "color": "red",
-                "value": 0.1
+                "value": 0.03
               }
             ]
           }
@@ -753,15 +753,15 @@
         "uid": "prometheus"
       },
       "gridPos": {
-        "x": 18,
+        "x": 19,
         "y": 87,
-        "w": 6,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
         "defaults": {
           "unit": "currencyUSD",
-          "decimals": 5,
+          "decimals": 6,
           "color": {
             "mode": "thresholds"
           },
@@ -778,7 +778,7 @@
               },
               {
                 "color": "red",
-                "value": 0.01
+                "value": 0.005
               }
             ]
           }
@@ -798,7 +798,7 @@
       },
       "targets": [
         {
-          "expr": "docai_glm_cost_usd_total / clamp_min(docai_documents_processed_total, 1)",
+          "expr": "docai_glm_cost_usd_total / scalar(clamp_min(sum(docai_documents_processed_total), 1))",
           "legendFormat": "$/doc",
           "refId": "A"
         }
@@ -831,7 +831,8 @@
           "color": {
             "fixedColor": "#4a72a8",
             "mode": "fixed"
-          }
+          },
+          "decimals": 6
         },
         "overrides": []
       },
@@ -894,6 +895,67 @@
         {
           "expr": "rate(docai_glm_tokens_total[5m]) * 60",
           "legendFormat": "Tokens/min",
+          "refId": "A"
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "type": "stat",
+      "title": "Effective Rate ($/M tokens)",
+      "description": "Computed from live counters. Should match $0.03 (z.ai pricing).",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 87,
+        "w": 4,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyUSD",
+          "decimals": 4,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.025
+              },
+              {
+                "color": "red",
+                "value": 0.035
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "orientation": "auto",
+        "textMode": "value_and_name",
+        "colorMode": "background",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "expr": "(docai_glm_cost_usd_total / clamp_min(docai_glm_tokens_total, 1)) * 1000000",
+          "legendFormat": "$/M tokens",
           "refId": "A"
         }
       ]

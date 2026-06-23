@@ -1,24 +1,32 @@
 """
 core/llm_client.py
 ───────────────────
-Unified LLM client — Groq cloud API (default) or Ollama local.
+Unified LLM client — Ollama local (production) or Groq cloud (fallback).
 
-Agent model assignments (Groq):
+All agents share one Ollama model, set via OLLAMA_MODEL environment variable.
+With 4 GB VRAM only one model fits in memory at a time.
+
+Ollama (production):
+────────────────────────────────────────────────────────────────────────────
+All agents → qwen2.5:7b-instruct-q4_K_M  (4.7 GB, partially CPU-offloaded)
+────────────────────────────────────────────────────────────────────────────
+
+Groq agent models (fallback backend):
 ────────────────────────────────────────────────────────────────────────────
 Agent              Model
 ─────────────────  ──────────────────────────────────────
-doc_map            llama-3.3-70b-versatile
-tables             llama-3.3-70b-versatile
-rules              llama-3.3-70b-versatile
-terms              llama-3.3-70b-versatile
+doc_map            llama-3.1-8b-instant
+tables             llama-3.1-8b-instant
+rules              gemma2-9b-it
+terms              llama-3.1-8b-instant
 description        llama-3.1-8b-instant
 validator          llama-3.1-8b-instant
 ────────────────────────────────────────────────────────────────────────────
 
 Environment:
+  OLLAMA_HOST   — Ollama base URL  (default: http://localhost:11434)
+  OLLAMA_MODEL  — model tag        (default: qwen2.5:7b-instruct-q4_K_M)
   GROQ_API_KEY  — required for groq backend
-  OLLAMA_HOST   — base URL  (default: http://localhost:11434)
-  OLLAMA_MODEL  — model tag (default: qwen2.5:7b-instruct-q4_K_M)
 """
 
 import os
@@ -102,6 +110,8 @@ GROQ_AGENT_MODELS = {
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL    = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b-instruct-q4_K_M")
 
+# All agents share the same model. With 4 GB VRAM only one model fits at a time.
+# To switch models, change OLLAMA_MODEL in the environment or .env file.
 OLLAMA_AGENT_MODELS = {agent: OLLAMA_MODEL for agent in GROQ_AGENT_MODELS}
 
 # ── Colors ────────────────────────────────────────────────────────────────────
@@ -368,7 +378,7 @@ def build_agent_clients(backend: str = "groq",
 
     print(f"\n  Initialising LLM clients (backend={backend}):")
 
-    agents_to_build = ["doc_map", "tables", "rules", "terms", "description",
+    agents_to_build = ["doc_map", "rules", "terms", "description",
                        "validator", "all_terms", "all_rules"]
     clients = {}
     for agent_name in agents_to_build:

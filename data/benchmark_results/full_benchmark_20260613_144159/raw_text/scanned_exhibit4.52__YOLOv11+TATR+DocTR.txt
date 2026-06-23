@@ -1,0 +1,1214 @@
+==============================
+PAGE 1
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td></td><td></td><td></td><td></td><td>10:51</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>EX-4.52</td><td></td><td></td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td>a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>lex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>EX-4.52</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>EX-4.52</td><td></td><td></td><td></td><td></td><td></td><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>lex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>EX-4.52</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>Exhibit</td><td>4.52</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>LOAN</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>AGREEMENT</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td>(this</td><td></td><td></td><td>"Agreement")</td><td></td><td></td><td></td><td>is</td><td>entered</td><td></td><td>into by</td><td>and</td><td></td><td>among</td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td>following parties on</td></tr>
+</table>
+
+<table>
+  <tr><td>(1)</td><td></td><td>NetEase Youdao</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Information</td><td></td><td></td><td></td><td></td><td>Technology</td><td></td><td></td><td>(Beijing) Co., Ltd.("Lender"),</td><td></td><td></td><td>a</td><td></td><td>Wholly</td><td>foreign</td><td>owned</td><td></td><td>enterprise</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>registered in</td><td></td><td></td><td>Beijing,</td><td></td><td></td><td></td><td></td><td></td><td>People's</td><td></td><td></td><td>Republic</td><td>of</td><td></td><td>China ("PRC") with its address</td><td></td><td></td><td>at</td><td></td><td></td><td>1/F, Tower</td><td>C, Building</td><td></td><td>No. 7, West</td></tr>
+  <tr><td></td><td>Zone</td><td>Zhongguancun</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Software</td><td></td><td>Park</td><td></td><td>(Phase</td><td>II)</td><td>No. 10 Xibeiwang East</td><td></td><td></td><td>Road,</td><td></td><td></td><td>Haidian</td><td>District; and</td><td></td><td></td></tr>
+</table>
+
+This November Loan 2017: 20, Agreement
+Lender and "Party". as a
+
+<table>
+  <tr><td>(2)</td><td></td><td></td><td></td><td></td><td>Feng</td><td>Zhou(ID</td><td></td><td></td><td></td><td>Number:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>320223197710060211,</td><td></td><td></td><td></td><td></td><td></td><td>"Borrower"),</td><td></td><td></td><td></td><td></td><td>a</td><td></td><td>PRC</td><td></td><td></td><td>citizen</td><td></td><td>with</td><td></td><td></td><td>his address</td><td></td><td>at No. 15, Guang</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>Hua</td><td>Li,</td><td></td><td></td><td></td><td></td><td></td><td>District,</td><td></td><td>Beijing.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Chaoyang</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>jointly</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>referred</td><td></td><td></td><td></td><td>to</td><td></td><td></td><td>as</td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>"Parties"</td><td></td><td></td><td></td><td></td><td></td><td>and</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>Borrower</td><td>are</td><td></td><td></td><td>hereinafter</td><td></td><td>jointly</td><td></td><td></td><td>referred to</td><td>as</td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td>"Parties"</td><td></td><td>and individually,</td></tr>
+</table>
+
+<table><tr><td>Whereas:</td></tr></table>
+
+<table>
+  <tr><td></td><td>Whereas:</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(A)</td><td>Borrower intends to</td><td>make an investment</td><td>of RMB</td><td>1,446,350</td><td></td><td>Yuan (the "Capital Contribution limited</td><td>Amount") in</td><td>the</td><td></td></tr>
+  <tr><td></td><td>registered capital of</td><td>Beijing NetEase</td><td>Youdao</td><td>Computer</td><td>System</td><td>Co., Ltd., a liability</td><td>company registered</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>in Beijing, PRC with</td><td>its address at 2/F,</td><td>Tower A,</td><td>Building</td><td>No.</td><td>7, West Zone Zhongguancun</td><td>Software Park</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>(Phase II) No. 10</td><td>Xibeiwang East Road,</td><td>Haidian</td><td>District</td><td>(the</td><td>"Domestic Company" "), in</td><td>return for which</td><td></td><td></td></tr>
+  <tr><td></td><td>Borrower will acquire</td><td>28.927%(the</td><td>"Target</td><td>Equity") of</td><td>the</td><td>equity interest in the Domestic</td><td>Company.</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(B)</td><td>Lender agrees to</td><td>provide to Borrower</td><td>a</td><td>loan in</td><td>an amount</td><td>equal to the Capital Contribution</td><td>Amount in</td><td></td><td></td></tr>
+  <tr><td></td><td>accordance with</td><td>this Agreement in</td><td>order</td><td>for</td><td>Borrower to</td><td>have sufficient funds to make</td><td>such capital contribution</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>in return for the</td><td>Target Equity, and</td><td>Lender</td><td>may</td><td>in its absolute</td><td>discretion provide to</td><td>Borrower additional loans</td><td></td><td></td></tr>
+  <tr><td></td><td>from time to time</td><td>in accordance with</td><td>this</td><td>Agreement</td><td>in</td><td>amounts as agreed to by Lender</td><td>and Borrower.</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(C)</td><td></td><td></td><td></td><td>The</td><td>Parties</td><td></td><td>desire</td><td></td><td></td><td></td><td>to</td><td></td><td></td><td>enter</td><td>into</td><td>this</td><td></td><td></td><td>Agreement</td><td></td><td></td><td>to</td><td>clarify</td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td>confirm</td><td></td><td></td><td>the</td><td></td><td></td><td>rights</td><td></td><td></td><td>and obligations</td><td></td><td>of Lender and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>Borrower.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Therefore,</td><td></td><td>the</td><td></td><td>Parties</td><td></td><td></td><td>enter</td><td>into this. Agreement</td><td></td><td>as</td><td></td><td>follows</td><td></td><td></td><td></td><td></td><td>upon</td><td>friendly negotiation:</td></tr>
+</table>
+
+<table><tr><td>1. Loan</td></tr></table>
+
+<table>
+  <tr><td>1.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Loan</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>1.1.</td><td>On and subject of RMB 1,446,350</td><td>to the terms and conditions hereof, Lender Yuan on the date hereof (the "Loan' ",</td><td>provides Borrower with which term shall be deemed</td><td>a loan in an aggregate to include</td><td>amount Additional Loans</td></tr>
+  <tr><td></td><td></td><td>(as defined in</td><td>the following Lender and</td><td>Borrower further</td><td>that Lender</td><td>in its</td></tr>
+  <tr><td></td><td></td><td></td><td>sentence), ifany).</td><td>agree</td><td>may</td><td></td></tr>
+  <tr><td></td><td></td><td>absolute discretion</td><td>provide to Borrower one or more additional</td><td>loans ("Additional</td><td>Loan") from time</td><td>to time in</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>such amounts</td><td>as agreed to by Lender and Borrower, provided</td><td>that, for each such.</td><td>Additional Loan,</td><td>Lender and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Borrower shall</td><td>execute a Supplemental Agreement to this</td><td>Agreement substantially</td><td>in the form attached</td><td>hereto as</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>ExhibitA. Both</td><td>Parties agree and confirm that the Loan</td><td>shall be interest-free, except</td><td>as provided in</td><td>Article 1.5</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>below. The</td><td>Borrower agrees to use the Loan to pay for the</td><td>Capital Contribution</td><td>Amount to acquire</td><td>the Target</td></tr>
+  <tr><td></td><td></td><td>Equity and,</td><td>unless with the prior written consent of the</td><td>Lender, will not use the</td><td>Loan for any other</td><td>purpose.</td></tr>
+</table>
+
+<table>
+  <tr><td>1.2.</td><td></td><td>The</td><td>term of this indicated by the</td><td>Agreement ("Term") shall be Lender at time prior to its</td><td></td><td>ten</td><td>(10) years from expiration, the</td><td>the date of this Agreement. Term will be automatically extended</td><td>Unless otherwise for another</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>any</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>ten</td><td>(10) years,</td><td>and SO forth thereafter. Subject</td><td></td><td>to</td><td>Article 1.3,</td><td>Borrower shall repay all amounts</td><td>outstanding</td><td>in</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>respect of the</td><td>Loan (including any penalty or</td><td></td><td>interest</td><td>thereon)</td><td>according to Article 1.4 at the</td><td>expiry or</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>termination ofthe</td><td>Term.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>1.3.</td><td></td><td>Borrower shall</td><td>not, without Lender's prior written</td><td>consent, which may</td><td></td><td>be granted at Lender's</td><td>sole and absolute</td><td></td></tr>
+  <tr><td></td><td></td><td>discretion on a</td><td>case by case basis, make any</td><td>prepayment ofthe Loan</td><td></td><td>prior to the expiration of the</td><td>Term, except</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>that</td><td>in the event</td><td>that any one or more ofthe</td><td>following circumstances</td><td></td><td>occur, the entire amount of</td><td>the Loan shall</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>the</td><td>become immediately Lender, in</td><td>due and payable at the accordance with Article 1.4:</td><td>Lender's option, without</td><td></td><td>requiring any notice period</td><td>on the part</td><td>of</td></tr>
+</table>
+
+<table>
+  <tr><td>(a)</td><td></td><td></td><td></td><td>Borrower</td><td></td><td></td><td>becomes</td><td></td><td></td><td></td><td></td><td></td><td></td><td>deceased,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>bankrupt,</td><td></td><td></td><td></td><td>mentally</td><td></td><td></td><td></td><td></td><td>incapacitated</td><td></td><td></td><td></td><td></td><td></td><td></td><td>or is</td><td></td><td></td><td></td><td>otherwise</td><td></td><td>lacking</td><td>in</td><td></td><td>or</td><td>has</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>limitations</td><td></td><td>in</td><td></td><td></td><td>civil</td><td></td><td></td><td></td><td></td><td>capacity;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>1/8</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+==============================
+PAGE 2
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td>10:51</td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>03/02/2026 10:51</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(b) Borrower, for</td><td>any reason,</td><td>ceases to be the holder of equity interests in the Domestic</td><td>Company or</td><td></td></tr>
+  <tr><td>reduces his</td><td>proportion of</td><td>equity interests in the Domestic Company from that set</td><td>forth in Recital</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>(A) above</td><td>except for transfers</td><td>of equity interests in the Domestic Company to</td><td>which Lender has</td><td></td></tr>
+  <tr><td>consented;</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(c) Borrower reason, (ii)</td><td>(i) ceases to be employed by or to provide service to Lender or any breaches his obligations set forth in the Equity Pledge Agreement,</td><td>affiliate of the Shareholder</td><td>Lender for any Voting</td></tr>
+  <tr><td>Right Trust</td><td>Agreement, the Exclusive Purchase Option Agreement or the</td><td>Operating Agreement</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td>(collectively,</td><td>the "Transaction Documents") or breaches his obligations set</td><td>forth in this</td><td>Agreement, or</td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td>(iii) engages</td><td>in criminal act or is involved in criminal activities;</td><td>provided, that</td><td>the</td></tr>
+  <tr><td></td><td>any any</td><td>upon</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td>occurrence</td><td>of any of (i), (ii) or above, Borrower shall transfer his rights</td><td>and obligation</td><td>under this</td></tr>
+  <tr><td></td><td>(iii)</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>with his and under the Transaction</td><td></td><td></td></tr>
+  <tr><td>Agreement,</td><td>together rights obligations</td><td>Documents, to</td><td>a</td></tr>
+  <tr><td></td><td></td><td></td><td>person</td></tr>
+  <tr><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>and shall such after</td><td>the</td><td></td></tr>
+  <tr><td>designated circumstance</td><td>by Lender complete transfer within 10 days under this Article 1.3(c);</td><td>occurrence</td><td>of</td></tr>
+</table>
+
+<table><tr><td>2</td></tr></table>
+
+<table>
+  <tr><td>(d)</td><td></td><td></td><td></td><td>Lender</td><td>is</td><td>permitted</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>to</td><td>acquire</td><td></td><td></td><td>a</td><td></td><td></td><td></td><td>direct</td><td></td><td></td><td></td><td>equity</td><td></td><td></td><td>interest</td><td></td><td></td><td>in</td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td></td><td></td><td></td><td></td><td>due</td><td></td><td>to a change</td><td>in</td><td></td><td></td><td>PRC</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>laws</td><td></td><td>or</td><td>regulations</td><td></td><td></td><td></td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td>application</td><td></td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td>interpretation</td><td></td><td></td><td></td><td>thereof,</td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(e)</td><td></td><td></td><td>A</td><td></td><td>court</td><td>or</td><td>other</td><td></td><td></td><td></td><td></td><td></td><td></td><td>government</td><td></td><td></td><td></td><td></td><td>authority</td><td></td><td></td><td></td><td></td><td></td><td>deems</td><td></td><td>this</td><td></td><td></td><td></td><td>Agreement</td><td></td><td>or</td><td></td><td></td><td>any</td><td></td><td></td><td>of the</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Transaction</td><td></td><td>Documents</td><td></td><td></td><td>or a</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>substantial</td><td></td><td></td><td>portion</td><td></td><td></td><td></td><td></td><td></td><td>thereof</td><td>to</td><td></td><td>be</td><td></td><td></td><td></td><td>invalid,</td><td></td><td></td><td></td><td>illegal</td><td></td><td>or</td><td></td><td></td><td></td><td></td><td>unenforceable.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>Notwithstanding the</td><td>foregoing, Lender may at</td><td>any</td><td>time, in its sole and absolute discretion,</td><td>issue a written</td><td></td><td></td></tr>
+  <tr><td>notice</td><td>Borrower the</td><td></td><td>ofthe Loan, the</td><td>of which the entire</td><td></td><td></td></tr>
+  <tr><td>repayment to</td><td>requiring</td><td>repayment</td><td>upon occurrence</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>of the Loan shall</td><td>become due and</td><td>payable</td><td>the of thirty from</td><td>the date of Lender's</td><td></td><td></td></tr>
+  <tr><td>amount written notice to Borrower.</td><td></td><td></td><td>upon expiry (30) days</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>1.4.</td><td>Both Parties hereby</td><td>agree and</td><td></td><td></td><td>confirm</td><td></td><td>that</td><td></td><td>Borrower may repay the</td><td>Loan only in one</td><td>of the following repayment</td><td></td></tr>
+  <tr><td></td><td>methods as</td><td>determined by</td><td>Lender</td><td></td><td>in</td><td>its</td><td></td><td>sole</td><td>discretion, and Borrower</td><td>to take</td><td>all actions (including</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>agrees</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>executing and</td><td>delivering</td><td>documents</td><td></td><td></td><td>or</td><td></td><td></td><td>calling shareholders' meetings)</td><td>necessary or</td><td>advisable to implement</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>either of these</td><td>methods:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(a)</td><td></td><td></td><td></td><td>Equity</td><td></td><td>Option.</td><td></td><td></td><td></td><td></td><td></td><td>Ifselected</td><td></td><td>by</td><td></td><td></td><td>Lender,</td><td></td><td></td><td></td><td>Borrower</td><td></td><td></td><td></td><td>shall</td><td></td><td>repay</td><td></td><td></td><td></td><td>the</td><td></td><td></td><td>Loan</td><td></td><td></td><td>by</td><td></td><td></td><td></td><td></td><td>transferring</td><td>his</td><td>equity interests</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>in</td><td>the</td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>("Borrower's</td><td></td><td></td><td></td><td></td><td></td><td>Equity")</td><td></td><td>to</td><td></td><td>Lender</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Lender's</td><td></td><td></td><td></td><td></td><td></td><td>designated</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>persons; or</td></tr>
+</table>
+
+<table>
+  <tr><td>(b)</td><td>Alternative Lender may</td><td>Repayment. As an alternative to the in its sole discretion determine that</td><td>repayment the Loan</td><td>method specified in Article shall be repaid by another</td><td>1. .4(a) above, method upon</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>delivering a</td><td>written notice of such decision to</td><td>Borrower.</td><td>In such case, Borrower shall</td><td>pay to Lender</td><td>the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>outstanding Lender, following</td><td>amount oft the Loan (including any any conditions or procedures</td><td>interest) in specified</td><td>cash or other property, as by Lender.</td><td>determined by</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>1.5. Ift the transfer Borrower</td><td>price for Borrower's Equity pursuant to Article 1.4(a) or the other consideration pursuant to Article 1.4(b) exceeds the outstanding principal ofthe Loan hereunder, then</td><td>provided by such excess</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>shall be deemed</td><td>the aggregate interest upon the loan (calculated by the highest permitted by the</td><td>PRC laws)and</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>financing cost. expiry or</td><td>Borrower shall repay all interest on the Loan, together with principal and financing termination ofthe Term or when otherwise required hereunder.</td><td>cost, at the</td></tr>
+</table>
+
+<table>
+  <tr><td>1.6. Provided Borrower</td><td>repays the Loan Article</td><td></td><td>by</td><td></td><td>transferring all of Borrower's Equity to the other consideration</td><td>Lender or Lender 's designated Article 1. and</td><td></td></tr>
+  <tr><td>pursuant to</td><td>1.4(a) or</td><td></td><td></td><td>provides</td><td>required</td><td>pursuant to .4(b)</td><td></td></tr>
+  <tr><td>persons</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>subject to Borrower's</td><td>indemnification</td><td></td><td></td><td></td><td>obligations set forth in Article 4.2 herein,</td><td>Borrower shall have no further</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>obligation to Lender</td><td>for any principal,</td><td></td><td></td><td>interest</td><td>or penalty (if any) under the Loan.</td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>3</td></tr></table>
+
+<table>
+  <tr><td>1.7.</td><td></td><td></td><td></td><td></td><td></td><td>Any</td><td>part or</td><td></td><td>whole</td><td></td><td></td><td>of</td><td></td><td>the</td><td></td><td>Loan</td><td></td><td>repaid</td><td></td><td>by</td><td></td><td></td><td>Borrower</td><td>may</td><td></td><td>not</td><td></td><td>be</td><td></td><td></td><td></td><td>re-borrowed</td><td></td><td></td><td></td><td></td><td>under this</td><td></td><td>Agreement without</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Lender's</td><td></td><td>consent.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>2.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Representations</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Warranties</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>2/8</td></tr></table>
+
+==============================
+PAGE 3
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table><tr><td>03/02/2026 10:51</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td></td><td></td><td>10:51</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>2.1.</td><td></td><td></td><td></td><td>As</td><td>ofthe</td><td>date</td><td>of</td><td></td><td>this</td><td></td><td></td><td>Agreement</td><td></td><td></td><td></td><td>and during</td><td></td><td></td><td></td><td>the</td><td>Term</td><td></td><td></td><td>through</td><td></td><td></td><td></td><td></td><td>the</td><td></td><td>date</td><td></td><td>of</td><td></td><td></td><td></td><td>termination or</td><td></td><td>expiration of this</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Lender</td><td></td><td></td><td></td><td></td><td></td><td></td><td>and</td><td></td><td>warrants</td><td></td><td></td><td></td><td></td><td>Borrower</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>follows:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>Agreement,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>represents</td><td></td><td></td><td></td><td></td><td></td><td></td><td>to</td><td></td><td></td><td></td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(a)</td><td></td><td>Lender</td><td></td><td></td><td>is</td><td>a</td><td></td><td></td><td>Wholly</td><td></td><td></td><td></td><td>foreign</td><td></td><td></td><td>owned</td><td></td><td></td><td>enterprise</td><td></td><td>duly</td><td></td><td></td><td></td><td>registered</td><td></td><td></td><td></td><td></td><td></td><td></td><td>and</td><td>existing</td><td>under PRC law.</td></tr>
+</table>
+
+<table>
+  <tr><td>(b)</td><td>Lender has the performance of</td><td>power to this Agreement</td><td>execute</td><td>and by</td><td>perform Lender are</td><td>its obligations in compliance</td><td>under this Agreement. with the articles of</td><td>The execution and association or other</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>organizational</td><td>documents</td><td></td><td>ofLender,</td><td>and Lender</td><td>has obtained</td><td>all and</td><td>approvals</td><td></td></tr>
+  <tr><td></td><td>and authorizations</td><td>for the</td><td></td><td>execution</td><td>and</td><td>performance of this</td><td>necessary Agreement.</td><td>appropriate</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(c) The execution government</td><td>and performance of this Agreement by Lender do not violate any laws approvals, authorizations, notices or other governmental documents having</td><td>and regulations or binding effect</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>on or affecting covenants made</td><td>Lender, nor do they violate any agreements between Lender and any to any third party.</td><td>third party or any</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>This</td><td></td><td></td><td>Agreement</td><td></td><td></td><td>shall</td><td></td><td>constitute lawful,</td><td>valid</td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>enforceable</td><td>obligations</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td>Agreement</td><td></td><td></td><td>shall</td><td></td><td></td><td></td><td></td><td>constitute</td><td></td><td></td><td>lawful,</td><td>valid and</td><td></td><td></td><td></td><td></td><td>enforceable</td><td></td><td></td><td></td><td></td><td></td><td></td><td>obligations ofLender</td></tr>
+</table>
+
+<table>
+  <tr><td>2.2.</td><td></td><td></td><td></td><td></td><td>As oft</td><td>the</td><td>date</td><td>of</td><td></td><td>this</td><td></td><td></td><td>Agreement</td><td></td><td></td><td></td><td>and during</td><td></td><td></td><td></td><td></td><td>the</td><td>Term</td><td></td><td></td><td>through</td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td>date</td><td></td><td>of</td><td></td><td></td><td></td><td></td><td>termination or</td><td></td><td>expiration of this</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td>to</td><td>Lender</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>follows:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>represents</td><td></td><td></td><td></td><td></td><td>warrants</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(a)</td><td></td><td></td><td></td><td>The</td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td></td><td>is a</td><td></td><td></td><td>limited</td><td></td><td></td><td></td><td></td><td></td><td></td><td>liability</td><td></td><td></td><td></td><td>company</td><td></td><td></td><td></td><td>duly</td><td></td><td></td><td></td><td>registered</td><td></td><td></td><td></td><td></td><td>and</td><td></td><td></td><td>existing</td><td></td><td></td><td></td><td>under PRC</td><td></td><td></td><td>law</td><td>and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>Borrower</td><td></td><td></td><td>is or</td><td></td><td></td><td>will</td><td></td><td></td><td>be</td><td></td><td>the</td><td>lawful</td><td></td><td></td><td></td><td></td><td></td><td>holder</td><td></td><td></td><td>of</td><td></td><td></td><td></td><td>Borrower's</td><td></td><td></td><td></td><td>Equity.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+execution. (d)
+upon
+execution. (d)
+
+<table>
+  <tr><td>(b)</td><td></td><td></td><td></td><td>Borrower</td><td></td><td>has</td><td></td><td>the</td><td></td><td></td><td>power</td><td></td><td></td><td>and capacity</td><td>to execute</td><td>and</td><td></td><td></td><td></td><td>perform</td><td></td><td></td><td>his</td><td></td><td></td><td></td><td></td><td>obligations</td><td></td><td>under this Agreement.</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Borrower</td><td></td><td></td><td>has</td><td>the</td><td>power</td><td></td><td></td><td>and</td><td>capacity to</td><td>execute</td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td>perform</td><td></td><td></td><td>his obligations under</td></tr>
+</table>
+
+<table>
+  <tr><td>the</td><td></td><td></td><td>power</td><td></td><td>and</td><td></td><td>capacity</td><td></td><td></td><td>to execute and</td><td>perform</td><td></td><td></td><td></td><td>his</td><td></td><td></td><td></td><td></td><td></td><td>obligations</td><td>under this Agreement.</td></tr>
+</table>
+
+<table>
+  <tr><td>(c) The execution or government</td><td>and performance of this Agreement by Borrower do not violate any approvals, authorizations, notices or other governmental documents</td><td>laws and regulations having binding</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>effect on affecting</td><td>Borrower, nor do they violate agreements between Borrower</td><td>and third</td></tr>
+  <tr><td>or party or any</td><td>any covenants made to any third party.</td><td>any</td></tr>
+</table>
+
+<table>
+  <tr><td>shall</td><td></td><td></td><td>constitute</td><td></td><td></td><td></td><td>lawful,</td><td></td><td></td><td>valid and enforceable</td><td></td><td></td><td></td><td></td><td>obligations</td><td></td><td></td><td></td><td></td><td></td><td></td><td>on</td><td>Borrower upon</td></tr>
+</table>
+
+<table>
+  <tr><td>This</td><td></td><td></td><td>Agreement</td><td></td><td></td><td>shall</td><td></td><td></td><td>constitute</td><td>lawful,</td><td>valid</td><td></td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td>enforceable</td><td>obligations on</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>shall</td><td></td><td></td><td>constitute</td><td></td><td></td><td></td><td></td><td>lawful,</td><td></td><td>valid</td><td>and enforceable</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>obligations</td><td></td><td></td><td></td><td></td><td>on</td><td>Borrower upon</td></tr>
+</table>
+
+<table><tr><td>4</td></tr></table>
+
+<table>
+  <tr><td>(e) Except in relevant</td><td>accordance with the provisions of the Equity Pledge Agreement or otherwise parties, Borrower has not (i) created any mortgage, pledge or other security interests</td><td>agreed by on any</td></tr>
+  <tr><td>whole or</td><td>part of Borrower' s Equity, (ii) made any offer to any third party or accepted any</td><td>offer made by</td></tr>
+  <tr><td>any third</td><td>party for the transfer of any whole or part of Borrower's Equity, or (iii) entered</td><td>into any</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>agreement</td><td>with any third party for the transfer of any whole or part of Borrower's Equity</td><td>unless</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>consented</td><td>by Lender. To the extent applicable, the spouse of Borrower shall not have any</td><td>right to or</td></tr>
+  <tr><td>interest in</td><td>Borrower's Equity, and Borrower's Equity is Borrower's individual property</td><td>instead of</td></tr>
+  <tr><td>marital</td><td>property.</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(f)</td><td>There are no</td><td></td><td>pending disputes,</td><td></td><td>litigations,</td><td></td><td></td><td>arbitrations, administrative</td><td>proceedings or any other</td><td>legal</td><td></td><td></td></tr>
+  <tr><td></td><td>proceedings</td><td>relating</td><td>to or involving</td><td></td><td></td><td>Borrower</td><td></td><td>and/or any of Borrower' 's</td><td>Equity, nor are there</td><td>any</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>potential</td><td>disputes,</td><td>litigations,</td><td></td><td>arbitrations,</td><td></td><td></td><td>administrative</td><td>other proceedings</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>relating to or</td><td></td><td>involving Borrower</td><td></td><td></td><td>and/or any</td><td>of</td><td>proceedings or Borrower's Equity.</td><td>any legal</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>3.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower's</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Undertakings</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>3.1.</td><td></td><td></td><td></td><td></td><td>Borrower</td><td></td><td>undertakes</td><td></td><td></td><td></td><td></td><td>in</td><td>his</td><td>capacity</td><td></td><td></td><td></td><td></td><td>as a</td><td></td><td></td><td>shareholder</td><td>of</td><td></td><td></td><td>the</td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td></td><td></td><td>that</td><td></td><td></td><td>Borrower</td><td>will, and together</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>with</td><td>the other</td><td></td><td></td><td></td><td></td><td></td><td>shareholder(s)</td><td></td><td></td><td>of</td><td>the</td><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td></td><td>will</td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td>to</td><td>applicable):</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td></td><td></td><td></td><td>cause</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td>(as</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>into</td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Transaction</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Documents.</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>(a)</td><td></td><td></td><td></td><td></td><td></td><td>enter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(b)</td><td></td><td></td><td>not</td><td>without the prior</td><td></td><td></td><td></td><td></td><td></td><td></td><td>written</td><td></td><td>consent</td><td></td><td>of</td><td>Lender,</td><td></td><td>supplement,</td><td></td><td></td><td></td><td></td><td></td><td>amend</td><td>or</td><td></td><td></td><td>modify</td><td></td><td>the</td><td></td><td>business scope or</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>organizational</td><td></td><td>documents</td><td></td><td></td><td></td><td></td><td></td><td></td><td>(including</td><td></td><td>the</td><td></td><td>articles of</td><td></td><td></td><td>association)</td><td></td><td></td><td></td><td>of the</td><td></td><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td>Company, or increase</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td>of the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>the</td><td></td><td>Domestic</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>or</td><td>reduce or in any</td><td></td><td></td><td></td><td>form</td><td></td><td></td><td></td><td></td><td>change</td><td></td><td></td><td>structure</td><td></td><td></td><td>registered</td><td></td><td></td><td></td><td></td><td>capital</td><td></td><td>of</td><td></td><td></td><td></td><td></td><td></td><td>Company.</td></tr>
+</table>
+
+<table>
+  <tr><td>(c)</td><td>not without the prior</td><td></td><td></td><td></td><td></td><td>written</td><td>consent of Lender, sell,</td><td>transfer, mortgage or otherwise dispose of any</td><td></td></tr>
+  <tr><td></td><td>legal or beneficial</td><td></td><td></td><td></td><td>rights</td><td></td><td>and interests in the Domestic</td><td>Company or any ofits assets, businesses or</td><td></td></tr>
+  <tr><td></td><td>revenues, or permit</td><td></td><td></td><td>or</td><td></td><td></td><td>create any encumbrance or</td><td>other third party right thereon;</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>3/8</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+==============================
+PAGE 4
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(d)</td><td></td><td></td><td>not without the prior any debts except (i)</td><td></td><td></td><td>debts</td><td></td><td>written</td><td>incurred</td><td>consent of Lender, in the</td><td>ordinary</td><td>incur,</td><td>succeed course of</td><td></td><td>to, business</td><td>guarantee and</td><td>or permit (ii) debts</td><td></td><td>the which</td><td>existence have</td><td>been</td><td></td><td>of</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>disclosed to Lender</td><td></td><td></td><td>and</td><td></td><td>for</td><td>which</td><td>prior written</td><td></td><td></td><td>consent has</td><td></td><td>been</td><td>obtained</td><td>from</td><td>Lender;</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+03/02/2026 10:51
+5
+
+<table>
+  <tr><td>(e)</td><td></td><td></td><td></td><td>not without</td><td></td><td>the</td><td></td><td></td><td>prior</td><td></td><td>written</td><td>consent</td><td>of</td><td></td><td></td><td></td><td>Lender,</td><td></td><td></td><td></td><td></td><td></td><td>grant</td><td>any loan or credit</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>without</td><td></td><td>the prior</td><td></td><td></td><td></td><td>written</td><td>consent</td><td>of Lender,</td><td></td><td></td><td></td><td>grant</td><td></td><td>any</td><td></td><td></td><td></td><td></td><td>loan or</td><td>credit to any person;</td></tr>
+</table>
+
+<table>
+  <tr><td>(f)</td><td></td><td></td><td></td><td></td><td></td><td></td><td>upon Lender'</td><td>'s</td><td></td><td></td><td></td><td></td><td>request,</td><td></td><td></td><td></td><td>provide</td><td></td><td>to</td><td></td><td>Lender</td><td></td><td></td><td>all</td><td>the</td><td></td><td>information</td><td></td><td></td><td></td><td>with</td><td></td><td></td><td></td><td>respect</td><td></td><td>to</td><td></td><td>the operations</td><td></td><td>and financial</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>status ofthe</td><td></td><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td>Company;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(g)</td><td></td><td></td><td></td><td>not</td><td></td><td>without</td><td></td><td>the</td><td></td><td></td><td></td><td>prior</td><td></td><td></td><td>written</td><td></td><td></td><td></td><td>consent</td><td></td><td></td><td></td><td></td><td>of</td><td></td><td></td><td>Lender,</td><td></td><td></td><td></td><td>merge</td><td></td><td>or</td><td></td><td></td><td></td><td>amalgamate</td><td></td><td></td><td>with</td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td>form any</td><td>alliance</td><td></td><td></td><td>with</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>any</td><td></td><td>person,</td><td></td><td>or</td><td></td><td></td><td></td><td>acquire</td><td></td><td></td><td>or</td><td></td><td>invest</td><td></td><td>in</td><td></td><td></td><td>any</td><td></td><td></td><td></td><td>person;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(h)</td><td></td><td></td><td></td><td></td><td>immediately</td><td></td><td></td><td></td><td></td><td>notify</td><td></td><td></td><td></td><td></td><td></td><td>Lender</td><td></td><td></td><td>of</td><td></td><td>the</td><td></td><td></td><td></td><td></td><td>occurrence</td><td></td><td></td><td>or</td><td>threat</td><td></td><td></td><td>of any</td><td></td><td></td><td></td><td></td><td>litigation,</td><td></td><td></td><td></td><td></td><td>arbitration</td><td></td><td>or</td><td></td><td>administrative</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>proceedings</td><td></td><td></td><td>in</td><td></td><td></td><td></td><td>relation</td><td></td><td></td><td></td><td></td><td>to</td><td>or</td><td></td><td></td><td>involving</td><td></td><td></td><td></td><td></td><td>its</td><td></td><td>assets,</td><td></td><td></td><td></td><td>businesses</td><td></td><td>and</td><td></td><td></td><td></td><td></td><td>revenues;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(i)</td><td>to the extent necessary to</td><td></td><td></td><td>maintain</td><td></td><td>its</td><td>ownership of all</td><td>its assets, execute all necessary or appropriate</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>documents, take all necessary raise necessary and</td><td>appropriate</td><td></td><td>or</td><td></td><td>defenses</td><td>appropriate actions against all</td><td>and file all necessary or appropriate complaints or claims;</td></tr>
+</table>
+
+<table>
+  <tr><td>G)</td><td></td><td></td><td>not without the</td><td>prior</td><td></td><td></td><td></td><td>written</td><td>consent ofl Lender,</td><td>declare or</td><td>distribute</td><td>any profit or dividend to</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>shareholders in</td><td>any</td><td></td><td></td><td>form,</td><td></td><td>but upon request of</td><td>Lender, to</td><td>immediately</td><td>declare and distribute all</td><td>the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>distributable profits</td><td></td><td></td><td></td><td>to</td><td>its</td><td>respective shareholders;</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(k)</td><td></td><td></td><td>at the</td><td></td><td>request</td><td></td><td>ofl</td><td></td><td></td><td></td><td></td><td>Lender,</td><td></td><td></td><td></td><td></td><td>appoint</td><td></td><td></td><td>the</td><td></td><td>persons</td><td></td><td></td><td></td><td></td><td>designated</td><td></td><td></td><td></td><td>by</td><td>Lender</td><td></td><td></td><td></td><td></td><td>as</td><td>directors</td><td></td><td></td><td></td><td></td><td>and senior</td><td>officers</td><td></td><td></td><td>of</td><td>the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td>Company;</td><td></td><td></td><td></td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(I)</td><td></td><td></td><td></td><td>strictly comply</td><td></td><td></td><td>with</td><td></td><td></td><td>the</td><td></td><td></td><td>provisions</td><td>under</td><td>any</td><td></td><td>agreements</td><td></td><td>to</td><td>which</td><td></td><td>Borrower and</td><td>Lender</td><td>are parties</td><td>and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>take</td><td>actions</td><td></td><td></td><td></td><td></td><td></td><td></td><td>omit</td><td></td><td>take</td><td>actions</td><td>that</td><td></td><td></td><td></td><td></td><td></td><td>affect the</td><td>effectiveness</td><td>and</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>not any</td><td></td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td>to</td><td>any</td><td></td><td></td><td></td><td>may</td><td></td><td>adversely</td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>enforceability of</td><td></td><td></td><td></td><td>such</td><td></td><td></td><td></td><td></td><td>agreements.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>shall:</td><td></td></tr>
+  <tr><td>3.2.</td><td></td><td></td><td>Borrower</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>undertakes</td><td></td><td></td><td></td><td></td><td>that</td><td></td><td></td><td></td><td>during</td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td>Term,</td><td></td><td>he</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(a)</td><td></td><td></td><td>except in accordance</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>with</td><td></td><td>the</td><td></td><td>Equity Pledge</td><td></td><td>Agreement,</td><td>not sell, transfer,</td><td>mortgage or</td><td>otherwise</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>dispose of the legal</td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td></td><td>beneficial</td><td></td><td>rights and</td><td></td><td>interests</td><td>Borrower's Equity</td><td>or permit or</td><td>create other</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>on</td><td></td><td></td><td>any</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>security interest</td><td></td><td>thereon</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>without</td><td>the prior</td><td>written</td><td>consent</td><td>ofl Lender;</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(b) cause the disposal in</td><td>shareholders' meeting of the Domestic Company not to approve the sale, other ofthe legal or beneficial rights and interests in Borrower'</td><td>transfer, mortgage or 's Equity or permit</td></tr>
+  <tr><td>any</td><td>way</td><td></td></tr>
+  <tr><td></td><td>without</td><td>Lender</td></tr>
+  <tr><td>the creation of favor ofLender</td><td>any other security interest thereon the prior written consent or Lender's 's designated person;</td><td>of except in</td></tr>
+</table>
+
+<table>
+  <tr><td>(c)</td><td></td><td></td><td></td><td>cause</td><td></td><td>the</td><td></td><td></td><td>shareholders'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>meeting</td><td></td><td></td><td>of</td><td></td><td>the</td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td>not</td><td></td><td></td><td></td><td>to</td><td></td><td></td><td>approve</td><td></td><td></td><td>the</td><td></td><td></td><td>merger or</td><td>alliance</td><td></td><td></td><td>with</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>any</td><td></td><td>person</td><td></td><td>or</td><td></td><td></td><td></td><td>acquisition</td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td>investment</td><td></td><td></td><td></td><td></td><td>in</td><td>any</td><td></td><td></td><td>person</td><td></td><td>without</td><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td>prior</td><td></td><td>written</td><td></td><td></td><td></td><td>consent of</td><td></td><td>Lender;</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(d)</td><td></td><td></td><td></td><td></td><td></td><td>immediately</td><td></td><td></td><td></td><td>notify</td><td></td><td></td><td></td><td></td><td></td><td>Lender</td><td></td><td>of</td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td>occurrence</td><td></td><td>or</td><td></td><td>threat</td><td></td><td>of any</td><td></td><td></td><td></td><td></td><td></td><td></td><td>litigation,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>arbitration</td><td></td><td></td><td></td><td>or</td><td></td><td>administrative</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>proceedings</td><td></td><td>in</td><td></td><td></td><td></td><td>relation</td><td></td><td></td><td></td><td>to</td><td>or</td><td></td><td></td><td></td><td>involving</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower's</td><td></td><td></td><td></td><td>Equity;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>6</td></tr></table>
+
+<table>
+  <tr><td>(e)</td><td>to the extent necessary</td><td></td><td></td><td></td><td></td><td>to</td><td></td><td></td><td>maintain</td><td>his ownership</td><td></td><td></td><td>of</td><td></td><td>Borrower's</td><td>Equity, execute</td><td>all necessary</td><td>or</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>take</td><td></td><td>all</td><td></td><td></td><td></td><td></td><td></td><td>actions</td><td>and file all</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>appropriate documents,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>necessary or</td><td></td><td>appropriate</td><td></td><td></td><td></td><td></td><td>necessary or</td><td>appropriate</td><td></td></tr>
+  <tr><td></td><td>complaints or raise</td><td></td><td>all</td><td></td><td></td><td></td><td></td><td>necessary</td><td></td><td>and appropriate</td><td></td><td></td><td></td><td>defenses</td><td></td><td>against all claims;</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(f)</td><td></td><td></td><td></td><td>refrain</td><td></td><td>from</td><td></td><td></td><td></td><td>taking</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>action</td><td></td><td></td><td>that</td><td></td><td></td><td></td><td></td><td></td><td></td><td>have</td><td></td><td>a</td><td></td><td>material</td><td></td><td></td><td></td><td>adverse</td><td></td><td></td><td></td><td></td><td></td><td>impact</td><td></td><td>on</td><td></td><td></td><td>the</td><td>assets,</td><td>business</td><td></td><td></td><td>and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>any</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>may</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>liabilities</td><td></td><td>of the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Domestic</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(g)</td><td></td><td></td><td></td><td></td><td></td><td>at</td><td>the</td><td>request</td><td></td><td>of</td><td></td><td></td><td></td><td></td><td>Lender,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>appoint</td><td></td><td>the</td><td></td><td></td><td></td><td>persons</td><td></td><td></td><td></td><td></td><td></td><td>designated</td><td></td><td></td><td>by</td><td></td><td></td><td></td><td></td><td>Lender</td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td>directors</td><td>of the</td><td></td><td></td><td>Domestic</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td>(unless</td><td></td><td></td><td></td><td></td><td></td><td></td><td>otherwise</td><td></td><td></td><td></td><td></td><td></td><td></td><td>agreed</td><td></td><td>by</td><td></td><td></td><td>the</td><td></td><td>Parties);</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>4/8</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+==============================
+PAGE 5
+==============================
+03/02/2026 10:51
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(h)</td><td></td><td></td><td></td><td>to</td><td>the</td><td>extent</td><td></td><td></td><td></td><td></td><td></td><td>permitted</td><td></td><td></td><td></td><td></td><td>by</td><td>PRC</td><td></td><td></td><td>laws,</td><td></td><td>at</td><td>the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>ofLender</td><td>at</td><td></td><td></td><td></td><td></td><td></td><td>time,</td><td></td><td></td><td></td><td>promptly</td><td></td><td>and</td><td></td><td>unconditionally</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>request</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>any</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>transfer</td><td>all or</td><td></td><td></td><td></td><td>part</td><td></td><td></td><td></td><td>of</td><td></td><td></td><td></td><td>Borrower's</td><td></td><td></td><td></td><td>Equity</td><td></td><td>to</td><td></td><td>Lender</td><td></td><td></td><td></td><td>or</td><td></td><td></td><td>Lender's</td><td></td><td></td><td></td><td></td><td></td><td>designated</td><td></td><td></td><td></td><td></td><td>person(s)</td><td></td><td>at any</td><td>time;</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>(h)</td><td></td><td></td><td></td><td></td><td>to</td><td>the extent</td><td></td><td></td><td></td><td></td><td>permitted</td><td></td><td></td><td></td><td>by PRC</td><td></td><td></td><td>laws, at</td><td></td><td>the</td><td></td><td></td><td>request</td><td></td><td></td><td></td><td>ofLender</td><td></td><td></td><td></td><td></td><td>at</td><td>any</td><td></td><td></td><td></td><td>time,</td><td></td><td></td><td></td><td>promptly</td><td>and</td><td>unconditionally</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>transfer all</td><td></td><td></td><td></td><td></td><td></td><td>of</td><td></td><td></td><td>Borrower's</td><td></td><td></td><td></td><td></td><td>to</td><td></td><td></td><td>Lender</td><td></td><td></td><td></td><td></td><td>Lender's</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>or</td><td></td><td>part</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Equity</td><td></td><td></td><td></td><td></td><td></td><td></td><td>or</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>designated</td><td></td><td></td><td></td><td></td><td></td><td>person(s)</td><td>at</td><td>any time;</td></tr>
+</table>
+
+<table>
+  <tr><td>(i) strictly abide to which Borrower</td><td>by the provisions of this Agreement, the Transaction Documents and any and Lender are parties, perform his obligations under this Agreement,</td><td>other agreement the</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>Transaction</td><td>Documents and any such other agreement, and refrain from taking any action</td><td>or omit to</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>take any action Documents and</td><td>that may affect the effectiveness and enforceability of this Agreement, the any such other agreement; and</td><td>Transaction</td></tr>
+</table>
+
+<table>
+  <tr><td>4.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Liability</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>for</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Default</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>4.1. In the event</td><td>that</td><td>Borrower fails</td><td>to repay</td><td></td><td>the</td><td>outstanding amount of the Loan when due</td><td>and payable, Borrower</td><td></td><td></td></tr>
+  <tr><td>shall be</td><td>liable</td><td>default</td><td>interest</td><td></td><td>of0.01%</td><td>the until</td><td>the date which</td><td></td><td></td></tr>
+  <tr><td></td><td>to</td><td>pay</td><td></td><td></td><td></td><td>per day on outstanding payment,</td><td>on</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Borrower</td><td>repays</td><td>the outstanding</td><td>amount</td><td></td><td>of</td><td>the Loan in full, together with interest thereon</td><td>and any other</td><td>amounts</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>due and</td><td>payable.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>4.2.</td><td></td><td>Borrower hereby</td><td></td><td></td><td></td><td></td><td>covenants</td><td></td><td></td><td></td><td>that</td><td></td><td>he</td><td>will indemnify</td><td></td><td>and hold</td><td></td><td></td><td>harmless</td><td></td><td></td><td>Lender</td><td>against any</td><td>action,</td><td>charge, claim,</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>harm,</td><td>demand,</td><td></td><td></td><td></td><td>fee,</td><td></td><td></td><td>liability,</td><td></td><td></td><td></td><td>loss and procedure</td><td></td><td>incurred</td><td></td><td>by</td><td></td><td></td><td>Lender</td><td></td><td>out of</td><td>Borrower's</td><td>breach of</td><td></td></tr>
+  <tr><td></td><td></td><td>cost, his</td><td></td><td></td><td></td><td></td><td>hereunder.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>arising</td><td></td><td></td><td>any</td></tr>
+  <tr><td></td><td></td><td>ofl obligations</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>5.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Notices</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>All notices, claims, writing and shall be</td><td>certificates, requests, demands and other communications under this Agreement shall be delivered to either Party hereto by hand or sent by facsimile, or sent, postage prepaid,</td><td>made in by reputable</td></tr>
+  <tr><td>courier services,</td><td>by email addressed to the email address of the relevant Party and left</td><td>the email</td></tr>
+  <tr><td>overnight</td><td>or properly did</td><td></td></tr>
+  <tr><td>of the sender</td><td>and the sender not receive a that the email was undeliverable, at the</td><td></td></tr>
+  <tr><td>gateway</td><td>message</td><td>following</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>addresses (or at such other</td><td>address for such Party as shall be specified by like notice), and shall be deemed</td><td>given when SO</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>delivered by hand, or ifs</td><td>sent by facsimile, upon receipt of a confirmed transmittal receipt, or if sent by overnight</td><td>courier,</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>five after</td><td>the courier service the time of</td><td>of</td></tr>
+  <tr><td>(5) days delivery transmission thereof:</td><td>to or pickup by overnight or, if sent by email, at</td><td>completion</td></tr>
+</table>
+
+<table><tr><td>7</td></tr></table>
+
+<table>
+  <tr><td>Ifto</td><td>Lender:</td><td></td><td></td><td></td><td>NetEase</td><td></td><td></td><td>Youdao Information</td><td></td><td></td><td></td><td></td><td>Technology</td><td></td><td></td><td></td><td></td><td></td><td></td><td>(Beijing) Co., Ltd.</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Address:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1/F,</td><td></td><td>Tower</td><td></td><td></td><td>C,</td><td></td><td></td><td></td><td></td><td>Building</td><td></td><td></td><td>No.</td><td></td><td></td><td>7,</td><td></td><td></td><td></td><td></td><td>West</td><td></td><td></td><td></td><td></td><td>Zone</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Software</td><td></td><td></td><td></td><td></td><td></td><td>Park</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>10</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Zhongguancun</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(Phase</td><td></td><td></td><td>II)</td><td></td><td></td><td>No.</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Xibeiwang</td><td></td><td></td><td></td><td></td><td>East</td><td></td><td></td><td></td><td>Road,</td><td></td><td></td><td></td><td></td><td></td><td>Haidian</td><td></td><td></td><td></td><td></td><td></td><td></td><td>District</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>Fax:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>86-10-82558135</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Email:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>zf@rd.netease.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>Attention:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>Attention:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Ifto</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Ifto</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Address:</td><td></td><td></td><td></td><td></td><td></td><td>No.</td><td></td><td></td><td></td><td>15,</td><td></td><td></td><td></td><td></td><td>Guang</td><td></td><td></td><td>Hua</td><td></td><td></td><td>Li,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Chaoyang</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>District,</td><td></td><td>Beijing</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Address:</td><td></td><td></td><td></td><td></td><td></td><td></td><td>No.</td><td></td><td></td><td>15,</td><td></td><td></td><td></td><td></td><td>Guang</td><td></td><td>Hua</td><td></td><td></td><td></td><td>Li,</td><td></td><td></td><td></td><td></td><td></td><td>Chaoyang</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>District,</td><td></td><td></td><td>Beijing</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Fax:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>86-10-82558135</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>Email:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>zf@rd.netease.com</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>6.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Confidentiality</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>The</td><td></td><td>Parties acknowledge Agreement constitutes</td><td>and confirm that any oral or written confidential information. The Parties</td><td>information exchanged shall maintain the</td><td>among them with confidentiality of all such</td><td>respect to this information.</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Without the written</td><td>ofthe who had</td><td>such</td><td>of the Parties shall</td><td>disclose</td></tr>
+  <tr><td></td><td></td><td>prior</td><td>consent Party provided</td><td>information,</td><td>none</td><td>any</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>confidential information</td><td>to any third party, except in the following</td><td>circumstances:</td><td>(a) such information is</td><td>or comes into</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>the</td><td></td><td>public domain (through</td><td>no fault or disclosure by the receiving</td><td>party); (b) information</td><td>disclosed as</td><td>required by</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>laws rules</td><td>or of stock</td><td>(c) information</td><td>required to be disclosed</td><td>by to</td></tr>
+  <tr><td></td><td></td><td>applicable or</td><td>regulations any exchange;</td><td>or</td><td></td><td>any Party</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>its</td><td></td><td>legal financial</td><td>advisors the transactions</td><td>contemplated hereunder, and</td><td>such legal financial</td><td>advisors</td></tr>
+  <tr><td></td><td></td><td>or</td><td>regarding</td><td></td><td>or</td><td>are</td></tr>
+  <tr><td>also</td><td></td><td>bound by duties of</td><td>confidentiality similar to the duties set</td><td>forth in this Article.</td><td>Disclosure of any</td><td>confidential</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>5/8</td></tr></table>
+
+==============================
+PAGE 6
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td></td><td></td><td>10:51</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>information</td><td>by the</td><td>staff</td><td>or</td><td></td><td></td><td></td><td></td><td></td><td>employee</td><td></td><td></td><td>of any</td><td></td><td>Party shall</td><td></td><td></td><td>be deemed</td><td></td><td>as disclosure</td><td>of</td><td>such</td><td>confidential</td><td></td><td>information by</td><td>such</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>Party,</td><td></td><td>for which the</td><td>Party</td><td></td><td></td><td></td><td>shall</td><td></td><td></td><td>be</td><td></td><td>held</td><td>liable</td><td></td><td>for breach</td><td></td><td></td><td>of this</td><td></td><td>Agreement.</td><td>This</td><td>Article</td><td>shall survive</td><td>the</td><td>termination</td><td>of</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>this</td><td></td><td>Agreement for</td><td>any</td><td></td><td></td><td>reason.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>7.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Applicable</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Law</td><td></td><td></td><td>and</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Dispute</td><td></td><td></td><td></td><td></td><td></td><td>Resolution</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>7.1.</td><td></td><td></td><td></td><td></td><td></td><td></td><td>The</td><td>formation,</td><td></td><td></td><td></td><td></td><td></td><td>effect,</td><td></td><td></td><td>interpretation,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>performance,</td><td></td><td></td><td></td><td>amendment,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>termination</td><td></td><td></td><td></td><td></td><td>and dispute</td><td></td><td>resolution of this</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td></td><td>shall</td><td></td><td></td><td></td><td>be</td><td></td><td></td><td>governed</td><td></td><td></td><td></td><td></td><td></td><td>PRC law.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>by</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>7.1.</td><td></td><td></td><td></td><td></td><td>The</td><td>formation,</td><td></td><td></td><td></td><td>effect,</td><td></td><td></td><td></td><td>interpretation,</td><td></td><td></td><td></td><td></td><td></td><td></td><td>performance,</td><td></td><td></td><td></td><td></td><td></td><td>amendment,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>termination</td><td></td><td></td><td></td><td></td><td></td><td>and dispute</td><td></td><td>resolution of this</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td>shall</td><td></td><td></td><td>be</td><td></td><td></td><td></td><td>governed</td><td>by</td><td></td><td></td><td>PRC law.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>8</td></tr></table>
+
+<table>
+  <tr><td>7.2.</td><td>Any dispute friendly</td><td>arising from the interpretation and consultations by the Parties. Ifthe dispute</td><td>performance ofthis Agreement shall first be fails to be resolved within thirty (30) days after</td><td>resolved through one Party</td></tr>
+  <tr><td></td><td>gives</td><td>notice requesting consultations to the other</td><td>Party, either Party may refer such dispute to a</td><td>competent court</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>having</td><td>legal jurisdiction over the registration place</td><td>of Party A. The Parties to submit to the</td><td>jurisdiction of</td></tr>
+  <tr><td></td><td></td><td></td><td>agree</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>such court.</td><td>The Parties that the dispute and</td><td>any court proceedings shall be kept confidential</td><td>and that the</td></tr>
+  <tr><td></td><td></td><td>agree</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>existence</td><td>oft the proceedings and any element ofit</td><td>(including but not limited to any pleadings,</td><td>briefs or other</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>documents</td><td>submitted or exchanged, any testimony</td><td>or other oral submissions, and any awards)</td><td>shall not be</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>disclosed</td><td>the counsels</td><td>the conduct of</td><td>the</td></tr>
+  <tr><td></td><td></td><td>beyond the court, Parties, their</td><td>and any person necessary to</td><td>proceeding,</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>as</td><td>be lawfully required in judicial</td><td>proceedings or as required by the rules of the U.S.</td><td>Securities and</td></tr>
+  <tr><td></td><td>except</td><td>may</td><td></td><td></td></tr>
+  <tr><td></td><td>Exchange</td><td>Commission, the NASDAQ stock market</td><td>rules or the rules of any other quotation system</td><td>or exchange</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>on which</td><td>the securities of the disclosing Parties or</td><td>their affiliates are listed or as otherwise required</td><td>by applicable</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>law. The</td><td>Parties further agree to request that the court</td><td>conduct any proceedings in closed session</td><td>and to keep the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>existence</td><td>ofthe and element ofit,</td><td>including the decision oft the court, confidential</td><td>and refrain</td></tr>
+  <tr><td></td><td></td><td>proceedings any</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>from required</td><td>publishing or otherwise disclosing any oft the in judicial proceedings or as otherwise</td><td>foregoing information to the public, except as required by applicable law.</td><td>may be lawfully</td></tr>
+</table>
+
+<table>
+  <tr><td>7.3.</td><td>During the</td><td></td><td></td><td></td><td>existence</td><td></td><td></td><td>of</td><td>any dispute,</td><td></td><td>the Parties</td><td></td><td>shall</td><td>continue to exercise</td><td></td><td>their</td><td>remaining</td><td></td><td>respective rights,</td><td>and</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>fulfill their</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>obligations</td><td>under</td><td></td><td>this Agreement,</td><td></td><td></td><td>insofar as the</td><td></td><td>relate</td><td>directly</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>remaining</td><td></td><td></td><td></td><td>respective</td><td></td><td></td><td></td><td></td><td></td><td>except</td><td></td><td></td><td>same</td><td>may</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>to the matters</td><td></td><td></td><td>in</td><td></td><td></td><td></td><td>dispute.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>8.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Miscellaneous</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>8.1.</td><td></td><td></td><td></td><td></td><td>This</td><td>Agreement</td><td></td><td></td><td>shall</td><td></td><td></td><td></td><td></td><td>become</td><td></td><td>effective</td><td></td><td>on the</td><td></td><td>date</td><td></td><td>hereof,</td><td></td><td>and</td><td></td><td></td><td></td><td>shall</td><td></td><td></td><td>expire</td><td></td><td></td><td>upon</td><td></td><td></td><td>the date of</td><td>full performance by</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>the</td><td>Parties of</td><td>their</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>under</td><td></td><td></td><td>this</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>respective</td><td></td><td></td><td></td><td>obligations</td><td></td><td></td><td></td><td></td><td></td><td>Agreement.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>8.2.</td><td></td><td></td><td></td><td>This</td><td>Agreement</td><td></td><td></td><td>may</td><td></td><td></td><td>not</td><td></td><td>be</td><td>amended</td><td></td><td></td><td>or modified</td><td></td><td>in any</td><td></td><td></td><td>manner</td><td></td><td></td><td></td><td></td><td>except</td><td></td><td>by</td><td></td><td>an</td><td></td><td></td><td></td><td>instrument in</td><td>writing signed by the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>Parties</td><td>hereto.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>8.3. No waiver of any The waiver by any</td><td>provision of this Agreement shall be effective unless made in writing and signed Party ofa breach of any provision of this Agreement shall not operate or be</td><td>by the Parties. construed as a</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>waiver of any</td><td>preceding or succeeding breach and no failure by either Party to exercise any right or</td><td>privilege</td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td></tr>
+  <tr><td>hereunder shall be such Party's rights</td><td>deemed a waiver of such Party's rights or privileges hereunder or shall be deemed to exercise the same at any subsequent time or times hereunder.</td><td>a waiver of</td></tr>
+</table>
+
+<table>
+  <tr><td>8.4. Ifany provision ofthis be construed or deemed</td><td>Agreement is deemed or becomes amended to conform to applicable</td><td>invalid, illegal or laws SO as to be valid</td><td>unenforceable, such provision shall and enforceable; or, ifit cannot</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>be construed deemed</td><td>amended without</td><td>the intention of</td><td>the it shall be stricken</td><td></td></tr>
+  <tr><td>SO or and the remainder of</td><td>materially this Agreement shall remain in full</td><td>altering force and effect.</td><td>Parties,</td><td></td></tr>
+</table>
+
+<table><tr><td>9</td></tr></table>
+
+<table><tr><td>9</td></tr></table>
+
+<table>
+  <tr><td>8.5.</td><td>Ifr required under exchange,</td><td>any applicable law, regulations or government or other regulatory authority</td><td>listing rules or having competent</td><td>required or deemed desirable jurisdiction over the Parties</td><td>by and</td><td>any stock their</td><td></td></tr>
+  <tr><td></td><td>affiliates (the</td><td>"Applicable Requirements"), Borrower</td><td>agrees and</td><td>undertakes to (a) take all such</td><td>actions</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>(including the</td><td>amendment oft this Agreement and its</td><td>appendices, any</td><td>authorizations, documents</td><td>and</td><td>notices</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>entered into or</td><td>delivered in connection with this Agreement</td><td>and the</td><td>execution of additional</td><td>documents)</td><td>to</td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>comply with (a) above within</td><td>or, as applicable, meet the Applicable 3 Business Days from demand by</td><td>Requirements and Lender.</td><td>(b) take all actions referred</td><td>to in</td><td>paragraph</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>[Signature</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>pagefollows]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>[Signature</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>pagefollows]</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>[Signature pagefollows]</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>nttps.//www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>6/8</td></tr></table>
+
+==============================
+PAGE 7
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td></td><td>10:51</td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>10</td></tr></table>
+
+<table>
+  <tr><td>IN</td><td>WITNESS</td><td>WHEREOF,</td><td></td><td></td><td></td><td>this</td><td></td><td>Agreement</td><td></td><td>has</td><td></td><td>been</td><td>duly</td><td></td><td>executed</td><td></td><td></td><td>by the</td><td></td><td></td><td>Parties</td><td>as of the date first above written.</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td>Lender:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>NetEase</td><td></td><td></td><td></td><td></td><td></td><td>Youdao</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Information</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Technology</td><td></td><td></td><td></td><td>(Beijing)</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Co.,</td><td></td><td></td><td>Ltd.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(Seal)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>(Seal)</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Borrower:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>/s/</td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td>/s/</td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>ExhibitA</td></tr></table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>SUPPLEMENTALA</td><td></td><td></td><td></td><td></td><td></td><td>AGREEMENT</td><td></td><td></td><td>TO</td><td></td><td></td><td></td><td></td><td>LOAN</td><td></td><td></td><td></td><td></td><td></td><td>AGREEMENT</td></tr>
+</table>
+
+<table>
+  <tr><td>This 2017</td><td></td><td>SUPPLEMENTAL. (as the same may be</td><td>AGREEMENT (this "Supplemental amended and supplemented from</td><td>Agreement" ") time to time, the</td><td>to that certain Loan Agreement dated "Agreement"); is entered into as of</td><td>November 20, by</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>and</td><td></td><td>between NetEase Youdao</td><td>Information Technology</td><td>(Beijing) Co., Ltd.</td><td>("Lender"), a Wholly foreign owned enterprise</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>incorporated in the People's</td><td>Republic ofChina (the "PRC"),</td><td>and Feng Zhou</td><td>("Borrower"), a citizen of the PRC and</td><td>owner of</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>28.927%</td><td>of the</td><td>interests of NetEase Youdao</td><td></td><td>Ltd. "Domestic</td><td>Lender and</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>equity</td><td>Beijing</td><td>Computer System</td><td>Co., (the Company").</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>"</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td>Borrower</td><td>are hereinafter</td><td>collectively referred to as the</td><td>"Parties" and each</td><td>individually as a "Party. Capitalized terms</td><td>used herein</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>and</td><td>not</td><td>otherwise defined</td><td>shall have the respective meanings</td><td>assigned to them</td><td>in the Agreement.</td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td>WHEREAS,</td><td></td><td></td><td></td><td>the Parties</td><td></td><td></td><td>desire</td><td></td><td></td><td>to</td><td></td><td>supplement</td><td></td><td></td><td></td><td>the</td><td></td><td>Agreement</td><td></td><td>in</td><td></td><td>connection</td><td></td><td></td><td>with</td><td></td><td>the</td><td></td><td></td><td></td><td>extension</td><td></td><td></td><td>of a new</td><td>loan from Lender to</td></tr>
+  <tr><td>Borrower</td><td></td><td></td><td></td><td></td><td>in</td><td>connection</td><td></td><td></td><td>with</td><td></td><td></td><td></td><td>increase</td><td>in</td><td></td><td></td><td>the</td><td>Company's</td><td></td><td></td><td></td><td></td><td></td><td></td><td>capital,</td><td></td><td></td><td></td><td>herein</td><td></td><td></td><td></td><td></td><td>provided.</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>an</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>registered</td><td></td><td></td><td></td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>NOW</td><td></td><td></td><td></td><td>THEREFORE,</td><td></td><td>in</td><td></td><td></td><td>consideration</td><td></td><td></td><td></td><td>ofthe</td><td></td><td></td><td>mutual</td><td></td><td></td><td></td><td>agreements</td><td></td><td></td><td>contained</td><td></td><td></td><td></td><td>herein</td><td></td><td>and</td><td></td><td></td><td></td><td>subject</td><td></td><td></td><td>to the terms</td><td>and conditions herein</td></tr>
+  <tr><td></td><td></td><td></td><td>the</td><td>Parties</td><td></td><td></td><td></td><td>that</td><td>the</td><td></td><td></td><td></td><td></td><td>is</td><td></td><td></td><td>hereby</td><td></td><td></td><td>amended</td><td>and</td><td></td><td></td><td></td><td>supplemented</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>follows:</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>set</td><td>forth,</td><td></td><td></td><td></td><td>agree</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>1.</td><td></td><td></td><td></td><td></td><td>Lender</td><td>agrees</td><td></td><td>to</td><td></td><td></td><td>provide</td><td></td><td>an</td><td>additional</td><td></td><td></td><td></td><td>loan</td><td>to</td><td></td><td></td><td>Borrower</td><td></td><td>with</td><td></td><td></td><td>an</td><td></td><td></td><td>aggregate</td><td></td><td></td><td></td><td>principal</td><td></td><td></td><td></td><td>amount</td><td>of RMB</td><td></td><td>(the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>"Additional</td><td></td><td></td><td>Loan</td><td></td><td></td><td>").</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>2.</td><td></td><td></td><td></td><td></td><td>Borrower</td><td></td><td>confirms</td><td></td><td></td><td></td><td></td><td>that</td><td>he</td><td>has</td><td></td><td>received</td><td></td><td></td><td>the total</td><td></td><td></td><td></td><td>amount</td><td>ofthe</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Additional</td><td></td><td></td><td></td><td>Loan</td><td></td><td>and</td><td></td><td></td><td>has</td><td>invested</td><td>it into the Domestic</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td>Company</td><td></td><td>an</td><td></td><td></td><td></td><td></td><td>additional</td><td></td><td></td><td>capital</td><td></td><td></td><td></td><td>contribution.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>as</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>3.</td><td></td><td>The definition of,</td><td>and any</td><td>reference to, "Loan"</td><td>in</td><td>the Agreement shall be deemed</td><td>to include the Additional</td><td>Loan, and</td><td></td><td></td><td>the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>the</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Additional Loan</td><td>shall be</td><td>subject to same</td><td>terms</td><td>and conditions of the Loan as</td><td>provided in the Agreement.</td><td>For the</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>avoidance of doubt,</td><td>the</td><td>term ofthe Additional</td><td>Loan</td><td>shall be the same as the term</td><td>of the Loan as specified</td><td>in the</td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Agreement.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>4.</td><td></td><td></td><td></td><td>Each</td><td>Party</td><td>hereto</td><td></td><td></td><td></td><td></td><td>represents</td><td></td><td></td><td>and</td><td></td><td>warrants</td><td>to</td><td>the</td><td></td><td>other</td><td>Party</td><td></td><td></td><td>hereto that</td><td></td><td>this</td><td></td><td></td><td></td><td></td><td>Supplemental</td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td></td><td></td><td>has been duly</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>executed</td><td></td><td></td><td></td><td>and</td><td></td><td></td><td>delivered</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>valid</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>with</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>authorized,</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>by</td><td>it/he</td><td></td><td>and</td><td></td><td>constitutes</td><td></td><td></td><td>a</td><td>and</td><td></td><td>legally</td><td></td><td></td><td></td><td></td><td>binding</td><td></td><td></td><td></td><td></td><td>agreement</td><td></td><td></td><td></td><td>respect to the</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>contained</td><td></td><td></td><td>herein.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>subject</td><td>matter</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>5.</td><td>Articles</td><td>6, 7 and</td><td>8</td><td></td><td>ofthe</td><td></td><td>Agreement</td><td></td><td>are hereby</td><td></td><td></td><td></td><td>incorporated</td><td></td><td></td><td></td><td>into this</td><td></td><td></td><td></td><td></td><td>Supplemental Agreement by this reference.</td></tr>
+</table>
+
+<table>
+  <tr><td>6.</td><td>This</td><td>Supplemental</td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td>contains</td><td>the</td><td>entire</td><td></td><td></td><td>agreement</td><td></td><td></td><td></td><td>between</td><td></td><td>the</td><td></td><td></td><td></td><td></td><td>Parties</td><td>with</td><td></td><td>respect</td><td></td><td></td><td>to the</td><td>subject</td><td>matter ofthis</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>Supplemental</td><td></td><td></td><td></td><td>Agreement</td><td></td><td>and</td><td>supersedes</td><td>and</td><td></td><td></td><td></td><td>extinguishes</td><td>all</td><td></td><td></td><td>prior</td><td></td><td></td><td></td><td>agreement</td><td></td><td></td><td>and</td><td></td><td></td><td></td><td>understandings,</td><td></td><td></td><td>oral or</td><td>written, with</td></tr>
+  <tr><td></td><td>respect</td><td>to such</td><td></td><td>matter.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>7.</td><td></td><td></td><td>As</td><td></td><td>amended</td><td></td><td>and</td><td></td><td></td><td></td><td></td><td>supplemented</td><td></td><td></td><td>hereby,</td><td></td><td></td><td>the terms</td><td></td><td></td><td>and</td><td>conditions</td><td></td><td></td><td></td><td>and</td><td></td><td></td><td></td><td>all</td><td>the</td><td></td><td></td><td>provisions</td><td></td><td></td><td></td><td>of the</td><td>Agreement are and will</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td>remain</td><td>in</td><td>full</td><td></td><td>force</td><td></td><td></td><td>and</td><td>effect.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>https://www.sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396_1ex4d52.htm</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table><tr><td>7/8</td></tr></table>
+
+==============================
+PAGE 8
+==============================
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>1ex4d52.htm</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>sec.gov/Archivesledgar/data/1110646/000110465918025392/a18-5396</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>03/02/2026</td><td></td><td></td><td></td><td></td><td></td><td>10:51</td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>8.</td><td></td><td></td><td>This</td><td>Supplemental</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement</td><td></td><td>may be</td><td></td><td></td><td>executed</td><td></td><td></td><td>in one or</td><td>more</td><td></td><td>counterparts,</td><td></td><td></td><td>each</td><td></td><td>of</td><td></td><td></td><td>which</td><td></td><td>shall</td><td></td><td>be deemed to</td><td>be an</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>original</td><td></td><td>instrument</td><td></td><td></td><td></td><td></td><td></td><td>by</td><td>the</td><td>Parties</td><td>executing</td><td></td><td></td><td></td><td></td><td>such</td><td>counterpart,</td><td>but</td><td>all</td><td>of</td><td></td><td>which</td><td></td><td>shall</td><td>be</td><td></td><td></td><td></td><td></td><td>considered</td><td></td><td>one and the</td><td>same</td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td>instrument.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>[Signature</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>pagefollows]</td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>[Signature</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>pagefollows]</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td>IN WITNESS</td><td>WHEREOF,</td><td></td><td>this Supplemental</td><td>Agreement</td><td>has been</td><td></td><td></td><td>signed</td><td>by the</td><td></td><td>Parties</td><td></td><td>hereto as of the date first written above.</td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>Lender:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>NetEase</td><td></td><td></td><td></td><td></td><td></td><td></td><td>Youdao</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Information</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Technology</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>(Beijing)</td><td></td><td></td><td></td><td></td><td></td><td>Co.,</td><td></td><td></td><td></td><td></td><td>Ltd.</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>Borrower:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td>Borrower:</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Feng</td><td></td><td></td><td></td><td></td><td>Zhou</td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td>[Signature</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>page</td><td></td><td></td><td></td><td>to</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Supplemental</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>Agreement]</td><td></td><td></td><td></td><td></td></tr>
+</table>
+
+<table>
+  <tr><td></td><td></td><td></td><td></td><td>https://www.sec.gov/Archivesledgar/data/111</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>6 04 4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>46/000110465918025392/a18-5396_1ex4d52.htm</td><td></td></tr>
+</table>
+
+<table><tr><td>8/8</td></tr></table>

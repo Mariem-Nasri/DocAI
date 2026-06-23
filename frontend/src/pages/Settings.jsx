@@ -10,7 +10,7 @@ import { updateProfile }        from '../services/auth'
 
 // ── Pipeline config (localStorage only) ──────────────────────────────────────
 const PIPELINE_DEFAULTS = {
-  backend:                        'groq',
+  backend:                        'ollama',
   groq_api_key:                   '',
   ollama_model:                   'phi3.5:latest',
   embedding_confidence_threshold:  0.82,

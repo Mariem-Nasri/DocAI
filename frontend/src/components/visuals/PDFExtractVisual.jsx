@@ -353,21 +353,6 @@ export default function PDFExtractVisual() {
           })}
         </div>
       </div>
-
-      {/* Tech badges */}
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12 }}>
-        {['DeepDoctection', 'DocTr OCR', 'Groq LLaMA'].map(t => (
-          <span key={t} style={{
-            fontSize: 8.5, fontWeight: 600,
-            color: 'rgba(0,255,136,0.5)',
-            background: 'rgba(0,255,136,0.05)',
-            border: '1px solid rgba(0,255,136,0.12)',
-            borderRadius: 4, padding: '2px 8px',
-          }}>
-            {t}
-          </span>
-        ))}
-      </div>
     </div>
   )
 }

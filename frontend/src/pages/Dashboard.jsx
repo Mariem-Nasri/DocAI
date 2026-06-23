@@ -285,7 +285,7 @@ export default function Dashboard() {
                     <td><StatusBadge status={doc.status} /></td>
                     <td>
                       {doc.avg_confidence != null
-                        ? <ConfidenceBadge score={doc.avg_confidence} />
+                        ? <ConfidenceBadge score={doc.avg_confidence} value={doc.avg_confidence} />
                         : <span style={{ color: '#adb5bd', fontSize: 12 }}>—</span>
                       }
                     </td>

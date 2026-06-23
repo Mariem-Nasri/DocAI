@@ -17,6 +17,7 @@
     {"keyName": "Gross Total",        "keyNameDescription": "Total amount due including tax",                     "expectedFormat": "currency"},
     {"keyName": "VAT Rate",           "keyNameDescription": "VAT percentage applied (e.g. 10%)",                 "expectedFormat": "percentage"},
     {"keyName": "Number of Items",    "keyNameDescription": "Total number of line items on the invoice",         "expectedFormat": "number"},
-    {"keyName": "Payment Terms",      "keyNameDescription": "Payment conditions or due date",                    "expectedFormat": "text"}
+    {"keyName": "Payment Terms",      "keyNameDescription": "Payment conditions or due date",                    "expectedFormat": "text"},
+    {"keyName": "Line Items",         "keyNameDescription": "All rows from the ITEMS table. Return a JSON array where each element is an object with fields: no (row number), description, qty (quantity as number), unit, net_price (number), net_worth (number), vat_pct (e.g. '10%'), gross_worth (number). Use dot as decimal separator.", "expectedFormat": "table"}
   ]
 }

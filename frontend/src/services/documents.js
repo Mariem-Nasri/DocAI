@@ -49,6 +49,21 @@ export async function reanalyzeDocument(docId) {
   return data
 }
 
+/**
+ * Re-run extraction on an already-processed document with a different key set.
+ * Reuses the cached OCR text — only the agent extraction phase re-runs.
+ * @param {string} docId
+ * @param {{ docSubtype?: string, extraKeys?: object[], notifyEmail?: boolean }} opts
+ */
+export async function reprocessDocument(docId, { docSubtype, extraKeys, notifyEmail = false } = {}) {
+  const { data } = await api.post(`/documents/${docId}/reprocess`, {
+    doc_subtype:  docSubtype  ?? null,
+    extra_keys:   extraKeys   ?? null,
+    notify_email: notifyEmail,
+  })
+  return data
+}
+
 // ── List ──────────────────────────────────────────────────────────────────────
 /**
  * Fetch all documents with optional filters.

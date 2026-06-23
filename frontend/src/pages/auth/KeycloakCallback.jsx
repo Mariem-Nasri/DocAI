@@ -30,23 +30,23 @@ export default function KeycloakCallback() {
     }
 
     if (!code) {
-      const msg = 'No authorization code returned by Keycloak'
+      const msg = 'No authorization code returned'
       console.error('[KeycloakCallback]', msg)
       setError(msg)
       return
     }
 
-    setStatus('Fetching tokens from Keycloak…')
+    setStatus('Fetching tokens…')
 
     exchangeCodeForTokens(code, state)
       .then(({ accessToken, user }) => {
         console.log('[KeycloakCallback] success, user:', user)
         setAuth(accessToken, user)
-        toast.success('Signed in via Keycloak')
+        toast.success('Signed in')
         navigate('/dashboard')
       })
       .catch(err => {
-        const msg = err.message || 'Keycloak authentication failed'
+        const msg = err.message || 'Authentication failed'
         console.error('[KeycloakCallback] token exchange error:', err)
         setError(msg)
       })
@@ -66,7 +66,7 @@ export default function KeycloakCallback() {
         }}>
           <div style={{ fontSize: 40, marginBottom: 16 }}>⚠️</div>
           <div style={{ fontSize: 18, fontWeight: 700, color: '#f87171', marginBottom: 12 }}>
-            Keycloak login failed
+            Sign in failed
           </div>
           <div style={{
             fontSize: 13, color: '#e2e8f0', background: 'rgba(239,68,68,0.1)',
@@ -103,7 +103,7 @@ export default function KeycloakCallback() {
       <div style={{ textAlign: 'center', color: '#e2e8f0' }}>
         <div style={{ fontSize: 40, marginBottom: 16 }}>🔐</div>
         <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 8 }}>
-          Signing in with Keycloak…
+          Signing in…
         </div>
         <div style={{ color: '#64748b', fontSize: 14 }}>{status}</div>
       </div>

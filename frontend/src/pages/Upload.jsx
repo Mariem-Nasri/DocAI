@@ -202,8 +202,6 @@ export default function Upload() {
     return parsedKeys.length
   }
 
-  const [notifyEmail, setNotifyEmail] = useState(false)
-
   // ── Submit ────────────────────────────────────────────────────────────────
   async function onSubmit() {
     setSubmitting(true)
@@ -212,12 +210,13 @@ export default function Upload() {
       form.append('pdf_file',        pdfFile)
       form.append('doc_subtype',     docSubtype)
       form.append('extra_keys',      JSON.stringify(resolveKeys()))
-      form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat }))
+      const _pCfg = (() => { try { return JSON.parse(localStorage.getItem('docai_pipeline_config') || '{}') } catch { return {} } })()
+      form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat, backend: _pCfg.backend || 'ollama', groq_api_key: _pCfg.groq_api_key || '' }))
       if (docNickname.trim()) form.append('doc_nickname', docNickname.trim())
 
       const { id } = await uploadDocument(form)
       toast.success(t('documentUploaded'))
-      await analyzeDocument(id, notifyEmail)
+      await analyzeDocument(id, false)
       toast.success(t('pipelineLaunched'))
       navigate('/documents')
     } catch (err) {
@@ -762,24 +761,12 @@ export default function Upload() {
             {t('next')} <i className="ti ti-arrow-right ms-1" />
           </button>
         ) : (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 10 }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, color: '#94a3b8', userSelect: 'none' }}>
-              <input
-                type="checkbox"
-                checked={notifyEmail}
-                onChange={e => setNotifyEmail(e.target.checked)}
-                style={{ width: 15, height: 15, accentColor: '#00a76f', cursor: 'pointer' }}
-              />
-              <i className="ti ti-mail" style={{ fontSize: 14, color: notifyEmail ? '#00a76f' : '#64748b' }} />
-              {t('notifyByEmail')}
-            </label>
-            <button className="btn btn-primary px-4" onClick={onSubmit} disabled={submitting}>
-              {submitting
-                ? <><span className="spinner-border spinner-border-sm me-2" />{t('loading')}</>
-                : <><i className="ti ti-rocket me-1" />{t('launchExtraction')}</>
-              }
-            </button>
-          </div>
+          <button className="btn btn-primary px-4" onClick={onSubmit} disabled={submitting}>
+            {submitting
+              ? <><span className="spinner-border spinner-border-sm me-2" />{t('loading')}</>
+              : <><i className="ti ti-rocket me-1" />{t('launchExtraction')}</>
+            }
+          </button>
         )}
       </div>
     </div>
