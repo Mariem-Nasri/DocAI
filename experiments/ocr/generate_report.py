@@ -11,9 +11,9 @@ Produces:
   - Visual summary charts
 
 USAGE:
-    python ocr/generate_report.py --json benchmark_results.json
-    python ocr/generate_report.py --json benchmark_*.json --output report.md
-    python ocr/generate_report.py --all --format markdown latex html
+    python experiments/ocr/generate_report.py --json benchmark_results.json
+    python experiments/ocr/generate_report.py --json benchmark_*.json --output report.md
+    python experiments/ocr/generate_report.py --all --format markdown latex html
 
 ═══════════════════════════════════════════════════════════════════════════════
 """

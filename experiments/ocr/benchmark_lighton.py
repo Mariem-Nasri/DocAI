@@ -9,8 +9,8 @@ The meaningful metrics here are:
   - TEDS                 — table-structure fidelity against the stored GT HTML
 
 Usage:
-    python ocr/benchmark_lighton.py \
-        --benchmark data/benchmark_results/full_benchmark_20260607_141118
+    python experiments/ocr/benchmark_lighton.py \
+        --benchmark experiments/benchmark_results/full_benchmark_20260607_141118
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ from pathlib import Path
 
 import pypdfium2
 
-BASE      = Path(__file__).parent.parent
+BASE      = Path(__file__).parent.parent.parent
 GT_DIR    = BASE / "data" / "gt"
 DATA_DIR  = BASE / "data" / "output"
 MAX_PAGES = 20

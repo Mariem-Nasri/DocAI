@@ -14,7 +14,7 @@ from pathlib import Path
 # Configuration
 # --------------------------------------------------------------------------- #
 
-BASE = Path(__file__).parent.parent
+BASE = Path(__file__).parent.parent.parent
 MAX_PAGES = 20   # cap large documents
 
 SCANNED_DOCS = [

@@ -92,7 +92,7 @@ sleep 1
 echo ""
 echo "  Starting backend..."
 cd "$PROJ/backend"
-PYTHONPATH="$PROJ/backend:$PROJ/pipeline:$PROJ/ocr" \
+PYTHONPATH="$PROJ/backend:$PROJ/pipeline:$PROJ/experiments/ocr" \
     TOKENIZERS_PARALLELISM=false \
     HF_HUB_DISABLE_PROGRESS_BARS=1 \
     TRANSFORMERS_VERBOSITY=error \

@@ -18,6 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt .
+COPY pipeline/requirements.txt ./pipeline-requirements.txt
 
 # Install heavy ML deps first, one at a time, to avoid OOM during build
 RUN --mount=type=cache,target=/root/.cache/pip \
@@ -38,6 +39,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # Remaining requirements (fast, no large builds)
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install -r requirements.txt
+
+# Pipeline deps (sentence-transformers, groq, pandas, etc.) — backend imports
+# pipeline/run_pipeline.py at runtime via pipeline_runner.py, so they must be
+# installed in this image too, not just in local dev environments.
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --no-compile -r pipeline-requirements.txt
 
 COPY backend/ .
 

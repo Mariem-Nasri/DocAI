@@ -26,9 +26,9 @@ Metrics: Speed, Accuracy, Output Quality, Memory Usage, Format Support
 Output: JSON, HTML Report, CSV Comparison Table
 
 USAGE:
-    python ocr/benchmark_all_models.py --pdf path/to/test.pdf
-    python ocr/benchmark_all_models.py --pdf data/input/Test2.pdf --models glmocr tesseract
-    python ocr/benchmark_all_models.py --image path/to/image.png --output ./benchmark_results
+    python experiments/ocr/benchmark_all_models.py --pdf path/to/test.pdf
+    python experiments/ocr/benchmark_all_models.py --pdf data/input/Test2.pdf --models glmocr tesseract
+    python experiments/ocr/benchmark_all_models.py --image path/to/image.png --output ./benchmark_results
 
 ═══════════════════════════════════════════════════════════════════════════════
 """
@@ -46,7 +46,7 @@ from typing import Dict, List, Tuple, Optional
 import importlib.util
 
 # Add project root to path for imports
-PROJECT_ROOT = Path(__file__).parent.parent
+PROJECT_ROOT = Path(__file__).parent.parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
@@ -54,7 +54,7 @@ if str(PROJECT_ROOT) not in sys.path:
 # CONFIGURATION
 # ─────────────────────────────────────────────────────────────────────────────
 
-OUTPUT_DIR = Path(__file__).parent.parent / "data" / "benchmark_results"
+OUTPUT_DIR = Path(__file__).parent.parent.parent / "experiments" / "benchmark_results"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MODELS = {
@@ -370,7 +370,7 @@ class LightOnBenchmark(OCRBenchmark):
             return False
 
     def _local_available(self) -> bool:
-        local_path = Path(__file__).parent.parent / "archive" / "lighton_runner.py"
+        local_path = Path(__file__).parent.parent.parent / "archive" / "lighton_runner.py"
         if not local_path.exists():
             return False
         try:
@@ -401,7 +401,7 @@ class LightOnBenchmark(OCRBenchmark):
                 elapsed = time.time() - t0
                 text = resp.json().get("text", "")
             else:
-                local_path = Path(__file__).parent.parent / "archive" / "lighton_runner.py"
+                local_path = Path(__file__).parent.parent.parent / "archive" / "lighton_runner.py"
                 module = import_module_from_path("lighton_runner", local_path)
                 run_ocr = getattr(module, "run_ocr")
 
@@ -818,14 +818,14 @@ class NeoxieBenchmark(OCRBenchmark):
     """Neoxie pdf2md benchmark."""
 
     def check_availability(self) -> bool:
-        repos_path = Path(__file__).parent.parent / "repos" / "pdf-to-md-by-local-glmocr"
+        repos_path = Path(__file__).parent.parent.parent / "repos" / "pdf-to-md-by-local-glmocr"
         return repos_path.exists()
 
     def run(self, input_path: Path) -> Tuple[bool, str]:
         try:
             print(f"    {CYAN}→ Running Neoxie pdf2md...{RESET}")
 
-            repos_path = Path(__file__).parent.parent / "repos" / "pdf-to-md-by-local-glmocr"
+            repos_path = Path(__file__).parent.parent.parent / "repos" / "pdf-to-md-by-local-glmocr"
             result = subprocess.run(
                 [sys.executable, str(repos_path / "pdf2md.py"), str(input_path)],
                 capture_output=True,
@@ -1183,9 +1183,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python ocr/benchmark_all_models.py --pdf data/input/Test2.pdf
-  python ocr/benchmark_all_models.py --pdf test.pdf --models glmocr lighton
-  python ocr/benchmark_all_models.py --image image.png --output ./results
+  python experiments/ocr/benchmark_all_models.py --pdf data/input/Test2.pdf
+  python experiments/ocr/benchmark_all_models.py --pdf test.pdf --models glmocr lighton
+  python experiments/ocr/benchmark_all_models.py --image image.png --output ./results
         """,
     )
 

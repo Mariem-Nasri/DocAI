@@ -4,8 +4,8 @@ Run DeepDoctection on the benchmark corpus, extract HTML tables via dp.tables[i]
 and compute TEDS against the LightOn ground truth.
 
 Usage:
-    python ocr/deepdoc_teds.py \
-        --benchmark data/benchmark_results/full_benchmark_20260607_141118
+    python experiments/ocr/deepdoc_teds.py \
+        --benchmark experiments/benchmark_results/full_benchmark_20260607_141118
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pypdfium2
 
-BASE       = Path(__file__).parent.parent
+BASE       = Path(__file__).parent.parent.parent
 DATA_DIR   = BASE / "data" / "output"
 GT_DIR     = BASE / "data" / "gt"
 MAX_PAGES  = 20

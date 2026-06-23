@@ -14,7 +14,7 @@ Models excluded from TEDS (no HTML table output):
   - GOT-OCR 2.0 — plain text (ocr_type="ocr" mode)
 
 Usage:
-  python ocr/compute_teds.py --benchmark data/benchmark_results/full_benchmark_20260607_141118
+  python experiments/ocr/compute_teds.py --benchmark experiments/benchmark_results/full_benchmark_20260607_141118
 """
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-BASE = Path(__file__).parent.parent
+BASE = Path(__file__).parent.parent.parent
 
 # ─────────────────────────────────────────────────────────────────────────────
 # HTML table extractor  (works for both LightOn GT and GLM-OCR output)

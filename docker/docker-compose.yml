@@ -33,7 +33,7 @@ services:
     volumes:
       - ../backend:/app
       - ../pipeline:/pipeline
-      - ../ocr:/ocr
+      - ../experiments/ocr:/ocr
       - ../data/ocr_cache:/data/ocr_cache
       - ../backend/uploads:/app/uploads
       - doctr_models:/root/.cache/doctr

@@ -20,7 +20,7 @@ from typing import NamedTuple
 
 _MODEL   = os.environ.get("GLM_MODEL",   "glm-ocr")
 _API_URL = os.environ.get("GLM_API_URL", "https://api.z.ai/api/paas/v4/layout_parsing")
-_API_KEY = os.environ.get("GLM_API_KEY", "04875cfd3d4542ea806c264aaeca6f1f.6T1C0mB3Y6PLof4M")
+_API_KEY = os.environ.get("GLM_API_KEY", "")
 # GLM_MODE=zai  → z.ai layout_parsing endpoint (structured, bbox-aware)
 # GLM_MODE=vllm → local vLLM OpenAI-compatible endpoint (text-only, no bboxes)
 _GLM_MODE = os.environ.get("GLM_MODE", "zai")
