@@ -399,7 +399,7 @@ def build_agent_clients(backend: str = "groq",
     keep their per-agent model table).
     """
     if timeout is None:
-        timeout = 60 if backend == "groq" else 90
+        timeout = 60 if backend == "groq" else 300
 
     if backend == "ollama":
         if not is_ollama_running(base_url or OLLAMA_BASE_URL):
