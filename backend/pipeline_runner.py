@@ -542,7 +542,7 @@ def _ocr_cached_path(pdf_path: str) -> Path:
 def _run_glm(pdf_path: str, out_path: Path) -> tuple[str, int, float]:
     """Call the GLM-OCR cloud API. Returns (text, tokens, cost_usd)."""
     import sys as _sys
-    ocr_root = str(PROJ_ROOT / "ocr")
+    ocr_root = str(PROJ_ROOT / "experiments" / "ocr")
     if ocr_root not in _sys.path:
         _sys.path.insert(0, ocr_root)
     from glm_ocr import run_ocr as _glm_run_ocr
@@ -585,6 +585,7 @@ def run_full_pipeline(
     groq_api_key: str  = "",
     doc_type:     str  = "loan",
     role:         str  = "banking",
+    ollama_model: str  = "",
 ):
     docs_in_progress.inc()
     _failed_phase = "ocr"  # tracks which phase caused the error
@@ -629,7 +630,7 @@ def run_full_pipeline(
             if not regions_file.exists():
                 try:
                     import sys as _sys
-                    ocr_root = str(PROJ_ROOT / "ocr")
+                    ocr_root = str(PROJ_ROOT / "experiments" / "ocr")
                     if ocr_root not in _sys.path:
                         _sys.path.insert(0, ocr_root)
                     from glm_ocr import run_doctr_only as _run_doctr_only
@@ -833,10 +834,11 @@ def run_full_pipeline(
 
 def launch(doc_id: str, pdf_path: str, keys_path: str,
            backend: str = "groq", groq_api_key: str = "",
-           doc_type: str = "loan", role: str = "banking"):
+           doc_type: str = "loan", role: str = "banking",
+           ollama_model: str = ""):
     t = threading.Thread(
         target=run_full_pipeline,
-        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role),
+        args=(doc_id, pdf_path, keys_path, backend, groq_api_key, doc_type, role, ollama_model),
         daemon=True,
     )
     t.start()

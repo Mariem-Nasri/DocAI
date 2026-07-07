@@ -76,6 +76,20 @@ SCORE_HIGH   = 0.8
 SCORE_MEDIUM = 0.6
 OUTPUT_DIR   = Path(__file__).parent / "outputs"
 
+# Description agent gating — one extra LLM call per key whose output is only
+# shown in JSON exports. On Ollama every call is serialized on the single GPU,
+# so it adds 30-50% to per-key latency for little benefit.
+#   DOCAI_DESCRIPTION_AGENT = on | off | auto   (auto: on for groq, off for ollama)
+_DESC_MODE = os.environ.get("DOCAI_DESCRIPTION_AGENT", "auto").lower()
+
+
+def _description_enabled(client) -> bool:
+    if _DESC_MODE == "on":
+        return True
+    if _DESC_MODE == "off":
+        return False
+    return getattr(client, "backend", "groq") == "groq"
+
 
 # =============================================================================
 # OCR PHASE  (PDF → clean text via GLM-OCR or Tesseract)
@@ -337,6 +351,11 @@ def extract_one(key_def: dict,
     print(f"  Route: '{section_info['topic'][:40]}' p.{relevant_pages} → {content_type}")
 
     page_text = doc_map_agent.get_page_texts(ocr_text, relevant_pages)
+    # Cap context sent to the LLM — beyond ~10 000 chars the model hits its
+    # context window limit and the extra tokens just slow down inference.
+    MAX_PAGE_TEXT = 10_000
+    if len(page_text) > MAX_PAGE_TEXT:
+        page_text = page_text[:MAX_PAGE_TEXT]
 
     # ── Description Agent ─────────────────────────────────────────────────────
     t_desc_start = time.time()
@@ -357,28 +376,30 @@ def extract_one(key_def: dict,
 
     # Use manual executor management so a hung Groq call in the description
     # thread doesn't block the pipeline after the 30s timeout is caught.
+    run_description = _description_enabled(clients["description"])
     ex = ThreadPoolExecutor(max_workers=2)
-    desc_future = ex.submit(_run_description)
+    desc_future = ex.submit(_run_description) if run_description else None
 
     try:
         t0 = time.time()
 
+        # Parse all HTML tables on the page once — used both for the table-override
+        # routing check below AND for source-table attribution of scalar results.
+        _has_html_table   = page_text.count("<tr>") >= 2 and page_text.count("<td>") >= 4
+        _candidate_tables = table_extractor._parse_html_tables(page_text) if _has_html_table else []
+
         # If the page text contains an HTML table AND that table is actually relevant
-        # to this key (title/headers share a word with the key name), force the table
-        # path — Qwen sometimes misroutes genuine table sections as paragraph. Gated
-        # on relevance so unrelated keys (e.g. "seller") routed to the same page as a
-        # table don't get hijacked into returning the whole table.
-        _has_html_table = page_text.count("<tr>") >= 2 and page_text.count("<td>") >= 4
+        # to this key (title matches the key name), force the table path.  We match
+        # on title only — headers like "VAT [%]" appear in many tables and would
+        # cause scalar fields (e.g. "Tax Amount") to be wrongly classified as tables.
         if _has_html_table and content_type != "table":
-            _candidate_tables = table_extractor._parse_html_tables(page_text)
             _chosen_table = table_extractor._select_table_by_key(_candidate_tables, key_name, key_desc)
             if _chosen_table:
-                _key_words = set(re.split(r'\W+', (key_name + " " + (key_desc or "")).lower())) - {""}
-                _title_words  = set(re.split(r'\W+', (_chosen_table.get("title") or "").lower()))
-                _header_words = set(re.split(r'\W+', " ".join(_chosen_table.get("headers") or []).lower()))
-                if _key_words & (_title_words | _header_words):
+                _key_words   = set(re.split(r'\W+', (key_name + " " + (key_desc or "")).lower())) - {""}
+                _title_words = set(re.split(r'\W+', (_chosen_table.get("title") or "").lower())) - {""}
+                if _key_words & _title_words:
                     content_type = "table"
-                    print(f"  [pipeline] HTML table relevant to '{key_name}' — overriding content_type to 'table'")
+                    print(f"  [pipeline] HTML table title matches '{key_name}' — overriding content_type to 'table'")
 
         if content_type == "table":
             # ── Table path: HTML parse + optional rule interpretation ──────────
@@ -454,6 +475,8 @@ def extract_one(key_def: dict,
                 if broader_pages:
                     print(f"  {YELLOW}⚠ Not found in p.{relevant_pages} → trying p.{broader_pages}{RESET}")
                     broader_text = doc_map_agent.get_page_texts(ocr_text, broader_pages)
+                    if len(broader_text) > MAX_PAGE_TEXT:
+                        broader_text = broader_text[:MAX_PAGE_TEXT]
                     t_broad = time.time()
                     broad_result = terms_agent.run(
                         key_name  = key_name,
@@ -470,13 +493,16 @@ def extract_one(key_def: dict,
                         extraction_page = broad_result.get("page")
 
         # Wait for description agent (ran in parallel with extraction)
-        try:
-            desc_result = desc_future.result(timeout=30)
-        except Exception as e:
-            print(f"  {YELLOW}⚠ Description agent failed: {e}{RESET}")
+        if desc_future is not None:
+            try:
+                desc_result = desc_future.result(timeout=30)
+            except Exception as e:
+                print(f"  {YELLOW}⚠ Description agent failed: {e}{RESET}")
+                desc_result = {"definition_text": "", "source_page": None}
+            timing["description_agent"] = time.time() - t_desc_start
+            llm_calls += 1
+        else:
             desc_result = {"definition_text": "", "source_page": None}
-        timing["description_agent"] = time.time() - t_desc_start
-        llm_calls += 1
 
     finally:
         # Don't block on a hung description thread — let it finish in the background.
@@ -490,7 +516,6 @@ def extract_one(key_def: dict,
     # Passing a list through format_check() would str()-ify it into a Python
     # repr string and lose all structure.
     if isinstance(extracted_value, list):
-        conf = table_result.get("confidence", 0.85) if table_result else raw_confidence or 0.85
         return {
             "keyName":            key_name,
             "keyNameDescription": key_desc,
@@ -498,7 +523,7 @@ def extract_one(key_def: dict,
             "table_title":        table_result.get("table_title") if table_result else None,
             "headers":            table_result.get("headers", []) if table_result else [],
             "rows":               extracted_value,
-            "score":              conf if isinstance(conf, float) else 0.85,
+            "score":              raw_confidence or 0.85,
             "reason":             "Table extracted directly — validator skipped",
             "expected_format":    expected_format,
             "format_valid":       True,
@@ -538,6 +563,12 @@ def extract_one(key_def: dict,
     # ── Build result ──────────────────────────────────────────────────────────
     raw_value = validated.get("value")
 
+    # Attach source-table context when the scalar value was found inside a table
+    # cell — lets the UI display both the extracted value and the table it came from.
+    _source_table = None
+    if raw_value is not None and _candidate_tables:
+        _source_table = _find_source_table(str(raw_value), _candidate_tables)
+
     return {
         "keyName":            key_name,
         "keyNameDescription": key_desc,
@@ -551,6 +582,9 @@ def extract_one(key_def: dict,
         "rule_context":       rule_context or value_result.get("rule_context"),
         "found_in":           found_in,
         "section":            section_info.get("topic"),
+        "source_table_title":   _source_table.get("title")   if _source_table else None,
+        "source_table_headers": _source_table.get("headers") if _source_table else None,
+        "source_table_rows":    _source_table.get("rows")    if _source_table else None,
         "_debug": {
             "content_type":   content_type,
             "section_pages":  relevant_pages,
@@ -567,6 +601,54 @@ def _confidence_from_result(result: dict) -> float:
     if isinstance(conf_str, (int, float)):
         return float(conf_str)
     return conf_map.get(str(conf_str).lower(), 0.5)
+
+
+def _find_source_table(value_str: str, tables: list[dict]) -> dict | None:
+    """Return the parsed table that contains `value_str` in one of its cells.
+
+    Used to attach source-table context to scalar extractions so the UI can
+    show both the extracted value and the table it came from.
+
+    When the value appears in more than one table (e.g. a "10%" VAT rate
+    repeated on every line-item row AND in a totals/summary row), prefer the
+    table that has an explicit "Total"/"Subtotal" row — that's the summary
+    table, and matches what the terms agent was instructed to extract for
+    total/aggregate-style fields.
+    """
+    if not value_str or not tables:
+        return None
+
+    def _norm(s: str) -> str:
+        return re.sub(r'[$€£\s%,]', '', str(s)).replace(',', '.').strip()
+
+    norm_val = _norm(value_str)
+    if len(norm_val) < 3:  # skip values too short to match reliably
+        return None
+
+    matches = []
+    for table in tables:
+        for row in table.get("rows", []):
+            for cell in row.values():
+                if _norm(str(cell)) == norm_val:
+                    matches.append(table)
+                    break
+            else:
+                continue
+            break
+
+    if not matches:
+        return None
+    if len(matches) == 1:
+        return matches[0]
+
+    def _has_total_row(table: dict) -> bool:
+        return any(
+            str(row.get("", "")).strip().lower() in ("total", "subtotal", "grand total")
+            for row in table.get("rows", [])
+        )
+
+    summary_matches = [t for t in matches if _has_total_row(t)]
+    return summary_matches[0] if summary_matches else matches[0]
 
 
 # =============================================================================
@@ -633,9 +715,8 @@ def run_pipeline(ocr_path: Path, keys_path: Path,
     timer.end(f"{len(doc_map.get('sections', []))} sections identified")
 
     # ── Phase 2: Extract all keys in parallel ─────────────────────────────────
-    if backend == "groq" and max_workers > 1:
-        max_workers = 1
-        print(f"  [run_pipeline] backend=groq: forcing max_workers=1 to reduce rate-limit failures")
+    if backend == "groq" and max_workers > 3:
+        max_workers = 3  # Groq rate limiter in llm_client.py handles per-model pacing
 
     timer.start("Phase 2 — Parallel key extraction")
     print(f"\n{BOLD}{'═'*65}{RESET}")
@@ -868,7 +949,7 @@ Examples:
 
     parser.add_argument("--keys",       required=True, help="Path to keys JSON file")
     parser.add_argument("--out",        default=str(OUTPUT_DIR / "results.json"))
-    parser.add_argument("--backend",    default="ollama", choices=["ollama"],
+    parser.add_argument("--backend",    default="ollama", choices=["ollama", "groq"],
                         help="LLM backend for extraction agents (default: ollama)")
     parser.add_argument("--doc-type",   default="loan",
                         choices=["loan", "isda", "invoice", "compliance_report"],

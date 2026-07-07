@@ -79,15 +79,20 @@ AGENT_MAX_TOKENS = {
 }
 
 # ── Per-agent context window lengths (tokens) ─────────────────────────────────
+# Ollama reloads the model whenever num_ctx changes between calls to the same
+# model — keep every agent used inside the Phase 2 per-key loop (tables, rules,
+# terms, description, validator) on the same value so the model stays resident
+# for the whole loop instead of reloading on every key. doc_map/all_terms/
+# all_rules only run once (Phase 1) so a different value there costs one reload.
 AGENT_CTX = {
-    "doc_map":     16384,
-    "all_terms":   16384,
-    "all_rules":   16384,
+    "doc_map":     8192,   # unified with Phase-2 agents — avoids Ollama model reload
+    "all_terms":   8192,
+    "all_rules":   8192,
     "tables":      8192,
     "rules":       8192,
     "terms":       8192,
-    "description": 4096,
-    "validator":   4096,
+    "description": 8192,
+    "validator":   8192,
     "fallback":    8192,
 }
 
@@ -149,7 +154,12 @@ class LLMClient:
                  model: str = None,
                  base_url: str = None,
                  timeout: int = 60,
-                 max_retries: int = 8):
+                 max_retries: int = None):
+        if max_retries is None:
+            # Ollama retries don't wait for a rate-limit window to clear like Groq's
+            # do — a stuck local call just repeats the same multi-minute timeout, so
+            # keep retries low. Groq's higher count absorbs transient 429s/5xx.
+            max_retries = 8 if backend == "groq" else 3
         self.backend     = backend.lower()
         self.agent       = agent
         self.timeout     = timeout
@@ -198,9 +208,10 @@ class LLMClient:
                     pass
 
         print(f"  [llm:{self.agent}] {YELLOW}⚠ JSON parse failed — retrying{RESET}")
-        # Respect the model's rate-limit gap before retrying to avoid a 429
-        min_gap = _GROQ_MIN_INTERVAL.get(self.model, _GROQ_DEFAULT_INTERVAL)
-        time.sleep(min_gap)
+        if self.backend == "groq":
+            # Respect the model's rate-limit gap before retrying to avoid a 429
+            min_gap = _GROQ_MIN_INTERVAL.get(self.model, _GROQ_DEFAULT_INTERVAL)
+            time.sleep(min_gap)
         strict = (prompt + "\n\nIMPORTANT: Output ONLY raw JSON. "
                   "No markdown, no explanation, no text before/after the JSON object.")
         raw2 = self.chat(strict, max_tokens)
@@ -322,6 +333,11 @@ class LLMClient:
                 {"role": "user",   "content": prompt},
             ],
             "stream": False,
+            # Keep the model resident in VRAM between calls — a full pipeline run
+            # makes dozens of sequential calls to the same model, and Ollama's
+            # default 5-minute keep_alive can expire during the OCR phase or a
+            # slow key, forcing an avoidable cold reload on the next call.
+            "keep_alive": "30m",
             "options": {
                 "num_predict": max_tokens,
                 "temperature": temperature,
@@ -349,6 +365,14 @@ class LLMClient:
 
             except requests.exceptions.HTTPError as e:
                 last_err = e
+                status = e.response.status_code if e.response is not None else 0
+                if status == 404:
+                    # Model not found — permanent error, retrying won't help.
+                    raise RuntimeError(
+                        f"[{self.agent}] Ollama model '{self.model}' is not installed.\n"
+                        f"Install it with:  ollama pull {self.model}\n"
+                        f"Installed models: {', '.join(list_local_models(self.base_url)) or '(none)'}"
+                    ) from e
                 print(f"  [llm:{self.agent}] {RED}✗ attempt {attempt+1} failed: {e}{RESET}")
 
             except requests.exceptions.Timeout:
@@ -366,25 +390,48 @@ class LLMClient:
 
 def build_agent_clients(backend: str = "groq",
                         base_url: str = None,
-                        timeout: int = None) -> dict[str, LLMClient]:
-    if timeout is None:
-        timeout = 60 if backend == "groq" else 300
+                        timeout: int = None,
+                        model: str = None) -> dict[str, LLMClient]:
+    """Build one LLMClient per agent.
 
-    if backend == "ollama" and not is_ollama_running(base_url or OLLAMA_BASE_URL):
-        raise RuntimeError(
-            f"Ollama is not running at {base_url or OLLAMA_BASE_URL}.\n"
-            "Start it with:  ollama serve"
-        )
+    model — optional override: for ollama it replaces OLLAMA_MODEL for every
+    agent (all agents share one local model); for groq it is ignored (agents
+    keep their per-agent model table).
+    """
+    if timeout is None:
+        timeout = 60 if backend == "groq" else 90
+
+    if backend == "ollama":
+        if not is_ollama_running(base_url or OLLAMA_BASE_URL):
+            raise RuntimeError(
+                f"Ollama is not running at {base_url or OLLAMA_BASE_URL}.\n"
+                "Start it with:  ollama serve"
+            )
+        # Validate the requested model against what's actually installed —
+        # a stale saved setting (e.g. an uninstalled model name) would
+        # otherwise 404 on every single chat call and fail the whole pipeline.
+        installed = list_local_models(base_url or OLLAMA_BASE_URL)
+        if installed:
+            if model and model not in installed:
+                fallback = OLLAMA_MODEL if OLLAMA_MODEL in installed else installed[0]
+                print(f"  {YELLOW}[llm] ⚠ requested model '{model}' is not installed "
+                      f"(available: {', '.join(installed)}) — falling back to '{fallback}'{RESET}")
+                model = fallback
+            elif not model and OLLAMA_MODEL not in installed:
+                model = installed[0]
+                print(f"  {YELLOW}[llm] ⚠ default model '{OLLAMA_MODEL}' is not installed "
+                      f"— falling back to '{model}'{RESET}")
 
     print(f"\n  Initialising LLM clients (backend={backend}):")
 
-    agents_to_build = ["doc_map", "rules", "terms", "description",
+    agents_to_build = ["doc_map", "tables", "rules", "terms", "description",
                        "validator", "all_terms", "all_rules"]
     clients = {}
     for agent_name in agents_to_build:
         clients[agent_name] = LLMClient(
             backend  = backend,
             agent    = agent_name,
+            model    = model if backend == "ollama" else None,
             base_url = base_url,
             timeout  = timeout,
         )
@@ -403,17 +450,18 @@ _cache_lock = threading.Lock()
 
 def get_or_build_clients(backend: str = "groq",
                          base_url: str = None,
-                         timeout: int = None) -> dict[str, LLMClient]:
+                         timeout: int = None,
+                         model: str = None) -> dict[str, LLMClient]:
     """
     Returns a cached set of agent clients for the given backend config.
-    Clients are built only once per (backend, base_url, timeout) combination
-    so that repeated API calls do not re-initialize the LLM stack.
+    Clients are built only once per (backend, base_url, timeout, model)
+    combination so that repeated API calls do not re-initialize the LLM stack.
     """
-    key = f"{backend}:{base_url or ''}:{timeout or ''}"
+    key = f"{backend}:{base_url or ''}:{timeout or ''}:{model or ''}"
     with _cache_lock:
         if key not in _client_cache:
             _client_cache[key] = build_agent_clients(
-                backend=backend, base_url=base_url, timeout=timeout
+                backend=backend, base_url=base_url, timeout=timeout, model=model
             )
         return _client_cache[key]
 
