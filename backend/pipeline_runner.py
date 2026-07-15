@@ -487,14 +487,26 @@ def _annotate_with_bboxes(results: list[dict], pdf_path: str) -> None:
             if not candidate_regions:
                 continue
 
-            # 1. Try word-level doctr bbox
-            word_bbox = _find_word_bbox(str_value, candidate_regions)
+            # 1. Try word-level doctr bbox with various text fallbacks
+            word_bbox = None
+            for query in [result.get("value_original"), str_value, result.get("value_raw")]:
+                if query:
+                    word_bbox = _find_word_bbox(str(query), candidate_regions)
+                    if word_bbox:
+                        break
+
             if word_bbox:
                 result["highlight"] = {"page": candidate, "bbox": word_bbox}
                 break
 
             # 2. Fall back to block-level match + content-weighted position estimate
-            idx = _match_region_index(str_value, candidate_regions)
+            idx = None
+            for query in [result.get("value_original"), str_value, result.get("value_raw")]:
+                if query:
+                    idx = _match_region_index(str(query), candidate_regions)
+                    if idx is not None:
+                        break
+
             if idx is None:
                 continue
 

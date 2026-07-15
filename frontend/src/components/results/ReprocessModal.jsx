@@ -55,6 +55,38 @@ export default function ReprocessModal({ docId, currentSubtype, onClose, onLaunc
     setCustomFields(f => f.filter(x => x.id !== id))
   }
 
+  function handleJsonUpload(e) {
+    const file = e.target.files?.[0]
+    if (!file) return
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result)
+        const list = Array.isArray(parsed) ? parsed : parsed.keys
+        if (!Array.isArray(list)) throw new Error('Expected an array or { "keys": [...] }')
+        const parsedFields = list
+          .filter(k => k?.keyName)
+          .map((k, i) => ({
+            id: Date.now() + i,
+            keyName: String(k.keyName).trim(),
+            keyNameDescription: k.keyNameDescription || '',
+          }))
+        if (parsedFields.length === 0) throw new Error('No valid fields found in file')
+        // Add to the existing custom fields, skipping ones already present by name.
+        setCustomFields(f => {
+          const existingNames = new Set(f.map(x => x.keyName.trim().toLowerCase()))
+          const additions = parsedFields.filter(x => !existingNames.has(x.keyName.toLowerCase()))
+          return [...additions, ...f]
+        })
+        toast.success(`Loaded ${parsedFields.length} field(s) from JSON`)
+      } catch (err) {
+        toast.error(`Invalid JSON file: ${err.message}`)
+      }
+    }
+    reader.readAsText(file)
+    e.target.value = ''  // allow re-selecting the same file
+  }
+
   function resolveKeys() {
     if (fieldMode === 'template') {
       return templateFields
@@ -210,7 +242,11 @@ export default function ReprocessModal({ docId, currentSubtype, onClose, onLaunc
           {/* ── Custom mode ── */}
           {fieldMode === 'custom' && (
             <div>
-              <div className="d-flex justify-content-end mb-2">
+              <div className="d-flex justify-content-end gap-2 mb-2">
+                <label className="btn btn-sm btn-outline-secondary mb-0" style={{ cursor: 'pointer' }}>
+                  <i className="ti ti-upload me-1" />Upload JSON
+                  <input type="file" accept=".json,application/json" hidden onChange={handleJsonUpload} />
+                </label>
                 <button className="btn btn-sm btn-primary" onClick={addCustomField}>
                   <i className="ti ti-plus me-1" />Add field
                 </button>

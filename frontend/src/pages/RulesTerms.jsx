@@ -36,6 +36,8 @@ export default function RulesTerms() {
   const cancelRef   = useRef(false)
   const [stopping, setStopping] = useState(false)
 
+  const [activeTab,     setActiveTab]     = useState('terms')
+
   // ── Load completed documents ──────────────────────────────────────────────
   useEffect(() => {
     getDocuments({ filter: 'completed', limit: 100 })
@@ -129,6 +131,10 @@ export default function RulesTerms() {
     (!q || t.term.toLowerCase().includes(q) || t.definition.toLowerCase().includes(q))
   )
 
+  const rules = (data?.rules ?? []).filter(r =>
+    (!q || r.rule_name.toLowerCase().includes(q) || r.condition.toLowerCase().includes(q) || (r.category && r.category.toLowerCase().includes(q)))
+  )
+
   return (
     <div>
       <PageHeader
@@ -169,6 +175,10 @@ export default function RulesTerms() {
                     <div style={{ padding: '8px 16px', borderRadius: 8, background: 'rgba(0,167,111,0.1)', border: '1px solid rgba(0,167,111,0.2)', textAlign: 'center', minWidth: 80 }}>
                       <div style={{ fontSize: 22, fontWeight: 700, color: '#00a76f' }}>{data.total_terms}</div>
                       <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Terms</div>
+                    </div>
+                    <div style={{ padding: '8px 16px', borderRadius: 8, background: 'rgba(124,58,237,0.1)', border: '1px solid rgba(124,58,237,0.2)', textAlign: 'center', minWidth: 80 }}>
+                      <div style={{ fontSize: 22, fontWeight: 700, color: '#7c3aed' }}>{data.total_rules ?? 0}</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Rules</div>
                     </div>
                   </div>
                 </div>
@@ -233,60 +243,148 @@ export default function RulesTerms() {
       {/* ── Content ── */}
       {data && !loading && (
         <>
-          {/* Search */}
-          <div className="d-flex align-items-center gap-3 mb-3 flex-wrap">
-            <div className="search-bar-wrap" style={{ flex: 1, minWidth: 220 }}>
+          {/* Search & Tabs */}
+          <div className="d-flex align-items-center justify-content-between gap-3 mb-3 flex-wrap">
+            {/* Tabs Selector */}
+            <div className="d-flex gap-2">
+              <button
+                className={`btn btn-sm ${activeTab === 'terms' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                onClick={() => setActiveTab('terms')}
+                style={{ borderRadius: 8, padding: '8px 16px', fontWeight: 600, fontSize: 13 }}
+              >
+                <i className="ti ti-book me-1" />
+                Terms ({terms.length})
+              </button>
+              <button
+                className={`btn btn-sm ${activeTab === 'rules' ? 'btn-primary' : 'btn-outline-secondary'}`}
+                onClick={() => setActiveTab('rules')}
+                style={{ borderRadius: 8, padding: '8px 16px', fontWeight: 600, fontSize: 13 }}
+              >
+                <i className="ti ti-scale me-1" />
+                Rules ({rules.length})
+              </button>
+            </div>
+
+            <div className="search-bar-wrap" style={{ flex: 1, maxWidth: 300, minWidth: 200 }}>
               <i className="ti ti-search" />
               <input
                 type="text"
                 className="form-control"
-                placeholder="Search terms..."
+                placeholder={activeTab === 'terms' ? "Search terms..." : "Search rules..."}
                 value={search}
                 onChange={e => setSearch(e.target.value)}
               />
             </div>
           </div>
 
-          {/* ── Terms section ── */}
-          <div className="card">
-            <div className="card-header d-flex align-items-center gap-2">
-              <i className="ti ti-book text-primary-app" />
-              <span style={{ fontWeight: 600 }}>Agreement Terms — {data.name}</span>
-              <span className="badge bg-primary ms-1" style={{ fontSize: 11 }}>{terms.length}</span>
-            </div>
-            <div className="card-body">
-              {terms.length === 0 ? (
-                <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
-                  <i className="ti ti-book" style={{ fontSize: 40, opacity: 0.25, display: 'block', marginBottom: 10 }} />
-                  <p style={{ fontSize: 13 }}>{search ? 'No terms match your search.' : 'No defined terms found in this document.'}</p>
-                </div>
-              ) : (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))', gap: 12 }}>
-                  {terms.map((t, i) => (
-                    <div key={i} style={{
-                      padding: '14px 16px',
-                      background: 'rgba(255,255,255,0.02)',
-                      border: '1px solid var(--border-color)',
-                      borderRadius: 10,
-                    }}>
-                      <div className="d-flex align-items-center justify-content-between mb-2 gap-2">
-                        <span style={{ fontWeight: 700, fontSize: 14 }}>{t.term}</span>
-                        <PagePill page={t.page} />
-                      </div>
-                      <p style={{
-                        fontSize: 13, color: 'var(--text-secondary)',
-                        margin: 0, lineHeight: 1.65,
-                        borderLeft: '2px solid rgba(0,167,111,0.4)',
-                        paddingLeft: 10,
+          {/* ── Terms tab ── */}
+          {activeTab === 'terms' && (
+            <div className="card">
+              <div className="card-header d-flex align-items-center gap-2">
+                <i className="ti ti-book text-primary-app" />
+                <span style={{ fontWeight: 600 }}>Agreement Terms — {data.name}</span>
+                <span className="badge bg-primary ms-1" style={{ fontSize: 11 }}>{terms.length}</span>
+              </div>
+              <div className="card-body">
+                {terms.length === 0 ? (
+                  <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
+                    <i className="ti ti-book" style={{ fontSize: 40, opacity: 0.25, display: 'block', marginBottom: 10 }} />
+                    <p style={{ fontSize: 13 }}>{search ? 'No terms match your search.' : 'No defined terms found in this document.'}</p>
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))', gap: 12 }}>
+                    {terms.map((t, i) => (
+                      <div key={i} style={{
+                        padding: '14px 16px',
+                        background: 'rgba(255,255,255,0.02)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: 10,
                       }}>
-                        {t.definition}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                        <div className="d-flex align-items-center justify-content-between mb-2 gap-2">
+                          <span style={{ fontWeight: 700, fontSize: 14 }}>{t.term}</span>
+                          <PagePill page={t.page} />
+                        </div>
+                        <p style={{
+                          fontSize: 13, color: 'var(--text-secondary)',
+                          margin: 0, lineHeight: 1.65,
+                          borderLeft: '2px solid rgba(0,167,111,0.4)',
+                          paddingLeft: 10,
+                        }}>
+                          {t.definition}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* ── Rules tab ── */}
+          {activeTab === 'rules' && (
+            <div className="card">
+              <div className="card-header d-flex align-items-center gap-2">
+                <i className="ti ti-scale text-primary-app" style={{ color: '#7c3aed' }} />
+                <span style={{ fontWeight: 600 }}>Agreement Rules — {data.name}</span>
+                <span className="badge bg-primary ms-1" style={{ fontSize: 11, background: '#7c3aed' }}>{rules.length}</span>
+              </div>
+              <div className="card-body">
+                {rules.length === 0 ? (
+                  <div className="text-center py-5" style={{ color: 'var(--text-secondary)' }}>
+                    <i className="ti ti-scale" style={{ fontSize: 40, opacity: 0.25, display: 'block', marginBottom: 10 }} />
+                    <p style={{ fontSize: 13 }}>{search ? 'No rules match your search.' : 'No financial rules or covenants found in this document.'}</p>
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(420px, 1fr))', gap: 12 }}>
+                    {rules.map((r, i) => (
+                      <div key={i} style={{
+                        padding: '14px 16px',
+                        background: 'rgba(255,255,255,0.02)',
+                        border: '1px solid var(--border-color)',
+                        borderRadius: 10,
+                      }}>
+                        <div className="d-flex align-items-center justify-content-between mb-2 gap-2">
+                          <span style={{ fontWeight: 700, fontSize: 14 }}>{r.rule_name}</span>
+                          <div className="d-flex align-items-center gap-2">
+                            {r.category && (
+                              <span style={{
+                                fontSize: 10,
+                                fontWeight: 600,
+                                textTransform: 'uppercase',
+                                padding: '2px 6px',
+                                borderRadius: 4,
+                                background: 'rgba(124,58,237,0.15)',
+                                color: '#a78bfa'
+                              }}>
+                                {r.category}
+                              </span>
+                            )}
+                            <PagePill page={r.page} />
+                          </div>
+                        </div>
+                        <p style={{
+                          fontSize: 13, color: 'var(--text-secondary)',
+                          margin: '0 0 8px 0', lineHeight: 1.65,
+                          borderLeft: '2px solid rgba(124,58,237,0.4)',
+                          paddingLeft: 10,
+                        }}>
+                          {r.condition}
+                        </p>
+                        {r.threshold && (
+                          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
+                            <span style={{ fontWeight: 600, color: 'var(--text-primary)' }}>Threshold:</span>
+                            <span style={{ background: 'rgba(255,255,255,0.05)', padding: '1px 6px', borderRadius: 4, border: '1px solid var(--border-color)', fontSize: 11.5 }}>
+                              {r.threshold}
+                            </span>
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </>
       )}
     </div>

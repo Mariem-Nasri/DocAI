@@ -117,7 +117,7 @@ def get_current_user(token: str) -> dict:
                 "name":            name,
                 "role":            role,
                 "hashed_password": "",          # no local password — SSO only
-                "created_at":      _dt.utcnow().isoformat(),
+                "created_at":      _dt.utcnow().isoformat() + 'Z',
                 "status":          "approved",  # already authenticated by Keycloak
                 "keycloak_id":     kc_sub,
             })

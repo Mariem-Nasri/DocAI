@@ -24,7 +24,7 @@ export default function Sidebar({ isOpen, onClose, collapsed, onToggleCollapse }
         { to: '/dashboard',   icon: 'ti-layout-dashboard', text: t('dashboard') },
         { to: '/upload',      icon: 'ti-cloud-upload',     text: t('uploadDocument') },
         { to: '/documents',   icon: 'ti-files',            text: t('documents') },
-        { to: '/rules-terms', icon: 'ti-book-2',           text: 'Rules & Terms' },
+        ...(user?.role !== 'insurance' ? [{ to: '/rules-terms', icon: 'ti-book-2', text: 'Rules & Terms' }] : []),
         { to: '/settings',    icon: 'ti-settings',          text: t('settings') },
       ],
     },

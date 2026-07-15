@@ -12,6 +12,7 @@ import toast                   from 'react-hot-toast'
 import { redirectToKeycloak } from '../../services/keycloak'
 import { useTranslation }      from '../../hooks/useTranslation'
 import useLanguageStore        from '../../store/useLanguageStore'
+import useThemeStore           from '../../store/useThemeStore'
 import PDFExtractVisual        from '../../components/visuals/PDFExtractVisual'
 
 
@@ -19,12 +20,12 @@ import PDFExtractVisual        from '../../components/visuals/PDFExtractVisual'
 export default function Login() {
   const { t }             = useTranslation()
   const { language, toggleLanguage } = useLanguageStore()
+  const { theme, toggleTheme } = useThemeStore()
 
   // Features with translations
   const FEATURES = [
-    { icon: 'ti-robot',        label: t('automaticExtraction'),  desc: t('automaticExtractionDesc') },
-    { icon: 'ti-shield-check', label: t('intelligentValidation'), desc: t('intelligentValidationDesc') },
-    { icon: 'ti-chart-bar',    label: t('structuredResults'),    desc: t('structuredResultsDesc') },
+    { icon: 'ti-robot',     label: t('automaticExtraction'), desc: t('automaticExtractionDesc') },
+    { icon: 'ti-chart-bar', label: t('structuredResults'),   desc: t('structuredResultsDesc') },
   ]
 
   const [error, setError] = useState(null)
@@ -65,9 +66,7 @@ export default function Login() {
             const [first, second, ...rest] = t('intelligentDocumentation').split(' ')
             return (
               <>
-                {first}
-                <span>{second}</span>
-                {rest.join(' ')}
+                {first} <span>{second}</span> {rest.join(' ')}
               </>
             )
           })()}
@@ -83,24 +82,20 @@ export default function Login() {
         {/* Feature highlights */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 24 }}>
           {FEATURES.map(f => (
-            <div key={f.label} style={{
+            <div key={f.label} className="login-feature-item" style={{
               display: 'flex', alignItems: 'center', gap: 14,
               padding: '10px 14px',
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.06)',
               borderRadius: 10,
             }}>
-              <div style={{
+              <div className="login-feature-icon" style={{
                 width: 34, height: 34, borderRadius: 9, flexShrink: 0,
-                background: 'rgba(0,167,111,0.15)',
-                border: '1px solid rgba(0,167,111,0.22)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <i className={`ti ${f.icon}`} style={{ color: '#00a76f', fontSize: 17 }} />
+                <i className={`ti ${f.icon}`} style={{ color: 'var(--primary)', fontSize: 17 }} />
               </div>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{f.label}</div>
-                <div style={{ fontSize: 11, color: 'rgba(148,163,184,0.55)', marginTop: 2 }}>{f.desc}</div>
+                <div className="login-feature-text" style={{ fontSize: 13, fontWeight: 600 }}>{f.label}</div>
+                <div className="login-feature-desc" style={{ fontSize: 11, marginTop: 2 }}>{f.desc}</div>
               </div>
             </div>
           ))}
@@ -115,21 +110,33 @@ export default function Login() {
 
           {/* Logo */}
           <div className="login-logo-area">
-            <div className="login-logo-icon">
+            <div className="login-logo-icon" style={{ background: 'linear-gradient(135deg, #2563eb, #1d4ed8)' }}>
               <i className="ti ti-brain" />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
               <h1 className="login-title">{t('loginTitle')}</h1>
-              <button 
-                onClick={toggleLanguage} 
-                title={language === 'fr' ? 'Switch to English' : 'Passer au français'}
-                style={{
-                  background: 'none', border: 'none', cursor: 'pointer', 
-                  color: 'var(--primary)', fontSize: 14, fontWeight: 600,
-                }}
-              >
-                {language.toUpperCase()}
-              </button>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+                <button 
+                  onClick={toggleTheme} 
+                  title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                  style={{
+                    background: 'none', border: 'none', cursor: 'pointer', 
+                    color: 'var(--primary)', fontSize: 14, fontWeight: 600,
+                  }}
+                >
+                  {theme === 'dark' ? 'Light' : 'Dark'}
+                </button>
+                <button 
+                  onClick={toggleLanguage} 
+                  title={language === 'fr' ? 'Switch to English' : 'Passer au français'}
+                  style={{
+                    background: 'none', border: 'none', cursor: 'pointer', 
+                    color: 'var(--primary)', fontSize: 14, fontWeight: 600,
+                  }}
+                >
+                  {language.toUpperCase()}
+                </button>
+              </div>
             </div>
             <p className="login-subtitle">
               {t('loginSubtitle')}

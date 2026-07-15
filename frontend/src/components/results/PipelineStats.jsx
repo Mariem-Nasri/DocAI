@@ -8,8 +8,8 @@
  *   stats: {
  *     total_keys,
  *     high_confidence, medium_confidence, low_confidence,
- *     total_llm_calls, keys_no_llm,
- *     ocr_seconds, document_map_seconds, total_seconds,
+ *     ocr_seconds, preload_seconds, zai_seconds, doctr_seconds,
+ *     document_map_seconds, total_seconds,
  *     keys: [{ keyName, seconds }]   — one entry per extracted field
  *   }
  */
@@ -66,22 +66,38 @@ export default function PipelineStats({ stats }) {
     high_confidence   = 0,
     medium_confidence = 0,
     low_confidence    = 0,
-    total_llm_calls   = 0,
-    keys_no_llm       = 0,
     ocr_seconds           = null,
+    preload_seconds       = null,
+    zai_seconds            = null,
+    doctr_seconds          = null,
     document_map_seconds  = null,
     total_seconds         = null,
     keys: keyTimings  = [],
   } = stats
+
+  const hasOcrBreakdown = zai_seconds != null || doctr_seconds != null
+
+  const formatDuration = (seconds) => {
+    if (seconds == null) return null
+    const total = Math.round(seconds)
+    const m = Math.floor(total / 60)
+    const s = total % 60
+    return m > 0 ? `${m}m ${s}s` : `${s}s`
+  }
 
   // Confidence distribution percentages
   const highPct   = total_keys > 0 ? Math.round((high_confidence / total_keys) * 100)   : 0
   const medPct    = total_keys > 0 ? Math.round((medium_confidence / total_keys) * 100)  : 0
   const lowPct    = total_keys > 0 ? Math.round((low_confidence / total_keys) * 100)     : 0
 
-  // ── Per-step timing: OCR + document map + one bar per extracted field ───────
+  // ── Per-step timing: OCR (broken down) + document map + one bar per field ──
   const TIMING_STEPS = [
-    { label: 'OCR',           icon: 'ti-scan', color: '#2e86ab', seconds: ocr_seconds },
+    ...(hasOcrBreakdown ? [
+      { label: 'OCR — z.ai call',           icon: 'ti-cloud', color: '#2e86ab', seconds: zai_seconds },
+      { label: 'OCR — doctr word detection', icon: 'ti-scan', color: '#0ea5e9', seconds: doctr_seconds },
+    ] : [
+      { label: 'OCR', icon: 'ti-scan', color: '#2e86ab', seconds: ocr_seconds },
+    ]),
     { label: 'Document map',  icon: 'ti-map',  color: '#7c3aed', seconds: document_map_seconds },
     ...keyTimings.map(k => ({ label: k.keyName, icon: 'ti-key', color: '#1d6fa0', seconds: k.seconds })),
   ]
@@ -92,12 +108,9 @@ export default function PipelineStats({ stats }) {
     <div>
       {/* ── Top KPIs ── */}
       <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 20 }}>
-        <StatMini label="Total fields"         value={total_keys}       color="var(--primary)"   icon="ti-list" />
-        <StatMini label="High confidence"    value={`${high_confidence} (${highPct}%)`}   color="var(--success)"  icon="ti-circle-check" />
-        <StatMini label="Medium confidence"  value={`${medium_confidence} (${medPct}%)`}  color="var(--warning)"  icon="ti-alert-circle" />
-        <StatMini label="Low confidence"     value={`${low_confidence} (${lowPct}%)`}     color="var(--danger)"   icon="ti-circle-x" />
-        <StatMini label="LLM calls"          value={total_llm_calls}  color="#7c3aed"          icon="ti-brain" />
-        <StatMini label="No LLM (fast)"      value={keys_no_llm}      color="#059669"           icon="ti-bolt" />
+        <StatMini label="Total fields"  value={total_keys}                            color="var(--primary)" icon="ti-list" />
+        <StatMini label="High confidence" value={`${high_confidence} / ${total_keys}`} color="var(--success)"  icon="ti-circle-check" />
+        <StatMini label="Total time"    value={formatDuration(total_seconds)}         color="var(--warning)"  icon="ti-clock" />
       </div>
 
       <div className="row g-4">
@@ -139,17 +152,6 @@ export default function PipelineStats({ stats }) {
                   <span style={{ fontSize: 13, fontWeight: 600 }}>{row.count} <span style={{ color: 'var(--text-secondary)', fontWeight: 400 }}>({row.pct}%)</span></span>
                 </div>
               ))}
-
-              {/* LLM usage */}
-              <hr style={{ borderColor: 'var(--border-color)', margin: '14px 0' }} />
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Total LLM calls</span>
-                <span style={{ fontWeight: 600, color: '#7c3aed' }}>{total_llm_calls}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
-                <span style={{ color: 'var(--text-secondary)' }}>Extraction without LLM (embedding only)</span>
-                <span style={{ fontWeight: 600, color: 'var(--success)' }}>{keys_no_llm}</span>
-              </div>
             </div>
           </div>
         </div>

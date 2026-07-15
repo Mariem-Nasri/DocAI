@@ -76,7 +76,7 @@ async def register(body: RegisterRequest):
         "name":            body.name.strip(),
         "role":            body.role,
         "hashed_password": pwd_context.hash(body.password),
-        "created_at":      datetime.utcnow().isoformat(),
+        "created_at":      datetime.utcnow().isoformat() + 'Z',
         "status":          "pending",
         "keycloak_id":     kc_id,
     })
@@ -92,7 +92,7 @@ async def register(body: RegisterRequest):
             "title":      "New user pending approval",
             "message":    f"{body.name.strip()} ({email}) registered as {body.role} and needs your approval.",
             "type":       "approval",
-            "created_at": datetime.utcnow().isoformat(),
+            "created_at": datetime.utcnow().isoformat() + 'Z',
         })
     except Exception:
         pass

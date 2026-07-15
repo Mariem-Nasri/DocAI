@@ -66,6 +66,10 @@ def _parse_html_tables(text: str) -> list[dict]:
             caps_matches = list(allcaps_pattern.finditer(preceding[-150:]))
             raw_title = caps_matches[-1].group(1).strip() if caps_matches else ""
 
+        # Find page number from preceding [Page X] markers
+        page_match = list(re.finditer(r'\[Page\s+(\d+)\]', text[:m.start()]))
+        page_num = int(page_match[-1].group(1)) if page_match else None
+
         soup = BeautifulSoup(html, "lxml")
         trs  = soup.find_all("tr")
         if not trs:
@@ -86,7 +90,7 @@ def _parse_html_tables(text: str) -> list[dict]:
             rows.append(row)
 
         if rows:
-            tables.append({"title": raw_title, "headers": headers, "rows": rows})
+            tables.append({"title": raw_title, "headers": headers, "rows": rows, "page": page_num})
 
     return tables
 
@@ -340,7 +344,7 @@ def run(key_name: str, key_desc: str,
         "table_title": chosen["title"] or key_name,
         "headers":     headers,
         "rows":        rows,
-        "page":        None,
+        "page":        chosen.get("page"),
         "confidence":  "high",
         "reasoning":   "Parsed directly from HTML table in OCR output",
     }

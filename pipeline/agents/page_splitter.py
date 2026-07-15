@@ -40,3 +40,26 @@ def split_pages(ocr_text: str) -> list[tuple[int, str]]:
 
 def chunk_pages(pages: list[tuple[int, str]], chunk_size: int = 4) -> list[list[tuple[int, str]]]:
     return [pages[i:i + chunk_size] for i in range(0, len(pages), chunk_size)]
+
+
+def chunk_pages_by_chars(pages: list[tuple[int, str]], max_chars: int = 9000) -> list[list[tuple[int, str]]]:
+    """
+    Group pages into chunks such that the total characters in each chunk's texts
+    does not exceed max_chars. Each chunk is a list of (page_num, page_text) tuples.
+    Each page is kept whole (not split).
+    """
+    chunks = []
+    current_chunk = []
+    current_chars = 0
+    for page_num, text in pages:
+        page_len = len(text)
+        if current_chunk and current_chars + page_len > max_chars:
+            chunks.append(current_chunk)
+            current_chunk = [(page_num, text)]
+            current_chars = page_len
+        else:
+            current_chunk.append((page_num, text))
+            current_chars += page_len
+    if current_chunk:
+        chunks.append(current_chunk)
+    return chunks

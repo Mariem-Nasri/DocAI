@@ -7,6 +7,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react'
+import { useTranslation } from '../../hooks/useTranslation'
 
 const SCAN_DURATION = 5.2  // seconds — linear
 
@@ -60,6 +61,7 @@ function Line({ w = '100%', shade = 0.28, h = 2.5, mt = 0, mb = 3 }) {
 }
 
 export default function PDFExtractVisual() {
+  const { t } = useTranslation()
   const [hl,    setHl]    = useState(new Set())
   const [shown, setShown] = useState(new Set())
   const timers     = useRef([])
@@ -149,7 +151,7 @@ export default function PDFExtractVisual() {
         animation: 'pe-title-glow 3s ease-in-out infinite',
       }}>
         <i className="ti ti-scan me-2" style={{ fontSize: 13 }} />
-        Extraction intelligente de champs
+        {t('automaticExtraction')}
       </div>
 
       <div style={{ display: 'flex', alignItems: 'stretch', gap: 10 }}>
@@ -283,28 +285,23 @@ export default function PDFExtractVisual() {
           </div>
         </div>
 
-        {/* ── Arrow ─────────────────────────────────────────────────── */}
+        {/* Connector line (dots only) */}
         <div style={{
           flex: '0 0 9%', display: 'flex', flexDirection: 'column',
           alignItems: 'center', justifyContent: 'center', gap: 3,
+          height: '100%', margin: 'auto 0',
         }}>
-          <div style={{ width: '100%', height: 2, background: 'rgba(0,255,136,0.2)', position: 'relative', borderRadius: 2 }}>
+          <div style={{ width: '100%', height: 2, background: 'rgba(0,255,136,0.12)', position: 'relative', borderRadius: 2 }}>
             {[0, 0.65, 1.3].map((d, i) => (
               <div key={i} style={{
                 position: 'absolute', top: -2.5,
                 width: 6, height: 6, borderRadius: '50%', background: '#00ff99',
                 animation: 'pe-dot-fly 2.1s linear infinite',
                 animationDelay: `${d}s`,
-                boxShadow: '0 0 7px rgba(0,255,136,0.8)',
+                boxShadow: '0 0 7px rgba(0,255,136,0.6)',
               }} />
             ))}
           </div>
-          <div style={{
-            marginTop: -3, width: 0, height: 0,
-            borderTop: '5px solid transparent',
-            borderBottom: '5px solid transparent',
-            borderLeft: '8px solid rgba(0,255,136,0.65)',
-          }} />
         </div>
 
         {/* ── Extracted fields ──────────────────────────────────────── */}

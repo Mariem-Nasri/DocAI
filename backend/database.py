@@ -78,7 +78,7 @@ DEFAULT_USERS = [
 
 
 def bootstrap_default_users():
-    now = datetime.utcnow().isoformat()
+    now = datetime.utcnow().isoformat() + 'Z'
     for user in DEFAULT_USERS:
         if not get_user(user["email"]):
             insert_user({
@@ -152,6 +152,7 @@ def init_db():
                 ("ocr_tokens",    "INTEGER DEFAULT 0"),
                 ("ocr_cost",      "REAL DEFAULT 0"),
                 ("pipeline_stats","TEXT DEFAULT '{}'"),
+                ("ollama_model",  "TEXT DEFAULT ''"),
             ]:
                 cur.execute(
                     f"ALTER TABLE documents ADD COLUMN IF NOT EXISTS {col} {definition}"
@@ -168,6 +169,9 @@ def init_db():
             )
             cur.execute(
                 "ALTER TABLE users ADD COLUMN IF NOT EXISTS keycloak_id TEXT DEFAULT ''"
+            )
+            cur.execute(
+                "ALTER TABLE notifications ADD COLUMN IF NOT EXISTS document_id TEXT"
             )
         conn.commit()
     bootstrap_default_users()
@@ -189,16 +193,17 @@ def reset_stale_documents():
 def insert_document(doc: dict):
     with get_conn() as conn:
         with conn.cursor() as cur:
+            doc.setdefault("ollama_model", "")
             cur.execute("""
                 INSERT INTO documents
                     (id, name, document_type, status, pipeline_step, progress,
                      created_at, pdf_path, keys_path, backend, groq_api_key,
-                     user_email, user_role, doc_subtype, ocr_quality)
+                     user_email, user_role, doc_subtype, ocr_quality, ollama_model)
                 VALUES
                     (%(id)s, %(name)s, %(document_type)s, %(status)s, %(pipeline_step)s,
                      %(progress)s, %(created_at)s, %(pdf_path)s, %(keys_path)s,
                      %(backend)s, %(groq_api_key)s, %(user_email)s, %(user_role)s,
-                     %(doc_subtype)s, %(ocr_quality)s)
+                     %(doc_subtype)s, %(ocr_quality)s, %(ollama_model)s)
             """, doc)
         conn.commit()
 
@@ -471,11 +476,12 @@ def get_stats(user_email: str = "", is_admin: bool = False) -> dict:
 # ── Notifications ─────────────────────────────────────────────────────────────
 
 def create_notification(notif: dict):
+    notif = {"document_id": None, **notif}
     with get_conn() as conn:
         with conn.cursor() as cur:
             cur.execute("""
-                INSERT INTO notifications (id, user_email, title, message, type, read, created_at)
-                VALUES (%(id)s, %(user_email)s, %(title)s, %(message)s, %(type)s, FALSE, %(created_at)s)
+                INSERT INTO notifications (id, user_email, title, message, type, read, created_at, document_id)
+                VALUES (%(id)s, %(user_email)s, %(title)s, %(message)s, %(type)s, FALSE, %(created_at)s, %(document_id)s)
             """, notif)
         conn.commit()
 

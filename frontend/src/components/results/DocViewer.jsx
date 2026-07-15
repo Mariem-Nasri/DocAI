@@ -6,6 +6,8 @@
  *   - When a highlight is active, searches the text layer for the value and
  *     draws a yellow rectangle over the matching span.
  *   - Falls back to bbox coordinates (0-1 normalised) if no text layer match.
+ *   - When highlight.tableBbox is set, also draws a dashed outline framing the
+ *     whole table the value came from (in addition to the exact cell highlight).
  *
  * For images: renders a plain <img> with an absolute <canvas> overlay.
  *   - Uses the normalised bbox from the highlight prop directly.
@@ -25,6 +27,7 @@ const EXACT_FILL        = 'rgba(255, 200, 0, 0.35)'
 const EXACT_STROKE      = 'rgba(240, 140, 0, 0.85)'
 const APPROX_FILL       = 'rgba(99, 179, 237, 0.40)'
 const APPROX_STROKE     = 'rgba(66, 153, 225, 0.95)'
+const TABLE_STROKE      = 'rgba(124, 58, 237, 0.85)'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -34,6 +37,16 @@ function drawRect(ctx, x, y, w, h, approximate = false) {
   ctx.lineWidth   = approximate ? 1.5 : 2
   ctx.setLineDash(approximate ? [6, 3] : [])
   ctx.fillRect(x, y, w, h)
+  ctx.strokeRect(x, y, w, h)
+  ctx.setLineDash([])
+}
+
+// Outline-only rectangle (no fill) used to frame the whole table a value came from.
+function drawTableOutline(ctx, x, y, w, h) {
+  ctx.fillStyle   = 'transparent'
+  ctx.strokeStyle = TABLE_STROKE
+  ctx.lineWidth   = 1.5
+  ctx.setLineDash([8, 4])
   ctx.strokeRect(x, y, w, h)
   ctx.setLineDash([])
 }
@@ -170,7 +183,25 @@ function PdfViewer({ blobUrl, highlight, height }) {
     if (!blobUrl) return
     let cancelled = false
     setLoadError(null)
-    pdfjsLib.getDocument({ url: blobUrl }).promise.then(pdf => {
+
+    // Build the PDF.js load config.
+    // When blobUrl is a direct API URL (starts with http), we pass the JWT
+    // as an Authorization header so PDF.js can make authenticated byte-range
+    // requests — enabling large PDFs to load page-by-page rather than waiting
+    // for the full file to be downloaded first.
+    const isDirectUrl = blobUrl.startsWith('http')
+    const token = isDirectUrl ? localStorage.getItem('docai_token') : null
+    const loadConfig = isDirectUrl
+      ? {
+          url: blobUrl,
+          httpHeaders: token ? { Authorization: `Bearer ${token}` } : {},
+          withCredentials: false,
+          disableRange:    false,   // explicitly enable range requests
+          rangeChunkSize:  65536,   // 64 KB chunks per range request
+        }
+      : { url: blobUrl }
+
+    pdfjsLib.getDocument(loadConfig).promise.then(pdf => {
       if (cancelled) return
       setPdfDoc(pdf)
       setTotalPages(pdf.numPages)
@@ -269,6 +300,14 @@ function PdfViewer({ blobUrl, highlight, height }) {
         const octx = overlay.getContext('2d')
         let drawn  = false
         let highlightY = null  // track y position for scroll-to
+
+        // 0) Table outline — drawn underneath, frames the table the value came from
+        if (hl.tableBbox?.length === 4) {
+          const [tx1, ty1, tx2, ty2] = hl.tableBbox
+          drawTableOutline(octx,
+            tx1 * viewport.width, ty1 * viewport.height,
+            (tx2 - tx1) * viewport.width, (ty2 - ty1) * viewport.height)
+        }
 
         // 1) Per-word bboxes from backend (most accurate — prefer over text search)
         if (!drawn && hl.bboxes?.length) {
@@ -450,6 +489,13 @@ function ImageViewer({ blobUrl, highlight, height, mimeType }) {
 
     const ctx = overlay.getContext('2d')
     ctx.clearRect(0, 0, overlay.width, overlay.height)
+
+    if (highlight?.tableBbox?.length === 4) {
+      const [tx1, ty1, tx2, ty2] = highlight.tableBbox
+      drawTableOutline(ctx,
+        tx1 * overlay.width, ty1 * overlay.height,
+        (tx2 - tx1) * overlay.width, (ty2 - ty1) * overlay.height)
+    }
 
     if (hasBboxes) {
       highlight.bboxes.forEach(([x1, y1, x2, y2]) => {

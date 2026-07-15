@@ -21,7 +21,7 @@
     {"keyName": "Borrower Authorized Representative", "keyNameDescription": "Name of individual authorized to sign on behalf of borrower", "expectedFormat": "text"},
     {"keyName": "Lender Authorized Representative", "keyNameDescription": "Name of individual authorized to sign on behalf of lender", "expectedFormat": "text"},
     {"keyName": "Governing Law", "keyNameDescription": "Jurisdiction whose law governs the agreement", "expectedFormat": "text"},
-    {"keyName": "Repayment Schedule", "keyNameDescription": "Frequency and method of principal repayment", "expectedFormat": "text"},
+    {"keyName": "Repayment Schedule", "keyNameDescription": "Frequency and method of principal repayment, also referred to as Amortisation Schedule or Amortization Schedule", "expectedFormat": "text"},
     {"keyName": "Grace Period", "keyNameDescription": "Number of business days allowed after default before acceleration", "expectedFormat": "number"}
   ]
 }

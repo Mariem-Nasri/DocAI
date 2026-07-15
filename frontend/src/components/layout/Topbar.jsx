@@ -95,7 +95,9 @@ export default function Topbar({ onMenuToggle }) {
     if (!notif.read) handleMarkRead(notif.id)
     setOpen(false)
     if (notif.type === 'approval') navigate('/admin')
-    else if (notif.type === 'success' || notif.type === 'error') navigate('/documents')
+    else if (notif.type === 'success' || notif.type === 'error') {
+      navigate('/documents', { state: { highlightDocId: notif.document_id } })
+    }
   }
 
   return (

@@ -7,26 +7,26 @@ import useAuthStore             from '../store/useAuthStore'
 import useThemeStore            from '../store/useThemeStore'
 import useLanguageStore         from '../store/useLanguageStore'
 import { updateProfile }        from '../services/auth'
+import api                      from '../services/api'
 
-// ── Pipeline config (localStorage only) ──────────────────────────────────────
+// ── Pipeline config (sent with every upload as pipeline_config) ──────────────
+// NOTE: no secrets here — the Groq API key lives server-side in backend/.env
 const PIPELINE_DEFAULTS = {
-  backend:                        'ollama',
-  groq_api_key:                   '',
-  ollama_model:                   'phi3.5:latest',
-  embedding_confidence_threshold:  0.82,
-  router_llm_fallback_threshold:   0.45,
-  score_threshold_high:            0.80,
-  score_threshold_medium:          0.60,
-  llm_validation_threshold:        0.85,
-  max_retries:                     3,
-  timeout_seconds:                 60,
+  backend:      'ollama',
+  ollama_model: 'qwen2.5:7b-instruct-q4_K_M',
 }
 const LS_KEY = 'docai_pipeline_config'
 
 function loadPipelineConfig() {
   try {
     const saved = localStorage.getItem(LS_KEY)
-    return saved ? { ...PIPELINE_DEFAULTS, ...JSON.parse(saved) } : { ...PIPELINE_DEFAULTS }
+    const cfg = saved ? { ...PIPELINE_DEFAULTS, ...JSON.parse(saved) } : { ...PIPELINE_DEFAULTS }
+    // Purge any API key persisted by older versions of this page
+    if ('groq_api_key' in cfg) {
+      delete cfg.groq_api_key
+      localStorage.setItem(LS_KEY, JSON.stringify(cfg))
+    }
+    return cfg
   } catch { return { ...PIPELINE_DEFAULTS } }
 }
 
@@ -53,19 +53,6 @@ function Section({ title, icon, description, children }) {
         </div>
       </div>
       <div style={{ padding: '20px 22px' }}>{children}</div>
-    </div>
-  )
-}
-
-function InfoBox({ children }) {
-  return (
-    <div style={{
-      background: 'rgba(74,114,168,0.07)', border: '1px solid rgba(74,114,168,0.2)',
-      borderRadius: 8, padding: '10px 14px', marginBottom: 20,
-      fontSize: 12.5, color: 'var(--text-secondary)', display: 'flex', gap: 8,
-    }}>
-      <i className="ti ti-info-circle" style={{ color: 'var(--primary)', flexShrink: 0, marginTop: 1 }} />
-      <span>{children}</span>
     </div>
   )
 }
@@ -127,77 +114,36 @@ function SaveRow({ onSave, onCancel, saving, saved }) {
   )
 }
 
-// ── Threshold slider ──────────────────────────────────────────────────────────
-function ThresholdSlider({ label, description, name, value, min = 0, max = 1, step = 0.01, onChange }) {
-  const pct = Math.round(value * 100)
-  const color = pct >= 80 ? '#4a9a74' : pct >= 50 ? '#c88c3c' : '#c05555'
-  return (
-    <div style={{ marginBottom: 22 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
-        <div>
-          <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-primary)' }}>{label}</div>
-          <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginTop: 2 }}>{description}</div>
-        </div>
-        <span style={{
-          fontWeight: 700, fontSize: 13, color,
-          background: color + '18', border: `1px solid ${color}33`,
-          borderRadius: 6, padding: '2px 10px', fontFamily: 'ui-monospace, monospace', whiteSpace: 'nowrap',
-        }}>
-          {value.toFixed(2)}
-        </span>
-      </div>
-      <input type="range" name={name} min={min} max={max} step={step} value={value}
-        onChange={e => onChange(name, parseFloat(e.target.value))}
-        style={{ width: '100%', accentColor: 'var(--primary)', cursor: 'pointer' }}
-      />
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-secondary)', marginTop: 3 }}>
-        <span>{min}</span><span>{max}</span>
-      </div>
-    </div>
-  )
-}
-
-// ── API key field ─────────────────────────────────────────────────────────────
-function ApiKeyField({ value, onChange }) {
-  const [show, setShow]     = useState(false)
-  const [copied, setCopied] = useState(false)
+// ── Groq server-side key status ───────────────────────────────────────────────
+// The key itself lives ONLY in backend/.env (GROQ_API_KEY) — it is never
+// entered, stored, or transmitted through the browser.
+function GroqServerStatus() {
+  const [status,  setStatus]  = useState(null)   // null=loading | {configured, ok?, latency_ms?}
   const [testing, setTesting] = useState(false)
-  const [testResult, setTestResult] = useState(null) // null | 'ok' | 'fail'
-  const isSet = value.length > 0
 
-  function handleCopy() {
-    if (!value) return
-    navigator.clipboard.writeText(value).then(() => {
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
-    })
-  }
+  useEffect(() => {
+    let cancelled = false
+    api.get('/pipeline/groq-status')
+      .then(res => { if (!cancelled) setStatus(res.data) })
+      .catch(() => { if (!cancelled) setStatus({ configured: false }) })
+    return () => { cancelled = true }
+  }, [])
 
   async function handleTest() {
-    if (!value) return
     setTesting(true)
-    setTestResult(null)
     try {
-      const t0 = Date.now()
-      const res = await fetch('https://api.groq.com/openai/v1/models', {
-        headers: { Authorization: `Bearer ${value}` },
-      })
-      const latency = Date.now() - t0
-      if (res.ok) {
-        setTestResult({ ok: true, latency })
-        toast.success(`Groq connected · ${latency}ms`)
-      } else {
-        setTestResult({ ok: false })
-        toast.error('Invalid API key')
-      }
+      const res = await api.get('/pipeline/groq-status', { params: { test: true } })
+      setStatus(res.data)
+      if (res.data.ok) toast.success(`Groq connected · ${res.data.latency_ms}ms`)
+      else toast.error('Groq connection failed — check the key in backend/.env')
     } catch {
-      setTestResult({ ok: false })
-      toast.error('Connection failed')
+      toast.error('Could not reach backend')
     } finally {
       setTesting(false)
     }
   }
 
+  const configured = status?.configured
   return (
     <div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
@@ -206,66 +152,35 @@ function ApiKeyField({ value, onChange }) {
         </label>
         <span style={{
           fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 20,
-          background: isSet ? 'rgba(74,154,116,0.12)' : 'rgba(192,85,85,0.12)',
-          color: isSet ? '#4a9a74' : '#c05555',
-          border: `1px solid ${isSet ? 'rgba(74,154,116,0.3)' : 'rgba(192,85,85,0.3)'}`,
+          background: configured ? 'rgba(74,154,116,0.12)' : 'rgba(192,85,85,0.12)',
+          color: configured ? '#4a9a74' : '#c05555',
+          border: `1px solid ${configured ? 'rgba(74,154,116,0.3)' : 'rgba(192,85,85,0.3)'}`,
         }}>
-          {isSet ? '● Configured' : '○ Not set'}
+          {status === null ? '… checking' : configured ? '● Configured on server' : '○ Not configured'}
         </span>
       </div>
 
-      <div style={{ position: 'relative', display: 'flex', gap: 8 }}>
-        <div style={{ position: 'relative', flex: 1 }}>
-          <i className="ti ti-key" style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)', fontSize: 15, pointerEvents: 'none' }} />
-          <input
-            type={show ? 'text' : 'password'}
-            placeholder="gsk_••••••••••••••••••••••••••••••"
-            value={value}
-            onChange={e => onChange('groq_api_key', e.target.value)}
-            style={{
-              width: '100%', background: 'var(--bg-deep)', border: '1px solid var(--border-color)',
-              borderRadius: 8, color: 'var(--text-primary)', padding: '10px 80px 10px 36px',
-              fontFamily: 'ui-monospace, monospace', fontSize: 13, outline: 'none', boxSizing: 'border-box',
-              transition: 'border-color 0.2s',
-            }}
-            onFocus={e => e.target.style.borderColor = 'var(--primary)'}
-            onBlur={e => e.target.style.borderColor = 'var(--border-color)'}
-          />
-          <div style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)', display: 'flex', gap: 4 }}>
-            <button type="button" onClick={handleCopy} disabled={!isSet} title="Copy" style={{
-              background: copied ? 'rgba(74,154,116,0.12)' : 'rgba(255,255,255,0.05)',
-              border: '1px solid var(--border-color)', borderRadius: 6,
-              color: copied ? '#4a9a74' : 'var(--text-secondary)',
-              padding: '4px 8px', cursor: isSet ? 'pointer' : 'not-allowed', fontSize: 13,
-            }}>
-              <i className={`ti ${copied ? 'ti-check' : 'ti-copy'}`} />
-            </button>
-            <button type="button" onClick={() => setShow(s => !s)} title={show ? 'Hide' : 'Reveal'} style={{
-              background: show ? 'var(--primary-light)' : 'rgba(255,255,255,0.05)',
-              border: '1px solid var(--border-color)', borderRadius: 6,
-              color: show ? 'var(--primary)' : 'var(--text-secondary)',
-              padding: '4px 8px', cursor: 'pointer', fontSize: 13,
-            }}>
-              <i className={`ti ${show ? 'ti-eye-off' : 'ti-eye'}`} />
-            </button>
-          </div>
+      <div style={{
+        display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px',
+        background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-color)', borderRadius: 8,
+      }}>
+        <i className="ti ti-shield-lock" style={{ fontSize: 18, color: configured ? '#4a9a74' : 'var(--text-secondary)', flexShrink: 0 }} />
+        <div style={{ flex: 1, fontSize: 12.5, color: 'var(--text-secondary)' }}>
+          {configured
+            ? 'The key is stored securely on the server and never exposed to the browser.'
+            : <>No key configured. Add <code style={{ fontSize: 12 }}>GROQ_API_KEY=gsk_…</code> to <code style={{ fontSize: 12 }}>backend/.env</code> and restart the backend.</>}
         </div>
-        <button type="button" onClick={handleTest} disabled={!isSet || testing} style={{
-          background: testResult?.ok ? 'rgba(74,154,116,0.12)' : testResult?.ok === false ? 'rgba(192,85,85,0.12)' : 'var(--primary-light)',
-          border: `1px solid ${testResult?.ok ? 'rgba(74,154,116,0.3)' : testResult?.ok === false ? 'rgba(192,85,85,0.3)' : 'rgba(74,114,168,0.3)'}`,
-          color: testResult?.ok ? '#4a9a74' : testResult?.ok === false ? '#c05555' : 'var(--primary)',
-          borderRadius: 8, padding: '10px 14px', fontSize: 13, fontWeight: 600,
-          cursor: isSet && !testing ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap',
+        <button type="button" onClick={handleTest} disabled={!configured || testing} style={{
+          background: status?.ok ? 'rgba(74,154,116,0.12)' : status?.ok === false && configured ? 'rgba(192,85,85,0.12)' : 'var(--primary-light)',
+          border: `1px solid ${status?.ok ? 'rgba(74,154,116,0.3)' : 'rgba(74,114,168,0.3)'}`,
+          color: status?.ok ? '#4a9a74' : 'var(--primary)',
+          borderRadius: 8, padding: '8px 14px', fontSize: 13, fontWeight: 600,
+          cursor: configured && !testing ? 'pointer' : 'not-allowed', whiteSpace: 'nowrap',
           display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0,
         }}>
-          <i className={`ti ${testing ? 'ti-loader-2' : testResult?.ok ? 'ti-wifi' : testResult?.ok === false ? 'ti-wifi-off' : 'ti-plug-connected'}`} />
-          {testing ? 'Testing…' : testResult?.ok ? `OK · ${testResult.latency}ms` : testResult?.ok === false ? 'Failed' : 'Test'}
+          <i className={`ti ${testing ? 'ti-loader-2' : status?.ok ? 'ti-wifi' : 'ti-plug-connected'}`} />
+          {testing ? 'Testing…' : status?.ok ? `OK · ${status.latency_ms}ms` : 'Test'}
         </button>
-      </div>
-
-      <div style={{ marginTop: 8, fontSize: 12, color: 'var(--text-secondary)', display: 'flex', gap: 5 }}>
-        <i className="ti ti-lock" style={{ fontSize: 12 }} />
-        Stored in your browser only — never sent to our servers.
       </div>
     </div>
   )
@@ -302,7 +217,34 @@ export default function Settings() {
   // ── Pipeline config state ────────────────────────────────────────────────────
   const [cfg, setCfg]             = useState(loadPipelineConfig)
   const [pipelineSaved, setPipelineSaved] = useState(false)
-  const [advancedOpen, setAdvancedOpen]   = useState(false)
+  const [ollamaStatus, setOllamaStatus]   = useState({ loading: true, running: false, models: [] })
+
+  // Fetch the models actually installed in Ollama so the dropdown is real
+  useEffect(() => {
+    let cancelled = false
+    api.get('/pipeline/ollama-models')
+      .then(res => {
+        if (cancelled) return
+        const { running, models, default: def } = res.data
+        setOllamaStatus({ loading: false, running, models })
+        // If the saved model isn't installed anymore, snap to an installed one
+        // AND persist immediately — otherwise a stale saved model (e.g. the old
+        // phi3.5 default) keeps being sent with uploads until the user re-saves.
+        if (running && models.length > 0) {
+          setCfg(prev => {
+            if (models.some(m => m.name === prev.ollama_model)) return prev
+            const next = {
+              ...prev,
+              ollama_model: models.some(m => m.name === def) ? def : models[0].name,
+            }
+            localStorage.setItem(LS_KEY, JSON.stringify(next))
+            return next
+          })
+        }
+      })
+      .catch(() => { if (!cancelled) setOllamaStatus({ loading: false, running: false, models: [] }) })
+    return () => { cancelled = true }
+  }, [])
 
   // ── Profile state ────────────────────────────────────────────────────────────
   const [name, setName]           = useState(user?.name || '')
@@ -338,16 +280,6 @@ export default function Settings() {
     setCfg({ ...PIPELINE_DEFAULTS })
     localStorage.removeItem(LS_KEY)
     toast('Reset to defaults')
-  }
-
-  function exportConfig() {
-    const blob = new Blob([JSON.stringify(cfg, null, 2)], { type: 'application/json' })
-    const url  = URL.createObjectURL(blob)
-    const a    = document.createElement('a')
-    a.href     = url
-    a.download = 'docai-pipeline-config.json'
-    a.click()
-    URL.revokeObjectURL(url)
   }
 
   async function saveProfile() {
@@ -539,8 +471,8 @@ export default function Settings() {
 
         <div style={{ display: 'flex', gap: 12, marginBottom: 22 }}>
           {[
-            { value: 'groq',   label: 'Groq API', icon: 'ti-cloud',  desc: 'Llama 4 Scout · 70B · 8B' },
-            { value: 'ollama', label: 'Ollama',   icon: 'ti-server', desc: 'Phi-3.5 (local WSL)' },
+            { value: 'groq',   label: 'Groq API', icon: 'ti-cloud',  desc: 'Cloud — Llama 3.1/3.3 · Gemma 2' },
+            { value: 'ollama', label: 'Ollama',   icon: 'ti-server', desc: 'Local (WSL) — data never leaves your machine' },
           ].map(opt => {
             const active = cfg.backend === opt.value
             return (
@@ -562,94 +494,42 @@ export default function Settings() {
         </div>
 
         {cfg.backend === 'groq' && (
-          <ApiKeyField value={cfg.groq_api_key} onChange={setCfgField} />
+          <GroqServerStatus />
         )}
 
         {cfg.backend === 'ollama' && (
           <FieldRow label={t('ollamaModel')} hint={t('ollamaInfo')}>
-            <select value={cfg.ollama_model} onChange={e => setCfgField('ollama_model', e.target.value)}
-              style={{
-                width: '100%', background: 'var(--bg-deep)', border: '1px solid var(--border-color)',
-                borderRadius: 8, color: 'var(--text-primary)', padding: '10px 14px', fontSize: 13,
+            {ollamaStatus.loading ? (
+              <div style={{ fontSize: 13, color: 'var(--text-secondary)', padding: '10px 14px' }}>
+                <span className="spinner-border spinner-border-sm me-2" style={{ width: 13, height: 13 }} />
+                Checking Ollama…
+              </div>
+            ) : !ollamaStatus.running ? (
+              <div style={{
+                fontSize: 12.5, color: '#c88c3c', padding: '10px 14px',
+                background: 'rgba(200,140,60,0.08)', border: '1px solid rgba(200,140,60,0.3)', borderRadius: 8,
               }}>
-              <option value="phi3.5:latest">phi3.5:latest (recommended — 4 GB)</option>
-              <option value="llama3.2:3b">llama3.2:3b</option>
-              <option value="mistral:7b">mistral:7b</option>
-            </select>
+                <i className="ti ti-alert-triangle me-1" />
+                Ollama is not running — start it with <code>ollama serve</code>, then reload this page.
+              </div>
+            ) : (
+              <select value={cfg.ollama_model} onChange={e => setCfgField('ollama_model', e.target.value)}
+                style={{
+                  width: '100%', background: 'var(--bg-deep)', border: '1px solid var(--border-color)',
+                  borderRadius: 8, color: 'var(--text-primary)', padding: '10px 14px', fontSize: 13,
+                }}>
+                {ollamaStatus.models.map(m => (
+                  <option key={m.name} value={m.name}>
+                    {m.name} ({m.size_gb} GB)
+                  </option>
+                ))}
+              </select>
+            )}
           </FieldRow>
         )}
 
-        <div style={{ marginTop: 22, borderTop: '1px solid var(--border-color)', paddingTop: 18 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
-            {[
-              { key: 'max_retries',     label: t('maxRetries'),  code: 'MAX_RETRIES',     min: 1, max: 10, step: 1, suffix: '' },
-              { key: 'timeout_seconds', label: t('apiTimeout'), code: 'TIMEOUT_SECONDS', min: 10, max: 120, step: 5, suffix: 's' },
-            ].map(({ key, label, code, min, max, step, suffix }) => (
-              <div key={key}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: 13, color: 'var(--text-primary)' }}>{label}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text-secondary)', fontFamily: 'ui-monospace, monospace', marginTop: 2 }}>{code}</div>
-                  </div>
-                  <span style={{
-                    fontWeight: 700, fontSize: 14, fontFamily: 'ui-monospace, monospace', color: 'var(--primary)',
-                    background: 'var(--primary-light)', border: '1px solid rgba(74,114,168,0.25)', borderRadius: 6, padding: '2px 10px',
-                  }}>
-                    {cfg[key]}{suffix}
-                  </span>
-                </div>
-                <input type="range" min={min} max={max} step={step} value={cfg[key]}
-                  onChange={e => setCfgField(key, parseInt(e.target.value))}
-                  style={{ width: '100%', accentColor: 'var(--primary)', cursor: 'pointer' }}
-                />
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--text-secondary)', marginTop: 3 }}>
-                  <span>{min}{suffix}</span><span>{max}{suffix}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Advanced thresholds — collapsed by default */}
-        <div style={{ marginTop: 20, borderTop: '1px solid var(--border-color)', paddingTop: 16 }}>
-          <button onClick={() => setAdvancedOpen(o => !o)} style={{
-            background: 'none', border: 'none', cursor: 'pointer', padding: 0,
-            display: 'flex', alignItems: 'center', gap: 8,
-            color: 'var(--text-secondary)', fontSize: 13, fontWeight: 600,
-          }}>
-            <i className={`ti ${advancedOpen ? 'ti-chevron-down' : 'ti-chevron-right'}`} />
-            Advanced thresholds
-            <span style={{ fontSize: 11, color: 'var(--text-secondary)', fontWeight: 400 }}>— Agent tuning parameters</span>
-          </button>
-
-          {advancedOpen && (
-            <div style={{ marginTop: 18 }}>
-              <InfoBox>{t('agent1Desc')}</InfoBox>
-              <ThresholdSlider label={t('embeddingThreshold')} description={t('embeddingThresholdDesc')} name="embedding_confidence_threshold" value={cfg.embedding_confidence_threshold} onChange={setCfgField} />
-              <ThresholdSlider label={t('routerFallbackThreshold')} description={t('routerFallbackDesc')} name="router_llm_fallback_threshold" value={cfg.router_llm_fallback_threshold} onChange={setCfgField} />
-
-              <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 18, marginTop: 6 }}>
-                <InfoBox>{t('agent3Desc')}</InfoBox>
-                <ThresholdSlider label={t('scoreThresholdHigh')} description={t('scoreThresholdHighDesc')} name="score_threshold_high" value={cfg.score_threshold_high} onChange={setCfgField} />
-                <ThresholdSlider label={t('scoreThresholdMedium')} description={t('scoreThresholdMediumDesc')} name="score_threshold_medium" value={cfg.score_threshold_medium} onChange={setCfgField} />
-                <ThresholdSlider label={t('llmValidationThreshold')} description={t('llmValidationDesc')} name="llm_validation_threshold" value={cfg.llm_validation_threshold} onChange={setCfgField} />
-              </div>
-            </div>
-          )}
-        </div>
-
         <div style={{ display: 'flex', gap: 10, marginTop: 22, borderTop: '1px solid var(--border-color)', paddingTop: 18 }}>
           <SaveRow onSave={savePipeline} saving={false} saved={pipelineSaved} />
-          <button onClick={exportConfig} style={{
-            background: 'transparent', border: '1px solid var(--border-color)',
-            color: 'var(--text-secondary)', borderRadius: 8, padding: '9px 16px', fontSize: 13,
-            cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6,
-          }}
-            onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--primary)'}
-            onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-color)'}
-          >
-            <i className="ti ti-download" /> Export config
-          </button>
           <button onClick={resetPipeline} style={{
             background: 'transparent', border: '1px solid var(--border-color)',
             color: 'var(--text-secondary)', borderRadius: 8, padding: '9px 16px', fontSize: 13,

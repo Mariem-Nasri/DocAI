@@ -60,6 +60,7 @@ app.add_middleware(
     allow_credentials = True,
     allow_methods     = ["*"],
     allow_headers     = ["*"],
+    expose_headers    = ["Accept-Ranges", "Content-Range", "Content-Length", "Content-Disposition"],
 )
 
 # ── DB init on startup ────────────────────────────────────────────────────────

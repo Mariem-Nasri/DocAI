@@ -25,7 +25,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, List
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, Request
 from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.security import OAuth2PasswordBearer
 from pydantic import BaseModel
@@ -51,6 +51,27 @@ def _require_auth(token: str = Depends(oauth2_scheme)) -> dict:
     return get_current_user(token)
 
 
+def _require_pdf_auth(request: Request, _t: str = None) -> dict:
+    """Auth dependency for the PDF endpoint.
+
+    Accepts the JWT from either:
+      1. The standard Authorization header (PDF.js httpHeaders)
+      2. The ?_t= query parameter (fallback for range sub-requests)
+    """
+    # Try Authorization header first
+    auth_header = request.headers.get("authorization", "")
+    if auth_header.startswith("Bearer "):
+        return get_current_user(auth_header[7:])
+    # Fall back to ?_t= query token
+    if _t:
+        return get_current_user(_t)
+    raise HTTPException(
+        status_code=401,
+        detail="Token invalide ou expiré",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
 def _doc_or_404(doc_id: str, user: dict | None = None) -> dict:
     doc = db.get_document(doc_id)
     if not doc:
@@ -59,6 +80,59 @@ def _doc_or_404(doc_id: str, user: dict | None = None) -> dict:
         if doc.get("user_email", "") and doc["user_email"] != user.get("email", ""):
             raise HTTPException(status_code=404, detail="Document introuvable")
     return doc
+
+
+# ── Pipeline settings helpers ─────────────────────────────────────────────────
+
+@router.get("/pipeline/groq-status")
+async def groq_status(test: bool = False, _user: dict = Depends(_require_auth)):
+    """Report whether a Groq API key is configured on the server (backend/.env).
+
+    The key itself never leaves the server. With ?test=true, performs a live
+    connectivity check against the Groq API server-side.
+    """
+    import time as _time
+    import requests as _rq
+    key = os.environ.get("GROQ_API_KEY", "") or GROQ_API_KEY
+    if not key:
+        return {"configured": False, "ok": False}
+    if not test:
+        return {"configured": True}
+    try:
+        t0 = _time.time()
+        resp = _rq.get(
+            "https://api.groq.com/openai/v1/models",
+            headers={"Authorization": f"Bearer {key}"},
+            timeout=8,
+        )
+        return {
+            "configured": True,
+            "ok": resp.status_code == 200,
+            "latency_ms": int((_time.time() - t0) * 1000),
+        }
+    except Exception:
+        return {"configured": True, "ok": False}
+
+
+@router.get("/pipeline/ollama-models")
+async def list_ollama_models(_user: dict = Depends(_require_auth)):
+    """Return the models actually installed in the local Ollama instance,
+    so the Settings dropdown offers real choices instead of a hardcoded list."""
+    import requests as _rq
+    base_url = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
+    default  = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b-instruct-q4_K_M")
+    try:
+        resp = _rq.get(f"{base_url}/api/tags", timeout=3)
+        models = [
+            {
+                "name":    m.get("name", ""),
+                "size_gb": round(m.get("size", 0) / 1e9, 1),
+            }
+            for m in resp.json().get("models", [])
+        ]
+        return {"running": True, "models": models, "default": default}
+    except Exception:
+        return {"running": False, "models": [], "default": default}
 
 
 # ── Templates (role-aware) ────────────────────────────────────────────────────
@@ -140,7 +214,9 @@ async def upload_document(
         cfg = {}
 
     backend      = cfg.get("backend", "ollama")
-    groq_api_key = cfg.get("groq_api_key", "") or GROQ_API_KEY
+    ollama_model = cfg.get("ollama_model", "")
+    # SECURITY: the Groq API key is server-side only (backend/.env). Client
+    # payloads are ignored and nothing is persisted in the documents table.
 
     # ── Parse extra keys ──────────────────────────────────────────────────────
     try:
@@ -176,7 +252,7 @@ async def upload_document(
         encoding="utf-8",
     )
 
-    now = datetime.utcnow().isoformat()
+    now = datetime.utcnow().isoformat() + 'Z'
     db.insert_document({
         "id":            doc_id,
         "name":          pdf_file.filename,
@@ -188,7 +264,8 @@ async def upload_document(
         "pdf_path":      str(pdf_path),
         "keys_path":     str(keys_path),
         "backend":       backend,
-        "groq_api_key":  groq_api_key,
+        "groq_api_key":  "",
+        "ollama_model":  ollama_model,
         "doc_subtype":   doc_subtype,
         "user_role":     role,
         "user_email":    _user.get("email", ""),
@@ -223,9 +300,10 @@ async def analyze_document(doc_id: str, body: AnalyzeRequest = AnalyzeRequest(),
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
         backend      = doc.get("backend", "groq"),
-        groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
+        groq_api_key = GROQ_API_KEY,  # server-side env only — DB value ignored
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
+        ollama_model = doc.get("ollama_model", "") or "",
     )
     return {"status": "processing"}
 
@@ -242,9 +320,10 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
         pdf_path     = doc["pdf_path"],
         keys_path    = doc["keys_path"],
         backend      = doc.get("backend", "groq"),
-        groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
+        groq_api_key = GROQ_API_KEY,  # server-side env only — DB value ignored
         doc_type     = doc.get("doc_subtype", "loan"),
         role         = doc.get("user_role", "banking"),
+        ollama_model = doc.get("ollama_model", "") or "",
     )
     return {"status": "processing"}
 
@@ -252,6 +331,7 @@ async def reanalyze_document(doc_id: str, _user: dict = Depends(_require_auth)):
 class ReprocessRequest(BaseModel):
     doc_subtype:  Optional[str]  = None     # falls back to the document's current subtype
     extra_keys:   Optional[list] = None     # raw key list — used as-is instead of the template, like upload
+    backend:      Optional[str]  = None     # "groq" | "ollama" — switch LLM backend for this run onward
     notify_email: bool           = False
 
 
@@ -270,8 +350,11 @@ async def reprocess_document(doc_id: str, body: ReprocessRequest = ReprocessRequ
     role        = doc.get("user_role", "banking")
     doc_subtype = body.doc_subtype or doc.get("doc_subtype", "loan")
 
+    # Backend switch: a reprocess may move the document between groq/ollama.
+    backend = body.backend if body.backend in ("groq", "ollama") else doc.get("backend", "groq")
+
     if body.extra_keys:
-        merged_keys = body.extra_keys
+        new_keys = body.extra_keys
     else:
         try:
             template = load_template(role, doc_subtype)
@@ -279,9 +362,24 @@ async def reprocess_document(doc_id: str, body: ReprocessRequest = ReprocessRequ
             raise HTTPException(status_code=403, detail=str(e))
         except FileNotFoundError as e:
             raise HTTPException(status_code=500, detail=str(e))
-        merged_keys = template["keys"]
+        new_keys = template["keys"]
 
+    # Merge with the document's existing keys so a reprocess adds new fields
+    # alongside the ones already extracted, instead of discarding them.
     keys_path = Path(doc["keys_path"])
+    try:
+        existing_data = json.loads(keys_path.read_text(encoding="utf-8"))
+        existing_keys = existing_data.get("keys", []) if isinstance(existing_data, dict) else existing_data
+    except Exception:
+        existing_keys = []
+
+    by_name = {k.get("keyName", "").strip().lower(): k for k in existing_keys if k.get("keyName")}
+    for k in new_keys:
+        name = k.get("keyName", "").strip().lower()
+        if name:
+            by_name[name] = k  # new definition wins if the field already existed
+    merged_keys = list(by_name.values())
+
     keys_path.write_text(
         json.dumps({"keys": merged_keys}, indent=2, ensure_ascii=False),
         encoding="utf-8",
@@ -297,15 +395,17 @@ async def reprocess_document(doc_id: str, body: ReprocessRequest = ReprocessRequ
         "total_keys":     len(merged_keys),
         "processed_keys": 0,
         "notify_email":   body.notify_email,
+        "backend":        backend,
     })
     pipeline_runner.launch(
         doc_id       = doc_id,
         pdf_path     = doc["pdf_path"],
         keys_path    = str(keys_path),
-        backend      = doc.get("backend", "groq"),
-        groq_api_key = doc.get("groq_api_key", "") or GROQ_API_KEY,
+        backend      = backend,
+        groq_api_key = GROQ_API_KEY,  # server-side env only — DB value ignored
         doc_type     = doc_subtype,
         role         = role,
+        ollama_model = doc.get("ollama_model", "") or "",
     )
     return {"status": "processing"}
 
@@ -396,16 +496,18 @@ async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)
 
     fields   = json.loads(Path(results_path).read_text())
 
-    # Retroactively annotate old results that have no highlight bbox yet.
-    if any(not f.get("highlight") for f in fields) and doc.get("pdf_path"):
+    # Retroactively annotate old results that were saved before highlight
+    # support. Trigger ONLY when the key is missing entirely — a null
+    # highlight means annotation already ran and found nothing, so re-running
+    # TATR on every page load (the old behaviour) is pure wasted seconds.
+    if any("highlight" not in f for f in fields) and doc.get("pdf_path"):
         try:
             from pipeline_runner import _annotate_with_bboxes
             _annotate_with_bboxes(fields, doc["pdf_path"])
-            # Persist computed highlights so TATR doesn't re-run on every page load
-            if any(f.get("highlight") for f in fields):
-                Path(results_path).write_text(
-                    json.dumps(fields, indent=2, ensure_ascii=False)
-                )
+            # Persist, including nulls, so annotation never re-runs for this doc
+            Path(results_path).write_text(
+                json.dumps(fields, indent=2, ensure_ascii=False)
+            )
         except Exception as _ann_err:
             print(f"[highlight] retroactive annotation failed: {_ann_err}", flush=True)
 
@@ -427,6 +529,7 @@ async def get_document_results(doc_id: str, _user: dict = Depends(_require_auth)
         "fields":          fields,
         "ocr_text":        ocr_text,
         "pipeline_stats":  json.loads(doc.get("pipeline_stats") or "{}"),
+        "backend":         doc.get("backend", "ollama"),
     }
 
 
@@ -473,22 +576,103 @@ async def export_results(
     )
 
 
-# ── Serve PDF ────────────────────────────────────────────────────────────────
+# ── Serve PDF (range-request aware) ──────────────────────────────────────────
 
+@router.head("/documents/{doc_id}/pdf")
 @router.get("/documents/{doc_id}/pdf")
-async def get_document_pdf(doc_id: str, token: str = None, _user: dict = Depends(_require_auth)):
+async def get_document_pdf(
+    request: Request,
+    doc_id: str,
+    token: str = None,    # legacy — kept for backward compat
+    _t:    str = None,    # JWT passed as query param by PDF.js range requests
+    _user: dict = Depends(_require_pdf_auth),
+):
+    """Serve the document file with byte-range support.
+
+    Range requests are required for large PDFs (e.g. 20-page scanned loan
+    agreements) so that PDF.js and browser-native viewers can fetch individual
+    pages on demand rather than downloading the whole file before displaying.
+    Without this, a large PDF stalls or times out the loader.
+    """
     import mimetypes
     doc = _doc_or_404(doc_id, _user)
+    range_header = request.headers.get("range", None)
     pdf_path = doc.get("pdf_path")
     if not pdf_path or not Path(pdf_path).exists():
         raise HTTPException(status_code=404, detail="PDF file not found")
+
     mime, _ = mimetypes.guess_type(pdf_path)
     media_type = mime or "application/octet-stream"
-    return FileResponse(
-        pdf_path,
+
+    file_size = Path(pdf_path).stat().st_size
+    filename  = doc.get("name", "document.pdf")
+
+    # ── No Range header → stream the whole file ────────────────────────────
+    if not range_header:
+        def _iter_file():
+            CHUNK = 64 * 1024  # 64 KB
+            with open(pdf_path, "rb") as f:
+                while True:
+                    chunk = f.read(CHUNK)
+                    if not chunk:
+                        break
+                    yield chunk
+
+        return StreamingResponse(
+            _iter_file(),
+            media_type=media_type,
+            headers={
+                "Content-Disposition": f'inline; filename="{filename}"',
+                "Content-Length":       str(file_size),
+                "Accept-Ranges":        "bytes",
+                "Cache-Control":        "no-cache",
+            },
+        )
+
+    # ── Range header present → partial content (206) ───────────────────────
+    try:
+        # Parse "bytes=start-end"
+        unit, rng = range_header.split("=", 1)
+        if unit.strip() != "bytes":
+            raise ValueError("Only bytes ranges are supported")
+        start_str, end_str = rng.split("-", 1)
+        start = int(start_str)
+        end   = int(end_str) if end_str.strip() else file_size - 1
+    except Exception:
+        raise HTTPException(status_code=416, detail="Invalid Range header")
+
+    if start > end or end >= file_size:
+        raise HTTPException(
+            status_code=416,
+            detail="Requested range not satisfiable",
+            headers={"Content-Range": f"bytes */{file_size}"},
+        )
+
+    chunk_length = end - start + 1
+
+    def _iter_range():
+        CHUNK = 64 * 1024
+        remaining = chunk_length
+        with open(pdf_path, "rb") as f:
+            f.seek(start)
+            while remaining > 0:
+                data = f.read(min(CHUNK, remaining))
+                if not data:
+                    break
+                remaining -= len(data)
+                yield data
+
+    return StreamingResponse(
+        _iter_range(),
+        status_code=206,
         media_type=media_type,
-        filename=doc.get("name", "document.pdf"),
-        headers={"Content-Disposition": "inline"},
+        headers={
+            "Content-Disposition": f'inline; filename="{filename}"',
+            "Content-Range":       f"bytes {start}-{end}/{file_size}",
+            "Content-Length":      str(chunk_length),
+            "Accept-Ranges":       "bytes",
+            "Cache-Control":       "no-cache",
+        },
     )
 
 
@@ -610,79 +794,58 @@ async def get_terms_rules(doc_id: str, refresh: bool = False, _user: dict = Depe
         if p not in sys.path:
             sys.path.insert(0, p)
 
-    from core.llm_client import get_or_build_clients
-    import agents.agent_extract_all_terms as terms_agent
-    import agents.agent_extract_all_rules as rules_agent
+    from core.llm_client import get_or_build_clients, is_ollama_running
+    import agents.agent_extract_terms_rules as terms_rules_agent
 
-    # Clients are built once and reused across all subsequent requests
-    clients = get_or_build_clients(backend=backend)
+    # Terms/rules always prefers OLLAMA regardless of the document's backend:
+    # long documents mean many full-chunk calls, which burn through cloud rate
+    # limits — locally they just take GPU time. Falls back to the document's
+    # backend only when Ollama isn't running.
+    tr_backend = "ollama" if is_ollama_running() else backend
+    if tr_backend != backend:
+        print(f"[terms-rules] doc backend={backend} → using {tr_backend}", flush=True)
 
-    terms_result, rules_result = [], []
-    errors = []
+    # Clients are built once and reused across all subsequent requests.
+    # Full-chunk extraction calls run long on a local GPU — the default 90s
+    # timeout kills calls that would have succeeded, then pays for a retry.
+    tr_timeout = 240 if tr_backend == "ollama" else 60
+    clients = get_or_build_clients(backend=tr_backend, model=doc.get("ollama_model") or None,
+                                   timeout=tr_timeout)
 
     def _should_stop():
         return cancel_path.exists()
-
-    def _run_terms():
-        nonlocal terms_result
-        try:
-            terms_result = terms_agent.run(ocr_text, clients["all_terms"],
-                                           should_stop=_should_stop)
-        except Exception as e:
-            errors.append(f"Terms agent: {e}")
-
-    def _run_rules():
-        nonlocal rules_result
-        try:
-            rules_result = rules_agent.run(ocr_text, clients["all_rules"],
-                                           should_stop=_should_stop)
-        except Exception as e:
-            errors.append(f"Rules agent: {e}")
 
     cancel_path.unlink(missing_ok=True)   # clear any leftover cancel flag before starting
     processing_path.touch()
 
     def _run_and_cache():
-        # Sequential — avoids simultaneous TPM burst on Groq free tier.
-        # Both all_terms and all_rules use llama-3.1-8b-instant.
-        _run_terms()
+        # Single-pass combined agent: one LLM call per chunk extracts both
+        # terms and rules — half the calls of the old two-agent design, and
+        # the concise-output prompt cuts generated tokens further.
+        errors = []
+        terms_result, rules_result = [], []
+        try:
+            terms_result, rules_result = terms_rules_agent.run(
+                ocr_text, clients["all_terms"], should_stop=_should_stop,
+            )
+        except Exception as e:
+            errors.append(f"Terms/rules agent: {e}")
 
-        # Check cancel between the two agents — stops before rules even start
         if _should_stop():
-            cancel_path.unlink(missing_ok=True)
+            # Leave cancel_path intact so the next GET poll returns "cancelled"
+            # instead of re-spawning a new extraction thread.
             processing_path.unlink(missing_ok=True)
             return
-
-        _run_rules()
-
-        # Final check in case cancel arrived during the last rules chunk
-        if _should_stop():
-            cancel_path.unlink(missing_ok=True)
-            processing_path.unlink(missing_ok=True)
-            return
-
-        # Normalise field names to match frontend expectations:
-        #   all_terms returns {condition_name, text, type, page}
-        #   frontend expects  {term, definition, type, page}
-        terms_normalised = [
-            {
-                "term":       t.get("condition_name", ""),
-                "definition": t.get("text", ""),
-                "type":       t.get("type", "other"),
-                "page":       t.get("page"),
-            }
-            for t in terms_result
-        ]
 
         result = {
             "doc_id":      doc_id,
             "name":        doc.get("name"),
-            "terms":       terms_normalised,
+            "terms":       terms_result,
             "rules":       rules_result,
             "errors":      errors,
-            "total_terms": len(terms_normalised),
+            "total_terms": len(terms_result),
             "total_rules": len(rules_result),
-            "status":      "error" if errors and not terms_normalised and not rules_result else "completed",
+            "status":      "error" if errors and not terms_result and not rules_result else "completed",
         }
         cache_path.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
         if processing_path.exists():

@@ -98,7 +98,7 @@ async def create_user(body: CreateUserRequest, _admin: dict = Depends(_require_a
         "name":            body.name.strip(),
         "role":            body.role,
         "hashed_password": pwd_context.hash(body.password),
-        "created_at":      datetime.utcnow().isoformat(),
+        "created_at":      datetime.utcnow().isoformat() + 'Z',
         "status":          "approved",
         "keycloak_id":     kc_id,
     })

@@ -64,20 +64,6 @@ export default function Upload() {
   const [docNickname,    setDocNickname]    = useState('')
   const [fieldsExpanded, setFieldsExpanded] = useState(false)
 
-  function estimatePages() {
-    if (!pdfFile) return 1
-    const ext = pdfFile.name.split('.').pop().toLowerCase()
-    if (['jpg', 'jpeg', 'png', 'tiff'].includes(ext)) return 1
-    return Math.max(1, Math.round(pdfFile.size / 150000))
-  }
-
-  function estimatedTime() {
-    // ~10s/page for GLM-OCR + ~30s fixed overhead for LLM agent chain
-    const secs = 30 + estimatePages() * 10
-    if (secs < 60) return `~${secs}s`
-    return `~${Math.ceil(secs / 60)} min`
-  }
-
   // ── Load role-aware subtypes on mount ─────────────────────────────────────
   useEffect(() => {
     getTemplates()
@@ -174,7 +160,7 @@ export default function Upload() {
       if (fieldMode === 'template' && loadingFields) { toast.error(t('loadingTemplate')); return }
       if (fieldMode === 'template' && templateFields.length === 0) { toast.error(t('noDefaultTemplate')); return }
       if (fieldMode === 'template' && selectedKeys.size === 0) { toast.error(t('addAtLeastOneField')); return }
-      if (fieldMode === 'custom'   && customFields.length === 0)         { toast.error(t('addAtLeastOneField')); return }
+      if (fieldMode === 'custom'   && customFields.length === 0 && selectedKeys.size === 0) { toast.error(t('addAtLeastOneField')); return }
       if (fieldMode === 'custom'   && !customFields.every(f => f.keyName.trim())) { toast.error(t('allFieldsRequired')); return }
       if (fieldMode === 'import'   && !jsonFile)                         { toast.error(t('importJSONOrManual')); return }
     }
@@ -185,20 +171,26 @@ export default function Upload() {
 
   // ── Resolve final key list ────────────────────────────────────────────────
   function resolveKeys() {
-    if (fieldMode === 'template') {
-      return templateFields
-        .filter(f => selectedKeys.has(f.keyName))
-        .map(({ keyName, keyNameDescription, expectedFormat }) => ({ keyName, keyNameDescription, expectedFormat }))
-    }
+    const templateSelected = templateFields
+      .filter(f => selectedKeys.has(f.keyName))
+      .map(({ keyName, keyNameDescription, expectedFormat }) => ({ keyName, keyNameDescription, expectedFormat }))
+
+    if (fieldMode === 'template') return templateSelected
+
     if (fieldMode === 'custom') {
-      return customFields.map(({ keyName, keyNameDescription }) => ({ keyName: keyName.trim(), keyNameDescription: keyNameDescription || '' }))
+      const templateKeyNames = new Set(templateSelected.map(f => f.keyName))
+      const uniqueCustom = customFields
+        .filter(f => f.keyName.trim() && !templateKeyNames.has(f.keyName.trim()))
+        .map(({ keyName, keyNameDescription }) => ({ keyName: keyName.trim(), keyNameDescription: keyNameDescription || '' }))
+      return [...templateSelected, ...uniqueCustom]
     }
+
     return parsedKeys
   }
 
   function fieldCount() {
     if (fieldMode === 'template') return selectedKeys.size
-    if (fieldMode === 'custom')   return customFields.filter(f => f.keyName.trim()).length
+    if (fieldMode === 'custom')   return resolveKeys().length
     return parsedKeys.length
   }
 
@@ -211,7 +203,13 @@ export default function Upload() {
       form.append('doc_subtype',     docSubtype)
       form.append('extra_keys',      JSON.stringify(resolveKeys()))
       const _pCfg = (() => { try { return JSON.parse(localStorage.getItem('docai_pipeline_config') || '{}') } catch { return {} } })()
-      form.append('pipeline_config', JSON.stringify({ ocr_quality: ocrQuality, table_format: tableFormat, backend: _pCfg.backend || 'ollama', groq_api_key: _pCfg.groq_api_key || '' }))
+      // No secrets in this payload — the Groq API key stays server-side (backend/.env)
+      form.append('pipeline_config', JSON.stringify({
+        ocr_quality:  ocrQuality,
+        table_format: tableFormat,
+        backend:      _pCfg.backend || 'ollama',
+        ollama_model: _pCfg.ollama_model || '',
+      }))
       if (docNickname.trim()) form.append('doc_nickname', docNickname.trim())
 
       const { id } = await uploadDocument(form)
@@ -482,6 +480,26 @@ export default function Upload() {
             {/* ══ Custom mode ══ */}
             {fieldMode === 'custom' && (
               <div>
+                {selectedKeys.size > 0 && (
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16,
+                    padding: '8px 12px', borderRadius: 8, fontSize: 12,
+                    background: 'rgba(0,167,111,0.08)', border: '1px solid rgba(0,167,111,0.25)',
+                    color: 'var(--primary)',
+                  }}>
+                    <i className="ti ti-check" />
+                    <span>
+                      <strong>{selectedKeys.size}</strong> template field{selectedKeys.size !== 1 ? 's' : ''} already selected — they will be included automatically.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFieldMode('template')}
+                      style={{ marginLeft: 'auto', background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 12, color: 'var(--primary)', textDecoration: 'underline' }}
+                    >
+                      Edit selection
+                    </button>
+                  </div>
+                )}
                 <div className="d-flex justify-content-between align-items-center mb-3">
                   <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                     {t('typeFieldName')}
@@ -682,10 +700,6 @@ export default function Upload() {
                   <div className="text-muted mt-1" style={{ fontSize: 12 }}>
                     {(pdfFile?.size / 1024 / 1024).toFixed(2)} MB · {subtypes.find(s => s.subtype === docSubtype)?.display_name ?? docSubtype}
                   </div>
-                  <div className="mt-2" style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
-                    <i className="ti ti-file-description me-1" />
-                    {estimatePages()} page{estimatePages() !== 1 ? 's' : ''} estimated
-                  </div>
                 </div>
               </div>
               <div className="col-md-4">
@@ -712,15 +726,8 @@ export default function Upload() {
                   <div className="fw-600 mb-2" style={{ fontSize: 13 }}>
                     <i className="ti ti-cpu me-1 text-primary-app" />{t('pipelineSection')}
                   </div>
-                  <div style={{ fontSize: 13, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ fontSize: 13 }}>
                     <span>{t('aiAgentsCount')}</span>
-                    <span style={{
-                      fontSize: 11, fontWeight: 700,
-                      background: 'rgba(0,167,111,0.12)', color: 'var(--primary)',
-                      border: '1px solid rgba(0,167,111,0.3)', borderRadius: 6, padding: '2px 8px',
-                    }}>
-                      <i className="ti ti-clock me-1" style={{ fontSize: 10 }} />{estimatedTime()}
-                    </span>
                   </div>
                   <div className="text-muted mt-1" style={{ fontSize: 12 }}>{t('pipelineStepsDesc')}</div>
                 </div>

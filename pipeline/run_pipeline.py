@@ -585,6 +585,8 @@ def extract_one(key_def: dict,
         "source_table_title":   _source_table.get("title")   if _source_table else None,
         "source_table_headers": _source_table.get("headers") if _source_table else None,
         "source_table_rows":    _source_table.get("rows")    if _source_table else None,
+        "value_raw":            value_result.get("value_raw") if isinstance(value_result, dict) else None,
+        "value_original":       value_result.get("value") if isinstance(value_result, dict) else None,
         "_debug": {
             "content_type":   content_type,
             "section_pages":  relevant_pages,

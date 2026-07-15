@@ -44,6 +44,7 @@ export default function Signup() {
     setLoading(true)
     try {
       await register(form.name, form.email, form.password, form.role)
+      setForm({ name: '', email: '', password: '', confirmPassword: '', role: 'banking' })
       setPending(true)
     } catch (err) {
       const msg = err?.response?.data?.detail || 'Registration failed'
@@ -123,22 +124,23 @@ export default function Signup() {
             <div key={r.value} style={{
               display: 'flex', alignItems: 'center', gap: 14,
               padding: '12px 16px',
-              background: form.role === r.value ? `${r.color}18` : 'rgba(255,255,255,0.03)',
-              border: `1px solid ${form.role === r.value ? r.color + '55' : 'rgba(255,255,255,0.06)'}`,
+              background: form.role === r.value ? `${r.color}20` : 'rgba(255,255,255,0.03)',
+              border: `1px solid ${form.role === r.value ? r.color + '88' : 'rgba(255,255,255,0.06)'}`,
               borderRadius: 10,
               transition: 'all 0.2s',
+              boxShadow: form.role === r.value ? '0 8px 24px rgba(2,6,23,0.04)' : 'none',
             }}>
               <div style={{
-                width: 36, height: 36, borderRadius: 9, flexShrink: 0,
-                background: `${r.color}22`,
-                border: `1px solid ${r.color}44`,
+                width: 40, height: 40, borderRadius: 10, flexShrink: 0,
+                background: form.role === r.value ? (r.color + '44') : (r.color + '22'),
+                border: `1px solid ${form.role === r.value ? r.color + '66' : r.color + '44'}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
               }}>
-                <i className={`ti ${r.icon}`} style={{ color: r.color, fontSize: 17 }} />
+                <i className={`ti ${r.icon}`} style={{ color: form.role === r.value ? '#fff' : r.color, fontSize: 18 }} />
               </div>
               <div>
-                <div style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.85)' }}>{r.label}</div>
-                <div style={{ fontSize: 11, color: 'rgba(148,163,184,0.5)', marginTop: 2 }}>
+                <div style={{ fontSize: 14, fontWeight: 700, color: form.role === r.value ? r.color : 'rgba(255,255,255,0.85)' }}>{r.label}</div>
+                <div style={{ fontSize: 12, color: form.role === r.value ? 'rgba(15,23,42,0.75)' : 'rgba(148,163,184,0.6)', marginTop: 4 }}>
                   {r.value === 'banking'    && 'Loan agreements, ISDA contracts'}
                   {r.value === 'insurance'  && 'Insurance policies, invoices'}
                 </div>
@@ -158,7 +160,7 @@ export default function Signup() {
             <p className="login-subtitle">Fill in your details to get started</p>
           </div>
 
-          <form className="login-form" onSubmit={handleSubmit}>
+          <form className="login-form" onSubmit={handleSubmit} autoComplete="off">
 
             {/* Full name + Email */}
             <div className="mb-3" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -173,6 +175,7 @@ export default function Signup() {
                     placeholder="Mariem Nasri"
                     value={form.name} onChange={handleChange}
                     onFocus={() => setFocused('name')} onBlur={() => setFocused(null)}
+                    autoComplete="off"
                     style={inputStyle('name')}
                   />
                   <i className="ti ti-user" style={iconStyle('name')} />
@@ -190,7 +193,7 @@ export default function Signup() {
                     placeholder="you@vermeg.com"
                     value={form.email} onChange={handleChange}
                     onFocus={() => setFocused('email')} onBlur={() => setFocused(null)}
-                    autoComplete="email"
+                    autoComplete="off"
                     style={inputStyle('email')}
                   />
                   <i className="ti ti-mail" style={iconStyle('email')} />
@@ -210,16 +213,17 @@ export default function Signup() {
                     key={r.value} type="button"
                     onClick={() => setForm({ ...form, role: r.value })}
                     style={{
-                      flex: 1, padding: '8px 4px', borderRadius: 8, fontSize: 12,
-                      border: `2px solid ${form.role === r.value ? r.color : 'rgba(255,255,255,0.1)'}`,
-                      background: form.role === r.value ? `${r.color}18` : 'rgba(255,255,255,0.03)',
-                      color: form.role === r.value ? r.color : 'rgba(148,163,184,0.7)',
-                      fontWeight: form.role === r.value ? 700 : 400,
+                      flex: 1, padding: '10px 6px', borderRadius: 10, fontSize: 13,
+                      border: `2px solid ${form.role === r.value ? r.color + 'cc' : 'rgba(255,255,255,0.08)'}`,
+                      background: form.role === r.value ? `${r.color}22` : 'transparent',
+                      color: form.role === r.value ? r.color : 'rgba(148,163,184,0.8)',
+                      fontWeight: form.role === r.value ? 700 : 500,
                       cursor: 'pointer', transition: 'all 0.15s',
-                      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+                      display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
+                      boxShadow: form.role === r.value ? '0 8px 18px rgba(2,6,23,0.04)' : 'none',
                     }}
                   >
-                    <i className={`ti ${r.icon}`} style={{ fontSize: 16 }} />
+                    <i className={`ti ${r.icon}`} style={{ fontSize: 16, color: form.role === r.value ? r.color : undefined }} />
                     {r.label}
                   </button>
                 ))}
@@ -239,6 +243,7 @@ export default function Signup() {
                     placeholder="Min. 6 characters"
                     value={form.password} onChange={handleChange}
                     onFocus={() => setFocused('pass')} onBlur={() => setFocused(null)}
+                    autoComplete="new-password"
                     style={{ ...inputStyle('pass'), paddingRight: 46 }}
                   />
                   <i className="ti ti-lock" style={iconStyle('pass')} />
@@ -266,6 +271,7 @@ export default function Signup() {
                     placeholder="Repeat password"
                     value={form.confirmPassword} onChange={handleChange}
                     onFocus={() => setFocused('confirm')} onBlur={() => setFocused(null)}
+                    autoComplete="new-password"
                     style={inputStyle('confirm')}
                   />
                   <i className="ti ti-lock-check" style={iconStyle('confirm')} />

@@ -83,36 +83,44 @@ export default function Results() {
 
   const [docMimeType, setDocMimeType] = useState('application/pdf')
 
-  // Fetch PDF blob only when the viewer is opened for the first time.
-  // Revoke only on document change (id) or unmount — not on showPdf toggle.
+  // Build the authenticated PDF URL for PDF.js to use directly.
+  // PDF.js will make range requests against this URL, so large PDFs like the
+  // 20-page loan agreement load page-by-page instead of stalling the browser
+  // while the full multi-MB file is downloaded as a blob.
+  const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
+
   useEffect(() => {
     if (!showPdf || pdfBlobUrl) return
-    let cancelled = false
-    let createdUrl = null
     setPdfLoadError(null)
-    api.get(`/documents/${id}/pdf`, { responseType: 'blob' })
+
+    const token = localStorage.getItem('docai_token')
+
+    // HEAD request first to detect MIME type without downloading the full body.
+    // Fallback: assume application/pdf if HEAD fails (some proxies block HEAD).
+    const pdfApiUrl = `${API_BASE}/documents/${id}/pdf`
+    fetch(pdfApiUrl, {
+      method: 'HEAD',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    })
       .then(res => {
-        if (cancelled) return
-        setDocMimeType(res.data.type || 'application/pdf')
-        createdUrl = URL.createObjectURL(res.data)
-        setPdfBlobUrl(createdUrl)
+        if (!res.ok) {
+          setDocMimeType('application/pdf')
+          return
+        }
+        const mime = res.headers.get('content-type') || 'application/pdf'
+        setDocMimeType(mime)
       })
-      .catch(err => {
-        if (cancelled) return
-        console.error('[Results] Failed to fetch PDF:', err)
-        setPdfLoadError(err?.response?.data?.detail || err?.message || 'Failed to load document')
-      })
-    return () => { cancelled = true }
+      .catch(() => setDocMimeType('application/pdf'))
+
+    // Pass the direct URL (with token embedded as a header hint) to DocViewer.
+    // DocViewer/PDF.js will call getDocument({ url, httpHeaders }) which
+    // enables native byte-range fetching — no more full-file download wait.
+    setPdfBlobUrl(pdfApiUrl + (token ? `?_t=${encodeURIComponent(token)}` : ''))
   }, [id, showPdf]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Reset PDF state when the document changes — pdfBlobUrl/docMimeType must not
-  // leak across documents, otherwise the fetch effect above bails out early
-  // (pdfBlobUrl already truthy) and the new document's PDF is never fetched.
+  // Reset PDF state when the document changes.
   useEffect(() => {
-    setPdfBlobUrl(prev => {
-      if (prev) URL.revokeObjectURL(prev)
-      return null
-    })
+    setPdfBlobUrl(null)
     setPdfLoadError(null)
   }, [id])
 
@@ -548,28 +556,70 @@ export default function Results() {
           )}
 
           {/* ══ TAB: JSON ══ */}
-          {activeTab === 'json' && (
-            <div className="card">
-              <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
-                <i className="ti ti-braces text-primary-app" />{t('rawJSON')}
-                <button className="btn btn-outline-secondary btn-sm ms-auto" style={{ fontSize: 12 }}
-                  onClick={() => {
-                    const blob = new Blob([JSON.stringify(mergedFields(), null, 2)], { type: 'application/json' })
-                    const url  = URL.createObjectURL(blob)
-                    const a    = document.createElement('a')
-                    a.href = url; a.download = `${data?.name?.replace('.pdf','') ?? 'results'}.json`; a.click()
-                    URL.revokeObjectURL(url)
-                  }}>
-                  <i className="ti ti-download me-1" />{t('download')}
-                </button>
+          {activeTab === 'json' && (() => {
+            const highlight = (json) => {
+              return json
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(
+                  /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
+                  (match) => {
+                    if (/^"/.test(match)) {
+                      if (/:$/.test(match)) return `<span style="color:#1a56db;font-weight:600">${match}</span>`
+                      return `<span style="color:#166534">${match}</span>`
+                    }
+                    if (/true|false/.test(match)) return `<span style="color:#9333ea;font-weight:600">${match}</span>`
+                    if (/null/.test(match))       return `<span style="color:#9ca3af;font-style:italic">${match}</span>`
+                    return `<span style="color:#b45309;font-weight:600">${match}</span>`
+                  }
+                )
+            }
+            const raw = JSON.stringify(mergedFields(), null, 2)
+            return (
+              <div className="card">
+                <div className="card-header d-flex align-items-center gap-2" style={{ fontSize: 13 }}>
+                  <i className="ti ti-braces text-primary-app" />{t('rawJSON')}
+                  <div className="ms-auto d-flex align-items-center gap-3">
+                    <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>
+                      <span style={{ display:'inline-block', width:10, height:10, borderRadius:2, background:'#1a56db', marginRight:4 }} />keys
+                      <span style={{ display:'inline-block', width:10, height:10, borderRadius:2, background:'#166534', margin:'0 4px 0 10px' }} />strings
+                      <span style={{ display:'inline-block', width:10, height:10, borderRadius:2, background:'#b45309', margin:'0 4px 0 10px' }} />numbers
+                      <span style={{ display:'inline-block', width:10, height:10, borderRadius:2, background:'#9333ea', margin:'0 4px 0 10px' }} />bool
+                    </span>
+                    <button className="btn btn-outline-secondary btn-sm" style={{ fontSize: 12 }}
+                      onClick={() => {
+                        const blob = new Blob([raw], { type: 'application/json' })
+                        const url  = URL.createObjectURL(blob)
+                        const a    = document.createElement('a')
+                        a.href = url; a.download = `${data?.name?.replace('.pdf','') ?? 'results'}.json`; a.click()
+                        URL.revokeObjectURL(url)
+                      }}>
+                      <i className="ti ti-download me-1" />{t('download')}
+                    </button>
+                  </div>
+                </div>
+                <div className="card-body p-0">
+                  <pre
+                    style={{
+                      margin: 0,
+                      padding: '20px 28px',
+                      background: '#f8fafc',
+                      color: '#111827',
+                      fontSize: 13.5,
+                      lineHeight: 1.7,
+                      fontFamily: "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'Courier New',monospace",
+                      fontVariantLigatures: 'none',
+                      overflowX: 'auto',
+                      maxHeight: 640,
+                      overflowY: 'auto',
+                      borderRadius: '0 0 10px 10px',
+                      tabSize: 2,
+                    }}
+                    dangerouslySetInnerHTML={{ __html: highlight(raw) }}
+                  />
+                </div>
               </div>
-              <div className="card-body p-0">
-                <pre style={{ margin: 0, padding: '20px 24px', background: 'transparent', color: '#7dd3fc', fontSize: 12.5, fontFamily: 'Courier New, monospace', overflowX: 'auto', maxHeight: 600, overflowY: 'auto' }}>
-                  {JSON.stringify(mergedFields(), null, 2)}
-                </pre>
-              </div>
-            </div>
-          )}
+            )
+          })()}
 
           {/* ══ TAB: Stats ══ */}
           {activeTab === 'stats' && <PipelineStats stats={data?.pipeline_stats} />}
@@ -681,22 +731,31 @@ function FieldCard({ field, realIdx, isTable, isEditing, isHighlighted, onStartE
             </button>
           </div>
         ) : (
-          <div
-            style={{
-              fontSize: 13,
-              color: field.value != null ? 'var(--text-primary)' : '#6b7280',
-              fontStyle: field.value != null ? 'normal' : 'italic',
-              padding: '6px 10px',
-              background: 'rgba(255,255,255,0.03)',
-              borderRadius: 6,
-              cursor: 'pointer',
-              border: '1px dashed transparent',
-              transition: 'border-color 0.15s',
-            }}
-            title="Click pencil to edit"
-          >
-            {field.value != null ? String(field.value) : 'Not found'}
-          </div>
+          <>
+            <div
+              style={{
+                fontSize: 13,
+                color: field.value != null ? 'var(--text-primary)' : '#6b7280',
+                fontStyle: field.value != null ? 'normal' : 'italic',
+                padding: '6px 10px',
+                background: 'rgba(255,255,255,0.03)',
+                borderRadius: 6,
+                cursor: 'pointer',
+                border: '1px dashed transparent',
+                transition: 'border-color 0.15s',
+              }}
+              title="Click pencil to edit"
+            >
+              {field.value != null ? String(field.value) : 'Not found'}
+            </div>
+            {field.source_table_title && (
+              <SourceTableRef
+                title={field.source_table_title}
+                headers={field.source_table_headers}
+                rows={field.source_table_rows}
+              />
+            )}
+          </>
         )}
 
         {/* ── Reason ── */}
@@ -816,6 +875,67 @@ function TableField({ field, onCellEdit }) {
       <div style={{ fontSize: 11, color: 'var(--text-secondary)', marginTop: 4 }}>
         {rows.length} row{rows.length !== 1 ? 's' : ''} — click any cell to edit
       </div>
+    </div>
+  )
+}
+
+
+// ── Source table reference (for scalar fields extracted from a table) ─────────
+function SourceTableRef({ title, headers, rows }) {
+  const [open, setOpen] = useState(false)
+  if (!headers || !rows || rows.length === 0) return null
+
+  return (
+    <div style={{ marginTop: 10 }}>
+      <button
+        onClick={() => setOpen(o => !o)}
+        style={{
+          display: 'flex', alignItems: 'center', gap: 6,
+          background: 'none', border: 'none', cursor: 'pointer',
+          padding: '4px 0', color: 'var(--text-secondary)', fontSize: 12,
+        }}
+      >
+        <i className={`ti ${open ? 'ti-chevron-down' : 'ti-chevron-right'}`} style={{ fontSize: 11 }} />
+        Source: <strong style={{ color: 'var(--text-primary)' }}>{title || 'table'}</strong>
+        <span style={{ color: 'var(--text-secondary)' }}>({rows.length} row{rows.length !== 1 ? 's' : ''})</span>
+      </button>
+
+      {open && (
+        <div style={{ overflowX: 'auto', marginTop: 6 }}>
+          <table style={{
+            width: '100%', borderCollapse: 'collapse',
+            fontSize: 12, background: 'rgba(255,255,255,0.02)',
+            borderRadius: 6, overflow: 'hidden',
+          }}>
+            <thead>
+              <tr style={{ background: 'rgba(99,102,241,0.1)' }}>
+                {headers.map(h => (
+                  <th key={h} style={{
+                    padding: '6px 10px', textAlign: 'left',
+                    fontWeight: 700, fontSize: 11.5,
+                    color: '#818cf8',
+                    borderBottom: '1px solid rgba(99,102,241,0.25)',
+                    whiteSpace: 'nowrap',
+                  }}>
+                    {h || '—'}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, ri) => (
+                <tr key={ri} style={{ borderBottom: '1px solid var(--border-color)', opacity: 0.9 }}>
+                  {headers.map(col => (
+                    <td key={col} style={{ padding: '5px 10px', fontSize: 12 }}>
+                      {row[col] ?? ''}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   )
 }

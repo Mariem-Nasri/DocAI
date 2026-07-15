@@ -318,9 +318,11 @@ def _page_ocr(b64_image: str, page_index: int, img_size: tuple[int, int] = (0, 0
 
 # ── Path 2 — doctr bbox extraction (one page) ────────────────────────────────
 
-def _doctr_page(pil_img, page_index: int) -> tuple[int, list[dict]]:
-    """Run doctr on one PIL image and return (page_index, word_regions)."""
-    return page_index, _doctr_words(pil_img)
+def _doctr_page(pil_img, page_index: int) -> tuple[int, list[dict], float]:
+    """Run doctr on one PIL image and return (page_index, word_regions, elapsed)."""
+    t0 = time.time()
+    words = _doctr_words(pil_img)
+    return page_index, words, time.time() - t0
 
 
 # ── Public entry point ─────────────────────────────────────────────────────────
@@ -374,9 +376,12 @@ def run_ocr(
     doctr_results: list[tuple[int, list]] = []
 
     # Pre-warm doctr model on the main thread so it doesn't eat a worker slot
-    # during the concurrent phase (model loading takes ~30 s on first call).
+    # during the concurrent phase (model loading takes ~30 s on first call,
+    # ~0 s on subsequent calls within the same process — see _get_doctr_model).
     print(f"[glm-ocr] Pre-loading doctr model …", flush=True)
+    _preload_start = time.time()
     _get_doctr_model()
+    preload_seconds = time.time() - _preload_start
 
     # ── Two dedicated pools so z.ai (network I/O) and doctr (CPU) never compete
     # for the same worker.  z.ai gets _MAX_WORKERS slots; doctr gets 1 slot.
@@ -406,8 +411,8 @@ def run_ocr(
             )
 
         for future in as_completed(doctr_futures):
-            page_idx, words = future.result()
-            doctr_results.append((page_idx, words))
+            page_idx, words, doctr_elapsed = future.result()
+            doctr_results.append((page_idx, words, doctr_elapsed))
             print(
                 f"[glm-ocr][doctr]  Page {page_idx}/{n}"
                 f"  {len(words)} words"
@@ -416,11 +421,13 @@ def run_ocr(
             )
 
     # Build per-page word-bbox lookup from doctr results
-    doctr_by_page: dict[int, list] = {pg: words for pg, words in doctr_results}
+    doctr_by_page: dict[int, list] = {pg: words for pg, words, _ in doctr_results}
 
-    total_elapsed = time.time() - t_start
-    total_tokens  = sum(r.tokens for r in zai_results)
-    total_cost    = (total_tokens / 1_000_000) * _COST_PER_MILLION_TOKENS
+    total_elapsed  = time.time() - t_start
+    zai_seconds    = round(sum(r.elapsed for r in zai_results), 2)
+    doctr_seconds  = round(sum(elapsed for _, _, elapsed in doctr_results), 2)
+    total_tokens   = sum(r.tokens for r in zai_results)
+    total_cost     = (total_tokens / 1_000_000) * _COST_PER_MILLION_TOKENS
 
     sep = "=" * 30
     full_text = "\n\n".join(
@@ -446,6 +453,9 @@ def run_ocr(
         "cost_usd":        round(total_cost, 8),
         "pages":           n,
         "elapsed_seconds": round(total_elapsed, 2),
+        "preload_seconds": round(preload_seconds, 2),
+        "zai_seconds":     zai_seconds,
+        "doctr_seconds":   doctr_seconds,
         "cost_per_million_tokens": _COST_PER_MILLION_TOKENS,
         "timestamp":       datetime.utcnow().isoformat(),
     }, indent=2), encoding="utf-8")
@@ -494,7 +504,7 @@ def run_doctr_only(input_path: str | Path, output_dir: str | Path, dpi: int = 15
         futures = {pool.submit(_doctr_page, pil_images[i], i + 1): i for i in range(n)}
         doctr_by_page: dict[int, list] = {}
         for future in as_completed(futures):
-            page_idx, words = future.result()
+            page_idx, words, _ = future.result()
             doctr_by_page[page_idx] = words
             print(f"[doctr-only] Page {page_idx}/{n} — {len(words)} words", flush=True)
 

@@ -202,7 +202,11 @@ export default function AdminDashboard() {
     finally { setLoading(false) }
   }, [])
 
-  useEffect(() => { loadStats() }, [loadStats])
+  useEffect(() => {
+    loadStats()
+    const interval = setInterval(loadStats, 30_000)
+    return () => clearInterval(interval)
+  }, [loadStats])
   useEffect(() => {
     if (activeTab === 'users' || activeTab === 'approvals') loadUsers()
     if (activeTab === 'documents') loadDocs()
@@ -278,6 +282,13 @@ export default function AdminDashboard() {
 
   const totalPages = Math.ceil(totalDocs / PAGE_SIZE)
 
+  // Compute KPI rates from raw counts when available to ensure dynamic values
+  const totalDocsForRate = stats?.total_documents ?? 0
+  const successRate = totalDocsForRate > 0 ? Math.round(((totalDocsForRate - (stats?.error_count ?? 0)) / totalDocsForRate) * 100) : (stats?.success_rate ?? 0)
+  const errorRate = totalDocsForRate > 0 ? Math.round(((stats?.error_count ?? 0) / totalDocsForRate) * 100) : (stats?.error_rate ?? 0)
+  const ocrFailRate = totalDocsForRate > 0 ? Math.round(((stats?.ocr_fail_count ?? 0) / totalDocsForRate) * 100) : (stats?.ocr_fail_rate ?? 0)
+  const agentFailRate = totalDocsForRate > 0 ? Math.round(((stats?.agent_fail_count ?? 0) / totalDocsForRate) * 100) : (stats?.agent_fail_rate ?? 0)
+
   return (
     <div style={{ padding: '24px 28px', maxWidth: 1200 }}>
 
@@ -331,10 +342,10 @@ export default function AdminDashboard() {
           {/* ── Rate cards ── */}
           <div className="row g-4 mb-4">
             {[
-              { icon: 'ti-circle-check', label: 'Success Rate',  value: `${stats?.success_rate ?? 0}%`,  color: '#4a9a74', bg: 'rgba(74,154,116,0.10)' },
-              { icon: 'ti-alert-circle', label: 'Error Rate',    value: `${stats?.error_rate ?? 0}%`,    color: '#c05555', bg: 'rgba(192,85,85,0.10)'  },
-              { icon: 'ti-scan',         label: 'OCR Failures',  value: `${stats?.ocr_fail_rate ?? 0}%`, color: '#c88c3c', bg: 'rgba(200,140,60,0.10)' },
-              { icon: 'ti-robot',        label: 'Agent Failures',value: `${stats?.agent_fail_rate ?? 0}%`,color: '#7b7fd4', bg: 'rgba(123,127,212,0.10)'},
+              { icon: 'ti-circle-check', label: 'Success Rate',  value: `${successRate}%`,  color: '#4a9a74', bg: 'rgba(74,154,116,0.10)' },
+              { icon: 'ti-alert-circle', label: 'Error Rate',    value: `${errorRate}%`,    color: '#c05555', bg: 'rgba(192,85,85,0.10)'  },
+              { icon: 'ti-scan',         label: 'OCR Failures',  value: `${ocrFailRate}%`, color: '#c88c3c', bg: 'rgba(200,140,60,0.10)' },
+              { icon: 'ti-robot',        label: 'Agent Failures',value: `${agentFailRate}%`,color: '#7b7fd4', bg: 'rgba(123,127,212,0.10)'},
             ].map(card => (
               <div key={card.label} className="col-6 col-xl-3">
                 <div style={{
@@ -401,22 +412,28 @@ export default function AdminDashboard() {
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-                {[
-                  { label: 'OCR failures',   count: stats?.ocr_fail_count ?? 0,   rate: stats?.ocr_fail_rate ?? 0,   color: '#c88c3c' },
-                  { label: 'Agent failures', count: stats?.agent_fail_count ?? 0, rate: stats?.agent_fail_rate ?? 0, color: '#7b7fd4' },
-                ].map(row => (
-                  <div key={row.label}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-                      <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{row.label}</span>
-                      <span style={{ fontSize: 13, color: row.color, fontWeight: 700 }}>
-                        {row.count} doc{row.count !== 1 ? 's' : ''} &nbsp;·&nbsp; {row.rate}%
-                      </span>
-                    </div>
-                    <div style={{ height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
-                      <div style={{ width: `${row.rate}%`, height: '100%', borderRadius: 4, background: row.color, transition: 'width 0.5s ease' }} />
-                    </div>
-                  </div>
-                ))}
+                {(() => {
+                  const total = stats?.total_documents ?? 0
+                  return [
+                    { label: 'OCR failures',   count: stats?.ocr_fail_count ?? 0,   color: '#c88c3c' },
+                    { label: 'Agent failures', count: stats?.agent_fail_count ?? 0, color: '#7b7fd4' },
+                  ].map(row => {
+                    const rate = total > 0 ? Math.round((row.count / total) * 100) : 0
+                    return (
+                      <div key={row.label}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+                          <span style={{ fontSize: 13, color: 'var(--text-primary)', fontWeight: 500 }}>{row.label}</span>
+                          <span style={{ fontSize: 13, color: row.color, fontWeight: 700 }}>
+                            {row.count} doc{row.count !== 1 ? 's' : ''} &nbsp;·&nbsp; {rate}%
+                          </span>
+                        </div>
+                        <div style={{ height: 8, borderRadius: 4, background: 'rgba(255,255,255,0.06)', overflow: 'hidden' }}>
+                          <div style={{ width: `${rate}%`, height: '100%', borderRadius: 4, background: row.color, transition: 'width 0.5s ease' }} />
+                        </div>
+                      </div>
+                    )
+                  })
+                })()}
                 <div style={{ marginTop: 8, fontSize: 12, color: 'var(--text-secondary)' }}>
                   Total errors: <strong style={{ color: 'var(--text-primary)' }}>{stats?.error_count}</strong> out of {stats?.total_documents} documents
                 </div>

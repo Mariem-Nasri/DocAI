@@ -38,3 +38,24 @@ What adding these would look like, if/when prioritized:
 - **CI** — a `.github/workflows/ci.yml` that runs on every push/PR: install deps, run the test suites above, and optionally lint (`ruff`/`eslint`). Doesn't need to touch Docker or deploy anything — just catch regressions before they reach `main`.
 
 Neither is required to ship features, but as the agent pipeline grows, regressions in one agent silently breaking another extraction path become harder to catch by hand.
+
+## OCR Engine Comparison — Tesseract vs DocTR
+
+| | Tesseract | DocTR |
+|---|---|---|
+| **Type** | Rule-based OCR | Deep learning OCR |
+| **Speed** | ✅ Fast (~2–5s/page) | ⚠️ Moderate (~5–10s/page) |
+| **Text accuracy (clean docs)** | ✅ Good | ✅ Very good |
+| **Text accuracy (scanned/noisy)** | ❌ Degrades with skew/noise | ✅ Robust |
+| **Table structure** | ❌ Not recognized | ⚠️ Partial (words only, no cell structure) |
+| **Word-level bounding boxes** | ✅ | ✅ |
+| **Multi-language** | ✅ 100+ language packs | ⚠️ Limited |
+| **GPU required** | ❌ CPU only | ⚠️ Optional (faster with GPU) |
+| **Setup** | ✅ `apt install tesseract-ocr` | ⚠️ `pip install python-doctr` + dependencies |
+| **Open source** | ✅ | ✅ |
+
+**Points forts Tesseract:** très rapide, léger, facile à installer, large support de langues.  
+**Points faibles Tesseract:** sensible au bruit et à l'inclinaison, pas de compréhension de la mise en page.
+
+**Points forts DocTR:** robuste sur documents scannés, bonne précision texte, bounding boxes mot/ligne.  
+**Points faibles DocTR:** plus lent, pas de reconstruction de tableaux, dépendances lourdes.

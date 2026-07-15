@@ -5,8 +5,8 @@
  * No pagination — full list with search/filter only.
  */
 
-import { useEffect, useState, useCallback } from 'react'
-import { Link }                             from 'react-router-dom'
+import { useEffect, useState, useCallback, useRef } from 'react'
+import { Link, useLocation, useNavigate }   from 'react-router-dom'
 import toast                                from 'react-hot-toast'
 import PageHeader                           from '../components/common/PageHeader'
 import StatusBadge                          from '../components/common/StatusBadge'
@@ -44,6 +44,30 @@ export default function Documents() {
   const [statusFilter,setStatusFilter]= useState('')
   const [loading,     setLoading]     = useState(true)
   const [deleting,    setDeleting]    = useState(null)
+
+  // ── Highlight a row when arriving from a notification ─────────────────────
+  const location           = useLocation()
+  const navigate           = useNavigate()
+  const highlightDocId     = location.state?.highlightDocId
+  const [highlightId, setHighlightId] = useState(highlightDocId || null)
+  const rowRefs            = useRef({})
+
+  useEffect(() => {
+    if (!highlightDocId) return
+    // Clear filters so the highlighted document is guaranteed to be visible.
+    setSearch('')
+    setStatusFilter('')
+    // Consume the navigation state so refreshing/revisiting doesn't re-highlight.
+    navigate(location.pathname, { replace: true, state: {} })
+  }, [highlightDocId])
+
+  useEffect(() => {
+    if (!highlightId) return
+    const row = rowRefs.current[highlightId]
+    if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const timer = setTimeout(() => setHighlightId(null), 2500)
+    return () => clearTimeout(timer)
+  }, [highlightId, filtered])
 
   // ── Load ──────────────────────────────────────────────────────────────────
   const load = useCallback(async () => {
@@ -196,7 +220,14 @@ export default function Documents() {
                 </thead>
                 <tbody>
                   {filtered.map((doc) => (
-                    <tr key={doc.id}>
+                    <tr
+                      key={doc.id}
+                      ref={el => { rowRefs.current[doc.id] = el }}
+                      style={highlightId === doc.id ? {
+                        background: 'rgba(0,167,111,0.12)',
+                        transition: 'background 1s ease',
+                      } : undefined}
+                    >
                       {/* ID */}
                       <td className="doc-id-cell">#{doc.id}</td>
 
